@@ -1,0 +1,47 @@
+import { bad, ok, readJson, wrap } from "@/lib/api";
+import { getStore } from "@/lib/store";
+import { rankEntries } from "@/lib/scoring";
+import type { Challenge, ChallengeResult, Judge, Team } from "@/lib/types";
+
+export const dynamic = "force-dynamic";
+
+interface Body {
+  pin: string;
+  challengeId: string;
+  entries: { teamId: string; raw: number }[];
+  finalise: boolean; // true = publish to the season table; false = save as live/provisional
+}
+
+export const POST = wrap(async (req) => {
+  const b = await readJson<Body>(req);
+  if (!b) return bad("Invalid JSON");
+  const store = getStore();
+  const judges = await store.list<Judge>("judge");
+  const judge = judges.find((j) => j.pin === String(b.pin ?? "").trim());
+  if (!judge) return bad("PIN not recognised", 401);
+  if (!judge.challengeIds.includes(b.challengeId)) return bad("You are not the judge for this challenge", 403);
+  const challenge = await store.get<Challenge>("challenge", b.challengeId);
+  if (!challenge) return bad("Challenge not found", 404);
+  const teams = await store.list<Team>("team");
+  const teamIds = new Set(teams.map((t) => t.id));
+
+  const clean = (b.entries ?? [])
+    .filter((e) => teamIds.has(e.teamId) && Number.isFinite(Number(e.raw)))
+    .map((e) => ({ teamId: e.teamId, raw: Number(e.raw) }));
+  if (clean.length === 0) return bad("Enter at least one team's result");
+  if (challenge.scoringMode === "points" && clean.some((e) => e.raw < 0 || e.raw > 100)) return bad("Scores must be 0 to 100");
+  if (challenge.scoringMode === "time" && clean.some((e) => e.raw <= 0)) return bad("Times must be above zero");
+  if (challenge.scoringMode === "rank" && clean.some((e) => e.raw < 1 || e.raw > 7)) return bad("Places must be 1 to 7");
+  if (b.finalise && clean.length !== teams.length) return bad(`All ${teams.length} teams need a result before you publish`);
+
+  const result: ChallengeResult = {
+    id: challenge.id,
+    challengeId: challenge.id,
+    entries: rankEntries(challenge.scoringMode, clean),
+    enteredBy: judge.name,
+    enteredAt: new Date().toISOString(),
+  };
+  await store.put("result", result);
+  await store.put("challenge", { ...challenge, status: b.finalise ? "final" : "live" });
+  return ok({ result, status: b.finalise ? "final" : "live" });
+});

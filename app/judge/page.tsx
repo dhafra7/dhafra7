@@ -1,0 +1,112 @@
+"use client";
+import { useState } from "react";
+import { postJson } from "@/components/live";
+import type { Challenge, ChallengeResult } from "@/lib/types";
+
+interface Session {
+  judge: { id: string; name: string; role: string };
+  challenges: Challenge[];
+  teams: { id: string; emirate: string; name: string }[];
+  results: ChallengeResult[];
+}
+
+// Judge's phone screen: PIN in, pick a challenge, type one number per team,
+// save provisional or publish. Designed for one thumb and bad sunlight.
+export default function JudgePage() {
+  const [pin, setPin] = useState("");
+  const [session, setSession] = useState<Session | null>(null);
+  const [challenge, setChallenge] = useState<Challenge | null>(null);
+  const [values, setValues] = useState<Record<string, string>>({});
+  const [error, setError] = useState<string | null>(null);
+  const [msg, setMsg] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  async function login(ev: React.FormEvent) {
+    ev.preventDefault();
+    setError(null); setBusy(true);
+    const { ok, data } = await postJson<Session>("/api/judge", { pin });
+    setBusy(false);
+    if (!ok) return setError(data.error ?? "Could not sign in");
+    setSession(data);
+    if (data.challenges.length === 1) pick(data.challenges[0], data);
+  }
+
+  function pick(c: Challenge, s: Session = session!) {
+    setChallenge(c);
+    const existing = s.results.find((r) => r.challengeId === c.id);
+    const v: Record<string, string> = {};
+    for (const t of s.teams) {
+      const e = existing?.entries.find((x) => x.teamId === t.id);
+      v[t.id] = e ? String(e.raw) : "";
+    }
+    setValues(v);
+    setMsg(null);
+  }
+
+  async function save(finalise: boolean) {
+    if (!challenge || !session) return;
+    setBusy(true); setError(null); setMsg(null);
+    const entries = Object.entries(values).filter(([, v]) => v.trim() !== "").map(([teamId, v]) => ({ teamId, raw: Number(v) }));
+    const { ok, data } = await postJson<{ status: string; result: ChallengeResult }>("/api/scores", { pin, challengeId: challenge.id, entries, finalise });
+    setBusy(false);
+    if (!ok) return setError(data.error ?? "Could not save");
+    setChallenge({ ...challenge, status: data.status as Challenge["status"] });
+    setSession({ ...session, results: [...session.results.filter((r) => r.challengeId !== challenge.id), data.result], challenges: session.challenges.map((c) => (c.id === challenge.id ? { ...c, status: data.status as Challenge["status"] } : c)) });
+    setMsg(finalise ? "Published. The season table has updated." : "Saved as provisional. Teams can see it marked provisional; points count only when you publish.");
+  }
+
+  if (!session) {
+    return (
+      <main>
+        <h1>Judge sign-in</h1>
+        <form className="card" onSubmit={login}>
+          <p>Enter the PIN the organiser gave you. Demo PINs for the simulation: 1111 (timing marshal), 2222 (navigator), 3333 (majlis clerk).</p>
+          <label>PIN</label>
+          <input inputMode="numeric" value={pin} onChange={(e) => setPin(e.target.value)} autoFocus />
+          {error && <p className="error">{error}</p>}
+          <p><button className="btn" disabled={busy}>{busy ? "Checking…" : "Sign in"}</button></p>
+        </form>
+      </main>
+    );
+  }
+
+  const placeholder = challenge?.scoringMode === "time" ? "seconds" : challenge?.scoringMode === "points" ? "0–100" : "place 1–7";
+  const hint = challenge?.scoringMode === "time" ? "Lower time wins. Enter total seconds, e.g. 154.3." : challenge?.scoringMode === "points" ? "Higher score wins. Enter the average score out of 100." : "Enter the finishing place, 1 to 7.";
+
+  return (
+    <main>
+      <h1>{session.judge.name}</h1>
+      <p className="muted">{session.judge.role}</p>
+      {session.challenges.length > 1 && (
+        <div className="row">
+          {session.challenges.map((c) => (
+            <button key={c.id} className={`btn small ${challenge?.id === c.id ? "" : "secondary"}`} onClick={() => pick(c)}>C{c.order} {c.title}</button>
+          ))}
+        </div>
+      )}
+      {challenge && (
+        <div className="card">
+          <div className="row" style={{ justifyContent: "space-between" }}>
+            <h2 style={{ margin: 0 }}>C{challenge.order}. {challenge.title}</h2>
+            <span className={`pill ${challenge.status}`}>{challenge.status === "live" ? "provisional" : challenge.status}</span>
+          </div>
+          <p><small>{hint} Ties share points. 1st = 7 points … 7th = 1 point.</small></p>
+          {session.teams.map((t) => (
+            <div className="score-row" key={t.id}>
+              <div><span className="emirate">{t.emirate}</span><br /><small>{t.name}</small></div>
+              <input inputMode="decimal" placeholder={placeholder} value={values[t.id] ?? ""} onChange={(e) => setValues({ ...values, [t.id]: e.target.value })} />
+            </div>
+          ))}
+          {error && <p className="error">{error}</p>}
+          {msg && <p className="success">{msg}</p>}
+          <p className="row">
+            <button className="btn secondary" disabled={busy} onClick={() => save(false)}>Save provisional</button>
+            <button className="btn" disabled={busy} onClick={() => save(true)}>Publish to season table</button>
+          </p>
+          <p><small>Published results can be corrected: change a number and publish again. The organiser can reopen a challenge.</small></p>
+          <p><a href="/table" target="_blank">Open the live table in a new tab</a> to watch it change.</p>
+        </div>
+      )}
+    </main>
+  );
+}

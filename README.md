@@ -1,0 +1,92 @@
+# The Seven: Al Dhafra Championship
+
+**Tatweer Hackathon 2026, Track 2 (Community). Milestone 3 working core.**
+
+Seven teams of ordinary UAE residents, one per emirate, compete through the year in challenges that can only happen in Al Dhafra: a sand-ascent relay on Tal Moreeb, night navigation by the stars, presenting a camel to real mazayna judges, rowing at Mirfa, grading dates in Liwa. Each round is staged inside a festival the region already holds, so the championship tours the whole region. Al Dhafra's people are the judges, the vendors, the trained crew and the makers of the merchandise. Points carry across rounds on one season table, like a Formula 1 season.
+
+The championship is the product. This repository is the backbone that lets an organiser run it. Nothing to download: every screen is a web page that works on a phone.
+
+> **Disclosed simulation.** Round 1 in this repository is a simulation built for Milestone 3. The Liwa International Festival (11 Dec 2026 to 2 Jan 2027), Tal Moreeb and its coordinates, the Etihad Rail times and fares are real and public. The seven teams, the judges, every score, the crew shifts and the souq stalls are placeholders. No real event has been staged. See [docs/SIMULATION.md](docs/SIMULATION.md).
+
+## What works today
+
+| Piece | Who uses it | What it does | Page |
+| --- | --- | --- | --- |
+| Team registration | A captain in any emirate | Claims the emirate's team: name, captain, up to four members. One team per emirate. | `/register` |
+| Judge scoring | A local master or marshal | Signs in with a PIN, sees only their challenge, types one number per team (time, score or place), saves provisional or publishes. Ranks and points are computed server-side. | `/judge` |
+| Live season table | Everyone | Updates every 3 seconds. Per-challenge points, total, tie-breaks on first places. Provisional results show but do not count. | `/table` |
+| Big-screen overlay | Festival screen or stream | Dark, large-type table for a laptop on a big screen or an OBS browser source. | `/overlay` |
+| Youth crew sign-up | Al Dhafra youth, 16 to 30 | Applies with town, roles wanted and languages. Gets a crew code that works on any phone. | `/crew` |
+| Training module | The same young person | Five cards, five questions, pass mark 4. Issues a certificate code. | `/crew/learn` |
+| Shift rostering | The same young person | Books a paid shift at Round 1 (capacity enforced, module required). | `/crew/shifts` |
+| Check-in and pay record | The same young person | Enters the shift lead's code on the day; hours and pay are logged for their CV. | `/crew/me` |
+| Round guide | A first-time visitor | Round 1 page: the three challenges, how to get there by the new train and by car, what is nearby, the Seven Souq. | `/` |
+| Organiser season book | The organiser | Teams, judges and PINs, crew applicants, roster with check-in codes, tester feedback, JSON export, reset. | `/organiser` |
+| Tester feedback | External testers | Two-minute form; answers land in the season book. | `/feedback` |
+
+Demo PINs: judges `1111` (timing marshal, C1), `2222` (navigator, C2), `3333` (majlis clerk, C3); organiser `7777`. Shift check-in codes are in the organiser view. Change them with environment variables before sharing a public link if you wish.
+
+## Run it in two minutes
+
+```bash
+git clone <your repo url>
+cd the-seven
+npm install
+npm run dev
+```
+
+Open http://localhost:3000. With no database configured the app runs on **in-memory demo storage**: everything works, and it resets when you stop the server. That is enough to develop and to rehearse the tester scripts.
+
+For a **live link that testers anywhere can open**, follow [docs/DEPLOY.md](docs/DEPLOY.md): a free Supabase project (one SQL file) and a free Vercel deployment. About 20 minutes.
+
+## Smoke test
+
+With the server running:
+
+```bash
+BASE_URL=http://localhost:3000 python3 scripts/smoke-test.py
+```
+
+Thirty-eight checks: registration and duplicate rejection, judge permissions, provisional versus published scoring, tie handling (two firsts share 7 points, the next team is third with 5), the season table, the full crew flow, feedback, the organiser book and reset. The script ends by resetting the simulation.
+
+## How scoring works
+
+Each challenge ranks the seven teams. First earns 7 points, second 6, down to 1. A round of three challenges is worth up to 21 points per team. Ties share rank and points (standard competition ranking). The season table sums points over all published challenges; tie-break is first places, then second places. Judges can correct a published result by publishing again; the organiser can reopen a challenge.
+
+Challenges have a scoring mode: `time` (lower wins, e.g. the relay), `points` (higher wins, e.g. the majlis vote out of 100) or `rank` (the judge enters places directly). Adding a challenge or a round is a data change in `lib/seed.ts`, not a code change.
+
+## Repository map
+
+```
+app/                 Next.js pages (App Router) and API routes
+  page.tsx           Championship page and Round 1 guide
+  table/ overlay/    Live season table, big-screen overlay
+  register/ judge/   Team registration, judge phone screen
+  crew/              Apply, learn, shifts, my crew page
+  organiser/         Season book
+  feedback/          Tester feedback form
+  api/               JSON endpoints (state, teams, judge, scores, crew/*, feedback, organiser)
+components/          Standings table, simulation banner, polling hook
+lib/
+  types.ts           Data model
+  scoring.ts         Ranking and points rules
+  seed.ts            The simulated Round 1: challenges, placeholder teams, judges, shifts
+  module.ts          The crew training module content
+  guide.ts           Round 1 guide content with sources
+  store.ts           Record store: in-memory, or Supabase when configured
+supabase/schema.sql  The one table the app needs
+scripts/smoke-test.py
+docs/                Deploy guide, tester scripts, feedback form, Milestone 3 submission draft, AI disclosure, proof plan
+```
+
+## Stack
+
+Next.js 15 (React 19, TypeScript), one Postgres table on Supabase, deployed on Vercel. Chosen because it deploys free, needs no app store, and the only state is a handful of small JSON records. Live updates use polling every few seconds rather than websockets: simpler, and good enough for a table that changes a few times an hour.
+
+## Team
+
+Three team members. Every commit in this repository is made by a registered team member, as the hackathon rules require. See [docs/AI_DISCLOSURE.md](docs/AI_DISCLOSURE.md) for how AI tools were used.
+
+## Licence
+
+MIT for the code. The concept, name and content are the team's.
