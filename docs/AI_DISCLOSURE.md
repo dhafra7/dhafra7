@@ -33,3 +33,7 @@ Simulated championship activities and placeholder data are clearly disclosed and
 - Codex (OpenAI), accessed through Visual Studio Code, used for frontend development, UI/UX improvements, debugging and technical verification, December 2026.
 
 All AI-assisted outputs are subject to review by team members, who remain responsible for the project and its final submission.
+
+## Photos on the website
+
+The photos in `public/photos/` (hero dunes, night sky, desert walker, gahwa and dates) are placeholder images collected by the team for the prototype. Their source and licence are not yet confirmed. Before public launch they will be replaced with our own photography or properly licensed and credited images.

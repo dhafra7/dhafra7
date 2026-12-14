@@ -35,6 +35,7 @@ export default function ShiftsPage() {
 
   return (
     <main>
+      <p className="eyebrow">Youth crew</p>
       <h1>Round 1 shifts</h1>
       <p>Liwa, 18 to 19 December (simulation). Times are Gulf Standard Time. Pay is AED 40 an hour, logged when you check in. {!code && <strong><a href="/crew">Apply first</a> to book.</strong>}</p>
       {error && <p className="error">{error}</p>}

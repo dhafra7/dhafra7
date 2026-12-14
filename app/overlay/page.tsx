@@ -11,13 +11,18 @@ export default function OverlayPage() {
     document.body.classList.add("overlay-body");
     return () => document.body.classList.remove("overlay-body");
   }, []);
-  if (!state) return <main className="overlay"><h1>The Seven</h1></main>;
+  if (!state) return <main className="overlay on-dark"><h1>The Seven</h1></main>;
   const live = state.challenges.find((c) => c.status === "live");
   return (
-    <main className="overlay">
-      <h1>The Seven · {state.round?.name ?? "Season"} <small style={{ fontSize: "1rem", color: "#c9b891" }}>simulation</small></h1>
-      {live && <p style={{ color: "#ff9d7a", fontSize: "1.3rem" }}>Now scoring: {live.title}</p>}
-      <Standings standings={state.standings} challenges={state.challenges} compact />
+    <main className="overlay on-dark">
+      <div className="ov-head">
+        <div>
+          <h1>Standings</h1>
+          <p className="ov-sub">The Seven · Al Dhafra Championship · {state.round?.name ?? "Season"} · Simulation</p>
+        </div>
+        <div className="now">{live ? <>Now scoring<b>{live.title}</b></> : <>Season 2026–27<b>Overall</b></>}</div>
+      </div>
+      <Standings standings={state.standings} challenges={state.challenges} compact codes />
     </main>
   );
 }
