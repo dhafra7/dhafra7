@@ -49,6 +49,7 @@ export default function LearnPage() {
 
   return (
     <main>
+      <p className="eyebrow">Youth crew · training</p>
       <h1>{MODULE.title}</h1>
       <p className="muted">About {MODULE.minutes} minutes. Crew code {code}.</p>
       {!inQuiz ? (

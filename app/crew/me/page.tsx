@@ -41,6 +41,7 @@ export default function MePage() {
   const a = me.applicant;
   return (
     <main>
+      <p className="eyebrow">My crew page</p>
       <h1>{a.name}</h1>
       <p>Crew code <strong>{a.id}</strong> · {a.town} · <span className={`pill ${a.status}`}>{a.status}</span></p>
       <div className="grid">

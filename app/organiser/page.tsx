@@ -1,6 +1,8 @@
 "use client";
 import { useState } from "react";
 import { postJson } from "@/components/live";
+import EmirateIcon from "@/components/EmirateIcon";
+import { STATUS_LABEL } from "@/components/status";
 import type { Challenge, ChallengeResult, CrewApplicant, Feedback, Judge, RosterEntry, Shift, Team } from "@/lib/types";
 
 interface Book {
@@ -25,6 +27,7 @@ export default function OrganiserPage() {
   if (!book) {
     return (
       <main>
+        <p className="eyebrow">Staff only</p>
         <h1>Organiser</h1>
         <form className="card" onSubmit={(e) => { e.preventDefault(); act("view"); }}>
           <label>Organiser PIN</label>
@@ -45,11 +48,12 @@ export default function OrganiserPage() {
 
   return (
     <main>
+      <p className="eyebrow">Organiser</p>
       <h1>Season book</h1>
       <p className="row">
         <button className="btn small secondary" onClick={() => act("view")}>Refresh</button>
         <button className="btn small secondary" onClick={download}>Export JSON</button>
-        <button className="btn small" style={{ background: "#9b1c1c" }} onClick={() => { if (confirm("Reset the simulation? All registrations, scores, crew and feedback will be wiped.")) act("reset"); }}>Reset simulation</button>
+        <button className="btn small danger" onClick={() => { if (confirm("Reset the simulation? All registrations, scores, crew and feedback will be wiped.")) act("reset"); }}>Reset simulation</button>
         <small>Storage: {book.storage}</small>
       </p>
       {error && <p className="error">{error}</p>}
@@ -61,7 +65,7 @@ export default function OrganiserPage() {
           <tbody>
             {book.teams.map((t) => (
               <tr key={t.id}>
-                <td>{t.emirate}</td>
+                <td><span className="team-line"><EmirateIcon emirate={t.emirate} />{t.emirate}</span></td>
                 <td>{t.name}{t.placeholder && <> <span className="pill scheduled">placeholder</span></>}</td>
                 <td>{t.captainName}<br /><small>{t.captainContact}</small></td>
                 <td><small>{t.members.join(", ")}</small></td>
@@ -84,7 +88,7 @@ export default function OrganiserPage() {
                   <td>C{c.order} {c.title}</td>
                   <td>{j?.name}<br /><small>{j?.role}</small></td>
                   <td><code>{j?.pin}</code></td>
-                  <td><span className={`pill ${c.status}`}>{c.status}</span></td>
+                  <td><span className={`pill ${c.status}`}>{STATUS_LABEL[c.status]}</span></td>
                   <td>{c.status === "final" && <button className="btn small secondary" onClick={() => act("reopen-challenge", { challengeId: c.id })}>Reopen</button>}</td>
                 </tr>
               );

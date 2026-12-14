@@ -8,18 +8,18 @@ You are testing a working prototype of a championship between the seven emirates
 
 1. Open the link. Read the home page for 30 seconds. Say out loud (or note) what you think this is.
 2. Tap **Register a team**.
-3. Choose any emirate that says "open". Invent a team name. Put your first name as captain, any phone or email, and one or two made-up members.
+3. Tap any emirate card marked **Available**. Invent a team name. Put your first name as captain, any phone or email, and one or two made-up members.
 4. Tap **Register team**.
-5. Open **Season table**. Is your team there, under your emirate?
+5. Tap **View the standings** (or **Standings** in the menu). Is your team there, under your emirate?
 
 ## Part 2: judge a challenge (5 minutes)
 
-6. Tap **Judge**. Enter PIN `1111`. You are now the timing marshal for Challenge 1, the Moreeb sand-ascent relay.
+6. Tap **Judges** in the menu. Enter PIN `1111`. You are now the timing marshal for Challenge 1, the Moreeb sand-ascent relay.
 7. Type a time in seconds for each of the seven teams (any numbers, for example 140 to 190). Give two teams the same time on purpose.
-8. Tap **Save provisional**. Open the season table in a new tab. The points should still be 0 (provisional results do not count).
-9. Go back and tap **Publish to season table**. Within three seconds the table should show points: 7 for the fastest, 1 for the slowest. The two tied teams should share the same points.
-10. Change one team's time and publish again. Did the table change?
-11. Open **Big-screen overlay** and look at it for a moment.
+8. Tap **Save provisional**. Tap **Open the standings in a new tab**. The points should still be 0 (provisional results score nothing).
+9. Go back and tap **Publish to standings**. Within three seconds the standings should show points: 7 for the fastest, 1 for the slowest. The two tied teams should share the same points.
+10. Change one team's time and publish again. Did the standings change?
+11. Scroll to the bottom of any page and open **Broadcast view** (the big-screen standings). Look at it for a moment.
 
 ## Part 3: tell us (2 minutes)
 
@@ -29,7 +29,7 @@ You are testing a working prototype of a championship between the seven emirates
 
 - Did registration take under two minutes without help?
 - Did scoring seven teams take under a minute?
-- Was the table right, including the tie?
+- Were the standings right, including the tie?
 - What confused you, even for a second?
 - Would you join an emirate team for real? Why or why not?
 

@@ -44,6 +44,7 @@ export default function CrewApplyPage() {
 
   return (
     <main>
+      <p className="eyebrow">Al Dhafra youth · ages 16 to 30</p>
       <h1>Join the youth crew</h1>
       <SimBanner />
       <p>

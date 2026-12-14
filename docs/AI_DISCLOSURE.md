@@ -21,3 +21,7 @@ Public facts in the app (festival dates, train times and fares, coordinates) wer
 ## Models
 
 Claude (Anthropic), accessed through claude.ai, December 2026. [Add any other tool: GitHub Copilot, ChatGPT, image or video generators, translation.]
+
+## Photos on the website
+
+The photos in `public/photos/` (hero dunes, night sky, desert walker, gahwa and dates) are placeholder images collected by the team for the prototype. Their source and licence are not yet confirmed. Before public launch they will be replaced with our own photography or properly licensed and credited images.

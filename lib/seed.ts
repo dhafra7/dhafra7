@@ -36,7 +36,7 @@ export function seedChallenges(): Challenge[] {
       title: "Moreeb sand-ascent relay",
       type: "Physical",
       description:
-        "Five runners per team, one marked lane each, relay to the first flag line on the Tal Moreeb face. Fastest team time wins.",
+        "Relay up the Tal Moreeb face: each team member runs one marked lane to the next flag line. Fastest total team time wins.",
       judgeRole: "Timing marshal (Liwa Sports Club)",
       scoringMode: "time",
       unit: "team time in seconds",

@@ -1,12 +1,14 @@
 "use client";
 import { useState } from "react";
 import { postJson } from "@/components/live";
-import type { Challenge, ChallengeResult } from "@/lib/types";
+import type { Challenge, ChallengeResult, Emirate } from "@/lib/types";
+import EmirateIcon from "@/components/EmirateIcon";
+import { STATUS_LABEL } from "@/components/status";
 
 interface Session {
   judge: { id: string; name: string; role: string };
   challenges: Challenge[];
-  teams: { id: string; emirate: string; name: string }[];
+  teams: { id: string; emirate: Emirate; name: string }[];
   results: ChallengeResult[];
 }
 
@@ -52,12 +54,13 @@ export default function JudgePage() {
     if (!ok) return setError(data.error ?? "Could not save");
     setChallenge({ ...challenge, status: data.status as Challenge["status"] });
     setSession({ ...session, results: [...session.results.filter((r) => r.challengeId !== challenge.id), data.result], challenges: session.challenges.map((c) => (c.id === challenge.id ? { ...c, status: data.status as Challenge["status"] } : c)) });
-    setMsg(finalise ? "Published. The season table has updated." : "Saved as provisional. Teams can see it marked provisional; points count only when you publish.");
+    setMsg(finalise ? "Published. The standings have updated." : "Saved as provisional. Everyone can see these results marked Provisional, but they score no points until you publish.");
   }
 
   if (!session) {
     return (
       <main>
+        <p className="eyebrow">For judges</p>
         <h1>Judge sign-in</h1>
         <form className="card" onSubmit={login}>
           <p>Enter the PIN the organiser gave you. Demo PINs for the simulation: 1111 (timing marshal), 2222 (navigator), 3333 (majlis clerk).</p>
@@ -75,6 +78,7 @@ export default function JudgePage() {
 
   return (
     <main>
+      <p className="eyebrow">Judge</p>
       <h1>{session.judge.name}</h1>
       <p className="muted">{session.judge.role}</p>
       {session.challenges.length > 1 && (
@@ -88,12 +92,12 @@ export default function JudgePage() {
         <div className="card">
           <div className="row" style={{ justifyContent: "space-between" }}>
             <h2 style={{ margin: 0 }}>C{challenge.order}. {challenge.title}</h2>
-            <span className={`pill ${challenge.status}`}>{challenge.status === "live" ? "provisional" : challenge.status}</span>
+            <span className={`pill ${challenge.status}`}>{STATUS_LABEL[challenge.status]}</span>
           </div>
-          <p><small>{hint} Ties share points. 1st = 7 points … 7th = 1 point.</small></p>
+          <p><small>{hint} Ties share points. 1st place earns 7 points, 7th earns 1.</small></p>
           {session.teams.map((t) => (
             <div className="score-row" key={t.id}>
-              <div><span className="emirate">{t.emirate}</span><br /><small>{t.name}</small></div>
+              <div className="team-line"><EmirateIcon emirate={t.emirate} /><div><span className="emirate">{t.emirate}</span><br /><small>{t.name}</small></div></div>
               <input inputMode="decimal" placeholder={placeholder} value={values[t.id] ?? ""} onChange={(e) => setValues({ ...values, [t.id]: e.target.value })} />
             </div>
           ))}
@@ -101,10 +105,10 @@ export default function JudgePage() {
           {msg && <p className="success">{msg}</p>}
           <p className="row">
             <button className="btn secondary" disabled={busy} onClick={() => save(false)}>Save provisional</button>
-            <button className="btn" disabled={busy} onClick={() => save(true)}>Publish to season table</button>
+            <button className="btn" disabled={busy} onClick={() => save(true)}>Publish to standings</button>
           </p>
           <p><small>Published results can be corrected: change a number and publish again. The organiser can reopen a challenge.</small></p>
-          <p><a href="/table" target="_blank">Open the live table in a new tab</a> to watch it change.</p>
+          <p><a href="/table" target="_blank">Open the standings in a new tab</a> to watch them change.</p>
         </div>
       )}
     </main>
