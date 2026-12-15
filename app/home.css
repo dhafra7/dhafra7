@@ -13,9 +13,12 @@
   border-left: 1px solid #fff6;
   margin-left: 3px;
 }
-.home-hero h1 { font-size: clamp(75px, 7.6vw, 128px); line-height: 1.035; letter-spacing: -.008em; margin: 22px 0 20px; }
-.home-hero p { max-width: 475px; font-size: clamp(17px, 1.33vw, 20px); color: #fff3eb; line-height: 1.5; text-wrap: pretty; }
-.home-hero .actions { margin-top: 30px; gap: 28px; }
+.home-hero h1 { font-size: clamp(64px, 6.2vw, 112px); line-height: 1.035; letter-spacing: -.008em; margin: 20px 0 24px; }
+.home-hero p { max-width: 475px; font-size: clamp(16px, 1.2vw, 18px); color: #fff3eb; line-height: 1.55; text-wrap: pretty; }
+.home-cover > p { max-width: min(600px, 100% - 264px); }
+.home-hero p strong { color: white; font-weight: 600; }
+.home-hero .home-tagline { font: 400 clamp(24px, 2vw, 30px)/1.2 var(--display); text-transform: uppercase; color: white; text-wrap: balance; margin-bottom: 16px; }
+.home-hero .actions { margin-top: 28px; gap: 28px; }
 .home-fixture .venue a:hover { text-decoration: underline; }
 
 /* Festival attendance */
@@ -177,7 +180,6 @@
 @media (max-width: 1080px) {
   .home-hero .sky { left: 28%; }
   .home-hero h1 { font-size: 8.6vw; }
-  .home-hero p { max-width: 400px; }
   .home-fixture .venue { display: none; }
   .home-round { grid-template-columns: 1fr; }
   .home-round .posters { gap: 20px; }
@@ -187,7 +189,6 @@
   .home-invitations .wrap > div + div { padding-left: 28px; }
 }
 @media (max-width: 850px) {
-  .home-hero p { max-width: 340px; }
   .home-fixture .wrap { gap: 16px; }
   .home-fixture .date { padding: 18px 30px 18px 18px; }
   .home-fixture .date b { font-size: 36px; }
@@ -205,7 +206,7 @@
   .home-quick .go { font-size: 14px; }
 }
 @media (max-width: 700px) {
-  .home-cover { padding-block: 160px 24px; }
+  .home-cover { padding-block: 144px 24px; }
   .home-festivals { width: 100%; padding-inline: var(--pad); scroll-padding-inline: var(--pad); margin-bottom: 24px; }
   .home-festivals a { font-size: 14px; padding-inline: 12px; }
   .home-hero .sky { inset: 0 0 auto; height: clamp(336px, 84vw, 440px); }
@@ -215,9 +216,9 @@
                 linear-gradient(75deg, #2a0f0690, transparent 60%);
   }
   .home-hero .solar { width: 130%; left: 59%; }
-  .home-hero .eyebrow { font-size: 11px; }
+  .home-hero .eyebrow { font-size: 11px; gap: 8px; letter-spacing: .07em; }
   .home-hero .eyebrow::before { width: 26px; }
-  .home-hero .eyebrow span { font-size: 15px; padding-left: 12px; }
+  .home-hero .eyebrow span { font-size: 14px; padding-left: 10px; }
   .home-attendance {
     position: static;
     width: auto;
@@ -231,7 +232,9 @@
   .home-attendance p { margin-top: 0; }
   .home-attendance .go { font-size: 12px; gap: 6px; }
   .home-hero h1 { font-size: clamp(40px, 13.65vw, 78px); margin: 16px 0; line-height: 1.06; }
-  .home-hero p { max-width: 400px; font-size: 16px; }
+  .home-hero p { font-size: 16px; line-height: 1.5; }
+  .home-cover > p { max-width: 400px; }
+  .home-hero .home-tagline { font-size: 22px; margin-bottom: 8px; }
   .home-hero .actions { gap: 20px; margin-top: 22px; }
   .home .actions .btn, .home-invitations .btn { font-size: 14px; gap: 10px; padding-inline: 14px; }
   .home .actions .go { font-size: 13px; gap: 6px; }

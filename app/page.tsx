@@ -36,7 +36,11 @@ export default function Home() {
         <div className="wrap home-cover">
           <div className="eyebrow">Proposed season 2026–27 <span lang="ar" dir="rtl">بطولة الظفرة</span></div>
           <h1>Al Dhafra<br />Championship</h1>
-          <p>Each emirate sends five residents to compete in challenges at Al Dhafra&apos;s festivals. Follow your team all year.</p>
+          <p className="home-tagline">A year-long championship between the 7 emirates, held in Al Dhafra.</p>
+          <p>
+            Al Dhafra <strong>already holds big festivals</strong> every year. We add a championship inside them.
+            Every emirate sends a team of five residents. Fans travel to cheer for their emirate. Local people earn from every visit.
+          </p>
           <div className="actions">
             <Link className="btn light" href="/join">Apply to compete <Arrow /></Link>
             <Link className="go" href="/season">See the season <Arrow /></Link>
