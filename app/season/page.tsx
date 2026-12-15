@@ -24,7 +24,7 @@ export default async function SeasonPage() {
       </header>
 
       {round && (
-        <section className="season-round" aria-label="Round 1">
+        <section className="season-current" aria-label="Round 1">
           <RoundProgramme round={round} challenges={challenges} />
         </section>
       )}

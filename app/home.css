@@ -212,6 +212,7 @@
   .home-round article { display: grid; grid-template-columns: 32% 1fr; gap: 16px; align-items: start; border-bottom: 1px solid var(--line); }
   .home-round .still { aspect-ratio: 1; }
   .home-round .still span { font-size: 17px; padding: 8px 14px 8px 8px; }
+  .home-round article > .still .credit { top: 4px; bottom: auto; right: 6px; font-size: 10px; white-space: nowrap; }
   .home-round .story .label { margin-top: 0; font-size: 10px; }
   .home-round .details-open { font-size: 13px; border: 0; }
   .home-round .badge { margin: 8px 0 2px; font-size: 12px; }

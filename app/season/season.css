@@ -88,15 +88,11 @@
 }
 
 .season-place {
+  padding-inline-start: 14px;
+  border-inline-start: 1px solid var(--line);
   font-size: 14px;
   font-weight: 600;
   color: var(--body);
-}
-
-.season-place::before {
-  content: "·";
-  margin-inline-end: 10px;
-  color: var(--edge);
 }
 
 .season-badges {
@@ -185,10 +181,7 @@
 
 .season-row.is-now .season-place {
   color: #f0d7c9;
-}
-
-.season-row.is-now .season-place::before {
-  color: #ffffff55;
+  border-inline-start-color: #ffffff55;
 }
 
 .season-row.is-now .season-title {
@@ -328,10 +321,10 @@
     margin-inline-start: 0;
   }
 }
-.season-round { margin: 8px 0 40px; }
-.season-round .home-fixture { border: 1px solid var(--line); }
-.season-round .home-fixture .wrap, .season-round .wrap { padding-inline: 0; max-width: none; }
-.season-round .home-fixture .wrap { padding: 0 20px 0 0; }
-.season-round .home-round { padding-inline: 0; }
+.season-current { margin: 8px 0 40px; }
+.season-current .home-fixture { border: 1px solid var(--line); }
+.season-current .home-fixture .wrap, .season-current .wrap { padding-inline: 0; max-width: none; }
+.season-current .home-fixture .wrap { padding: 0 20px 0 0; }
+.season-current .home-round { padding-inline: 0; }
 .season-all { margin: 10px 0 16px; }
-.season-round .wrap { width: 100%; }
+.season-current .wrap { width: 100%; }
