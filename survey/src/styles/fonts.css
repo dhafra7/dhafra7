@@ -1,0 +1,2 @@
+/* One variable family for both scripts. unicode-range means Arabic is fetched only when needed. */
+@import '@fontsource-variable/alexandria/wght.css';

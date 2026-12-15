@@ -1,0 +1,111 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --font-display: 'Alexandria Variable', system-ui, 'Noto Sans Arabic', sans-serif;
+  --font-body: 'Alexandria Variable', system-ui, 'Noto Sans Arabic', sans-serif;
+
+  /* The survey's one look: pale green paper, deep green ink. */
+  --bg: #eef3ee;
+  --surface: #ffffff;
+  --surface-hover: #f6faf6;
+  --line: #a9bcb0;
+  --field-line: #728a7f;
+  --text: #15302a;
+  --muted: #4a6359;
+  /* Labels about a question rather than part of it, such as "Optional" and "Choose up to 3". */
+  --faint: #666d6a;
+  --accent: #0f6b52;
+  --accent-hover: #0a5240;
+  --accent-tint: #dcefe6;
+  --on-accent: #ffffff;
+  --focus: #0f6b52;
+  --alert: #a4301c;
+  --r-option: 10px;
+  --r-button: 10px;
+  --r-field: 8px;
+
+  --ease: cubic-bezier(0.22, 0.8, 0.28, 1);
+  --gutter: max(1.25rem, env(safe-area-inset-left), env(safe-area-inset-right));
+  --bar: 1.5rem;
+  --column: 40rem;
+  /* The screen's height. viewport.ts holds it steady while the keyboard is open. */
+  --screen: 100svh;
+  /* Every step on a wide screen is this tall, so the buttons never move: 45.5rem holds the longest list with "Other" open. */
+  --spread: min(calc(var(--screen) - 1.25rem), 45.5rem);
+  --spread-top: max(1.25rem, calc((var(--screen) - var(--bar) - 1.5rem - var(--spread)) / 2));
+  --dir: 1;
+
+  --lead-body: 1.55;
+  --lead-head: 1.22;
+}
+
+:root[dir='rtl'] { --dir: -1; }
+:root[lang='ar'] { --lead-body: 1.75; --lead-head: 1.42; }
+
+html {
+  /* Follows height as well as width, so a laptop isn't sized like a large monitor. */
+  font-size: clamp(100%, min(0.6vw + 7.7px, var(--screen) * 0.012 + 7px), 150%);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* Stops clear of the fades at both edges and of the sticky bar, however tall it is right now. Set in watchDock. */
+  scroll-padding-block: calc(3.5rem + env(safe-area-inset-top)) calc(var(--dock-height, calc(4rem + env(safe-area-inset-bottom))) + 2.25rem);
+}
+
+/* Long and short questions share one width, so a scrollbar can't nudge the page sideways. Both edges keep it centred. */
+@media (min-width: 40rem) {
+  html { scrollbar-gutter: stable both-edges; }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: var(--lead-body);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1, h2, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+button, input, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; text-underline-offset: 0.2em; }
+strong { font-weight: 600; color: var(--text); }
+bdi { unicode-bidi: isolate; }
+bdi[dir='ltr'] { white-space: nowrap; }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+[tabindex='-1']:focus { outline: none; }
+
+.position--inline, .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.icon { width: 1.25em; height: 1.25em; flex: none; display: block; }
+:root[dir='rtl'] .icon--dir { transform: scaleX(-1); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+  /* Even that short a transition leaves a field hidden at the moment it's given focus. */
+  .reveal__inner, .reveal__inner * { transition-property: none !important; }
+  /* And that short an entrance still leaves a new step blank for a frame. */
+  .question__head, .question__body, .scale, .cover__intro, .cover__body, .done, .progress, .cover .dock { animation: none !important; }
+}

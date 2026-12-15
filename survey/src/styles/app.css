@@ -1,0 +1,851 @@
+/* ---- Frame ---- */
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow-x: clip;
+}
+
+/* The page's own colour, so these hide what scrolls behind them without looking like bars. */
+.progress::before, .dock, .dock::before, .actions__messages { background-color: var(--bg); }
+
+/* A thin line floating at the top edge, not a bar: the page uses the whole screen. */
+.progress {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 20;
+  padding: calc(env(safe-area-inset-top) + 0.625rem) var(--gutter) 0;
+  pointer-events: none;
+}
+/* Fades out what scrolls under the line, like the dock's fade. --scrolled turns it on with the first scroll. */
+.progress::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 -2rem;
+  -webkit-mask-image: linear-gradient(to top, transparent, #000 1.75rem);
+  mask-image: linear-gradient(to top, transparent, #000 1.75rem);
+  opacity: var(--scrolled, 0);
+}
+
+.track {
+  position: relative;
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: 0.25rem;
+  max-width: var(--column);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+/* Filled segments are twice as tall, so progress doesn't rest on colour alone. */
+.track li { height: 0.25rem; border-radius: 1rem; background: var(--line); transform: scaleY(0.5); transition: background 0.3s, transform 0.3s; }
+.track li[data-done], .track li[data-current] { background: var(--accent); transform: none; }
+
+.wordmark { font-family: var(--font-display); font-weight: 700; white-space: nowrap; }
+:root[lang='en'] .wordmark { letter-spacing: -0.02em; }
+.wordmark__accent { color: var(--accent); }
+
+.stage {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  max-width: calc(var(--column) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.step { display: flex; flex: 1; flex-direction: column; }
+
+/* The content moves, never Back and Continue, so those stay still and ready under the thumb. */
+.question__head, .question__body, .scale, .cover__intro, .cover__body, .done {
+  animation: step-in 0.24s var(--ease) both;
+}
+.step[data-direction='forward'] { --from: 0.75rem; }
+.step[data-direction='back'] { --from: -0.75rem; }
+
+@keyframes step-in {
+  from { opacity: 0; transform: translateX(calc(var(--from) * var(--dir))); }
+}
+
+/* What stays put on the page still arrives with the text around it, rather than popping in. */
+.progress, .cover .dock { animation: fade-in 0.24s var(--ease) both; }
+@keyframes fade-in { from { opacity: 0; } }
+
+/* ---- Cover ---- */
+
+.cover { display: flex; flex: 1; flex-direction: column; }
+.cover__intro { margin-top: auto; padding-top: calc(env(safe-area-inset-top) + 1.75rem); }
+.cover__body { display: flex; flex-direction: column; gap: 0.75rem; padding-block: 0.75rem 1.75rem; }
+
+.cover__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.875rem, 10vw, 3.75rem);
+  font-weight: 700;
+  line-height: 1.08;
+}
+.cover__title .wordmark { white-space: normal; text-wrap: balance; }
+:root[lang='en'] .cover__title { letter-spacing: -0.03em; }
+
+.cover__lead { color: var(--muted); max-width: 34rem; text-wrap: pretty; }
+
+.cover__facts { display: flex; flex-wrap: wrap; gap: 0.375rem 1.5rem; padding-block: 0.125rem; font-weight: 500; }
+.cover__facts li { display: flex; align-items: center; gap: 0.625rem; }
+.cover__facts .icon { width: 1.375rem; height: 1.375rem; color: var(--accent); }
+
+.cover .button--large { width: 100%; }
+
+/* Both languages at once, so the other one can be found by someone who can't read this one. */
+.language {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: 0.625rem;
+  padding: 0.1875rem;
+  border-radius: var(--r-button);
+  background: var(--accent-tint);
+  background: color-mix(in srgb, var(--line) 40%, var(--bg));
+}
+.language__option {
+  min-height: 2.75rem;
+  border-radius: calc(var(--r-button) - 0.1875rem);
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+}
+.language__option[aria-pressed='true'] { color: var(--text); font-weight: 600; }
+
+/* ---- Buttons ---- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3.125rem;
+  padding: 0 1.375rem;
+  border-radius: var(--r-button);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s, box-shadow 0.15s, opacity 0.15s, transform 0.1s;
+}
+.button:active:not(:disabled) { transform: scale(0.98); }
+.button[aria-disabled='true'] { cursor: not-allowed; opacity: 0.45; }
+.button[aria-busy='true'] { cursor: default; opacity: 0.75; }
+/* Dimmed but still pressable, so unlike a disabled button its label has to stay readable. */
+.button--dimmed { opacity: 0.7; }
+
+.button--primary { background: var(--accent); color: var(--on-accent); font-weight: 600; }
+.button--primary.button--waiting { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1.5px var(--field-line); }
+.button--large { min-height: 3.5rem; padding-inline: 2rem; font-size: 1.125rem; }
+
+.button--ghost { color: var(--muted); padding-inline: 0.875rem; margin-inline-start: -0.875rem; }
+
+.link-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 0.25rem;
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.spinner { display: inline-flex; animation: spin 1.1s linear infinite; }
+@keyframes spin { to { transform: rotate(1turn); } }
+
+/* ---- Question ---- */
+
+.app[data-stage='question'] .stage { padding-top: calc(env(safe-area-inset-top) + 1.25rem); }
+
+.question { display: flex; flex: 1; flex-direction: column; }
+.question__scroll { flex: 0 0 auto; padding-block: 0.5rem 1rem; }
+
+.question__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.15rem + 1.2vw, 2.125rem);
+  font-weight: 600;
+  line-height: var(--lead-head);
+  text-wrap: balance;
+}
+:root[lang='en'] .question__title { letter-spacing: -0.015em; }
+
+.question__body { margin-top: 1.125rem; }
+
+.question__meter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+.question__hint { color: var(--faint); font-size: 0.9375rem; text-wrap: balance; }
+.question__tag { margin-top: 0.375rem; color: var(--faint); font-size: 0.875rem; }
+.question__note { margin-top: 0.5rem; color: var(--muted); font-size: 0.9375rem; line-height: 1.45; text-wrap: pretty; }
+
+.question__hint { transition: color 0.15s, opacity 0.15s; }
+.question__meter[data-over] .question__hint { color: var(--alert); }
+.question__meter[data-over] .pips__pip { color: var(--alert); }
+.pips { display: inline-flex; gap: 0.25rem; }
+.pips__pip { color: var(--field-line); opacity: 0.55; transition: color 0.15s, opacity 0.15s; }
+.pips__pip[data-on] { color: var(--accent); opacity: 1; }
+.pips__pip .icon { width: 1rem; height: 1rem; }
+
+/* ---- Options ---- */
+
+.options { display: flex; flex-direction: column; gap: 0.5rem; }
+
+.option {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: var(--r-option);
+  background: var(--surface);
+  transition: background 0.12s, border-color 0.12s, box-shadow 0.12s;
+}
+.option:has(.option__input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+.option[data-chosen] {
+  border-color: var(--accent);
+  background: var(--accent-tint);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.option__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.875rem;
+  min-height: 3.5rem;
+  padding: 0.625rem 1rem;
+  cursor: pointer;
+  border-radius: inherit;
+}
+
+/* As big as its row, so the browser scrolls the whole row into view when it takes focus. */
+.option__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+/* Its focus ring goes round the open field too, so that has to clear the sticky bar as well. */
+.option:has(.reveal[data-open]) .option__input { scroll-margin-block-end: 4rem; }
+
+.option__mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 1.375rem;
+  height: 1.375rem;
+  border: 1.5px solid var(--muted);
+  color: var(--accent);
+  transition: border-color 0.12s;
+}
+.option__mark--radio { border-radius: 50%; }
+.option__mark--checkbox { border-radius: 0.3125rem; }
+.option__mark .icon {
+  /* Larger than its box, so it's placed by offset, centred on the box's middle. */
+  position: absolute;
+  top: calc(50% - 0.75rem);
+  left: calc(50% - 0.75rem);
+  width: 1.5rem;
+  height: 1.5rem;
+  transform: scale(0);
+  opacity: 0;
+  transition: transform 0.22s cubic-bezier(0.3, 1.6, 0.5, 1), opacity 0.1s;
+}
+.option[data-chosen] .option__mark { border-color: transparent; }
+.option[data-chosen] .option__mark .icon { transform: scale(1); opacity: 1; }
+
+.option__label { min-width: 0; line-height: 1.4; overflow-wrap: break-word; text-wrap: pretty; }
+:root[lang='ar'] .option__label { line-height: 1.6; }
+
+.option__key {
+  display: none;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.375rem;
+  color: var(--muted);
+  font: 500 0.75rem/1 var(--font-body);
+}
+
+.option__other { padding: 0.25rem 1rem 0.875rem; padding-inline-start: 3.25rem; }
+
+/* ---- Fields ---- */
+
+.field {
+  display: block;
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--field-line);
+  border-radius: var(--r-field);
+  background: var(--surface);
+  outline: 0 solid transparent;
+  transition: border-color 0.12s;
+}
+.field::placeholder { color: var(--muted); opacity: 0.85; }
+.field:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
+/* dir="auto" reads an empty field as left to right, which strands an Arabic placeholder. */
+:root[dir='rtl'] .field[dir='auto']:placeholder-shown { direction: rtl; }
+/* One line height in both languages, so the box is the same size in each. */
+.field--area { resize: none; line-height: 1.55; }
+.field--other { min-height: 2.875rem; padding-block: 0.5rem; }
+
+.reveal { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.22s var(--ease); }
+.reveal[data-open] { grid-template-rows: 1fr; }
+.reveal__inner { min-height: 0; overflow: hidden; visibility: hidden; transition: visibility 0s 0.22s; }
+.reveal[data-open] > .reveal__inner { visibility: visible; transition-delay: 0s; }
+
+.field-error { padding-top: 0.375rem; color: var(--alert); font-size: 0.9375rem; line-height: 1.45; text-wrap: pretty; }
+
+/* ---- Dock: answers and actions that must stay on screen ---- */
+
+.dock {
+  position: sticky;
+  bottom: 0;
+  z-index: 15;
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-block-start: auto;
+  margin-inline: calc(var(--gutter) * -1);
+  padding-inline: var(--gutter);
+}
+/* Shown only while something continues below, so a cut-off list reads as continuing. */
+.dock::before {
+  content: '';
+  position: absolute;
+  inset: -1.75rem 0 0;
+  z-index: -1;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 1.75rem);
+  mask-image: linear-gradient(to bottom, transparent, #000 1.75rem);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+.question[data-more] .dock::before, .cover .dock::before { opacity: 1; }
+.scroll-end { display: block; height: 1px; }
+
+/* Shows while options sit below the bar, and goes at the end of the list. The round backing keeps text from running through it. */
+.more-below {
+  position: absolute;
+  inset-inline: 0;
+  top: -1.625rem;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-inline: auto;
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--accent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+.question[data-more] .more-below { opacity: 1; }
+.question:has(.actions__messages .reveal[data-open]) .more-below, :root[data-keyboard] .more-below { opacity: 0; }
+
+/* A docked scale is always on screen. Where it leaves the dock, the rule below brings the arrow back. */
+.question[data-kind='scale'] .more-below { display: none; }
+
+/* A scale question has no list to scroll, so its panel, question and scale centre as one group above the buttons. */
+.question[data-kind='scale'] .question__scroll { display: flex; flex-direction: column; flex-grow: 1; justify-content: flex-end; }
+.question[data-kind='scale'] .dock { flex-grow: 1; margin-block-start: 0; }
+
+:root[data-keyboard] .dock { position: relative; background: none; }
+:root[data-keyboard] { scroll-padding-block-end: calc(0.5rem + env(safe-area-inset-bottom)); }
+
+/* Pinned to the bottom, so Back and Continue are in the same place on every question. */
+.actions { position: relative; margin-top: auto; padding-block: 0.375rem calc(0.75rem + env(safe-area-inset-bottom)); }
+
+.actions__message { padding-block: 0.25rem 0.5rem; color: var(--alert); font-size: 0.9375rem; line-height: 1.45; text-wrap: pretty; }
+.actions__message[data-tone='neutral'] { color: var(--muted); }
+.actions__title { display: block; color: var(--alert); }
+
+.actions__row { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+/* Wide enough for its longest label, so Send, Sending and Try again don't change its size. */
+.question .actions__row .button--primary { min-width: 10.5rem; }
+
+/* On a phone a message would move the centred scale, so it floats in the free line under it. */
+@media (max-width: 33.99rem) {
+  .question[data-kind='scale'] .dock { gap: 1.5rem; }
+  .question[data-kind='scale'] .actions__messages { position: absolute; inset-inline: 0; bottom: 100%; }
+  .question[data-kind='scale'] .actions__message { padding-block: 0; }
+}
+
+/* Beside a phone's width, an answer message fits between Back and Continue, so nothing has to move. */
+@media (min-width: 34rem) {
+  .question:not([data-kind='final']) .actions { display: grid; grid-template-columns: auto 1fr auto; align-items: center; column-gap: 0.75rem; }
+  .question:not([data-kind='final']) .actions__row { display: contents; }
+  .question:not([data-kind='final']) .actions__messages { position: static; grid-area: 1 / 2; min-width: 0; background: none; }
+  .question:not([data-kind='final']) .actions__message { padding-block: 0; line-height: 1.3; text-align: center; text-wrap: balance; }
+}
+
+/* ---- Scale ---- */
+
+.scale { margin-top: 0.25rem; }
+.scale__points { display: flex; justify-content: space-between; gap: 0.375rem; }
+
+.scale__point {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 0 1 4.5rem;
+  aspect-ratio: 1;
+  min-width: 2.75rem;
+  border: 1px solid var(--field-line);
+  border-radius: 50%;
+  background: var(--surface);
+  font-size: 1.25rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s, color 0.12s, transform 0.18s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.scale__point[data-chosen] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; transform: scale(1.06); }
+.scale__point:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 3px; }
+.scale__input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+
+.scale__labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+/* ---- Final question ---- */
+
+.final { display: flex; flex-direction: column; gap: 1.25rem; }
+.final__field { position: relative; }
+
+/* ---- Two quick picks on one screen ---- */
+
+.pair { display: flex; flex-direction: column; gap: 1rem; }
+.pair__title { margin-bottom: 0.375rem; font-size: 1.0625rem; font-weight: 600; }
+.pair__choices { display: flex; flex-direction: column; gap: 0.5rem; }
+
+/* Places: equal tiles in two columns, so rows line up in either language. */
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 0.375rem; }
+.tile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  padding: 0.3125rem 1.375rem 0.3125rem 0.625rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-option);
+  background: var(--surface);
+  font-size: 0.875rem;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s, box-shadow 0.12s;
+}
+.tile__text { display: flex; flex-direction: column; gap: 0.125rem; min-width: 0; }
+.tile__name { font-weight: 500; }
+/* The region the survey is about takes a full row, with its towns inside. */
+.tile[data-featured] { grid-column: 1 / -1; min-height: 3rem; padding-block: 0.375rem; }
+.tile[data-featured] .tile__name { font-size: 0.9375rem; font-weight: 600; }
+.tile__detail { color: var(--muted); font-size: 0.75rem; }
+/* At the end, out of the text's way, so a long name keeps the tile's width. */
+.tile__mark { position: absolute; inset-block-start: 50%; inset-inline-end: 0.5rem; display: grid; place-items: center; width: 0.875rem; height: 0.875rem; margin-top: -0.4375rem; color: var(--accent); opacity: 0; transform: scale(0.6); transition: opacity 0.15s, transform 0.18s var(--ease); }
+.tile__mark .icon { width: 100%; height: 100%; }
+.tile[data-chosen] { border-color: var(--accent); background: var(--accent-tint); box-shadow: inset 0 0 0 1px var(--accent); }
+.tile[data-chosen] .tile__mark { opacity: 1; transform: none; }
+/* Outside the UAE: the exception, lighter. */
+.tile[data-quiet]:not([data-chosen]) { background: transparent; color: var(--muted); }
+
+/* Age: one row of equal parts. */
+.segments { display: grid; grid-template-columns: repeat(5, 1fr); border: 1px solid var(--line); border-radius: var(--r-option); background: var(--surface); }
+.segment {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 2.5rem;
+  padding: 0.25rem 0.125rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.15;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+}
+.segment + .segment { border-inline-start: 1px solid var(--line); }
+.segment:first-child { border-start-start-radius: calc(var(--r-option) - 1px); border-end-start-radius: calc(var(--r-option) - 1px); }
+.segment:last-child { border-start-end-radius: calc(var(--r-option) - 1px); border-end-end-radius: calc(var(--r-option) - 1px); }
+.segment[data-chosen] { background: var(--accent); color: var(--on-accent); font-weight: 600; }
+
+.tile:has(.choice__input:focus-visible), .segment:has(.choice__input:focus-visible) { z-index: 1; outline: 3px solid var(--focus); outline-offset: 2px; }
+.choice__input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+
+/* ---- The idea ---- */
+
+.idea__teams { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.875rem; font-weight: 600; }
+.idea__marks { display: flex; gap: 0.25rem; }
+.idea__marks i { width: 0.5625rem; height: 0.5625rem; border-radius: 50%; background: var(--accent); }
+.idea__marks i:nth-child(even) { opacity: 0.55; }
+.idea__round-lead { margin-bottom: 0.875rem; color: var(--muted); font-size: 0.9375rem; text-wrap: pretty; }
+/* A timeline of the season: each step a dot on one line, Round 1's challenges indented under it. */
+.idea__timeline { --gap: 0.625rem; display: grid; gap: var(--gap); margin: 0; padding: 0; list-style: none; }
+.idea__timeline li { position: relative; display: grid; grid-template-columns: 1.25rem 1fr; gap: 0.75rem; align-items: start; }
+/* The line runs down the dot column, from each item to the next. */
+.idea__timeline li:not(:last-child)::after { content: ''; position: absolute; inset-inline-start: calc(0.625rem - 0.75px); top: 0; bottom: calc(-1 * var(--gap)); width: 1.5px; background: var(--line); }
+.idea__timeline li[data-step]:not(:last-child)::after { top: 1.125rem; }
+.idea__timeline li[data-sub] { grid-template-columns: 1.5rem 1fr; padding-inline-start: 2rem; }
+.idea__timeline li[data-sub] .icon { width: 1.5rem; height: 1.5rem; color: var(--accent); }
+.idea__timeline b { display: block; font-size: 0.9375rem; font-weight: 600; line-height: 1.3; }
+.idea__timeline small { display: block; color: var(--muted); font-size: 0.8125rem; line-height: 1.3; }
+.idea__dot { position: relative; z-index: 1; justify-self: center; width: 0.75rem; height: 0.75rem; margin-top: 0.3rem; border: 1.5px solid var(--accent); border-radius: 50%; background: var(--bg); }
+.idea__timeline li[data-final] .idea__dot { background: var(--accent); }
+/* The rating everyone gives, set off from the idea above it. */
+.idea__rating { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+.idea__hint { margin: -0.5rem 0 0.75rem; color: var(--muted); font-size: 0.9375rem; }
+.idea__question { margin-bottom: 0.875rem; font-size: 1.125rem; font-weight: 600; line-height: 1.35; text-wrap: balance; }
+
+/* ---- End ---- */
+
+.done {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding-block: 2rem;
+  text-align: center;
+}
+
+/* Draws itself once, the one flourish in the survey. */
+.tick { display: block; width: 5.5rem; height: 5.5rem; margin-bottom: 0.5rem; overflow: visible; }
+.tick__ring, .tick__mark {
+  fill: none;
+  stroke: var(--accent);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.tick__ring { stroke-width: 4; transform: rotate(-90deg); transform-origin: center; animation: draw 0.6s var(--ease) 0.2s forwards; }
+.tick__mark { stroke-width: 7; animation: draw 0.3s var(--ease) 0.7s forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+.done__title { font-family: var(--font-display); font-size: clamp(2.5rem, 9vw, 3.75rem); font-weight: 700; line-height: 1.15; text-wrap: balance; }
+.done__body { max-width: 28rem; color: var(--muted); font-size: 1.1875rem; text-wrap: pretty; }
+.done__cta { display: flex; flex-direction: column; align-items: center; gap: 0.875rem; margin-top: 1.25rem; }
+.done__cta-lead { max-width: 24rem; font-size: 1.0625rem; font-weight: 500; text-wrap: balance; }
+a.button { text-decoration: none; }
+/* The note again in the other language, set apart so it reads as a translation, not a second line. */
+.closed__other { margin-top: 1.25rem; font-size: 1rem; }
+
+:root[lang='ar'] bdi[dir='ltr']:not(.wordmark) { white-space: nowrap; }
+:root[lang='ar'] .link-button { text-underline-offset: 0.35em; }
+
+/* ---- Pointer devices ---- */
+
+@media (hover: hover) and (pointer: fine) {
+  .option:hover { background: var(--surface-hover); }
+  .tile:not([data-chosen]):hover, .segment:not([data-chosen]):hover { background: var(--surface-hover); }
+  .option[data-chosen]:hover { background: var(--accent-tint); }
+  .option__key { display: grid; }
+  .scale__point:hover:not([data-chosen]) { background: var(--surface-hover); }
+  .language__option:hover { color: var(--text); }
+  .button--ghost:hover { color: var(--text); }
+  .button--primary.button--waiting:hover { background: var(--surface); }
+  .button--primary:not(.button--waiting):hover { background: var(--accent-hover); }
+}
+
+/* ---- Scale questions on small phones: spacing gives way first, then the scale leaves the dock (see below) ---- */
+
+@media (max-width: 23.99rem) and (max-height: 42.5rem), (max-width: 33.99rem) and (max-height: 41rem) {
+  .question[data-kind='scale'] .question__scroll { padding-bottom: 0.5rem; }
+  .scale { margin-top: 0; }
+  .scale__point { flex-basis: 2.75rem; }
+}
+
+/* ---- Tablets and wider: one column, the same height on every step ---- */
+
+@media (min-width: 40rem) and (min-height: 34rem), (min-width: 60rem) {
+  :root { --gutter: 2rem; --column: 44rem; }
+
+  .stage { justify-content: safe center; padding-block: 1rem; }
+  .app[data-stage='question'] .stage { justify-content: flex-start; padding-block: var(--spread-top) 0; }
+  .step { flex: 0 1 auto; }
+  .question { flex: 0 1 auto; min-height: var(--spread); }
+  /* The question and its answers centre in the space above the buttons, which never move. */
+  .question__scroll { margin-block: auto; }
+  .dock { margin-inline: 0; padding-inline: 0; background: none; }
+  .actions { padding-bottom: 1rem; }
+
+  /* A message floats in the free space above the buttons, so the centred group doesn't shift. */
+  .actions__messages { position: absolute; inset-inline: 0; bottom: 100%; }
+  /* Kept free on the last question, so a short screen can always scroll clear of that message. */
+  .question[data-kind='final'] .question__scroll { padding-bottom: 5.5rem; }
+
+  .cover__intro { padding-top: 0; }
+  .cover__body { padding-bottom: 0.75rem; }
+  .cover .button--large { width: auto; }
+  .language { width: 17rem; }
+  .cover__lead { font-size: 1.125rem; }
+
+  .option__row { min-height: 2.75rem; padding-block: 0.3125rem; }
+  .options { gap: 0.375rem; }
+  /* Ten options never fit in one column on a laptop, and hiding "Other" would bias the data. */
+  .options[data-long] { display: grid; grid-template-columns: 1fr 1fr; }
+  /* A card stretched to match a two-line neighbour keeps its contents on the row's centre line. */
+  .options[data-long] .option { display: flex; flex-direction: column; }
+  .options[data-long] .option__row { flex: 1; }
+  /* "Other" is last and opens downwards, so its neighbour stays its own height. */
+  .options[data-long] .option:nth-last-child(2) { align-self: start; }
+  .options[data-long] .option__row { gap: 0.625rem; padding-inline: 0.75rem; }
+  .options[data-long] .option__label { font-size: 0.9375rem; line-height: 1.3; }
+  .final { gap: 1rem; }
+
+  .app[data-stage='done'] .step { flex: 1; }
+}
+
+/* The tallest step is full height with Other open, so its message takes its room from the spacing around it. */
+@media (min-width: 40rem) and (min-height: 34rem), (min-width: 60rem) {
+  .question__scroll, .option__other { transition: padding-bottom 0.22s var(--ease); }
+  .question__scroll:has(.option__other .reveal[data-open]) { padding-bottom: 0; }
+  .option__other:has(.reveal[data-open]) { padding-bottom: 0.25rem; }
+}
+
+@media (min-width: 60rem) {
+  :root { --gutter: 2.5rem; }
+}
+
+/* ---- Tall enough for everything: nothing scrolls under the buttons, so no dock is needed ---- */
+
+@media (min-width: 40rem) and (min-height: 34rem) {
+  .cover .dock::before { opacity: 0; }
+
+  /* The scale is part of the centred group, so it leaves the dock. */
+  .question[data-kind='scale'] .dock { display: contents; }
+  .question[data-kind='scale'] .dock::before { display: none; }
+  .question[data-kind='scale'] .question__scroll { margin-block: 0; padding-bottom: 0.75rem; }
+  .question[data-kind='scale'] .scale { flex: 1 0 auto; }
+  .question[data-kind='scale'] .actions { margin-top: 0; }
+}
+
+/* ---- Short screens: landscape phones ---- */
+
+@media (max-height: 33.99rem) and (min-width: 34rem) and (max-width: 59.99rem) {
+  .cover__intro { padding-top: 1rem; }
+  .cover__body { gap: 0.5rem; padding-block: 0.5rem 1rem; }
+  .button--large { min-height: 2.75rem; }
+  .cover__title { font-size: 2.25rem; }
+  .cover .button--large { width: auto; }
+  .language { width: 17rem; }
+
+  /* Width is the one thing to spare, so the labels sit beside the points. */
+  .question[data-kind='scale'] .question__scroll { padding-bottom: 0.5rem; }
+  .question[data-kind='scale'] .dock { gap: 0.5rem; }
+  .scale { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; margin-top: 0; }
+  .scale__points { grid-area: 1 / 2; gap: 0.75rem; }
+  .scale__point { flex-basis: 2.75rem; }
+  .scale__labels { display: contents; }
+  .scale__labels span:first-child { grid-area: 1 / 1; text-align: end; }
+  .scale__labels span:last-child { grid-area: 1 / 3; }
+}
+
+/* With the keyboard open, a landscape phone has room for the field and nothing else. */
+@media (max-height: 20rem) {
+  .dock { position: relative; background: none; }
+  :root { scroll-padding-block-end: calc(0.5rem + env(safe-area-inset-bottom)); }
+}
+
+/*
+ * ---- A scale question where its text and a docked scale can't both fit ----
+ * The scale follows the question in the page and only Back and Continue stay docked. In rem, so
+ * large default text gets here too.
+ */
+@media (max-width: 21.24rem) and (max-height: 49.99rem), (max-width: 39.99rem) and (max-height: 39.99rem), (max-height: 33.99rem) {
+  .question[data-kind='scale'] .dock { display: contents; }
+  .question[data-kind='scale'] .dock::before { display: none; }
+  .question[data-kind='scale'] { --bar-fade: 1.75rem; }
+  .question[data-kind='scale'] .question__scroll { flex-grow: 0; margin-block: 0; }
+  /* The bar's fade covers this gap, so nothing is left under it at the end of the page. */
+  .question[data-kind='scale'] .scale { flex: 0 0 auto; margin-bottom: var(--bar-fade); }
+  .question[data-kind='scale'] .actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 15;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    background-color: var(--bg);
+  }
+  /* The same fade as the dock's. It stays on, because the end of this page has nothing under it. */
+  .question[data-kind='scale'] .actions::before {
+    content: '';
+    position: absolute;
+    inset: calc(var(--bar-fade) * -1) 0 0;
+    z-index: -1;
+    background-color: var(--bg);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 var(--bar-fade));
+    mask-image: linear-gradient(to bottom, transparent, #000 var(--bar-fade));
+    pointer-events: none;
+  }
+  .question[data-kind='scale'] .more-below { display: grid; }
+  /* A message joins the bar, so it never lies over the text passing behind. Its line fits the gap. */
+  .question[data-kind='scale'] .actions__messages { position: static; }
+  /* Beside a phone's width a message sits between the buttons, so the gap has only the fade to hold. */
+  @media (min-width: 34rem) {
+    .question[data-kind='scale'] { --bar-fade: 1.25rem; }
+  }
+  /* The side space gives way, not the type, so the narrowest phones lose two lines of text. */
+  @media (max-width: 21.24rem) {
+    .question[data-kind='scale'] .question__head { margin-inline: -10px; }
+  }
+}
+
+/* A page this short drops the dock on every step, so nothing stays stuck on a scale question either. */
+@media (max-height: 20rem) {
+  .question[data-kind='scale'] .scale { margin-bottom: 0.5rem; }
+  .question[data-kind='scale'] .actions { position: relative; background: none; }
+  .question[data-kind='scale'] .actions::before { display: none; }
+}
+
+/* ---- Large default text on a phone: five points and both buttons still fit across ---- */
+@media (max-width: 19.99rem) {
+  :root { --gutter: max(20px, env(safe-area-inset-left), env(safe-area-inset-right)); }
+  .scale__points { gap: 4px; }
+  .scale__point { min-width: 0; line-height: 1; }
+  .scale__labels { gap: 0.5rem; }
+  .scale__labels span { min-width: 0; overflow-wrap: break-word; }
+  .option__row { column-gap: 0.5rem; padding-inline: 12px; }
+  .actions__row { flex-wrap: wrap; }
+  .actions__row .button { max-width: 100%; white-space: normal; }
+  /* Its rem-sized margin would carry it past the edge, so it starts level with the text instead. */
+  .actions__row .button--ghost { margin-inline-start: 0; padding-inline: 0; }
+  .question .actions__row .button--primary { flex-grow: 1; min-width: min(10.5rem, 100%); }
+}
+
+/* ---- Short phones at normal text: the question shrinks so the scale shows on arrival ---- */
+@media (min-width: 20rem) and (max-width: 543px) and (max-height: 575px) {
+  .question[data-kind='scale'] .question__title { font-size: 1.25rem; }
+}
+/* This is where English loses a line, which is what it takes for the labels to clear the fade. */
+@media (min-width: 21.25rem) and (max-width: 543px) and (max-height: 575px) {
+  :root[lang='en'] .question[data-kind='scale'] .question__title { font-size: 1.078125rem; }
+}
+@media (min-width: 34rem) and (max-width: 959px) and (max-height: 430px) {
+  .question[data-kind='scale'] .question__title { font-size: 1.5rem; }
+}
+
+/* Three rows on a short phone, so the box and its limit note clear the bar without scrolling. */
+@media (max-width: 543px) and (max-height: 575px) {
+  .field--area { height: calc(3em * 1.55 + 1.5rem + 2px); }
+}
+
+/* ---- Forced colours ---- */
+
+@media (forced-colors: active) {
+  .option[data-chosen], .scale__point[data-chosen], .language__option[aria-pressed='true'] { outline: 3px solid Highlight; outline-offset: -3px; }
+  .scale__point[data-chosen] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+  .scale__point:has(input:focus-visible) { outline-color: CanvasText; }
+  .option__mark .icon, .pips__pip[data-on] { color: Highlight; }
+  .track li { outline: 1px solid CanvasText; }
+  .track li[data-done], .track li[data-current] { background: Highlight; }
+  .button--primary { border: 2px solid ButtonText; }
+}
+
+/* Language change: blocks fly to their new side while crossfading. The root stays out of the
+ * transition, so the page keeps taking taps. */
+:root { view-transition-name: none; --drift: 0px; }
+::view-transition { pointer-events: none; }
+@media (max-width: 39.99rem) {
+  /* Wrapped text fills the width on a phone, so it drifts a little rather than crossing. */
+  :root { --drift: 1.25rem; }
+}
+
+.language { position: relative; isolation: isolate; direction: ltr; margin-inline-end: auto; }
+.language::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset-block: 0.1875rem;
+  inset-inline-start: 0.1875rem;
+  width: calc(50% - 0.1875rem);
+  border-radius: calc(var(--r-button) - 0.1875rem);
+  background: var(--surface);
+  box-shadow: 0 1px 3px rgba(21, 48, 42, 0.16);
+  transition: transform 0.38s var(--ease);
+}
+:root[lang='ar'] .language::before { transform: translateX(100%); }
+
+/* The same height in both languages, so the switch holds still when the text changes. */
+@media (min-width: 40rem) and (min-height: 34rem) {
+  .cover { min-height: 25.95rem; }
+}
+
+.cover__title, .cover__lead, .cover__facts { width: fit-content; }
+.cover__title { view-transition-name: cover-title; }
+.cover__title .wordmark { letter-spacing: -0.02em; }
+.cover__lead:nth-of-type(1) { view-transition-name: cover-lead-1; }
+.cover__lead:nth-of-type(2) { view-transition-name: cover-lead-2; }
+.cover__facts { view-transition-name: cover-facts; }
+.cover .button--primary { view-transition-name: cover-start; }
+
+::view-transition-group(*) { animation-duration: 0.42s; animation-timing-function: var(--ease); }
+::view-transition-old(*), ::view-transition-new(*) { height: 100%; width: 100%; object-fit: none; object-position: center; }
+
+/* The wordmark is the same in both languages, so it travels solid. */
+::view-transition-old(cover-title) { display: none; }
+::view-transition-new(cover-title) { animation: none; opacity: 1; }
+
+::view-transition-old(cover-start), ::view-transition-new(cover-start) { animation-duration: 0.16s; object-fit: fill; }
+
+/* Old text leaves quickly and new text arrives late, so two languages barely overlap. */
+@keyframes cover-out { to { opacity: 0; translate: calc(var(--dir) * -1 * var(--drift)) 0; } }
+@keyframes cover-in { from { opacity: 0; translate: calc(var(--dir) * var(--drift)) 0; } }
+::view-transition-old(cover-lead-1), ::view-transition-old(cover-lead-2),
+::view-transition-old(cover-facts) { animation: cover-out 0.12s linear both; }
+::view-transition-new(cover-lead-1), ::view-transition-new(cover-lead-2),
+::view-transition-new(cover-facts) { animation: cover-in 0.26s var(--ease) 0.07s both; }
+
+/* From tablets up the switch flies with the cover, and only its highlight slides. */
+@media (min-width: 40rem) {
+  .language { margin-inline-end: 0; view-transition-name: cover-language; }
+  ::view-transition-old(cover-language) { display: none; }
+  ::view-transition-new(cover-language) { animation: none; opacity: 1; }
+}
+
+/* The smallest phones: the cover's spacing gives way so it fits without scrolling. */
+@media (max-height: 36rem) {
+  .cover__intro { padding-top: calc(env(safe-area-inset-top) + 0.75rem); }
+  .cover__body { padding-block: 0.5rem 1rem; }
+}
+
+/* Short phones: the idea and its rating share one screen, so its spacing gives way to keep the rating in view. */
+@media (max-height: 42.5rem) {
+  .question[data-kind='info'] .question__title { font-size: 1.375rem; }
+  .idea__round-lead { margin-bottom: 0.5rem; font-size: 0.875rem; }
+  .idea__timeline { --gap: 0.375rem; }
+  .idea__timeline small { font-size: 0.75rem; }
+  .idea__teams { margin-bottom: 0.375rem; }
+  .idea__rating { margin-top: 0.75rem; padding-top: 0.75rem; }
+  .idea__question { margin-bottom: 0.5rem; font-size: 1rem; }
+  .idea__hint { margin-top: -0.375rem; font-size: 0.875rem; }
+}
+
+/* The narrowest phones: place names keep to one line where they can. */
+@media (max-width: 22.5rem) {
+  .tile { padding-inline: 0.5rem 1.125rem; font-size: 0.8125rem; }
+  .tile__mark { inset-inline-end: 0.375rem; }
+}

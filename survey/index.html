@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <title>Dhafra7: short community survey</title>
+    <meta name="description" content="A two-minute anonymous survey on Dhafra7, a proposed championship between the seven emirates inside Al Dhafra's festivals. استبيان قصير ومجهول الهوية." />
+    <meta name="theme-color" content="#eef3ee" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Dhafra7: short community survey / استبيان مجتمعي قصير" />
+    <meta property="og:description" content="About 2 minutes, anonymous. نحو دقيقتين، والإجابات مجهولة الهوية." />
+    <meta property="og:site_name" content="Dhafra7" />
+    <meta property="og:url" content="https://dhafra7.com/survey/" />
+    <meta property="og:image" content="https://dhafra7.com/survey/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <script>
+      // Runs before first paint, so nobody sees the wrong language or direction.
+      ;(function () {
+        var root = document.documentElement
+        var params = new URLSearchParams(location.search)
+        var saved = null
+        try {
+          saved = localStorage.getItem('dhafra7-survey/lang')
+        } catch (e) {}
+        var wanted = params.get('lang') || saved
+        // The first language this survey has, so Arabic further down the list doesn't outrank English.
+        var browser = (navigator.languages || [navigator.language]).filter(function (l) {
+          return /^(ar|en)\b/i.test(l)
+        })[0]
+        var lang = wanted === 'ar' || wanted === 'en' ? wanted : /^ar/i.test(browser) ? 'ar' : 'en'
+        root.lang = lang
+        root.dir = lang === 'ar' ? 'rtl' : 'ltr'
+        if (lang === 'ar') document.title = 'استبيان مجتمعي قصير: Dhafra7'
+      })()
+    </script>
+    <style>
+      html { background: #eef3ee; color: #0f6b52; }
+      /* Shows only on a slow connection. On a fast one the survey replaces it first. */
+      .splash { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; gap: 4px; animation: splash-in 0.3s ease-out 0.35s both; }
+      .splash i { width: 22px; height: 6px; border-radius: 6px; background: currentColor; opacity: 0.35; }
+      @keyframes splash-in { from { opacity: 0; } }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <div class="splash" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <noscript>
+      <p style="padding: 2rem; font-family: system-ui, sans-serif">This questionnaire needs JavaScript.</p>
+      <p dir="rtl" lang="ar" style="padding: 0 2rem; font-family: system-ui, sans-serif">يحتاج هذا الاستبيان إلى تفعيل JavaScript.</p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

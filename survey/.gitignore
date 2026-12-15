@@ -1,0 +1,8 @@
+node_modules/
+dist/
+dist-e2e/
+test-results/
+apps-script/Code.gs
+.DS_Store
+*.local
+.vercel
