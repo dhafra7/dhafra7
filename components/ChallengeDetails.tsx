@@ -26,8 +26,12 @@ export default function ChallengeDetails({ id, order, type, title, description, 
         <div className="body">
           <span className="label">{type}</span>
           <h3 id={`${id}-title`}>{title}</h3>
-          <p>{description}</p>
-          <small>Judged by {judgeRole}</small>
+          {description.split("\n").map((line) => {
+            // Lines read "Label: text"; the label is shown in bold.
+            const m = line.match(/^([^:]{3,30}):\s(.+)$/);
+            return m ? <p key={line}><b>{m[1]}</b><br />{m[2]}</p> : <p key={line}>{line}</p>;
+          })}
+          <small>Judges: {judgeRole}</small>
           <form method="dialog">
             <button className="btn">Close</button>
           </form>

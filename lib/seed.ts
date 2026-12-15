@@ -36,7 +36,7 @@ export function seedChallenges(): Challenge[] {
       title: "The Well Run",
       type: "Physical",
       description:
-        "Long ago, Liwa's water came from wells, one bucket at a time. One player pulls water up from a well with a rope. Two players carry it in jerrycans up a 30 m dune to a tank. The first team to fill 150 L wins. Time limit: 15 minutes. Spilled water is lost. Leaving the lane or dropping a jerrycan costs 10 seconds.",
+        "What they do: One player pulls water from a well with a rope and bucket. Two players carry it in cans up a sand dune. They pour it into a big clear tank.\nHow to win: The first team to fill the tank to 150 litres wins. Spilled water is lost. Dropping a can costs 10 seconds.\nWhy it's fun to watch: You can see every tank fill up, side by side. This is how Liwa got its water long ago.",
       judgeRole: "Head marshal, with a youth crew helper at each tank",
       scoringMode: "time",
       unit: "seconds to fill 150 L (if time runs out: 900, plus 5 for each litre missing)",
@@ -49,7 +49,7 @@ export function seedChallenges(): Challenge[] {
       title: "Raise the Arish",
       type: "Heritage skill",
       description:
-        "Liwa families once lived in houses made from date palms. A master teaches each team for 10 minutes. Then each team builds a palm-frond house (arish) from the same kit and rings a bell. Time limit: 30 minutes. Penalties: +30 seconds for each loose knot, +1 minute for each part that moves in a wind test, +1 minute if the whole team can't sit inside.",
+        "What they do: A local master teaches each team for 10 minutes. Then the team builds a small house from palm trunks and leaves, called an arish. Liwa families once lived in houses like this.\nHow to win: The fastest team wins, but the master checks every house. Loose knots and parts that move in a wind test add time.\nWhy it's fun to watch: Seven houses go up at once. Then the wind test shows which ones are strong.",
       judgeRole: "Palm-frond master from the Liwa heritage village",
       scoringMode: "time",
       unit: "seconds to build, with penalties added",
@@ -62,7 +62,7 @@ export function seedChallenges(): Challenge[] {
       title: "Firepit Machboos",
       type: "Cooking",
       description:
-        "Each team gets AED 150 in tokens and 10 minutes to shop at a market of Liwa farms and vendors. Then they have 75 minutes to cook machboos over a fire. A team can call its local helper once, for 2 minutes, but loses 3 points. Three Liwa cooks taste each dish without knowing whose it is. The visitors' favourite gets 5 extra points. Raw chicken scores zero.",
+        "What they do: Each team gets AED 150 and 10 minutes to shop at a market of Liwa farmers. Then they cook machboos over an open fire in 75 minutes.\nHow to win: Three Liwa cooks taste every dish without knowing whose it is. The best score wins. Visitors vote too, and their favourite gets 5 extra points.\nWhy it's fun to watch: You smell the fires, watch the teams race, and taste and vote yourself.",
       judgeRole: "Three Liwa cooks, plus a visitors' vote",
       scoringMode: "points",
       unit: "tasting score out of 30, plus visitor bonus, minus penalties",

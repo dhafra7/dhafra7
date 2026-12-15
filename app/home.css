@@ -265,3 +265,4 @@
 .home-already .label { color: var(--soft, #f4c9ae); font-size: 11px; letter-spacing: .08em; }
 .home-already ul { list-style: none; padding: 0; margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .home-already li { border: 1px solid #ffffff55; color: #fff; padding: 6px 12px; font-size: 14px; font-weight: 600; background: #ffffff12; }
+.challenge-dialog .body p + p { margin-top: 12px; }
