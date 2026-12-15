@@ -1,0 +1,43 @@
+{
+  "exportedAt": "2026-12-15T19:20:00Z",
+  "source": "https://dhafra7.com/organiser (tester feedback, live Supabase store)",
+  "note": "Raw answers from the /feedback form. Testers gave a role, not a name. Neither tester agreed to be quoted by name.",
+  "feedback": [
+    {
+      "id": "FB-H65D",
+      "ease": 4,
+      "quote": "",
+      "script": "C",
+      "minutes": 10,
+      "missing": "Clearer instructions on how to get the shift leads code",
+      "quoteOk": false,
+      "wouldUse": "Yes it would be a nice opportunity to gain experience and earn money while helping others",
+      "completed": "yes",
+      "confusing": "I wasn’t sure where to find the shift lead code",
+      "dhafraLink": "family",
+      "excitement": 4,
+      "testerRole": "Working professional",
+      "scriptOther": "",
+      "submittedAt": "2026-12-15T18:27:36.464Z",
+      "wouldTravel": "yes"
+    },
+    {
+      "id": "FB-BGFK",
+      "ease": 4,
+      "quote": "",
+      "script": "A",
+      "minutes": 10,
+      "missing": "More information about how participants are are selected and when they will receive a response",
+      "quoteOk": false,
+      "wouldUse": "Yes I Would be",
+      "completed": "yes",
+      "confusing": "Nothing",
+      "dhafraLink": "neither",
+      "excitement": 4,
+      "testerRole": "Student",
+      "scriptOther": "",
+      "submittedAt": "2026-12-15T18:34:46.711Z",
+      "wouldTravel": "yes"
+    }
+  ]
+}

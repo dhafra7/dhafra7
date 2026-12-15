@@ -21,15 +21,16 @@ Dhafra7 is a yearly championship in which seven teams of ordinary UAE residents,
 
 ## Who tested it and what we learned
 
-**Tester 1.** Role: [e.g. university student, Dubai]. Date: [ ]. How: [video call / link sent]. Followed script A (applicant) on their own phone. Applied in [ ] minutes, [attached a document / did not], checked their status. Confused by: [ ]. Said: "[quote]". We changed: [ ].
+Two external testers used the live site on their own phones on 15 Dec 2026. Each followed a tester script, then filled in our feedback form. Full write-up: `docs/TESTER_FEEDBACK.md`.
 
-**Optional tester 3.** Role: [e.g. sports coach]. Followed script B (judge): scored seven teams and published in [ ] seconds, confirmed the table and the tie were correct. Said: "[quote]".
+**Tester 1.** Role: student. Followed script A (team applicant). Applied to join an emirate team and checked their status in 10 minutes. Ease 4/5, excitement 4/5. Confused by: nothing. Would use it: yes. Missing: how people are selected, and when they hear back. Would travel to Al Dhafra for it: yes.
 
-**Tester 2.** Role: [e.g. secondary school teacher, Al Ain]. Date: [ ]. How: [ ]. Followed script C (Al Dhafra youth crew). Applied, passed the four core lessons [first time / after retrying one], passed the usher lesson, booked the [ ] shift, checked in, saw [ ] hours and AED [ ] logged. Confused by: [ ]. Would they want the job: [ ]. Missing: [ ]. We changed: [ ].
+**Tester 2.** Role: working professional with family in Al Dhafra. Followed script C (youth crew). Applied, did the crew course, booked a shift and checked in, in 10 minutes. Ease 4/5, excitement 4/5. Confused by: where to find the shift lead's check-in code. Would they want the job: "Yes, it would be a nice opportunity to gain experience and earn money while helping others." Would travel to Al Dhafra for it: yes.
 
-[Tester 3, if any.]
-
-**Learnings across both.** [Three bullets. Example shapes: "Judges wanted to see the provisional ranking before publishing, so we added live rank preview." "Youth asked how they get paid; the pay record needs a payout step." "Nobody read the simulation banner until asked; it is now shorter and on every page."]
+**Learnings across both.**
+- Both finished their flow in about 10 minutes with no help.
+- Both said they would travel to Al Dhafra to take part or watch.
+- Applicants need to see the selection steps and a reply date. Crew need to know the check-in code comes from the shift lead on the day.
 
 Raw feedback exports: `docs/evidence/`.
 
