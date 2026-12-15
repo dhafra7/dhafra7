@@ -76,7 +76,7 @@ lib/                 Data model, scoring, seed data, crew course, store
 supabase/schema.sql  The one table the app needs
 scripts/             Smoke test
 survey/              The community survey (separate app)
-docs/                Design, simulation statement, tester scripts and feedback, credits, AI disclosure
+docs/                Design, simulation statement, tester feedback, credits, AI disclosure
 ```
 
 ## Stack
