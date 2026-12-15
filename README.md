@@ -27,7 +27,7 @@ Other judge PINs: `2222` (Raise the Arish) and `3333` (Firepit Machboos).
 
 ## Evidence
 
-- **Testers:** two external testers used the live site on their own phones, following scripts [A](docs/TESTER_SCRIPT_A.md), [B](docs/TESTER_SCRIPT_B.md) and [C](docs/TESTER_SCRIPT_C.md). Results: [docs/TESTER_FEEDBACK.md](docs/TESTER_FEEDBACK.md), raw export in [docs/evidence](docs/evidence). Screen recordings of both runs: [docs/evidence/tester-videos.md](docs/evidence/tester-videos.md).
+- **Testers:** two external testers used the live site on their own phones: one applied to a team, one signed up for the youth crew. Results: [docs/TESTER_FEEDBACK.md](docs/TESTER_FEEDBACK.md), raw export in [docs/evidence](docs/evidence). Screen recordings of both runs: [docs/evidence/tester-videos.md](docs/evidence/tester-videos.md).
 - **Outreach:** messages to a Liwa date business and the Al Dhafra Youth Council, in [docs/evidence/outreach-evidence](docs/evidence/outreach-evidence).
 - **Survey:** a bilingual survey for residents, Al Dhafra youth and vendors, at [dhafra7.com/survey](https://dhafra7.com/survey/). Its code is in [survey/](survey).
 
