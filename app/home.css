@@ -16,7 +16,7 @@
 .home-hero .solar { width: 62%; left: 59%; top: 40%; opacity: .36; }
 .home-cover {
   display: flex;
-  align-items: end;
+  align-items: flex-end;
   justify-content: space-between;
   align-self: center;
   padding-block: 40px;
