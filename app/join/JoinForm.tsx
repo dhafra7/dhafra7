@@ -1,8 +1,12 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import EmirateIcon from "@/components/EmirateIcon";
+import Arrow from "@/components/Arrow";
+import { EmirateLandmark } from "@/components/EmirateIcon";
+import LiwaBackdrop from "@/components/LiwaBackdrop";
 import { postJson } from "@/components/live";
+import LanguageButton from "./LanguageButton";
 import { AVAILABILITY, DOC_MAX_BYTES, DOC_MAX_FILES, DOC_TYPES, EMIRATES, EMIRATE_ARABIC, FITNESS, GENDERS, JOIN_CHALLENGES, STRENGTHS, type Emirate } from "@/lib/types";
+import "./join.css";
 
 type Doc = { name: string; type: string; data: string; size: number };
 
@@ -68,6 +72,9 @@ const TEXT = {
     next: "What happens next",
     steps: ["We review every application for your emirate.", "Shortlisted applicants are invited to a short trial.", "Five people per emirate are selected, one of them as captain, plus reserves.", "The squad is announced and appears in the standings."],
     status: "Check your status",
+    applyingFor: "Applying for",
+    copy: "Copy",
+    copied: "Copied",
     doneAgain: "If you apply again with the same number or email, we update this application.",
     home: "About Dhafra7",
     errors: {
@@ -142,6 +149,9 @@ const TEXT = {
     next: "الخطوات التالية",
     steps: ["نراجع كل الطلبات الخاصة بإمارتك.", "ندعو أصحاب القائمة الأولية إلى تجربة قصيرة.", "نختار خمسة أشخاص لكل إمارة، أحدهم قائد، مع احتياط.", "نعلن الفريق ويظهر في جدول الترتيب."],
     status: "تحقّق من حالة طلبك",
+    applyingFor: "تقدّم لفريق",
+    copy: "نسخ",
+    copied: "تم النسخ",
     doneAgain: "إذا قدّمت مرة أخرى بنفس الرقم أو البريد، نحدّث هذا الطلب.",
     home: "عن Dhafra7",
     errors: {
@@ -183,6 +193,7 @@ export default function JoinForm() {
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState<Emirate | null>(null);
   const [counts, setCounts] = useState<Counts | null>(null);
+  const [copied, setCopied] = useState(false);
   const confirmation = useRef<HTMLHeadingElement>(null);
   const t = TEXT[lang];
 
@@ -237,20 +248,22 @@ export default function JoinForm() {
     setDocs(next);
   }
 
-  const switcher = (
-    <button type="button" className="btn small secondary join-lang" lang={lang === "en" ? "ar" : "en"} onClick={() => setLang(lang === "en" ? "ar" : "en")}>
-      {t.switchTo}
-    </button>
-  );
+  async function copyRef() {
+    try {
+      await navigator.clipboard.writeText(ref);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {}
+  }
 
   const tally = (
-    <aside className="card join-counts" aria-live="polite">
-      <h2>{t.countsTitle}</h2>
+    <section className="join-tally" aria-labelledby="tally-title" aria-live="polite">
+      <h2 id="tally-title">{t.countsTitle}</h2>
       <table>
         <tbody>
           {EMIRATES.map((e) => (
             <tr key={e}>
-              <td><span className="team-line"><EmirateIcon emirate={e} />{emirateName(e, lang)}</span></td>
+              <th scope="row"><span className="team-line"><EmirateLandmark emirate={e} size={26} />{emirateName(e, lang)}</span></th>
               <td className="num">{counts ? counts.counts[e] : "–"}</td>
             </tr>
           ))}
@@ -259,86 +272,105 @@ export default function JoinForm() {
           <tr><th scope="row">{t.total}</th><td className="num">{counts ? counts.total : "–"}</td></tr>
         </tfoot>
       </table>
-      <p><small>{t.countsNote}</small></p>
-    </aside>
+      <p className="join-privacy">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="1" /><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5" /></svg>
+        {t.countsNote}
+      </p>
+    </section>
+  );
+
+  const masthead = (eyebrow: string, title: string, lead?: string) => (
+    <section className="land on-dark intro join-intro">
+      <LiwaBackdrop />
+      <div className="wrap">
+        <div className="intro-top">
+          <p className="eyebrow">{eyebrow}</p>
+          <LanguageButton lang={lang} onChange={setLang} className="on-photo" />
+        </div>
+        <h1 ref={done ? confirmation : undefined} tabIndex={done ? -1 : undefined}>{title}</h1>
+        {lead && <p className="lead">{lead}</p>}
+      </div>
+    </section>
   );
 
   if (done) {
     return (
-      <main className="join" lang={lang} dir={lang === "ar" ? "rtl" : "ltr"}>
-        <div className="join-top">
-          <p className="eyebrow">{t.doneEyebrow}</p>
-          {switcher}
-        </div>
-        <h1 ref={confirmation} tabIndex={-1}>{t.doneTitle}</h1>
-        <div className="reg-layout">
-          <div className="card reg-done">
-            <EmirateIcon emirate={done} size={64} />
-            <p className="success">{t.doneBody(emirateName(done, lang))}</p>
-            {ref && <p>{t.ref}: <b className="ref-code" dir="ltr">{ref}</b></p>}
+      <main className="full-bleed join" lang={lang} dir={lang === "ar" ? "rtl" : "ltr"}>
+        {masthead(t.doneEyebrow, t.doneTitle)}
+        <div className="wrap join-layout">
+          <div className="sheet join-done">
+            <div className="join-done-head">
+              <EmirateLandmark emirate={done} size={56} />
+              <p className="success">{t.doneBody(emirateName(done, lang))}</p>
+            </div>
+            {ref && (
+              <div className="join-ref">
+                <span className="label">{t.ref}</span>
+                <b dir="ltr">{ref}</b>
+                <button type="button" className="btn small secondary" onClick={copyRef} aria-live="polite">{copied ? t.copied : t.copy}</button>
+              </div>
+            )}
             <h2>{t.next}</h2>
-            <ol className="steps">{t.steps.map((s) => <li key={s}>{s}</li>)}</ol>
+            <ol className="join-steps">{t.steps.map((s) => <li key={s}>{s}</li>)}</ol>
             <p className="muted">{t.doneAgain}</p>
-            <p><a className="btn" href={`/join/status?id=${ref}&lang=${lang}`}>{t.status}</a></p>
-            <p><a className="btn secondary" href="/">{t.home}</a></p>
+            <div className="actions">
+              <a className="btn" href={`/join/status?id=${ref}&lang=${lang}`}>{t.status} <Arrow /></a>
+              <a className="btn secondary" href="/about">{t.home}</a>
+            </div>
           </div>
-          {tally}
+          <aside className="join-side">{tally}</aside>
         </div>
       </main>
     );
   }
 
   return (
-    <main className="join" lang={lang} dir={lang === "ar" ? "rtl" : "ltr"}>
-      <div className="join-top">
-        <p className="eyebrow">{t.eyebrow}</p>
-        {switcher}
-      </div>
-      <h1>{t.title}</h1>
-      <p className="lead">{t.lead}</p>
-      <div className="reg-layout">
-        <form className="card reg-form" onSubmit={submit}>
+    <main className="full-bleed join" lang={lang} dir={lang === "ar" ? "rtl" : "ltr"}>
+      {masthead(t.eyebrow, t.title, t.lead)}
+      <div className="wrap join-layout">
+        <form className="sheet join-form" onSubmit={submit}>
           <fieldset disabled={busy}>
-            <legend><span className="step">1</span>{t.emirateStep}</legend>
-            <p className="muted">{t.emirateHint}</p>
-            <div className="emirate-picker" role="radiogroup" aria-label={t.emirateStep}>
+            <legend id="emirate-title"><span className="step">01</span>{t.emirateStep}</legend>
+            <p className="hint">{t.emirateHint}</p>
+            <div className="join-picker" role="radiogroup" aria-labelledby="emirate-title">
               {EMIRATES.map((e) => (
-                <label key={e} className="em-card">
+                <label key={e} className="join-em">
                   <input type="radio" name="emirate" value={e} required checked={f.emirate === e} onChange={() => setF({ ...f, emirate: e })} />
-                  <EmirateIcon emirate={e} />
+                  <EmirateLandmark emirate={e} size={40} />
                   <b>{emirateName(e, lang)}</b>
-                  {lang === "en" && <span className="ar" lang="ar">{EMIRATE_ARABIC[e]}</span>}
+                  {lang === "en" && <span className="join-em-ar" lang="ar" dir="rtl">{EMIRATE_ARABIC[e]}</span>}
+                  <span className="tick" aria-hidden="true" />
                 </label>
               ))}
             </div>
           </fieldset>
 
           <fieldset disabled={busy}>
-            <legend><span className="step">2</span>{t.aboutStep}</legend>
-            <div className="reg-fields">
-              <label className="wide">{t.name}
+            <legend><span className="step">02</span>{t.aboutStep}</legend>
+            <div className="fields">
+              <label className="field wide">{t.name}
                 <input autoComplete="name" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} required minLength={2} maxLength={100} />
               </label>
-              <label>{t.age}
+              <label className="field">{t.age}
                 <input type="number" inputMode="numeric" min={18} max={70} value={f.age} onChange={(e) => setF({ ...f, age: e.target.value })} required />
               </label>
-              <label>{t.gender}
+              <label className="field">{t.gender}
                 <select value={f.gender} onChange={(e) => setF({ ...f, gender: e.target.value })} required>
                   <option value="">{t.pickOne}</option>
                   {GENDERS.map((g) => <option key={g.id} value={g.id}>{g[lang]}</option>)}
                 </select>
               </label>
-              <label className="wide">{t.town}
+              <label className="field wide">{t.town}
                 <input autoComplete="address-level2" value={f.town} onChange={(e) => setF({ ...f, town: e.target.value })} required minLength={2} maxLength={80} />
+                <small>{t.townHint}</small>
               </label>
-              <small className="wide">{t.townHint}</small>
-              <label>{t.whatsapp}
-                <input type="tel" dir="ltr" autoComplete="tel" placeholder="05x xxx xxxx" value={f.whatsapp} onChange={(e) => setF({ ...f, whatsapp: e.target.value })} />
+              <label className="field join-contact">{t.whatsapp}
+                <input type="tel" dir="ltr" autoComplete="tel" placeholder="05x xxx xxxx" aria-describedby="contact-hint" value={f.whatsapp} onChange={(e) => setF({ ...f, whatsapp: e.target.value })} />
               </label>
-              <label>{t.email}
-                <input type="email" dir="ltr" autoComplete="email" value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} maxLength={200} />
+              <label className="field join-contact">{t.email}
+                <input type="email" dir="ltr" autoComplete="email" aria-describedby="contact-hint" value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} maxLength={200} />
               </label>
-              <small className="wide">{t.whatsappHint} {t.contactHint}</small>
+              <small className="wide join-shared" id="contact-hint">{t.whatsappHint} <b>{t.contactHint}</b></small>
             </div>
             <div className="join-trap" aria-hidden="true">
               <label>Website<input tabIndex={-1} autoComplete="off" value={f.website} onChange={(e) => setF({ ...f, website: e.target.value })} /></label>
@@ -346,89 +378,101 @@ export default function JoinForm() {
           </fieldset>
 
           <fieldset disabled={busy}>
-            <legend><span className="step">3</span>{t.bringStep}</legend>
-            <p className="field-label">{t.strengths}</p>
-            <p className="muted"><small>{t.strengthsHint}</small></p>
-            <div className="strengths">
-              {STRENGTHS.map((s) => (
-                <label key={s.id} className="check">
-                  <input type="checkbox" checked={strengths.includes(s.id)} onChange={(e) => setStrengths(e.target.checked ? [...strengths, s.id] : strengths.filter((x) => x !== s.id))} />
-                  {s[lang]}
-                </label>
-              ))}
-            </div>
-            {strengths.includes("other") && (
-              <div className="reg-fields">
-                <label className="wide">{t.strengthOther}
+            <legend><span className="step">03</span>{t.bringStep}</legend>
+            <div className="fields">
+              <div className="wide">
+                <p className="prompt" id="strengths-title">{t.strengths}</p>
+                <small>{t.strengthsHint}</small>
+                <div className="chips" role="group" aria-labelledby="strengths-title">
+                  {STRENGTHS.map((s) => (
+                    <label key={s.id} className="chip">
+                      <input type="checkbox" checked={strengths.includes(s.id)} onChange={(e) => setStrengths(e.target.checked ? [...strengths, s.id] : strengths.filter((x) => x !== s.id))} />
+                      <span className="box" aria-hidden="true" />
+                      {s[lang]}
+                    </label>
+                  ))}
+                </div>
+              </div>
+              {strengths.includes("other") && (
+                <label className="field wide">{t.strengthOther}
                   <input value={f.strengthOther} onChange={(e) => setF({ ...f, strengthOther: e.target.value })} required maxLength={80} />
                 </label>
-              </div>
-            )}
-            <div className="reg-fields">
-              <label>{t.fitness}
+              )}
+              <label className="field join-half">{t.fitness}
                 <select value={f.fitness} onChange={(e) => setF({ ...f, fitness: e.target.value })} required>
                   <option value="">{t.pickOne}</option>
                   {FITNESS.map((x) => <option key={x.id} value={x.id}>{x[lang]}</option>)}
                 </select>
               </label>
-              <label>{t.availability}
+              <label className="field join-half">{t.availability}
                 <select value={f.availability} onChange={(e) => setF({ ...f, availability: e.target.value })} required>
                   <option value="">{t.pickOne}</option>
                   {AVAILABILITY.map((x) => <option key={x.id} value={x.id}>{x[lang]}</option>)}
                 </select>
               </label>
-              <label className="wide">{t.challenge} <span className="opt">({t.optional})</span>
+              <label className="field wide">{t.challenge} <span className="opt">({t.optional})</span>
                 <select value={f.challenge} onChange={(e) => setF({ ...f, challenge: e.target.value })}>
                   <option value="">{t.chooseOne}</option>
                   {JOIN_CHALLENGES.map((c) => <option key={c.id} value={c.id}>{c[lang]}</option>)}
                 </select>
               </label>
-              <label className="wide">{t.about}
+              <label className="field wide">{t.about}
                 <textarea rows={4} value={f.about} onChange={(e) => setF({ ...f, about: e.target.value })} required minLength={20} maxLength={400} />
+                <small>{t.aboutHint}</small>
               </label>
-              <small className="wide">{t.aboutHint}</small>
-            </div>
-            <p className="field-label">{t.docsTitle} <span className="opt">({t.optional})</span></p>
-            <p className="muted"><small>{t.docsHint}</small></p>
-            <div className="doc-upload">
-              {docs.length < DOC_MAX_FILES && (
-                <label className="btn small secondary">
-                  {t.docsPick}
-                  <input type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" multiple hidden onChange={(e) => { addFiles(e.target.files); e.target.value = ""; }} />
-                </label>
-              )}
-              {docs.length > 0 && (
-                <ul className="doc-list">
-                  {docs.map((d, i) => (
-                    <li key={d.name + i}>
-                      <span dir="ltr">{d.name}</span> <small className="muted">{Math.ceil(d.size / 1024)} KB</small>
-                      <button type="button" className="link-btn" onClick={() => setDocs(docs.filter((_, j) => j !== i))}>{t.docsRemove}</button>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-            <div className="reg-fields">
-              <label className="wide">{t.docLink} <span className="opt">({t.optional})</span>
+              <div className="wide">
+                <p className="prompt">{t.docsTitle} <span className="opt">({t.optional})</span></p>
+                <small id="docs-hint">{t.docsHint}</small>
+                {docs.length < DOC_MAX_FILES && (
+                  <label className="btn secondary join-attach">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="m20 11.5-8.2 8.2a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8" /></svg>
+                    {t.docsPick}
+                    <input type="file" aria-describedby="docs-hint" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" multiple onChange={(e) => { addFiles(e.target.files); e.target.value = ""; }} />
+                  </label>
+                )}
+                {docs.length > 0 && (
+                  <ul className="join-docs">
+                    {docs.map((d, i) => (
+                      <li key={d.name + i}>
+                        <bdi dir="ltr">{d.name}</bdi> <small>{Math.ceil(d.size / 1024)} KB</small>
+                        <button type="button" className="link-btn" onClick={() => setDocs(docs.filter((_, j) => j !== i))}>{t.docsRemove}</button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+              <label className="field wide">{t.docLink} <span className="opt">({t.optional})</span>
                 <input type="url" dir="ltr" placeholder="https://" value={f.docLink} onChange={(e) => setF({ ...f, docLink: e.target.value })} maxLength={300} />
+                <small>{t.docLinkHint}</small>
               </label>
-              <small className="wide">{t.docLinkHint}</small>
             </div>
           </fieldset>
 
           <fieldset disabled={busy}>
-            <legend><span className="step">4</span>{t.confirmStep}</legend>
+            <legend><span className="step">04</span>{t.confirmStep}</legend>
             <label className="check"><input type="checkbox" checked={adult} onChange={(e) => setAdult(e.target.checked)} required />{t.adult}</label>
             <label className="check"><input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} required />{t.consent}</label>
           </fieldset>
 
           {error && <p className="error" role="alert">{t.errors[error] ?? t.errors.other}</p>}
-          <div className="reg-submit">
-            <span>{f.emirate ? <b>{emirateName(f.emirate, lang)}</b> : null}</span>
-            <button className="btn" disabled={busy}>{busy ? t.sending : t.send}</button>
+          <div className="send sticky join-send">
+            {f.emirate ? (
+              <p className="join-for">
+                <EmirateLandmark emirate={f.emirate} size={32} />
+                <span><small className="label">{t.applyingFor}</small><b>{emirateName(f.emirate, lang)}</b></span>
+              </p>
+            ) : <span />}
+            <button className="btn" disabled={busy}>{busy ? t.sending : t.send} <Arrow /></button>
           </div>
         </form>
-        {tally}
+        <aside className="join-side">
+          {tally}
+          <section className="card join-next" aria-labelledby="next-title">
+            <h2 id="next-title">{t.next}</h2>
+            <ol className="join-steps">{t.steps.map((s) => <li key={s}>{s}</li>)}</ol>
+            <a className="go" href={`/join/status?lang=${lang}`}>{t.status} <Arrow /></a>
+          </section>
+        </aside>
       </div>
     </main>
   );

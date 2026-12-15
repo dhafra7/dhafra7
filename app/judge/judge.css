@@ -1,0 +1,171 @@
+/* Judge scoring flow */
+.judge-page .pin-form .notice {
+  margin-bottom: 22px;
+}
+
+.judge-page .judge-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.judge-page .judge-sheet {
+  max-width: 820px;
+}
+
+.judge-page .judge-sheet-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.judge-page .judge-sheet-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.judge-page .judge-sheet-title h2 {
+  font-size: clamp(24px, 2.5vw, 34px);
+}
+
+.judge-page .judge-hint {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.judge-page .judge-unit {
+  font-size: 13px;
+  font-weight: 660;
+  color: var(--night);
+}
+
+.judge-page .judge-rows {
+  margin-top: 20px;
+  border-top: 2px solid var(--night);
+  border-bottom: 1px solid var(--line);
+}
+
+.judge-page .judge-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 4px;
+  border-bottom: 1px solid var(--line);
+}
+
+.judge-page .judge-row:last-child {
+  border-bottom: 0;
+}
+
+.judge-page .judge-team-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+  cursor: pointer;
+}
+
+.judge-page .judge-team-label .emirate {
+  display: block;
+  font-size: 16px;
+  font-weight: 720;
+  color: var(--night);
+  line-height: 1.25;
+}
+
+.judge-page .judge-team-label small {
+  display: block;
+  font-size: 13px;
+  color: var(--body);
+}
+
+.judge-page .judge-score-input {
+  width: 152px;
+  flex: none;
+  min-height: 52px;
+  padding: 10px 14px;
+  border: 2px solid var(--night);
+  background: var(--white);
+  color: var(--night);
+  font-size: 20px;
+  font-weight: 720;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.judge-page .judge-score-input::placeholder {
+  color: var(--edge);
+  font-weight: 500;
+  font-size: 15px;
+}
+
+.judge-page .judge-score-input:focus-visible {
+  border-color: var(--focus);
+}
+
+.judge-page .judge-foot {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+}
+
+.judge-page .judge-foot small {
+  max-width: 52ch;
+}
+
+@media (max-width: 700px) {
+  .judge-page .judge-sheet {
+    margin-inline: calc(-1 * var(--pad));
+    border-inline: 0;
+  }
+
+  .judge-page .judge-row {
+    gap: 10px;
+    padding-block: 12px;
+  }
+
+  .judge-page .judge-team-label .em-icon {
+    width: 26px;
+    height: 26px;
+  }
+
+  .judge-page .judge-team-label .emirate {
+    font-size: 15px;
+  }
+
+  .judge-page .judge-score-input {
+    width: 124px;
+    min-height: 50px;
+    font-size: 18px;
+    padding-inline: 10px;
+  }
+
+  .judge-page .judge-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .judge-page .judge-foot { margin-top: 0; }
+
+  .judge-page .judge-bar .btn {
+    padding-inline: 10px;
+    font-size: 14px;
+  }
+}

@@ -1,0 +1,214 @@
+/* Standings page */
+.table-page .table-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.table-page .table-live-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  font-size: 13px;
+  color: var(--body);
+  font-variant-numeric: tabular-nums;
+}
+
+.table-page .table-live-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 660;
+  color: var(--night);
+}
+
+.table-page .table-live-dot::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--sun);
+  flex: none;
+}
+
+.table-page .table-board-sheet {
+  border: 1px solid var(--line);
+  background: var(--white);
+  margin-block-start: 20px;
+}
+
+.table-page .table-board-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 14px 20px;
+  border-top: 1px solid var(--line);
+  background: var(--fog);
+  font-size: 13px;
+  color: var(--body);
+}
+
+.table-page .table-board-foot p {
+  max-width: 72ch;
+}
+
+.table-page .table-board-foot .go {
+  min-height: 40px;
+  flex: none;
+}
+
+.table-page .table-challenges {
+  display: grid;
+  gap: 20px;
+}
+
+.table-page .table-challenge {
+  border: 1px solid var(--line);
+  background: var(--white);
+}
+
+.table-page .table-challenge-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.table-page .table-challenge-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.table-page .table-challenge-title h3 {
+  font-size: clamp(19px, 1.6vw, 22px);
+}
+
+.table-page .table-challenge-title .label {
+  display: block;
+  color: var(--rust);
+  font-size: 11px;
+  margin-bottom: 2px;
+}
+
+.table-page .table-challenge-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  padding: 12px 24px;
+  background: var(--fog);
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--body);
+}
+
+.table-page .table-challenge-meta strong {
+  color: var(--ink);
+  font-weight: 620;
+}
+
+.table-page .table-challenge-empty {
+  padding: 20px 24px;
+  color: var(--body);
+  font-size: 15px;
+}
+
+.table-page .table-challenge-table .pos-col {
+  width: 72px;
+  text-align: center;
+}
+
+.table-page .table-challenge-table td.pos-col {
+  color: var(--body);
+  font-weight: 600;
+}
+
+.table-page .table-challenge-table .pts-col {
+  width: 88px;
+  padding-inline-end: 24px;
+}
+
+.table-page .table-challenge-table td.pts-col {
+  font-weight: 760;
+  font-size: 16px;
+}
+
+.table-page .table-challenge-table .is-leader {
+  background: var(--pending-bg);
+}
+
+.table-page .table-challenge-table .is-leader :is(.pos-col, .pts-col) {
+  color: var(--rust);
+}
+
+.table-page .table-challenge-table .team-sub {
+  display: block;
+  font-size: 13px;
+  color: var(--body);
+  font-weight: 400;
+}
+
+.table-page .table-challenge-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 12px 24px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--body);
+  font-variant-numeric: tabular-nums;
+}
+
+.table-page .table-loading {
+  padding: 32px 24px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--body);
+}
+
+@media (max-width: 700px) {
+  .table-page .table-board-foot,
+  .table-page .table-challenge-head,
+  .table-page .table-challenge-meta,
+  .table-page .table-challenge-empty,
+  .table-page .table-challenge-foot {
+    padding-inline: 16px;
+  }
+
+  .table-page .table-challenge-table {
+    font-size: 13px;
+  }
+
+  .table-page .table-challenge-table .pos-col {
+    width: 40px;
+  }
+
+  .table-page .table-challenge-table .pts-col {
+    width: 56px;
+    padding-inline-end: 12px;
+  }
+
+  .table-page .table-challenge-table .team-line {
+    gap: 8px;
+  }
+
+  .table-page .table-challenge-table .em-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .table-page .table-challenge-table .team-sub {
+    font-size: 12px;
+  }
+}

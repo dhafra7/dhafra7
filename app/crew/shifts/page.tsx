@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import Arrow from "@/components/Arrow";
 import { postJson } from "@/components/live";
 import { getCode } from "@/components/crewCode";
 import type { Shift } from "@/lib/types";
@@ -34,34 +35,46 @@ export default function ShiftsPage() {
   }
 
   return (
-    <main>
-      <p className="eyebrow">Youth crew</p>
-      <h1>Round 1 shifts</h1>
-      <p>Liwa, 18 to 19 December (simulation). Times are Gulf Standard Time. Pay is AED 40 an hour, logged when you check in. {!code && <strong><a href="/crew">Apply first</a> to book.</strong>}</p>
-      {error && <p className="error">{error}</p>}
-      {msg && <p className="success">{msg}</p>}
-      {shifts.map((s) => {
-        const left = s.capacity - s.booked;
-        const have = mine.includes(s.id);
-        const hours = (new Date(s.endsAt).getTime() - new Date(s.startsAt).getTime()) / 36e5;
-        return (
-          <div className="card" key={s.id}>
-            <div className="row" style={{ justifyContent: "space-between" }}>
-              <div>
-                <strong>{s.title}</strong> <span className="pill scheduled">{s.role}</span><br />
-                <small>{fmt(s.startsAt)} to {fmtT(s.endsAt)} · {hours} h · {s.location}</small><br />
-                <small>{left > 0 ? `${left} of ${s.capacity} places left` : "Full"} · AED {hours * s.hourlyRateAed} for the shift</small>
+    <main className="crew">
+      <header className="page-header">
+        <p className="eyebrow">Youth crew</p>
+        <h1>Round 1 shifts</h1>
+        <p className="lead">Liwa, 18 to 19 December (simulation). Times are Gulf Standard Time. Pay is AED 40 an hour, logged when you check in.</p>
+        {!code && <p className="notice"><strong><a href="/crew">Apply first</a> to book.</strong></p>}
+      </header>
+      {error && <p className="error" role="alert">{error}</p>}
+      {msg && <p className="success" role="status">{msg}</p>}
+      <ul className="crew-list">
+        {shifts.map((s) => {
+          const left = s.capacity - s.booked;
+          const have = mine.includes(s.id);
+          const hours = (new Date(s.endsAt).getTime() - new Date(s.startsAt).getTime()) / 36e5;
+          const start = new Date(s.startsAt);
+          return (
+            <li key={s.id} className="shift-row">
+              <div className="shift-date" aria-hidden="true">
+                <span>{start.toLocaleDateString("en-GB", { weekday: "short", timeZone: "Asia/Dubai" })}</span>
+                <b>{fmtT(s.startsAt)}</b>
+                <span>{start.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Asia/Dubai" })}</span>
               </div>
-              {have ? (
-                <button className="btn small secondary" onClick={() => book(s.id, true)}>Cancel</button>
-              ) : (
-                <button className="btn small" disabled={!code || left <= 0} onClick={() => book(s.id)}>Book</button>
-              )}
-            </div>
-          </div>
-        );
-      })}
-      <p><a href="/crew/me">My crew page</a></p>
+              <div>
+                <div className="crew-row-title"><h3>{s.title}</h3><span className="pill scheduled">{s.role}</span>{have && <span className="pill selected">Booked</span>}</div>
+                <p className="crew-facts"><span>{fmt(s.startsAt)} to {fmtT(s.endsAt)}</span><span>{hours} h</span><span>{s.location}</span></p>
+              </div>
+              <div className="shift-side">
+                <span className={left > 0 ? "shift-left" : "shift-left full"}>{left > 0 ? `${left} of ${s.capacity} places left` : "Full"}</span>
+                <span className="pay"><b>AED {hours * s.hourlyRateAed}</b> for the shift</span>
+                {have ? (
+                  <button className="btn small secondary" onClick={() => book(s.id, true)}>Cancel</button>
+                ) : (
+                  <button className="btn small" disabled={!code || left <= 0} onClick={() => book(s.id)}>{left > 0 ? "Book" : "Full"}</button>
+                )}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+      <p className="crew-after"><a className="go" href="/crew/me">My crew page <Arrow /></a></p>
     </main>
   );
 }

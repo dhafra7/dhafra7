@@ -1,0 +1,56 @@
+.selection .actions { margin-top: 8px; }
+
+/* Four selection stages */
+.selection-stages {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gutter);
+  list-style: none;
+  padding: 0;
+  margin-block: 16px 8px;
+}
+.selection-stages li { position: relative; padding-top: 20px; border-top: 2px solid var(--night); }
+.selection-stages li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 38px;
+  inset-inline: 56px -12px;
+  border-top: 1px dashed var(--edge);
+}
+.selection-stages h2 { margin-top: 16px; font: 760 20px/1.25 var(--sans); letter-spacing: -.03em; text-transform: none; }
+.selection-stages p { margin-top: 8px; color: var(--body); font-size: 15px; text-wrap: pretty; }
+
+/* Status by emirate */
+.selection .section-head { align-items: flex-end; }
+.selection .section-head p { max-width: 52ch; font-size: 15px; }
+.selection-table { border: 1px solid var(--line); background: white; }
+.selection-table tbody th { font-weight: 650; }
+.selection-table td.num { font-size: 18px; font-weight: 700; width: 140px; }
+.selection-table td:last-child { width: 40%; }
+@media (min-width: 370px) {
+  .selection-table .sel-status:not(.selected) { white-space: nowrap; }
+}
+.selection-table small { display: block; margin-top: 4px; }
+.selection-ar { margin-inline-start: 6px; color: var(--body); font-size: 14px; font-weight: 400; }
+.selection .banner { margin-block: 24px 0; }
+
+@media (max-width: 900px) {
+  .selection-stages { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 32px; }
+  .selection-stages li::after { display: none; }
+}
+@media (max-width: 700px) {
+  .selection .actions .btn { flex: 1 1 100%; }
+  .selection-stages { grid-template-columns: 1fr; row-gap: 0; margin-top: 8px; }
+  .selection-stages li { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; padding-block: 16px; border-top-width: 1px; border-top-color: var(--line); }
+  .selection-stages li:first-child { border-top: 2px solid var(--night); }
+  .selection-stages .step { grid-row: span 2; }
+  .selection-stages h2 { margin-top: 4px; font-size: 18px; }
+  .selection-stages p { margin-top: 4px; }
+  .selection-table td.num { width: auto; font-size: 16px; }
+  .selection-table td:last-child { width: auto; }
+  .selection-table small { overflow-wrap: anywhere; }
+  .selection-ar { display: block; margin: 0; font-size: 13px; text-align: end; }
+  .selection-table thead th { font-size: 10px; letter-spacing: .06em; }
+  .selection-table .em-icon { width: 24px; height: 24px; }
+  .selection-table .team-line { gap: 8px; }
+}

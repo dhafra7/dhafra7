@@ -1,0 +1,481 @@
+/* Broadcast overlay: fills any screen without site chrome.
+   --u is the scale unit. Landscape screens size it from the height, or from
+   the width on screens narrower than about 3:2; portrait screens use a
+   9:16 reference. px floors keep text readable on phones and small windows.
+   --hu sizes the one-line header and shrinks on screens narrower than 16:9
+   so the whole header still fits on one line. */
+main.overlay {
+  --u: min(1.2vw, 1.7778vh);
+  --hu: min(var(--u), 1.08vw);
+  --rule: #ffffff28;
+  min-height: 100dvh;
+  background:
+    radial-gradient(64% 58% at 92% 10%, #5a220e 0%, transparent 72%),
+    var(--night);
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  padding: max(16px, calc(2.2 * var(--u))) max(20px, calc(3.4 * var(--u)));
+}
+
+.overlay .ov-inner {
+  flex: 1;
+  display: grid;
+  grid-template:
+    "head" auto
+    "board" 1fr
+    "foot" auto
+    / minmax(0, 1fr);
+  gap: max(14px, calc(1.4 * var(--u))) max(20px, calc(2.4 * var(--u)));
+}
+
+.overlay .ov-head {
+  grid-area: head;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: max(12px, calc(1 * var(--u))) max(20px, calc(1.7 * var(--hu)));
+  padding-bottom: max(12px, calc(1.1 * var(--u)));
+  border-bottom: 1px solid var(--rule);
+}
+
+/* One line on landscape screens: wordmark, title, round and badge */
+.overlay .ov-id {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  min-width: 0;
+  gap: max(8px, calc(.6 * var(--hu))) max(10px, calc(1.1 * var(--hu)));
+}
+
+.overlay .ov-wordmark {
+  width: auto;
+  height: max(20px, calc(2.1 * var(--hu)));
+}
+
+.overlay .ov-title {
+  font-size: max(24px, calc(2.6 * var(--hu)));
+  line-height: 1;
+  color: var(--white);
+}
+
+.overlay .ov-round {
+  font: 740 max(10px, calc(.7 * var(--hu)))/1.4 var(--sans);
+  text-transform: uppercase;
+  letter-spacing: .11em;
+  color: var(--soft);
+  padding-inline-start: 1.1em;
+  border-inline-start: 1px solid #ffffff38;
+}
+
+.overlay .ov-id .badge {
+  font-size: max(10px, calc(.66 * var(--hu)));
+  padding: .25em .75em;
+}
+
+.overlay .ov-now {
+  flex: 0 1 auto;
+  display: flex;
+  align-items: center;
+  gap: .8em;
+  min-width: 0;
+  padding: .6em 1.6em .6em 1.1em;
+  font-size: max(13px, calc(1 * var(--hu)));
+  white-space: nowrap;
+  background: var(--feature);
+  border-inline-start: max(5px, calc(.26 * var(--u))) solid var(--sun);
+  clip-path: polygon(0 0, 100% 0, calc(100% - .75em) 100%, 0 100%);
+}
+
+.overlay .ov-now .label {
+  flex: none;
+  color: var(--soft);
+  font-size: max(10px, calc(.65 * var(--hu)));
+}
+
+.overlay .ov-now b {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font: 400 max(18px, calc(1.85 * var(--hu)))/1.12 var(--display);
+  letter-spacing: .015em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.overlay .ov-now.is-live {
+  background: var(--rust);
+  border-inline-start-color: var(--soft);
+}
+
+/* Shorten the round label where the full one would not fit on the line */
+@media (max-width: 1279px) and (min-width: 781px) and (min-aspect-ratio: 4/5) {
+  .overlay .ov-round-prefix { display: none; }
+}
+
+/* Broadcast standings: rows stretch to fill the height left over */
+.overlay .ov-board {
+  grid-area: board;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.overlay .board {
+  flex: 1;
+  background: transparent;
+  color: var(--white);
+  font-size: max(16px, calc(1.6 * var(--u)));
+  border-top: max(2px, calc(.12 * var(--u))) solid var(--sun);
+}
+
+.overlay .board thead th {
+  background: #1c0903;
+  color: var(--soft);
+  font-size: max(11px, calc(.65 * var(--u)));
+  padding: .95em 1.3em;
+}
+
+.overlay .board tbody tr {
+  background: #35150a;
+  border-bottom: 1px solid #ffffff1c;
+}
+
+.overlay .board tbody tr:nth-child(even) {
+  background: #2f1208;
+}
+
+.overlay .board tbody :is(th, td) {
+  padding-block: max(8px, calc(.45 * var(--u)));
+  padding-inline: max(10px, calc(.85 * var(--u)));
+}
+
+.overlay .board .pos {
+  width: max(56px, calc(4.4 * var(--u)));
+  padding-inline: max(8px, calc(.85 * var(--u)));
+}
+
+.overlay .board td.pos {
+  color: var(--soft);
+  font: 400 max(22px, calc(2.2 * var(--u)))/1 var(--display);
+}
+
+.overlay .board th[scope="row"] {
+  font-weight: 700;
+  color: var(--white);
+}
+
+.overlay .board .team-line {
+  gap: .65em;
+}
+
+.overlay .board .em-icon {
+  color: var(--soft);
+  width: max(26px, calc(2.2 * var(--u)));
+  height: max(26px, calc(2.2 * var(--u)));
+}
+
+.overlay .board .code {
+  color: var(--soft);
+  font-size: .78em;
+  letter-spacing: .12em;
+  min-width: 3.4em;
+}
+
+.overlay .board .pts {
+  padding-inline-end: max(16px, calc(1.5 * var(--u)));
+}
+
+.overlay .board td.pts {
+  font: 400 max(26px, calc(2.6 * var(--u)))/1 var(--display);
+  color: var(--white);
+}
+
+.overlay .board tr.first {
+  background: #52200d;
+  box-shadow: inset max(5px, calc(.26 * var(--u))) 0 0 var(--sun);
+}
+
+.overlay .board tr.first :is(.pos, .pts) {
+  color: var(--soft);
+}
+
+/* Challenge status strip and clock */
+.overlay .ov-foot {
+  grid-area: foot;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .9em 1.8em;
+  padding-top: .9em;
+  border-top: 1px solid var(--rule);
+  font-size: max(13px, calc(.75 * var(--u)));
+  color: #e6cabd;
+  font-variant-numeric: tabular-nums;
+}
+
+.overlay .ov-challenges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75em 1.4em;
+}
+
+.overlay .ov-ch {
+  display: inline-flex;
+  align-items: center;
+  gap: .6em;
+}
+
+.overlay .ov-ch strong {
+  color: var(--white);
+  font-weight: 700;
+}
+
+.overlay .ov-foot .badge {
+  font-size: .88em;
+}
+
+.overlay .ov-clock {
+  display: inline-flex;
+  align-items: center;
+  gap: .9em;
+}
+
+/* Ultrawide 21:9: the challenges move into a rail beside the board */
+@media (min-aspect-ratio: 2/1) and (min-height: 600px) {
+  .overlay .ov-inner {
+    grid-template:
+      "head head" auto
+      "board foot" 1fr
+      / minmax(0, 1fr) minmax(0, .4fr);
+  }
+
+  .overlay .ov-foot {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    padding: 0;
+    border-top: 0;
+    font-size: calc(1.05 * var(--u));
+  }
+
+  .overlay .ov-challenges {
+    flex: 1;
+    display: grid;
+    grid-auto-rows: 1fr;
+    align-items: stretch;
+    gap: .55em;
+  }
+
+  .overlay .ov-ch {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-content: center;
+    align-items: center;
+    gap: .5em 1em;
+    padding: 1em 1.3em;
+    background: #35150a;
+    border-top: max(2px, calc(.12 * var(--u))) solid var(--rule);
+  }
+
+  .overlay .ov-ch:has(.badge.live) {
+    border-top-color: var(--sun);
+  }
+
+  .overlay .ov-ch strong {
+    grid-column: 1;
+    font: 400 2em/1 var(--display);
+    color: var(--soft);
+  }
+
+  .overlay .ov-ch > span:not(.badge) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    font-size: 1.2em;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--white);
+  }
+
+  .overlay .ov-ch .badge {
+    grid-area: 1 / 2;
+    justify-self: end;
+  }
+
+  .overlay .ov-clock {
+    justify-content: space-between;
+    padding-top: .9em;
+    border-top: 1px solid var(--rule);
+  }
+}
+
+/* Super-ultrawide 32:9: header, board and rail side by side */
+@media (min-aspect-ratio: 3/1) and (min-height: 600px) {
+  .overlay .ov-inner {
+    grid-template:
+      "head board foot" 1fr
+      / minmax(0, .65fr) minmax(0, 1.6fr) minmax(0, .7fr);
+  }
+
+  .overlay .ov-head {
+    justify-content: space-between;
+    padding: 0;
+    border-bottom: 0;
+  }
+
+  .overlay .ov-id {
+    font-size: calc(1.2 * var(--u));
+  }
+
+  .overlay .ov-wordmark {
+    height: 2.5em;
+  }
+
+  .overlay .ov-round,
+  .overlay .ov-id .badge {
+    font-size: .8em;
+  }
+
+  .overlay .ov-title {
+    font-size: calc(5.6 * var(--u));
+  }
+
+  .overlay .ov-now {
+    padding: 1.6em 2.4em 1.6em 1.6em;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 1.4em) 100%, 0 100%);
+  }
+
+  .overlay .ov-now .label {
+    font-size: calc(.9 * var(--u));
+  }
+
+  .overlay .ov-now b {
+    font-size: calc(3.6 * var(--u));
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+
+  .overlay .ov-foot {
+    font-size: calc(1.2 * var(--u));
+  }
+}
+
+/* Stacked header for 32:9, portrait screens and phones */
+@media (min-aspect-ratio: 3/1) and (min-height: 600px), (max-aspect-ratio: 4/5), (max-width: 780px) {
+  main.overlay {
+    --hu: var(--u);
+  }
+
+  .overlay .ov-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .overlay .ov-id .badge {
+    margin-inline-start: auto;
+  }
+
+  .overlay .ov-round {
+    order: 1;
+    flex-basis: 100%;
+    padding-inline-start: 0;
+    border-inline-start: 0;
+  }
+
+  .overlay .ov-title {
+    order: 2;
+    flex-basis: 100%;
+  }
+
+  .overlay .ov-now {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .3em;
+    white-space: normal;
+  }
+
+  .overlay .ov-now b {
+    overflow: visible;
+  }
+}
+
+/* Portrait screens and phones: one stacked column */
+@media (max-aspect-ratio: 4/5), (max-width: 780px) {
+  .overlay .ov-wordmark {
+    height: max(26px, calc(2.1 * var(--u)));
+  }
+
+  .overlay .ov-title {
+    font-size: max(38px, calc(3.6 * var(--u)));
+  }
+
+  .overlay .ov-round,
+  .overlay .ov-id .badge,
+  .overlay .ov-now .label {
+    font-size: max(12px, calc(.7 * var(--u)));
+  }
+
+  .overlay .ov-now {
+    font-size: max(16px, calc(1 * var(--u)));
+  }
+
+  .overlay .ov-now b {
+    font-size: max(22px, calc(1.85 * var(--u)));
+  }
+
+  .overlay .ov-foot {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .overlay .ov-challenges {
+    display: grid;
+    gap: .55em;
+  }
+
+  .overlay .ov-ch {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .overlay .ov-clock {
+    justify-content: space-between;
+  }
+}
+
+@media (max-aspect-ratio: 4/5) {
+  main.overlay {
+    --u: min(2.4vw, 1.25vh);
+  }
+}
+
+@media (max-width: 780px) {
+  main.overlay {
+    padding: 16px var(--pad);
+  }
+
+  .overlay .ov-now {
+    clip-path: none;
+    padding: 12px 16px;
+  }
+
+  .overlay .board .pos {
+    width: 44px;
+  }
+
+  .overlay .board .em-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .overlay .board .code {
+    min-width: 2.9em;
+  }
+
+  .overlay .board td.pts {
+    font-size: 24px;
+  }
+}

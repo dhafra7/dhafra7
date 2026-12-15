@@ -1,0 +1,110 @@
+/* About and FAQ page */
+.about-page .about-benefits {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gutter);
+}
+
+.about-page .about-benefit {
+  border: 1px solid var(--line);
+  background: var(--white);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.about-page .about-benefit h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 19px;
+}
+
+.about-page .about-benefit p {
+  font-size: 15px;
+  line-height: 1.58;
+  color: var(--body);
+  text-wrap: pretty;
+}
+
+.about-page .about-faq {
+  border-top: 3px solid var(--night);
+  border-inline: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--white);
+}
+
+.about-page .about-faq details {
+  border-bottom: 1px solid var(--line);
+}
+
+.about-page .about-faq details:last-child {
+  border-bottom: 0;
+}
+
+.about-page .about-faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 60px;
+  padding: 16px 24px;
+  font-size: 17px;
+  font-weight: 680;
+  color: var(--night);
+  list-style: none;
+}
+
+.about-page .about-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.about-page .about-faq summary::after {
+  content: "+";
+  font: 500 24px/1 var(--sans);
+  color: var(--rust);
+  flex: none;
+}
+
+.about-page .about-faq details[open] {
+  background: var(--fog);
+}
+
+.about-page .about-faq details[open] summary::after {
+  content: "–";
+}
+
+.about-page .about-faq details p {
+  padding: 0 24px 20px;
+  color: var(--body);
+  font-size: 15px;
+  line-height: 1.65;
+  max-width: 72ch;
+  text-wrap: pretty;
+}
+
+@media (max-width: 1080px) {
+  .about-page .about-benefits {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .about-page .about-benefits {
+    grid-template-columns: 1fr;
+  }
+
+  .about-page .about-benefit {
+    padding: 16px;
+  }
+
+  .about-page .about-faq summary {
+    padding: 14px 16px;
+    font-size: 16px;
+  }
+
+  .about-page .about-faq details p {
+    padding: 0 16px 16px;
+  }
+}

@@ -1,194 +1,207 @@
+import Image from "next/image";
 import Link from "next/link";
-import SimBanner from "@/components/SimBanner";
-import Standings from "@/components/Standings";
-import { publicState } from "@/lib/api";
-import { GUIDE } from "@/lib/guide";
-import { BENEFITS, DRIVE, SRC, STAYS, TRAINS } from "@/lib/content";
-import SeasonTimeline from "@/components/SeasonTimeline";
+import Arrow from "@/components/Arrow";
+import ChallengeDetails from "@/components/ChallengeDetails";
+import LiwaBackdrop from "@/components/LiwaBackdrop";
+import Standings, { hasFinalResults } from "@/components/Standings";
 import { STATUS_LABEL } from "@/components/status";
+import { publicState } from "@/lib/api";
+import { BENEFITS, SEASON, SRC } from "@/lib/content";
+import type { Round } from "@/lib/types";
+import "./home.css";
 
-const ROLES: [string, string, string][] = [
-  ["Apply to compete", "/join", "Apply on your own for your emirate. Squads are picked through a shortlist and a trial."],
-  ["Judge a challenge", "/judge", "Score from your phone with a PIN. The standings update within seconds."],
-  ["Join the youth crew", "/crew", "Al Dhafra youth, 16 to 30: apply, pass a five-minute module, book a paid shift."],
-  ["Give tester feedback", "/feedback", "Two minutes to tell us what happened when you tried Dhafra7."],
-];
+// Served from cache and rebuilt in the background at most every 10 seconds, so the
+// homepage opens instantly; /table and /overlay show results live.
+export const revalidate = 10;
 
-export const dynamic = "force-dynamic";
+const weekendStatus = { now: "Simulation", planned: "Planned", proposed: "Proposed", final: "Final" };
 
-const dayMonth = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+function Calendar() {
+  return (
+    <section className="home-calendar section">
+      <div className="section-head">
+        <h2>Season calendar</h2>
+        <Link className="go" href="/season">Full season <Arrow /></Link>
+      </div>
+      <ol>
+        {SEASON.map((stop) => {
+          // The full calendar includes weekdays, the year and any proposed date label.
+          const weekend = stop.when.match(/Fri (\d+) – Sat (\d+ \w+)/);
+          return (
+            <li key={stop.round} className={stop.status}>
+              <span className="label">{stop.round} · {stop.month.slice(-4)}</span>
+              <b>{weekend ? `${weekend[1]}–${weekend[2]}` : stop.when}</b>
+              <div>{stop.place}</div>
+              <small>{weekendStatus[stop.status]}</small>
+            </li>
+          );
+        })}
+      </ol>
+      <p>Dates after Round 1 are provisional. The spring round at Al Mirfa needs a host partner.</p>
+    </section>
+  );
+}
+
+function Fixture({ round, map }: { round: Round; map: string }) {
+  const start = new Date(round.startsOn);
+  const end = new Date(round.endsOn);
+  const month = end.toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" });
+
+  return (
+    <section className="home-fixture" aria-label="Next round">
+      <div className="wrap">
+        <div className="date">
+          <b>{start.getUTCDate()}–{end.getUTCDate()}</b>
+          <span className="label">{month}</span>
+        </div>
+        <div className="event">
+          <div className="row">
+            <h2>{round.name.replace(": ", " · ")}</h2>
+            {round.isSimulation && <span className="badge simulation">Simulation</span>}
+          </div>
+          <p>{round.festival}</p>
+        </div>
+        <div className="venue">
+          <b className="label">Venue</b>
+          <a href={map} target="_blank" rel="noreferrer">{round.venue} <Arrow diagonal /></a>
+        </div>
+        <Link className="btn secondary" href="/visit">Plan your visit <Arrow /></Link>
+      </div>
+    </section>
+  );
+}
 
 // Photo credits shown on the challenge cards (placeholder images, licence not yet cleared).
 const PHOTO_CREDIT: Record<string, string> = { c1: "Photo © Ira Block", c3: "Photo: MadGuru.dk" };
 
 export default async function Home() {
-  const s = await publicState();
-  const r = s.round;
+  const { round, challenges, standings } = await publicState();
+  const map = round ? `https://www.google.com/maps?q=${round.lat},${round.lng}` : "";
+
   return (
-    <main>
-      <section className="hero-band on-dark">
-        <div className="shade" />
-        <div className="hero">
-          <div>
-            <p className="eyebrow">Dhafra7 · Season 2026–27</p>
-            <h1>Al Dhafra<br />Championship</h1>
-            <p className="ar-title" lang="ar">بطولة الظفرة</p>
-            <p className="lead">
-              A season-long team championship between the seven emirates. Each round is held inside one of Al Dhafra&apos;s
-              established festivals, judged by the region&apos;s masters and delivered by its people.
-            </p>
-            <div className="actions">
-              <Link className="btn" href="/join">Apply to compete</Link>
-              <Link className="btn secondary" href="/table">Full standings</Link>
+    <main className="full-bleed home">
+      <section className="land on-dark home-hero">
+        <LiwaBackdrop />
+        <div className="wrap">
+          <div className="eyebrow">Season 2026–27 <span lang="ar" dir="rtl">بطولة الظفرة</span></div>
+          <h1>Al Dhafra<br />Championship</h1>
+          <p>Seven teams, one for each emirate, compete in challenges at Al Dhafra’s festivals.</p>
+          <div className="actions">
+            <Link className="btn light" href="/join">Apply to compete <Arrow /></Link>
+            <Link className="go" href="/season">Season calendar <Arrow /></Link>
+          </div>
+        </div>
+      </section>
+
+      {round && <Fixture round={round} map={map} />}
+
+      <div className="wrap">
+        <div className="home-round section">
+          <section>
+            <div className="section-head">
+              <h2>Round programme</h2>
+              {round && <span className="label">{round.town.split(",")[0]} &nbsp; / &nbsp; {String(round.number).padStart(2, "0")}</span>}
             </div>
-          </div>
-          <div className="hero-panel">
-            <div className="head">
-              <h2>Standings</h2>
-              <Link href="/overlay">Broadcast view</Link>
-            </div>
-            <Standings standings={s.standings} challenges={s.challenges} compact />
-          </div>
-        </div>
-      </section>
-
-      {r && (
-        <div className="fixture">
-          <div><span>Next round</span><b>{r.name}</b></div>
-          <div><span>Host event</span><b>{r.festival}</b></div>
-          <div><span>Venue</span><b>{r.venue}</b></div>
-          <div><span>Dates</span><b>{dayMonth(r.startsOn)} – {dayMonth(r.endsOn)} {new Date(r.endsOn).getFullYear()}</b></div>
-        </div>
-      )}
-
-      <SimBanner note={r?.simulationNote} />
-
-      <section className="section">
-        <div className="section-head">
-          <div><p className="eyebrow">Take part</p><h2>Four ways in</h2></div>
-          <p>Whether you compete, judge, work the round or test the system, start here.</p>
-        </div>
-        <div className="roles">
-          {ROLES.map(([title, href, text], i) => (
-            <Link key={href} href={href} className="role-card">
-              <span className="role-num">{String(i + 1).padStart(2, "0")}</span>
-              <span className="role-text"><b>{title}</b><span>{text}</span></span>
-              <span className="role-arrow" aria-hidden="true">→</span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="section-head">
-          <div><p className="eyebrow">The format</p><h2>How the championship works</h2></div>
-          <p>Seven teams of up to five residents, one per emirate, compete in three challenges at every round. Points carry across the year to a single season table.</p>
-        </div>
-        <div className="stats">
-          <div className="stat"><b>7</b><span>Emirate teams of up to five residents</span></div>
-          <div className="stat"><b>3</b><span>Challenges per round: physical, heritage, local knowledge</span></div>
-          <div className="stat"><b>7–1</b><span>Points per challenge, from first place to seventh</span></div>
-          <div className="stat"><b>21</b><span>Maximum points per team per round</span></div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="section-head">
-          <div><p className="eyebrow">Season 1</p><h2>Where the season goes</h2></div>
-          <p>Every round sits inside a festival Al Dhafra already holds, moving from town to town across the region. <Link href="/season">Full season calendar</Link></p>
-        </div>
-        <SeasonTimeline compact />
-      </section>
-
-      {r && (
-        <section className="section">
-          <div className="section-head">
-            <div><p className="eyebrow">Round programme</p><h2>{r.name}</h2></div>
-            <p>
-              {r.venue}, {r.town}. Held within the {r.festival}, which runs 11 December 2026 to 2 January 2027
-              (<a href={GUIDE.festivalSource} target="_blank" rel="noreferrer">source</a>).{" "}
-              <a href={`https://www.google.com/maps?q=${r.lat},${r.lng}`} target="_blank" rel="noreferrer">View venue on map</a>.
-            </p>
-          </div>
-          <div className="challenge-grid">
-            {s.challenges.map((c) => (
-              <article key={c.id} className="challenge">
-                <div className="ch-photo" style={{ backgroundImage: `url(/photos/${c.id}.jpg)` }}>
-                  <span className="ch-num">{String(c.order).padStart(2, "0")}</span>
-                  {PHOTO_CREDIT[c.id] && <span className="ch-credit">{PHOTO_CREDIT[c.id]}</span>}
-                </div>
-                <div className="challenge-body">
-                  <div className="challenge-top">
-                    <span className="type">{c.type}</span>
-                    <span className={`pill ${c.status}`}>{STATUS_LABEL[c.status]}</span>
+            <div className="posters">
+              {challenges.map((c) => (
+                <article key={c.id}>
+                  <div className="still">
+                    <Image src={`/photos/${c.id}.jpg`} alt="" fill unoptimized />
+                    <span>C{c.order}</span>
+                    {PHOTO_CREDIT[c.id] && <small className="credit">{PHOTO_CREDIT[c.id]}</small>}
                   </div>
-                  <h3>{c.title}</h3>
-                  <p>{c.description}</p>
-                  <small>Judged by {c.judgeRole}</small>
-                </div>
+                  <div className="story">
+                    <span className="label">{c.type}</span>
+                    <h3>{c.title}</h3>
+                    <p className={`badge ${c.status}`}>{STATUS_LABEL[c.status]}</p>
+                    <ChallengeDetails
+                      id={c.id}
+                      order={c.order}
+                      type={c.type}
+                      title={c.title}
+                      description={c.description}
+                      judgeRole={c.judgeRole}
+                      credit={PHOTO_CREDIT[c.id]}
+                    />
+                  </div>
+                </article>
+              ))}
+            </div>
+            {round?.isSimulation && (
+              <p className="notice">
+                <strong>Round {round.number} is a simulation.</strong> The festival, dates and venue are real.
+                The teams, judges, scores and shifts are placeholders. No real event has been staged.{" "}
+                <a href={SRC.liwaFestival} target="_blank" rel="noreferrer">Festival dates <Arrow diagonal /></a>
+              </p>
+            )}
+          </section>
+          <section>
+            <div className="section-head">
+              <h2>Standings</h2>
+              <Link className="go" href="/table">Full table <Arrow /></Link>
+            </div>
+            <Standings standings={standings} challenges={challenges} compact />
+            <div className="board-note">
+              <span>
+                {round?.isSimulation && "Simulation · "}
+                {hasFinalResults(standings) ? "Final results only." : "No final results yet."}
+              </span>
+              <Link className="go" href="/overlay">Broadcast view <Arrow diagonal /></Link>
+            </div>
+          </section>
+        </div>
+
+        <Calendar />
+
+        <section className="home-format section">
+          <div>
+            <h2>How it works</h2>
+            <Link className="go" href="/about">About Dhafra7 <Arrow /></Link>
+          </div>
+          <p>
+            Seven teams of up to five residents, one per emirate, compete in three challenges at every round.
+            Each challenge awards <strong>7 points for first place down to 1 for seventh.</strong>{" "}
+            Only final results count towards the season standings.
+          </p>
+        </section>
+
+        <section className="home-benefits section">
+          <h2>Who in Al Dhafra gains</h2>
+          <div>
+            {BENEFITS.map(({ who, gain }, i) => (
+              <article key={who}>
+                <h3><span className="step">{String(i + 1).padStart(2, "0")}</span>{who}</h3>
+                <p>{gain}</p>
               </article>
             ))}
           </div>
         </section>
-      )}
+      </div>
 
-      <section className="section">
-        <div className="section-head">
-          <div><p className="eyebrow">Plan your visit</p><h2>Getting to Liwa</h2></div>
-          <p>Checked against public sources on 15 December 2026. Times and fares change, so confirm before you travel. <Link href="/visit">Full visitor guide</Link></p>
-        </div>
-        <div className="travel-grid">
-          <article className="info-card">
-            <h3>By train</h3>
-            <p>{TRAINS.summary}</p>
-            <p>{TRAINS.festival} Abu Dhabi departures: {TRAINS.toLiwa.join(", ")}.</p>
-            <small><a href={SRC.railFestival} target="_blank" rel="noreferrer">Source</a></small>
-          </article>
-          <article className="info-card">
-            <h3>By car</h3>
-            <ul>{DRIVE.slice(0, 3).map((d) => <li key={d}>{d}</li>)}</ul>
-            <small><a href={SRC.liwaGuide} target="_blank" rel="noreferrer">Source</a></small>
-          </article>
-          <article className="info-card">
-            <h3>Where to stay</h3>
-            <ul>{STAYS.slice(0, 4).map((s) => <li key={s.name}>{s.name}, {s.where}</li>)}</ul>
-            <small><Link href="/visit">More places to stay and see</Link></small>
-          </article>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="section-head">
-          <div><p className="eyebrow">Who in Al Dhafra gains</p><h2>Built to keep money in the region</h2></div>
-          <p>{GUIDE.souqNote} <Link href="/about">About Dhafra7</Link></p>
-        </div>
-        <div className="sel-steps">
-          {BENEFITS.map((b, i) => (
-            <div key={b.who}><span className="role-num">{String(i + 1).padStart(2, "0")}</span><b>{b.who}</b><p>{b.gain}</p></div>
-          ))}
-        </div>
-      </section>
-
-
-      <section className="crew-band on-dark">
-        <div className="inner">
+      <section className="home-invitations on-dark">
+        <div className="wrap">
           <div>
-            <p className="eyebrow">Youth Crew Programme</p>
-            <h2>Delivered by the people of Al Dhafra</h2>
-            <p>
-              Every round is staffed by young residents of the region: ushers, marshal assistants, camera assistants, presenters
-              and souq staff. Each completes a certification module before their first paid shift, and every hour is recorded.
-            </p>
-            <Link className="btn" href="/crew">Apply to the crew</Link>
+            <div className="eyebrow">Team applications are open</div>
+            <h2>Compete for your emirate</h2>
+            <p>Apply on your own for your emirate. Squads are picked through a shortlist and a trial.</p>
+            <div className="actions">
+              <Link className="btn light" href="/join">Apply to compete <Arrow /></Link>
+              <Link className="go" href="/register">Team selection <Arrow /></Link>
+            </div>
           </div>
-          <div className="facts">
-            <div><span>Eligibility</span><b>Ages 16 to 30</b></div>
-            <div><span>Rate (simulation)</span><b>AED 40 / hour</b></div>
-            <div><span>Training</span><b>Certified module</b></div>
-            <div><span>Licence</span><b>Not required</b></div>
+          <div>
+            <div className="eyebrow">Ages 16 to 30</div>
+            <h2>Join the youth crew</h2>
+            <p>Young people from Al Dhafra can train for paid shifts at the festival. Round 1 uses a simulated rate of AED 40 an hour.</p>
+            <Link className="btn light" href="/crew">Apply to the crew <Arrow /></Link>
           </div>
         </div>
       </section>
+      <div className="wrap home-quick">
+        <Link className="go" href="/visit">Getting to Liwa <Arrow /></Link>
+        <Link className="go" href="/judge">Judge a challenge <Arrow /></Link>
+        <Link className="go" href="/feedback">Give tester feedback <Arrow /></Link>
+      </div>
     </main>
   );
 }

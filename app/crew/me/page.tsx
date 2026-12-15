@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import Arrow from "@/components/Arrow";
 import { postJson } from "@/components/live";
 import { clearCode, getCode } from "@/components/crewCode";
 import type { CrewApplicant, RosterEntry, Shift } from "@/lib/types";
@@ -35,46 +36,74 @@ export default function MePage() {
     load(code);
   }
 
-  if (!code) return <main><h1>My crew page</h1><p className="error">No crew code on this phone. <a href="/crew">Apply or enter your code</a>.</p></main>;
-  if (error && !me) return <main><h1>My crew page</h1><p className="error">{error}</p><p><a href="/crew">Enter a different code</a></p></main>;
-  if (!me) return <main><p>Loading…</p></main>;
+  const header = (title: string) => (
+    <header className="page-header"><p className="eyebrow">Youth crew</p><h1>{title}</h1></header>
+  );
+  if (!code) return <main className="crew">{header("My crew page")}<p className="notice">No crew code is saved on this device yet. <a href="/crew">Apply, or enter your code</a>.</p></main>;
+  if (error && !me) return <main className="crew">{header("My crew page")}<p className="error">{error}</p><p><a className="go" href="/crew">Enter a different code <Arrow /></a></p></main>;
+  if (!me) return <main className="crew">{header("My crew page")}<p className="muted" role="status">Loading…</p></main>;
   const a = me.applicant;
   return (
-    <main>
-      <p className="eyebrow">My crew page</p>
-      <h1>{a.name}</h1>
-      <p>Crew code <strong>{a.id}</strong> · {a.town} · <span className={`pill ${a.status}`}>{a.status}</span></p>
-      <div className="grid">
-        <div className="card">
-          <h3 style={{ marginTop: 0 }}>Training</h3>
-          {a.certificateCode ? <p>Certified: <strong>{a.certificateCode}</strong>. <a href="/crew/learn">Role lessons</a></p> : <p>Not yet certified ({a.quizScore ?? 0} of 4 core lessons passed). <a href="/crew/learn">Continue the crew course</a>.</p>}
-        </div>
-        <div className="card">
-          <h3 style={{ marginTop: 0 }}>Hours and pay record</h3>
-          <p><strong>{me.totals.hoursWorked} h</strong> worked · <strong>AED {me.totals.payAed}</strong> earned (simulation)</p>
-          <small>Hours count from check-in. This record is yours to show on a CV.</small>
-        </div>
-      </div>
-      <h2>My shifts</h2>
-      {me.roster.length === 0 && <p>No shifts yet. <a href="/crew/shifts">Pick one</a>.</p>}
-      {me.roster.map((r) => (
-        <div className="card" key={r.id}>
-          <strong>{r.shift.title}</strong> <span className="pill scheduled">{r.shift.role}</span><br />
-          <small>{fmt(r.shift.startsAt)} · {r.shift.location} · {r.hours} h</small>
-          {r.checkedInAt ? (
-            <p className="success">Checked in at {new Date(r.checkedInAt).toLocaleTimeString("en-GB", { timeZone: "Asia/Dubai" })} · AED {r.payAed}</p>
+    <main className="crew">
+      <header className="page-header">
+        <p className="eyebrow">Youth crew</p>
+        <h1>{a.name}</h1>
+        <p className="crew-meta"><span>Crew code <b dir="ltr">{a.id}</b></span><span>{a.town}</span><span className={`pill ${a.status}`}>{a.status}</span></p>
+      </header>
+      <div className="crew-me-grid">
+        <section className="card">
+          <h2>Training</h2>
+          {a.certificateCode ? (
+            <>
+              <p>Certified</p>
+              <p className="crew-cert" dir="ltr">{a.certificateCode}</p>
+              <a className="go" href="/crew/learn">Role lessons <Arrow /></a>
+            </>
           ) : (
-            <div className="row" style={{ marginTop: 8 }}>
-              <input style={{ maxWidth: 160 }} placeholder="Shift lead's code" value={codes[r.shiftId] ?? ""} onChange={(e) => setCodes({ ...codes, [r.shiftId]: e.target.value })} />
-              <button className="btn small" onClick={() => checkin(r.shiftId)}>Check in</button>
-            </div>
+            <>
+              <p>Not yet certified ({a.quizScore ?? 0} of 4 core lessons passed).</p>
+              <a className="go" href="/crew/learn">Continue the crew course <Arrow /></a>
+            </>
           )}
-        </div>
-      ))}
-      {error && <p className="error">{error}</p>}
-      {msg && <p className="success">{msg}</p>}
-      <p><a href="/crew/shifts">More shifts</a> · <a href="/crew" onClick={() => clearCode()}>Sign out of this phone</a></p>
-      <p><small>For the simulation, the shift lead&apos;s check-in codes are in the organiser view. Tester B gets one in their script.</small></p>
+        </section>
+        <section className="card">
+          <h2>Hours and pay record</h2>
+          <div className="crew-figures">
+            <div><b>{me.totals.hoursWorked} h</b><span>worked</span></div>
+            <div><b>AED {me.totals.payAed}</b><span>earned (simulation)</span></div>
+          </div>
+          <small>Hours count from check-in. This record is yours to show on a CV.</small>
+        </section>
+      </div>
+      <h2 className="crew-section-title">My shifts</h2>
+      {me.roster.length === 0 && <p>No shifts yet. <a className="go" href="/crew/shifts">Pick one <Arrow /></a></p>}
+      {me.roster.length > 0 && (
+        <ul className="crew-list">
+          {me.roster.map((r) => (
+            <li key={r.id}>
+              <div className="crew-row-title"><h3>{r.shift.title}</h3><span className="pill scheduled">{r.shift.role}</span></div>
+              <p className="crew-facts"><span>{fmt(r.shift.startsAt)}</span><span>{r.shift.location}</span><span>{r.hours} h</span></p>
+              {r.checkedInAt ? (
+                <p className="success">Checked in at {new Date(r.checkedInAt).toLocaleTimeString("en-GB", { timeZone: "Asia/Dubai" })} · AED {r.payAed}</p>
+              ) : (
+                <form className="crew-checkin" onSubmit={(e) => { e.preventDefault(); checkin(r.shiftId); }}>
+                  <label className="field">Shift lead&apos;s code
+                    <input value={codes[r.shiftId] ?? ""} onChange={(e) => setCodes({ ...codes, [r.shiftId]: e.target.value })} />
+                  </label>
+                  <button className="btn">Check in</button>
+                </form>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+      {error && <p className="error" role="alert">{error}</p>}
+      {msg && <p className="success" role="status">{msg}</p>}
+      <div className="crew-after">
+        <a className="go" href="/crew/shifts">More shifts <Arrow /></a>
+        <a className="link-btn" href="/crew" onClick={() => clearCode()}>Sign out on this device</a>
+      </div>
+      <p className="crew-note">For the simulation, the shift lead&apos;s check-in codes are in the organiser view. Tester B gets one in their script.</p>
     </main>
   );
 }

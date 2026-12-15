@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import Arrow from "@/components/Arrow";
 import { postJson } from "@/components/live";
 import { getCode } from "@/components/crewCode";
 import { CORE_LESSONS, LESSONS, type Lesson } from "@/lib/module";
@@ -45,7 +46,14 @@ export default function LearnPage() {
     setProgress(data.lessons);
   }
 
-  if (!code) return <main><h1>Crew course</h1><p className="error">No crew code on this phone. <a href="/crew">Apply first</a>, or enter your code there.</p></main>;
+  if (!code) {
+    return (
+      <main className="crew">
+        <header className="page-header"><p className="eyebrow">Youth crew · course</p><h1>Crew course</h1></header>
+        <p className="notice">No crew code is saved on this device yet. <a href="/crew">Apply first</a>, or enter your code there.</p>
+      </main>
+    );
+  }
 
   const coreDone = CORE_LESSONS.filter((l) => progress[l.id]?.passed).length;
   const certified = coreDone === CORE_LESSONS.length;
@@ -56,25 +64,39 @@ export default function LearnPage() {
     const row = (l: Lesson) => {
       const p = progress[l.id];
       return (
-        <button key={l.id} type="button" className="lesson-row" onClick={() => open(l)}>
-          <span className="lesson-title"><b>{l.title}</b><small>{l.minutes} min · {l.questions.length} questions</small></span>
-          <span className={`sel-status ${p?.passed ? "selected" : p ? "reserve" : "applied"}`}>{p?.passed ? `Passed ${p.score}/${p.total}` : p ? `Retry (${p.score}/${p.total})` : "Start"}</span>
-        </button>
+        <li key={l.id}>
+          <button type="button" className="lesson-row" onClick={() => open(l)}>
+            <span className="lesson-title"><b>{l.title}</b><small>{l.minutes} min · {l.questions.length} questions</small></span>
+            <span className={`sel-status ${p?.passed ? "selected" : p ? "reserve" : "applied"}`}>{p?.passed ? `Passed ${p.score}/${p.total}` : p ? `Retry (${p.score}/${p.total})` : "Start"}</span>
+            <Arrow />
+          </button>
+        </li>
       );
     };
     return (
-      <main>
-        <p className="eyebrow">Youth crew · course</p>
-        <h1>Crew course</h1>
-        <p className="lead">Short lessons, each with a mini test. Pass the four core lessons to get certified, then pass the lesson for each role you want to work. Crew code {code}.</p>
-        <div className="course-progress"><div style={{ width: `${(coreDone / CORE_LESSONS.length) * 100}%` }} /></div>
-        <p><small>{coreDone} of {CORE_LESSONS.length} core lessons passed{certified && me?.certificateCode ? <> · certificate <b>{me.certificateCode}</b></> : null}</small></p>
-        <h2>Core lessons</h2>
-        <div className="lesson-list">{CORE_LESSONS.map(row)}</div>
-        <h2>Role lessons</h2>
-        <p className="muted"><small>Pass a role lesson before booking a shift in that role. Your chosen roles are listed first.</small></p>
-        <div className="lesson-list">{roleLessons.map(row)}</div>
-        {certified && <p><a className="btn" href="/crew/shifts">Pick a shift</a></p>}
+      <main className="crew">
+        <header className="page-header">
+          <p className="eyebrow">Youth crew · course</p>
+          <h1>Crew course</h1>
+          <p className="lead">Short lessons, each with a mini test. Pass the four core lessons to get certified, then pass the lesson for each role you want to work.</p>
+          <p className="crew-meta">Crew code <b dir="ltr">{code}</b></p>
+        </header>
+        <div className="course-progress">
+          <div className="course-bar" style={{ "--steps": CORE_LESSONS.length } as React.CSSProperties} aria-hidden="true">
+            {CORE_LESSONS.map((l) => <span key={l.id} className={progress[l.id]?.passed ? "on" : undefined} />)}
+          </div>
+          <p><b>{coreDone} of {CORE_LESSONS.length}</b> core lessons passed{certified && me?.certificateCode ? <> · certificate <b dir="ltr">{me.certificateCode}</b></> : null}</p>
+        </div>
+        <section className="course-section">
+          <h2>Core lessons</h2>
+          <ul className="lesson-list">{CORE_LESSONS.map(row)}</ul>
+        </section>
+        <section className="course-section">
+          <h2>Role lessons</h2>
+          <p className="muted">Pass a role lesson before booking a shift in that role. Your chosen roles are listed first.</p>
+          <ul className="lesson-list">{roleLessons.map(row)}</ul>
+        </section>
+        {certified && <p className="course-shift"><a className="btn" href="/crew/shifts">Pick a shift <Arrow /></a></p>}
       </main>
     );
   }
@@ -84,61 +106,74 @@ export default function LearnPage() {
 
   if (result) {
     return (
-      <main>
-        <p className="eyebrow">{lesson.title}</p>
-        <h1>{result.passed ? "Passed" : "Not yet"}</h1>
+      <main className="crew">
+        <header className="page-header">
+          <p className="eyebrow">{lesson.title}</p>
+          <h1>{result.passed ? "Passed" : "Not yet"}</h1>
+        </header>
+        <p className="quiz-score">{result.score}/{result.total}</p>
         <div className={result.passed ? "success" : "error"}>
           You scored {result.score} out of {result.total}. Pass mark {result.passMark}.
           {result.passed && result.corePassed === result.coreTotal && result.certificateCode && <> You are certified: <strong>{result.certificateCode}</strong>.</>}
         </div>
-        <ol>
+        <ol className="quiz-results">
           {lesson.questions.map((q, i) => (
-            <li key={i} style={{ marginBottom: 8 }}>{q.q}<br /><small>{answers[i] === q.answer ? "Correct." : `Correct answer: ${q.options[q.answer]}`}</small></li>
+            <li key={i}>
+              <span>{q.q}</span>
+              {answers[i] === q.answer ? <small className="right">Correct.</small> : <small className="wrong">Correct answer: {q.options[q.answer]}</small>}
+            </li>
           ))}
         </ol>
-        <p className="row">
+        <div className="actions crew-after">
           {!result.passed && <button className="btn" onClick={() => open(lesson)}>Try again</button>}
           <button className={result.passed ? "btn" : "btn secondary"} onClick={() => setLesson(null)}>Back to the course</button>
-        </p>
+        </div>
       </main>
     );
   }
 
   return (
-    <main>
-      <p className="eyebrow">Crew course · {lesson.role ? "role lesson" : "core lesson"}</p>
-      <h1>{lesson.title}</h1>
-      <p className="muted">About {lesson.minutes} minutes.</p>
+    <main className="crew">
+      <header className="page-header">
+        <p className="eyebrow">Crew course · {lesson.role ? "role lesson" : "core lesson"}</p>
+        <h1>{lesson.title}</h1>
+        <p className="muted">About {lesson.minutes} minutes.</p>
+      </header>
       {!inQuiz ? (
-        <div className="card">
-          <small>Card {card + 1} of {total}</small>
-          <h2 style={{ marginTop: 4 }}>{lesson.cards[card].heading}</h2>
-          <p style={{ fontSize: "1.05rem" }}>{lesson.cards[card].body}</p>
-          <p className="row">
+        <section className="sheet lesson-card">
+          <div className="lesson-steps" style={{ "--steps": total + 1 } as React.CSSProperties} aria-hidden="true">
+            {Array.from({ length: total + 1 }, (_, i) => <span key={i} className={i <= card ? "on" : undefined} />)}
+          </div>
+          <span className="label">Card {card + 1} of {total}</span>
+          <h2>{lesson.cards[card].heading}</h2>
+          <p>{lesson.cards[card].body}</p>
+          <div className="actions">
             <button className="btn secondary" onClick={() => (card > 0 ? setCard(card - 1) : setLesson(null))}>Back</button>
-            <button className="btn" onClick={() => setCard(card + 1)}>{card + 1 === total ? "Take the mini test" : "Next"}</button>
-          </p>
-        </div>
+            <button className="btn" onClick={() => setCard(card + 1)}>{card + 1 === total ? "Take the mini test" : "Next"} <Arrow /></button>
+          </div>
+        </section>
       ) : (
-        <div className="card">
-          <h2 style={{ marginTop: 0 }}>Mini test</h2>
-          {lesson.questions.map((q, i) => (
-            <div key={i} style={{ marginBottom: 14 }}>
-              <strong>{i + 1}. {q.q}</strong>
-              {q.options.map((o, j) => (
-                <label className="check" key={j}>
-                  <input type="radio" name={`q${i}`} checked={answers[i] === j} onChange={() => setAnswers(answers.map((a, k) => (k === i ? j : a)))} />
-                  {o}
-                </label>
-              ))}
-            </div>
-          ))}
-          {error && <p className="error">{error}</p>}
-          <p className="row">
+        <section className="sheet lesson-card quiz">
+          <h2>Mini test</h2>
+          <div className="quiz-questions">
+            {lesson.questions.map((q, i) => (
+              <fieldset key={i}>
+                <legend>{i + 1}. {q.q}</legend>
+                {q.options.map((o, j) => (
+                  <label className="check quiz-option" key={j}>
+                    <input type="radio" name={`q${i}`} checked={answers[i] === j} onChange={() => setAnswers(answers.map((a, k) => (k === i ? j : a)))} />
+                    {o}
+                  </label>
+                ))}
+              </fieldset>
+            ))}
+          </div>
+          {error && <p className="error" role="alert">{error}</p>}
+          <div className="actions">
             <button className="btn secondary" onClick={() => setCard(total - 1)}>Back to the lesson</button>
             <button className="btn" onClick={submit}>Submit</button>
-          </p>
-        </div>
+          </div>
+        </section>
       )}
     </main>
   );
