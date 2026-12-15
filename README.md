@@ -81,7 +81,7 @@ docs/                Design, simulation statement, tester feedback, credits, AI 
 
 ## Stack
 
-Next.js 15, React 19 and TypeScript, one Postgres table on Supabase, hosted on Vercel. Pages poll for updates every few seconds instead of using websockets: the leaderboard changes a few times an hour.
+Next.js 15, React 19 and TypeScript, one Postgres table on Supabase, hosted on Vercel.
 
 ## Team and AI use
 
