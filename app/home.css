@@ -1,5 +1,5 @@
 /* Cover */
-.home-hero .wrap { padding-block: clamp(50px, 4.6vw, 80px); }
+.home-cover { --cover-pad: 32px; padding-block: clamp(50px, 4.6vw, 80px) var(--cover-pad); }
 .home-hero .sky { left: 27%; }
 .home-hero .sky::after {
   background: linear-gradient(90deg, var(--night), #2a0f06e0 9%, #2a0f0680 25%, transparent 55%),
@@ -17,6 +17,32 @@
 .home-hero p { max-width: 475px; font-size: clamp(17px, 1.33vw, 20px); color: #fff3eb; line-height: 1.5; text-wrap: pretty; }
 .home-hero .actions { margin-top: 30px; gap: 28px; }
 .home-fixture .venue a:hover { text-decoration: underline; }
+
+/* Festival attendance */
+.home-attendance { position: absolute; inset-inline-end: 0; bottom: var(--cover-pad); width: 232px; }
+.home-attendance strong { font: 400 clamp(44px, 4vw, 64px)/1 var(--display); color: var(--soft); }
+.home-attendance p { font-size: 15px; margin-top: 8px; }
+.home-attendance .go { font-size: 13px; min-height: 44px; margin-bottom: -12px; }
+.home-festivals {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  padding: 0;
+  margin-bottom: 32px;
+  list-style: none;
+}
+.home-festivals li {
+  flex: 1 0 auto;
+  scroll-snap-align: start;
+  padding: 8px;
+  border: 1px solid #fff5;
+  background: #2a0f0680;
+  font-size: clamp(12px, .95vw, 13px);
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+}
 
 /* Next round */
 .home-fixture { background: white; border-bottom: 1px solid var(--line); }
@@ -124,6 +150,7 @@
 .home-calendar .now { background: var(--night); color: white; }
 .home-calendar li .label { font-size: 11px; letter-spacing: .055em; }
 .home-calendar li b { font: 400 clamp(22px, 1.95vw, 30px)/1.25 var(--display); text-transform: uppercase; margin-top: 6px; }
+.home-calendar li strong { display: block; margin-bottom: 4px; text-wrap: balance; }
 .home-calendar li small { padding-top: 16px; font-size: 13px; margin-top: auto; }
 .home-calendar .now :is(small, span) { color: var(--soft); }
 .home-calendar p { margin-top: 18px; font-size: 14px; color: var(--body); }
@@ -172,7 +199,9 @@
   .home-quick .go { font-size: 14px; }
 }
 @media (max-width: 700px) {
-  .home-hero .wrap { padding-block: 160px 36px; }
+  .home-cover { padding-block: 160px 24px; }
+  .home-festivals { width: 100%; padding-inline: var(--pad); scroll-padding-inline: var(--pad); margin-bottom: 24px; }
+  .home-festivals li { font-size: 14px; padding-inline: 12px; }
   .home-hero .sky { inset: 0 0 auto; height: clamp(336px, 84vw, 440px); }
   .home-hero .sky img { object-position: 21% 50%; }
   .home-hero .sky::after {
@@ -180,8 +209,21 @@
                 linear-gradient(75deg, #2a0f0690, transparent 60%);
   }
   .home-hero .solar { width: 130%; left: 59%; }
-  .home-hero .eyebrow { white-space: nowrap; font-size: 11px; }
+  .home-hero .eyebrow { font-size: 11px; }
+  .home-hero .eyebrow::before { width: 26px; }
   .home-hero .eyebrow span { font-size: 15px; padding-left: 12px; }
+  .home-attendance {
+    position: static;
+    width: auto;
+    display: flex;
+    gap: 16px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid #fff4;
+  }
+  .home-attendance strong { font-size: clamp(30px, 10vw, 44px); }
+  .home-attendance p { margin-top: 0; }
+  .home-attendance .go { font-size: 12px; gap: 6px; }
   .home-hero h1 { font-size: clamp(40px, 13.65vw, 78px); margin: 16px 0; line-height: 1.06; }
   .home-hero p { max-width: 400px; font-size: 16px; }
   .home-hero .actions { gap: 20px; margin-top: 22px; }
@@ -213,7 +255,7 @@
   .home-round .challenge-dialog h3 { font-size: 22px; }
   .challenge-dialog p { font-size: 15px; }
   .challenge-dialog form .btn { width: 100%; }
-  .home-calendar li { grid-template-columns: 1fr 1fr; gap: 4px 10px; }
+  .home-calendar li { grid-template-columns: auto 1fr; gap: 4px 16px; }
   .home-calendar li b { grid-area: 2 / 1; }
   .home-calendar li small { grid-area: 1 / 2; }
   .home-calendar li div { text-align: right; }
@@ -225,6 +267,11 @@
   .home-quick { flex-direction: column; }
   .home-quick .go { justify-content: space-between; min-height: 52px; }
   .home-quick .go + .go { border-top: 1px solid var(--line); }
+}
+@media (max-width: 389px) {
+  .home-hero .eyebrow { font-size: 10px; gap: 6px; letter-spacing: .05em; }
+  .home-hero .eyebrow::before { width: 19px; }
+  .home-hero .eyebrow span { font-size: 13px; padding-left: 8px; }
 }
 @media (max-width: 375px) {
   .home .actions { gap: 12px; }
@@ -239,7 +286,6 @@
 }
 
 /* Story home: how it works, who gains */
-.home-hero .home-tagline { font-family: var(--display); text-transform: uppercase; font-size: clamp(22px, 2vw, 30px); line-height: 1.2; color: #fff; margin-bottom: 10px; letter-spacing: .01em; }
 .home-steps ol { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .home-steps li { background: white; border: 1px solid var(--line); padding: 28px 24px; }
 .home-steps li svg { color: var(--rust); display: block; margin-bottom: 18px; }
@@ -253,17 +299,7 @@
 @media (max-width: 760px) {
   .home-steps ol, .home-gains > div { grid-template-columns: 1fr; }
 }
-.home-hero .home-tagline { max-width: 640px; }
-.home-hero p.home-intro { max-width: 600px; }
-.home-hero p.home-intro strong { color: #fff; }
-.home-already { margin-top: 22px; max-width: 640px; }
-.home-already .label { color: var(--soft, #f4c9ae); font-size: 11px; letter-spacing: .08em; }
-.home-already ul { list-style: none; padding: 0; margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.home-already li { border: 1px solid #ffffff55; color: #fff; padding: 6px 12px; font-size: 14px; font-weight: 600; background: #ffffff12; }
 .challenge-dialog .body p + p { margin-top: 12px; }
-.home-hero p.home-problem { font-size: 15px; color: #ffd9c2; margin: -6px 0 14px; max-width: 640px; }
-.home-hero p.home-problem strong { color: #fff; }
-.home-hero p.home-problem a { color: #ffd9c2; font-size: 13px; }
 .home-pays { background: white; border: 1px solid var(--line); padding: 20px 24px; margin-bottom: 22px; }
 .home-pays h3 { font-size: 18px; margin-bottom: 8px; }
 .home-pays ul { margin: 0; padding-left: 18px; color: var(--body); font-size: 16px; line-height: 1.6; }

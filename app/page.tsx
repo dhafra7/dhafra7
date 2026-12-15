@@ -4,8 +4,6 @@ import LiwaBackdrop from "@/components/LiwaBackdrop";
 import { SEASON, SRC, WHO_PAYS } from "@/lib/content";
 import "./home.css";
 
-// The home page tells the idea as a story in four parts:
-// what it is, how it works, who gains, what's next. Everything else has its own page.
 export const revalidate = 60;
 
 const weekendStatus = { now: "Test round", planned: "Planned", proposed: "Proposed", final: "Final" };
@@ -35,29 +33,25 @@ export default function Home() {
     <main className="full-bleed home">
       <section className="land on-dark home-hero">
         <LiwaBackdrop />
-        <div className="wrap">
+        <div className="wrap home-cover">
           <div className="eyebrow">Proposed season 2026–27 <span lang="ar" dir="rtl">بطولة الظفرة</span></div>
           <h1>Al Dhafra<br />Championship</h1>
-          <p className="home-problem">
-            Over 700,000 people visited the last Liwa festival. <strong>How do we bring them back?</strong>{" "}
-            <a href={SRC.liwaVisitors} target="_blank" rel="noreferrer">Source</a>
-          </p>
-          <p className="home-tagline">A year-long championship between the 7 emirates, held in Al Dhafra.</p>
-          <p className="home-intro">
-            Al Dhafra <strong>already holds big festivals</strong> every year. We add a championship inside them.
-            Every emirate sends a team of local people. Fans travel to cheer for their emirate. Local people earn from every visit.
-          </p>
-          <div className="home-already">
-            <span className="label">Already happening in Al Dhafra</span>
-            <ul>
-              {["Liwa International Festival", "Liwa Dates Festival", "Al Dhafra Dates Festival", "Dalma Race Festival", "Al Sila Marine Festival", "Al Dhafra Festival"].map((f) => <li key={f}>{f}</li>)}
-            </ul>
-          </div>
+          <p>Each emirate sends five residents to compete in challenges at Al Dhafra&apos;s festivals. Follow your team all year.</p>
           <div className="actions">
             <Link className="btn light" href="/join">Apply to compete <Arrow /></Link>
             <Link className="go" href="/season">See the season <Arrow /></Link>
           </div>
+          <aside className="home-attendance">
+            <strong>700,000+</strong>
+            <div>
+              <p>people visited the last Liwa International Festival.</p>
+              <a className="go" href={SRC.liwaVisitors} target="_blank" rel="noreferrer">Emirates News Agency <Arrow diagonal /></a>
+            </div>
+          </aside>
         </div>
+        <ul className="wrap home-festivals" aria-label="Season festivals" tabIndex={0}>
+          {SEASON.map((stop) => <li key={stop.round}>{stop.festival}</li>)}
+        </ul>
       </section>
 
       <div className="wrap">
@@ -102,15 +96,15 @@ export default function Home() {
               const weekend = stop.when.match(/Fri (\d+) – Sat (\d+ \w+)/);
               return (
                 <li key={stop.round} className={stop.status}>
-                  <span className="label">{stop.round} · {stop.month.slice(-4)}</span>
+                  <span className="label">{stop.round} / {stop.month.slice(-4)}</span>
                   <b>{weekend ? `${weekend[1]}–${weekend[2]}` : stop.when}</b>
-                  <div>{stop.place}</div>
+                  <div><strong>{stop.festival}</strong>{stop.place}</div>
                   <small>{weekendStatus[stop.status]}</small>
                 </li>
               );
             })}
           </ol>
-          <p>This season is a proposal. Each festival must agree first. Round 1 on this site is a test.</p>
+          <p>Each festival must agree to host its round. Round 1 on this site is a test.</p>
         </section>
       </div>
 
