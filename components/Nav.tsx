@@ -30,7 +30,9 @@ export default function SiteHeader({ children }: { children: React.ReactNode }) 
   useEffect(() => {
     if (!home) return;
     function update() {
-      setScrolled(window.scrollY > 0);
+      const y = window.scrollY;
+      if (y >= 24) setScrolled(true);
+      else if (y <= 8) setScrolled(false);
     }
     update();
     window.addEventListener("scroll", update, { passive: true });
