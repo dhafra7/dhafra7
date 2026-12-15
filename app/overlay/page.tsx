@@ -50,7 +50,7 @@ export default function OverlayPage() {
             <h1 className="ov-title">Leaderboard</h1>
             <span className="ov-round">
               <span className="ov-round-prefix">Al Dhafra Championship · </span>
-              {state.round?.name ?? "Season 2026–27"}
+              {state.round?.name ?? "Proposed season 2026–27"}
             </span>
             {state.round?.isSimulation && (
               <span className="badge simulation">Simulation</span>
@@ -65,7 +65,7 @@ export default function OverlayPage() {
               </>
             ) : (
               <>
-                <span className="label">Season 2026–27</span>
+                <span className="label">Proposed season 2026–27</span>
                 <b>Overall</b>
               </>
             )}

@@ -28,7 +28,7 @@ export default function SelectionPage() {
   return (
     <main className="selection">
       <header className="page-header">
-        <p className="eyebrow">Season 2026–27 · Team selection</p>
+        <p className="eyebrow">Proposed season 2026–27 · Team selection</p>
         <h1>How teams are chosen</h1>
         <p className="lead">
           People apply one by one. Then we pick the best mix for each emirate.

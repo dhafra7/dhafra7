@@ -16,7 +16,7 @@ export default function TablePage() {
     return (
       <main className="table-page">
         <header className="page-header">
-          <p className="eyebrow">Season 2026–27 · Live</p>
+          <p className="eyebrow">Proposed season 2026–27 · Live</p>
           <h1>Leaderboard</h1>
         </header>
         <p className="error" role="alert">{error}</p>
@@ -28,7 +28,7 @@ export default function TablePage() {
     return (
       <main className="table-page">
         <header className="page-header">
-          <p className="eyebrow">Season 2026–27 · Live</p>
+          <p className="eyebrow">Proposed season 2026–27 · Live</p>
           <h1>Leaderboard</h1>
         </header>
         <p className="table-loading">Loading the live leaderboard…</p>
@@ -48,7 +48,7 @@ export default function TablePage() {
     <main className="table-page">
       <header className="page-header">
         <p className="eyebrow">
-          Season 2026–27{state.round ? ` · ${state.round.name}` : ""}
+          Proposed season 2026–27{state.round ? ` · ${state.round.name}` : ""}
         </p>
         <div className="table-head-row">
           <h1>Leaderboard</h1>

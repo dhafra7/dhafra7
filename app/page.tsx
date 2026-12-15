@@ -36,7 +36,7 @@ export default function Home() {
       <section className="land on-dark home-hero">
         <LiwaBackdrop />
         <div className="wrap">
-          <div className="eyebrow">Season 2026–27 <span lang="ar" dir="rtl">بطولة الظفرة</span></div>
+          <div className="eyebrow">Proposed season 2026–27 <span lang="ar" dir="rtl">بطولة الظفرة</span></div>
           <h1>Al Dhafra<br />Championship</h1>
           <p className="home-problem">
             Over 700,000 people visited the last Liwa festival. <strong>How do we bring them back?</strong>{" "}

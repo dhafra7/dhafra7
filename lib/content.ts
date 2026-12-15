@@ -27,7 +27,7 @@ export type SeasonStop = {
   status: "now" | "planned" | "proposed" | "final"; note: string; source: string;
 };
 
-// Season 1, December 2026 to December 2027. Each round is a Friday and Saturday inside a festival Al Dhafra already
+// The proposed 2026–27 season, December 2026 to December 2027. Each round is a Friday and Saturday inside a festival Al Dhafra already
 // holds. Round 1's festival dates are confirmed; later festivals publish their dates nearer the time, so their
 // windows are expected from the last edition and the round dates are provisional.
 export const SEASON: SeasonStop[] = [
