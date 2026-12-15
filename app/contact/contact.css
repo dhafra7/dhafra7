@@ -1,0 +1,10 @@
+.contact-sheet { max-width: 680px; }
+.contact-sheet .send small { max-width: 34ch; }
+.contact-done { display: grid; gap: 16px; }
+.contact-done h2:focus { outline: none; }
+.contact-done p { margin: 0; }
+.contact-faq { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 28px; color: var(--body); }
+@media (max-width: 700px) {
+  .contact-sheet { margin-inline: calc(-1 * var(--pad)); border-inline: none; }
+  .contact-sheet .fields > .field { grid-column: 1 / -1; }
+}

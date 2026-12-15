@@ -1,0 +1,374 @@
+/* Organiser season book */
+.organiser-page .org-signin-hint {
+  display: block;
+  margin-top: 14px;
+}
+
+.organiser-page .org-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  padding: 16px 20px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+
+.organiser-page .org-toolbar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.organiser-page .org-toolbar-danger {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding-inline-start: 16px;
+  border-inline-start: 1px solid var(--line);
+}
+
+.organiser-page .org-storage {
+  font-size: 13px;
+  color: var(--body);
+}
+
+/* Top section index */
+.organiser-page .org-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 12px 16px;
+  background: var(--fog);
+  border-top: 3px solid var(--night);
+  border-inline: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.organiser-page .org-index a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 12px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-size: 13px;
+  font-weight: 660;
+  color: var(--night);
+  text-decoration: none;
+}
+
+.organiser-page .org-index a:hover {
+  border-color: var(--rust);
+  color: var(--rust);
+}
+
+.organiser-page .org-index span {
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--body);
+  padding: 1px 6px;
+  background: var(--paper);
+  border-radius: var(--radius);
+}
+
+.organiser-page .org-section {
+  scroll-margin-top: 20px;
+}
+
+.organiser-page .org-section-lead {
+  color: var(--body);
+  font-size: 15px;
+  max-width: 72ch;
+  margin-bottom: 20px;
+  text-wrap: pretty;
+}
+
+/* Squad boards */
+.organiser-page .org-squads {
+  display: grid;
+  gap: var(--gutter);
+}
+
+.organiser-page .org-board {
+  border: 1px solid var(--line);
+  background: var(--white);
+}
+
+.organiser-page .org-board-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--line);
+  background: var(--fog);
+}
+
+.organiser-page .org-board-head h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 19px;
+}
+
+.organiser-page .org-board-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  font-size: 13px;
+  color: var(--body);
+  font-variant-numeric: tabular-nums;
+}
+
+.organiser-page .org-empty {
+  padding: 16px 20px;
+  color: var(--body);
+  font-size: 14px;
+}
+
+.organiser-page .org-table-sheet {
+  border: 1px solid var(--line);
+  background: var(--white);
+}
+
+.organiser-page .org-table code {
+  display: inline-block;
+  padding: 2px 7px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--night);
+}
+
+.organiser-page .org-docs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-top: 6px;
+}
+
+.organiser-page .org-docs .link-btn,
+.organiser-page .org-docs a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  color: var(--rust);
+  font-weight: 650;
+}
+
+.organiser-page .org-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.organiser-page .org-acts .btn.small {
+  padding: 6px 11px;
+  font-size: 13px;
+}
+
+.organiser-page .org-announce {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  padding: 14px 20px;
+  border-top: 1px solid var(--line);
+  background: var(--fog);
+}
+
+.organiser-page .org-announce input {
+  flex: 1 1 220px;
+  max-width: 320px;
+}
+
+/* Roster cards */
+.organiser-page .org-roster-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.organiser-page .org-roster-card {
+  border: 1px solid var(--line);
+  background: var(--white);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.organiser-page .org-roster-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.organiser-page .org-roster-meta {
+  font-size: 14px;
+  color: var(--body);
+}
+
+.organiser-page .org-roster-code {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--body);
+}
+
+.organiser-page .org-roster-code code {
+  padding: 2px 7px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-weight: 700;
+  color: var(--night);
+}
+
+.organiser-page .org-roster-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 4px;
+  border-top: 1px solid var(--line);
+}
+
+.organiser-page .org-roster-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-block: 8px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.organiser-page .org-roster-list li:last-child {
+  border-bottom: 0;
+}
+
+/* Messages and feedback */
+.organiser-page .org-feed {
+  overflow-wrap: anywhere;
+  display: grid;
+  gap: 14px;
+}
+
+.organiser-page .org-feed-card {
+  border: 1px solid var(--line);
+  background: var(--white);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.organiser-page .org-feed-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  font-size: 14px;
+}
+
+.organiser-page .org-feed-time {
+  margin-inline-start: auto;
+  font-size: 13px;
+  color: var(--body);
+  font-variant-numeric: tabular-nums;
+}
+
+.organiser-page .org-feed-body {
+  white-space: pre-wrap;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.organiser-page .org-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 13px;
+  color: var(--body);
+  padding: 8px 12px;
+  background: var(--fog);
+  border: 1px solid var(--line);
+}
+
+.organiser-page .org-quote {
+  padding-inline-start: 14px;
+  border-inline-start: 3px solid var(--sun);
+  font-style: italic;
+  color: var(--night);
+}
+
+@media (max-width: 900px) {
+  .organiser-page .org-roster-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 780px) {
+  .organiser-page .org-toolbar {
+    padding: 14px 16px;
+  }
+
+  .organiser-page .org-toolbar-danger {
+    width: 100%;
+    padding-inline-start: 0;
+    border-inline-start: 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    justify-content: space-between;
+  }
+
+  .organiser-page .org-index {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 10px 12px;
+  }
+
+  .organiser-page .org-index a {
+    justify-content: space-between;
+    padding-inline: 8px;
+  }
+
+  .organiser-page .org-board-head,
+  .organiser-page .org-announce,
+  .organiser-page .org-roster-card,
+  .organiser-page .org-feed-card {
+    padding-inline: 16px;
+  }
+
+  .organiser-page .org-table td.org-empty-cell {
+    padding: 12px 0;
+  }
+
+  .organiser-page .org-acts {
+    padding-top: 8px;
+  }
+
+  .organiser-page .org-feed-time {
+    margin-inline-start: 0;
+  }
+}

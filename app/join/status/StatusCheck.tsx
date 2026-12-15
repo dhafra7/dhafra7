@@ -1,6 +1,9 @@
 "use client";
 import { useEffect, useState } from "react";
-import EmirateIcon from "@/components/EmirateIcon";
+import Arrow from "@/components/Arrow";
+import { EmirateLandmark } from "@/components/EmirateIcon";
+import LanguageButton from "../LanguageButton";
+import "../join.css";
 import { EMIRATE_ARABIC, type Emirate, type SelectionStatus } from "@/lib/types";
 
 type Lang = "en" | "ar";
@@ -66,34 +69,39 @@ export default function StatusCheck() {
   }
 
   return (
-    <main className="join" lang={lang} dir={lang === "ar" ? "rtl" : "ltr"}>
-      <div className="join-top">
-        <p className="eyebrow">{t.eyebrow}</p>
-        <button type="button" className="btn small secondary join-lang" lang={lang === "en" ? "ar" : "en"} onClick={() => setLang(lang === "en" ? "ar" : "en")}>
-          {lang === "en" ? "العربية" : "English"}
-        </button>
-      </div>
-      <h1>{t.title}</h1>
-      <div className="reg-layout">
-        <form className="card reg-form" onSubmit={check}>
-          <div className="reg-fields">
-            <label>{t.ref}<input dir="ltr" value={id} onChange={(e) => setId(e.target.value)} placeholder="JOIN-XXXX" required /></label>
-            <label>{t.contact}<input dir="ltr" value={contact} onChange={(e) => setContact(e.target.value)} required /></label>
+    <main className="join join-status" lang={lang} dir={lang === "ar" ? "rtl" : "ltr"}>
+      <header className="page-header">
+        <div className="join-status-top">
+          <p className="eyebrow">{t.eyebrow}</p>
+          <LanguageButton lang={lang} onChange={setLang} />
+        </div>
+        <h1>{t.title}</h1>
+      </header>
+      <div className={r ? "join-status-layout has-result" : "join-status-layout"}>
+        <form className="sheet" onSubmit={check}>
+          <div className="fields">
+            <label className="field">{t.ref}<input dir="ltr" value={id} onChange={(e) => setId(e.target.value)} placeholder="JOIN-XXXX" required /></label>
+            <label className="field">{t.contact}<input dir="ltr" value={contact} onChange={(e) => setContact(e.target.value)} required /></label>
           </div>
           {error && <p className="error" role="alert">{error}</p>}
-          <div className="reg-submit"><span /><button className="btn" disabled={busy}>{busy ? t.checking : t.check}</button></div>
+          <div className="send"><span /><button className="btn" disabled={busy}>{busy ? t.checking : t.check}</button></div>
         </form>
         {r && (
-          <aside className="card reg-done" aria-live="polite">
-            <EmirateIcon emirate={r.emirate} size={56} />
-            <p><b>{lang === "ar" ? EMIRATE_ARABIC[r.emirate] : r.emirate}</b> · <span className={`sel-status ${r.status}`}>{t.label[r.status]}</span></p>
+          <section className="card join-result" aria-live="polite">
+            <div className="join-result-head">
+              <EmirateLandmark emirate={r.emirate} size={48} />
+              <div>
+                <h2>{lang === "ar" ? EMIRATE_ARABIC[r.emirate] : r.emirate}</h2>
+                <span className={`sel-status ${r.status}`}>{t.label[r.status]}</span>
+              </div>
+            </div>
             <p>{t.say[r.status]}</p>
             {r.captain && r.status === "selected" && <p className="success">{t.captain}</p>}
             {r.squadAnnounced && r.teamName && <p className="muted">{t.announced(r.teamName)}</p>}
-          </aside>
+          </section>
         )}
       </div>
-      <p><a href="/join">{t.apply}</a></p>
+      <p className="join-status-apply"><a className="go" href={`/join?lang=${lang}`}>{t.apply} <Arrow /></a></p>
     </main>
   );
 }

@@ -1,0 +1,330 @@
+/* Season calendar page */
+.season-page .season-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  margin-block-end: 20px;
+  font-size: 13px;
+  color: var(--body);
+}
+
+.season-page .season-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.season-page .season-legend-item .badge {
+  white-space: nowrap;
+  flex: none;
+}
+
+.season-calendar {
+  list-style: none;
+  padding: 0;
+  border-top: 3px solid var(--night);
+  border-inline: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--white);
+}
+
+.season-row {
+  display: grid;
+  grid-template-columns: 164px minmax(0, 1fr);
+  border-bottom: 1px solid var(--line);
+}
+
+.season-row:last-child {
+  border-bottom: 0;
+}
+
+.season-date {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 24px 20px;
+  border-inline-end: 1px solid var(--line);
+  background: var(--fog);
+}
+
+.season-days {
+  font: 400 38px/1 var(--display);
+  letter-spacing: .015em;
+  color: var(--night);
+  font-variant-numeric: tabular-nums;
+}
+
+.season-date .label {
+  color: var(--body);
+  font-size: 11px;
+}
+
+.season-weekdays {
+  font-size: 13px;
+  font-weight: 560;
+  color: var(--body);
+}
+
+.season-body {
+  padding: 24px 28px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.season-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.season-round {
+  color: var(--rust);
+}
+
+.season-place {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--body);
+}
+
+.season-place::before {
+  content: "·";
+  margin-inline-end: 10px;
+  color: var(--edge);
+}
+
+.season-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-inline-start: auto;
+}
+
+.season-title {
+  font-family: var(--sans);
+  font-size: clamp(20px, 1.8vw, 24px);
+  font-weight: 760;
+  line-height: 1.25;
+  letter-spacing: -.025em;
+  text-transform: none;
+  color: var(--night);
+}
+
+.season-note {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink);
+  max-width: 68ch;
+  text-wrap: pretty;
+}
+
+.season-window {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--body);
+}
+
+.season-window-label {
+  font-size: 11px;
+  color: var(--body);
+}
+
+.season-window-text {
+  color: var(--body);
+}
+
+.season-source {
+  min-height: 36px;
+  margin-inline-start: auto;
+  font-size: 13px;
+  gap: 6px;
+}
+
+.season-source .arrow {
+  width: 15px;
+  height: 15px;
+}
+
+/* Round 1: confirmed festival, current simulated fixture */
+.season-row.is-now {
+  background: var(--night);
+  color: var(--white);
+}
+
+.season-row.is-now .season-date {
+  background: var(--sun);
+  border-inline-end-color: transparent;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+  padding-inline-end: 28px;
+}
+
+.season-row.is-now .season-days {
+  color: var(--white);
+}
+
+.season-row.is-now .season-date .label,
+.season-row.is-now .season-weekdays {
+  color: var(--date-ink);
+}
+
+.season-row.is-now .season-round {
+  color: var(--soft);
+}
+
+.season-row.is-now .season-place {
+  color: #f0d7c9;
+}
+
+.season-row.is-now .season-place::before {
+  color: #ffffff55;
+}
+
+.season-row.is-now .season-title {
+  color: var(--white);
+}
+
+.season-row.is-now .season-note {
+  color: #fff3eb;
+}
+
+.season-row.is-now .season-window {
+  border-top-color: #ffffff28;
+}
+
+.season-row.is-now .season-window-label,
+.season-row.is-now .season-window-text {
+  color: #e6cabd;
+}
+
+.season-row.is-now .season-source {
+  color: var(--soft);
+}
+
+/* Round 2: Al Mirfa proposed spring round without host festival */
+.season-row.is-proposed {
+  background: var(--fog);
+}
+
+.season-row.is-proposed .season-date {
+  background: var(--pending-bg);
+  border-inline-end: 1px dashed var(--pending);
+}
+
+.season-row.is-proposed .season-days {
+  color: var(--pending);
+}
+
+.season-row.is-proposed .season-date .label,
+.season-row.is-proposed .season-weekdays {
+  color: var(--pending);
+}
+
+.season-row.is-proposed .season-window-label {
+  color: var(--pending);
+}
+
+/* Final round: distinct season climax */
+.season-row.is-final {
+  border-top: 2px solid var(--night);
+}
+
+.season-row.is-final .season-date {
+  background: var(--feature);
+  border-inline-end-color: var(--feature);
+}
+
+.season-row.is-final .season-days {
+  color: var(--white);
+}
+
+.season-row.is-final .season-date .label,
+.season-row.is-final .season-weekdays {
+  color: var(--soft);
+}
+
+.season-final-badge {
+  background: var(--night);
+  color: var(--white);
+}
+
+.season-page .season-footnote {
+  margin-block-start: 24px;
+}
+
+.season-page .season-actions {
+  margin-block-start: 28px;
+}
+
+@media (max-width: 700px) {
+  .season-page .season-legend {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 8px 12px;
+  }
+
+  .season-page .season-legend-item {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    column-gap: inherit;
+    justify-items: start;
+  }
+
+  .season-row {
+    grid-template-columns: 1fr;
+  }
+
+  .season-date {
+    flex-direction: row;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    padding: 14px 16px;
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .season-row.is-now .season-date {
+    clip-path: none;
+    padding-inline-end: 16px;
+    border-bottom: 0;
+  }
+
+  .season-row.is-proposed .season-date {
+    border-inline-end: 0;
+    border-bottom: 1px dashed var(--pending);
+  }
+
+  .season-days {
+    font-size: 28px;
+  }
+
+  .season-weekdays {
+    margin-inline-start: auto;
+  }
+
+  .season-body {
+    padding: 16px;
+  }
+
+  .season-badges {
+    margin-inline-start: 0;
+    width: 100%;
+  }
+
+  .season-source {
+    margin-inline-start: 0;
+  }
+}

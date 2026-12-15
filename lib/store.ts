@@ -61,30 +61,33 @@ const SYNCED: Record<string, string[]> = {
   shift: ["title", "location"],
 };
 async function syncSeedText(client: SupabaseClient) {
-  for (const r of seedRecords()) {
-    const fields = SYNCED[r.kind];
-    if (!fields) continue;
+  const seeds = seedRecords().filter((r) => SYNCED[r.kind]);
+  const { data, error } = await client.from("records").select("id, data").in("id", seeds.map((r) => `${r.kind}:${r.id}`));
+  if (error) throw new Error(error.message);
+  const stored = new Map((data ?? []).map((row) => [row.id as string, row.data as Record<string, unknown>]));
+  const changed = [];
+  for (const r of seeds) {
     const id = `${r.kind}:${r.id}`;
-    const { data } = await client.from("records").select("data").eq("id", id).maybeSingle();
-    if (!data) continue;
-    const cur = data.data as Record<string, unknown>;
+    const cur = stored.get(id);
+    if (!cur) continue;
+    const fields = SYNCED[r.kind];
     const seed = r.data as Record<string, unknown>;
     if (fields.every((f) => cur[f] === seed[f])) continue;
     const next = { ...cur };
     for (const f of fields) next[f] = seed[f];
-    await client.from("records").upsert({ id, kind: r.kind, data: next });
+    changed.push({ id, kind: r.kind, data: next });
   }
+  if (changed.length) await client.from("records").upsert(changed);
 }
 
 let sb: SupabaseClient | null = null;
-let seededOnce = false;
+let seeding: Promise<void> | null = null;
 
 function supabaseStore(url: string, key: string): Store {
   if (!sb) sb = createClient(url, key, { auth: { persistSession: false } });
   const client = sb;
 
-  async function ensureSeeded() {
-    if (seededOnce) return;
+  async function seed() {
     const { data, error } = await client.from("records").select("id").eq("kind", "round").limit(1);
     if (error) throw new Error(`Supabase error: ${error.message}. Did you run supabase/schema.sql?`);
     if (!data || data.length === 0) {
@@ -94,7 +97,15 @@ function supabaseStore(url: string, key: string): Store {
     } else {
       await syncSeedText(client);
     }
-    seededOnce = true;
+  }
+
+  // One check per server instance, shared by the queries that start at the same time.
+  function ensureSeeded() {
+    seeding ??= seed().catch((e) => {
+      seeding = null;
+      throw e;
+    });
+    return seeding;
   }
 
   return {
@@ -124,7 +135,7 @@ function supabaseStore(url: string, key: string): Store {
     async reset() {
       const { error } = await client.from("records").delete().not("kind", "in", `(${KEPT_ON_RESET.join(",")})`);
       if (error) throw new Error(error.message);
-      seededOnce = false;
+      seeding = null;
       await ensureSeeded();
     },
   };

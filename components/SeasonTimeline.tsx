@@ -1,25 +1,76 @@
+import Arrow from "@/components/Arrow";
 import { SEASON } from "@/lib/content";
 
-const LABEL = { now: "Now", planned: "Planned", proposed: "Proposed", final: "Final" } as const;
+function parseWeekend(when: string) {
+  const m = when.match(/(\w+)\s+(\d+)\s*–\s*(\w+)\s+(\d+)\s+(\w+)\s+(\d{4})/);
+  if (!m) return { days: when, weekdays: "", monthYear: "" };
+  return {
+    days: `${m[2]}–${m[4]}`,
+    weekdays: `${m[1]} – ${m[3]}`,
+    monthYear: `${m[5]} ${m[6]}`,
+  };
+}
 
-// The season as a vertical timeline: each round's own dates first, then its host festival, place and the festival's dates.
+// Seven dated rounds with competition weekend separated from host festival window.
 export default function SeasonTimeline({ compact = false }: { compact?: boolean }) {
   return (
-    <ol className={`season${compact ? " compact" : ""}`}>
-      {SEASON.map((s) => (
-        <li key={s.round} className={s.status}>
-          <span className="month">{s.month}</span>
-          <div className="stop">
-            <div className="stop-top">
-              <b>{s.round} · {s.when}</b>
-              <span className={`sel-status ${s.status === "now" ? "selected" : s.status === "proposed" ? "reserve" : "shortlisted"}`}>{LABEL[s.status]}</span>
+    <ol className={`season-calendar${compact ? " is-compact" : ""}`}>
+      {SEASON.map((s) => {
+        const w = parseWeekend(s.when);
+        const isNow = s.status === "now";
+        const isProposed = s.status === "proposed";
+        const isFinal = s.status === "final";
+
+        return (
+          <li key={s.round} className={`season-row is-${s.status}`}>
+            <div className="season-date">
+              <span className="season-days">{w.days}</span>
+              <span className="label">{w.monthYear || s.month}</span>
+              {w.weekdays && <span className="season-weekdays">{w.weekdays}</span>}
             </div>
-            <p className="where">{s.status === "proposed" ? `${s.festival} · ${s.place}` : `At the ${s.festival} · ${s.place}`}</p>
-            <p className="window">{s.festivalWindow}{compact ? "" : "."}{!compact && s.source && <> <a href={s.source} target="_blank" rel="noreferrer">Source</a></>}</p>
-            {!compact && <p>{s.note}</p>}
-          </div>
-        </li>
-      ))}
+
+            <div className="season-body">
+              <div className="season-meta">
+                <span className="season-round label">{s.round}</span>
+                <span className="season-place">{s.place}</span>
+                <div className="season-badges">
+                  {isNow && <span className="badge simulation">Simulation</span>}
+                  {isNow && <span className="badge final">Confirmed festival</span>}
+                  {isProposed && <span className="badge reserve">Proposed · needs host</span>}
+                  {s.status === "planned" && <span className="badge scheduled">Provisional</span>}
+                  {isFinal && (
+                    <>
+                      <span className="badge season-final-badge">Season final</span>
+                      <span className="badge scheduled">Provisional</span>
+                    </>
+                  )}
+                </div>
+              </div>
+
+              <h2 className="season-title">
+                {isProposed ? s.festival : s.festival}
+              </h2>
+
+              {!compact && <p className="season-note">{s.note}</p>}
+
+              <div className="season-window">
+                <span className="season-window-label label">
+                  {isProposed ? "Host status" : "Host festival"}
+                </span>
+                <span className="season-window-text">
+                  {s.festivalWindow}
+                  {compact ? "" : "."}
+                </span>
+                {!compact && s.source && (
+                  <a className="go season-source" href={s.source} target="_blank" rel="noreferrer">
+                    Source <Arrow diagonal />
+                  </a>
+                )}
+              </div>
+            </div>
+          </li>
+        );
+      })}
     </ol>
   );
 }

@@ -1,26 +1,79 @@
 "use client";
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
+import Arrow from "./Arrow";
 
-const LINKS = [
-  { href: "/season", label: "Season" },
-  { href: "/table", label: "Standings" },
-  { href: "/visit", label: "Visit" },
-  { href: "/register", label: "Selection" },
-  { href: "/crew", label: "Youth crew" },
-  { href: "/feedback", label: "Feedback" },
-  { href: "/contact", label: "Contact" },
+const primary = [
+  ["/season", "Season"],
+  ["/table", "Standings"],
+  ["/register", "Team selection"],
+  ["/crew", "Youth crew"],
+  ["/visit", "Visit"],
+  ["/about", "About"],
+];
+
+const extra = [
+  ["/join/status", "Check application"],
+  ["/contact", "Contact"],
+  ["/judge", "Judges"],
+  ["/organiser", "Organiser"],
+  ["/feedback", "Tester feedback"],
 ];
 
 export default function Nav() {
-  const path = usePathname() ?? "/";
-  const on = (href: string) => path === href || path.startsWith(href + "/");
+  const path = usePathname();
+  const menu = useRef<HTMLDetailsElement>(null);
+
+  useEffect(() => {
+    const drawer = menu.current!;
+    function dismiss(event: Event) {
+      if (!drawer.contains(event.target as Node)) drawer.open = false;
+    }
+    function escape(event: KeyboardEvent) {
+      if (event.key === "Escape" && drawer.open) {
+        drawer.open = false;
+        drawer.querySelector("summary")?.focus();
+      }
+    }
+    document.addEventListener("click", dismiss);
+    document.addEventListener("focusin", dismiss);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("click", dismiss);
+      document.removeEventListener("focusin", dismiss);
+      document.removeEventListener("keydown", escape);
+    };
+  }, []);
+
+  function navLink([href, title]: string[]) {
+    const current = path === href ? "page" : path.startsWith(href + "/") ? "location" : undefined;
+    return <Link key={href} href={href} aria-current={current}>{title}</Link>;
+  }
+
   return (
-    <nav className="nav" aria-label="Main">
-      {LINKS.map((l) => (
-        <Link key={l.href} href={l.href} className={on(l.href) ? "active" : undefined}>{l.label}</Link>
-      ))}
-      <Link href="/join" className="cta">Apply to compete</Link>
-    </nav>
+    <>
+      <nav className="desktop-nav" aria-label="Main">{primary.map(navLink)}</nav>
+      {path === "/join" ? (
+        <Link href="/join/status" className="btn">Check status <Arrow /></Link>
+      ) : (
+        <Link href="/join" className="btn" aria-label="Apply to compete">
+          <span>Apply<span className="apply-suffix"> to compete</span></span> <Arrow />
+        </Link>
+      )}
+      <details className="phone-menu" ref={menu}>
+        <summary aria-label="Menu">
+          <svg width="25" height="25" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+            <path className="menu-open" d="M2 5h20M2 12h20M2 19h20" />
+            <path className="menu-close" d="M4 4l16 16M20 4 4 20" />
+          </svg>
+        </summary>
+        <nav aria-label="Main" onClick={() => { menu.current!.open = false; }}>
+          {primary.map(navLink)}
+          {extra.map(navLink)}
+        </nav>
+      </details>
+    </>
   );
 }
