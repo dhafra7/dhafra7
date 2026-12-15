@@ -23,6 +23,9 @@
   --green: #1f6f43;
   --blue: #1d4f91;
   --radius: 0;
+  --font-inter: "Inter Variable";
+  --font-display-face: "Montserrat";
+  --font-arabic: "Noto Kufi Arabic";
   --font-body: var(--font-inter), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-display: var(--font-display-face), "Arial Narrow", var(--font-inter), sans-serif;
   --font-ar: var(--font-arabic), "Geeza Pro", "Segoe UI", sans-serif;

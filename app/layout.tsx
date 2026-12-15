@@ -1,13 +1,15 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
-import { Inter, Montserrat, Noto_Kufi_Arabic } from "next/font/google";
+import "@fontsource-variable/inter";
+import "@fontsource/montserrat/600.css";
+import "@fontsource/montserrat/700.css";
+import "@fontsource/montserrat/800.css";
+import "@fontsource/montserrat/900.css";
+import "@fontsource/noto-kufi-arabic/400.css";
+import "@fontsource/noto-kufi-arabic/600.css";
 import Logo from "@/components/Logo";
 import Nav from "@/components/Nav";
 import "./globals.css";
-
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const display = Montserrat({ subsets: ["latin"], weight: ["600", "700", "800", "900"], variable: "--font-display-face", display: "swap" });
-const arabic = Noto_Kufi_Arabic({ subsets: ["arabic"], weight: ["400", "600"], variable: "--font-arabic", display: "swap" });
 
 export const metadata: Metadata = {
   title: { default: "Dhafra7: Al Dhafra Championship", template: "%s · Dhafra7" },
@@ -19,7 +21,7 @@ export const viewport: Viewport = { themeColor: "#0c0a08", width: "device-width"
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${display.variable} ${arabic.variable}`}>
+    <html lang="en">
       <body>
         <header className="site-header">
           <div className="inner">
