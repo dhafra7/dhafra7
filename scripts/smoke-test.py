@@ -1,7 +1,8 @@
 # Smoke test for Dhafra7 working core. Run against a fresh server:
 #   BASE_URL=http://localhost:3000 python3 scripts/smoke-test.py
-# It registers a team, scores all three challenges, runs a youth through the
-# crew flow, saves feedback and a team application, and finally RESETS the simulation.
+# It scores all three challenges, runs a youth through the crew application and course,
+# saves feedback, runs team applications through selection to an announced squad,
+# and finally RESETS the simulation (team applications are kept, so ids are unique per run).
 import json, urllib.request, sys
 import os
 B=os.environ.get("BASE_URL","http://localhost:3000")
@@ -16,8 +17,7 @@ def check(cond, msg):
     if not cond: sys.exit(1)
 
 s,j=call("/api/state"); check(s==200 and len(j["teams"])==7 and j["round"]["isSimulation"], "state: 7 placeholder teams, simulated round")
-s,j=call("/api/teams",{"emirate":"Sharjah","name":"Sharjah Sands","captainName":"Tester A","captainContact":"05x","members":["M1","M2"]}); check(s==201 and j["team"]["placeholder"]==False, "register claims Sharjah placeholder")
-s,j=call("/api/teams",{"emirate":"Sharjah","name":"Another","captainName":"X","captainContact":"y","members":[]}); check(s==409, "second registration for Sharjah rejected")
+s,j=call("/api/teams",{"emirate":"Sharjah","name":"Sharjah Sands","captainName":"Tester A","captainContact":"05x","members":["M1","M2"]}); check(s==410, "direct team claiming is closed (selection instead)")
 s,j=call("/api/judge",{"pin":"0000"}); check(s==401, "wrong judge pin rejected")
 s,j=call("/api/judge",{"pin":"1111"}); check(s==200 and [c["id"] for c in j["challenges"]]==["c1"], "timing marshal sees only C1")
 teams=[t["id"] for t in j["teams"]]
@@ -34,29 +34,56 @@ s,j=call("/api/scores",{"pin":"3333","challengeId":"c3","entries":[{"teamId":t,"
 s,j=call("/api/state"); top=j["standings"][0]; check(top["teamId"]==teams[1] and top["points"]==7+6+2, "season table leader correct (Dubai 15 pts)")
 print("   table:", [(x["emirate"],x["points"]) for x in j["standings"]])
 # crew
-s,j=call("/api/crew/apply",{"name":"Tester B","age":19,"town":"Madinat Zayed","contact":"05y","rolesWanted":["Usher","Souq staff"],"languages":"Arabic, English"}); check(s==201, "crew application accepted"); code=j["applicant"]["id"]; print("   code",code)
-s,j=call("/api/crew/apply",{"name":"Kid","age":12,"town":"Liwa (Mezaira'a)","contact":"x","rolesWanted":["Usher"]}); check(s==400, "under-16 rejected")
-s,j=call("/api/crew/shifts",{"code":code,"shiftId":"s1"}); check(s==403, "booking blocked before module")
-s,j=call("/api/crew/quiz",{"code":code,"answers":[0,0,0,0,0]}); check(s==200 and not j["passed"], "failing quiz reported")
-s,j=call("/api/crew/quiz",{"code":code,"answers":[2,1,2,1,1]}); check(s==200 and j["passed"] and j["certificateCode"], "passing quiz certifies"); 
+crew={"name":"Tester B","age":19,"town":"Madinat Zayed","contact":"05y","rolesWanted":["Usher","Souq staff"],"languages":"Arabic, English","occupation":"University student","experience":["Volunteered at an event"],"days":["Friday","Saturday"],"why":"I want to help visitors enjoy Liwa."}
+s,j=call("/api/crew/apply",crew); check(s==201, "crew application accepted"); code=j["applicant"]["id"]; print("   code",code)
+s,j=call("/api/crew/apply",{**crew,"name":"Kid","age":12}); check(s==400, "under-16 rejected")
+s,j=call("/api/crew/apply",{**crew,"name":"Teen","age":16}); check(s==400, "under-18 without guardian consent rejected")
+s,j=call("/api/crew/apply",{**crew,"name":"Teen","age":16,"guardianName":"Parent","guardianContact":"050","guardianConsent":True}); check(s==201 and j["applicant"]["guardianName"]=="Parent", "under-18 with guardian consent accepted")
+s,j=call("/api/crew/shifts",{"code":code,"shiftId":"s1"}); check(s==403, "booking blocked before course")
+s,j=call("/api/crew/quiz",{"code":code,"lessonId":"basics","answers":[0,0,0]}); check(s==200 and not j["passed"], "failing mini test reported")
+for lid,ans in [("basics",[2,1,1]),("visitors",[2,0,1]),("safety",[1,1,1])]:
+    s,j=call("/api/crew/quiz",{"code":code,"lessonId":lid,"answers":ans}); check(s==200 and j["passed"] and not j["certificateCode"], f"lesson {lid} passed, not yet certified")
+s,j=call("/api/crew/quiz",{"code":code,"lessonId":"respect","answers":[1,1,1]}); check(s==200 and j["passed"] and j["corePassed"]==4 and j["certificateCode"], "four core lessons certify")
+s,j=call("/api/crew/shifts",{"code":code,"shiftId":"s1"}); check(s==403 and "lesson" in j["error"], "role lesson required before booking")
+s,j=call("/api/crew/quiz",{"code":code,"lessonId":"usher","answers":[0,1]}); check(s==200 and j["passed"], "usher role lesson passed")
 s,j=call("/api/crew/shifts",{"code":code,"shiftId":"s1"}); check(s==201, "shift booked")
 s,j=call("/api/crew/shifts"); check([x for x in j["shifts"] if x["id"]=="s1"][0]["booked"]==1 and "checkinCode" not in j["shifts"][0], "shift list shows booking, hides check-in code")
 s,j=call("/api/crew/checkin",{"code":code,"shiftId":"s1","checkinCode":"WRONG"}); check(s==401, "wrong check-in code rejected")
 s,j=call("/api/crew/checkin",{"code":code,"shiftId":"s1","checkinCode":"gate18"}); check(s==200 and j["entry"]["checkedInAt"], "check-in works (case-insensitive)")
 s,j=call(f"/api/crew/me?code={code}"); check(j["applicant"]["status"]=="checked-in" and j["totals"]["payAed"]==160 and j["totals"]["hoursWorked"]==4, "pay record: 4 h x AED 40 = 160")
-s,j=call("/api/feedback",{"testerRole":"student","script":"B","completed":"yes","minutes":6,"confusing":"nothing","wouldUse":"yes","missing":"","quote":"nice"}); check(s==201, "feedback saved")
-# team applications
-app={"emirate":"Ajman","name":"Tester C","whatsapp":"050 123 4567","email":"","adult":True,"consent":True,"challenge":"stars","from":"survey"}
-s,j=call("/api/join",app); check(s==201 and j["counts"]["Ajman"]==1 and j["total"]==1, "application saved and counted")
-s,j=call("/api/join",{**app,"emirate":"Dubai","whatsapp":"+971501234567"}); check(s==200 and j["total"]==1 and j["counts"]["Dubai"]==1, "same number applying again updates the one record")
-s,j=call("/api/join",{**app,"whatsapp":"","email":""}); check(s==400, "application without contact rejected")
-s,j=call("/api/join",{**app,"whatsapp":"0509999999","website":"x"}); check(s==400, "honeypot rejected")
-s,j=call("/api/join"); check(j["total"]==1 and "name" not in json.dumps(j), "public counts carry no names")
+s,j=call("/api/feedback",{"testerRole":"student","script":"B","completed":"yes","minutes":6,"confusing":"nothing","wouldUse":"yes","missing":"","quote":"nice","quoteOk":True,"ease":4,"excitement":5,"wouldTravel":"maybe","dhafraLink":"neither"}); check(s==201 and j["feedback"]["ease"]==4 and j["feedback"]["wouldTravel"]=="maybe" and j["feedback"]["quoteOk"], "feedback saved with ratings")
+# team applications and selection (ids are unique per run because applications survive a reset)
+import random
+run=str(random.randint(100000,999999))
+base={"emirate":"Ajman","name":"Tester C","whatsapp":"050"+run+"1","email":"","adult":True,"consent":True,"challenge":"stars","from":"survey","age":24,"town":"Al Ain","strengths":["endurance","desert"],"fitness":"regular","availability":"all","about":"I run every week and grew up camping in the desert."}
+s,j=call("/api/join"); before=j["total"]; beforeAj=j["counts"]["Ajman"]
+s,j=call("/api/join",base); check(s==201 and j["counts"]["Ajman"]==beforeAj+1 and j["total"]==before+1 and j["id"].startswith("JOIN"), "application saved and counted"); first=j["id"]
+s,j=call("/api/join",{**base,"emirate":"Ajman","whatsapp":"+97150"+run+"1"}); check(s==200 and j["total"]==before+1 and j["id"]==first, "same number applying again updates the one record")
+s,j=call("/api/join",{**base,"whatsapp":"","email":""}); check(s==400, "application without contact rejected")
+s,j=call("/api/join",{**base,"about":"short"}); check(s==400 and j["code"]=="about", "application without enough detail rejected")
+s,j=call("/api/join",{**base,"whatsapp":"0509999999","website":"x"}); check(s==400, "honeypot rejected")
+s,j=call("/api/join"); check("name" not in json.dumps(j), "public counts carry no names")
+s,j=call(f"/api/join/status?id={first}&contact=050{run}1"); check(s==200 and j["status"]=="applied", "applicant can check status")
+s,j=call(f"/api/join/status?id={first}&contact=0500000000"); check(s==404, "status hidden without the right contact")
+ids=[first]
+for k in range(2,5):
+    s,j=call("/api/join",{**base,"emirate":"Ajman","name":f"Tester {k}","whatsapp":f"050{run}{k}"}); ids.append(j["id"])
+P={"pin":"7777"}
+s,j=call("/api/organiser",{**P,"action":"view"})
+for x in j["applications"]:  # clear earlier runs' Ajman picks so this run starts clean
+    if x["emirate"]=="Ajman" and x.get("status") in ("selected","shortlisted"): call("/api/organiser",{**P,"action":"set-status","applicationId":x["id"],"status":"applied"})
+s,j=call("/api/organiser",{**P,"action":"set-status","applicationId":ids[0],"status":"shortlisted"}); check(s==200, "organiser shortlists")
+for i in ids[:3]: call("/api/organiser",{**P,"action":"set-status","applicationId":i,"status":"selected"})
+s,j=call("/api/organiser",{**P,"action":"announce-squad","emirate":"Ajman","teamName":"Ajman Falcons"}); check(s==409, "squad needs a captain")
+s,j=call("/api/organiser",{**P,"action":"set-captain","applicationId":ids[3]}); check(s==409, "only a selected person can be captain")
+s,j=call("/api/organiser",{**P,"action":"set-captain","applicationId":ids[1]}); check(s==200, "captain chosen")
+s,j=call("/api/organiser",{**P,"action":"announce-squad","emirate":"Ajman","teamName":"Ajman Falcons"}); t2=[x for x in j["teams"] if x["emirate"]=="Ajman"][0]; check(s==200 and not t2["placeholder"] and t2["captainName"]=="Tester 2" and len(t2["members"])==2, "squad announced with captain and members")
+s,j=call(f"/api/join/status?id={ids[1]}&contact=050{run}2"); check(j["status"]=="selected" and j["captain"] and j["teamName"]=="Ajman Falcons", "selected captain sees the announced squad")
 s,j=call("/api/organiser",{"pin":"1","action":"view"}); check(s==401, "organiser wrong pin")
-s,j=call("/api/organiser",{"pin":"7777","action":"view"}); check(s==200 and len(j["applicants"])==1 and len(j["feedback"])==1 and j["shifts"][0]["checkinCode"], "organiser book shows applicants, feedback, check-in codes")
-check(j["applications"][0]["name"]=="Tester C" and j["applications"][0]["from"]=="survey", "organiser book shows team applications")
+s,j=call("/api/organiser",{"pin":"7777","action":"view"}); check(s==200 and len(j["applicants"])==2 and len(j["feedback"])==1 and j["shifts"][0]["checkinCode"], "organiser book shows applicants, feedback, check-in codes")
+check(any(a["id"]==first and a["from"]=="survey" and a["town"]=="Al Ain" for a in j["applications"]), "organiser book shows team applications with details")
 s,j=call("/api/organiser",{"pin":"7777","action":"reopen-challenge","challengeId":"c1"}); check([c for c in j["challenges"] if c["id"]=="c1"][0]["status"]=="live", "organiser reopens challenge")
 s,j=call("/api/organiser",{"pin":"7777","action":"reset"}); check(len(j["applicants"])==0 and all(t["placeholder"] for t in j["teams"]), "reset restores simulation")
-for p in ["/","/table","/overlay","/register","/judge","/crew","/crew/learn","/crew/shifts","/crew/me","/organiser","/feedback","/join"]:
+for p in ["/","/table","/overlay","/register","/judge","/crew","/crew/learn","/crew/shifts","/crew/me","/organiser","/feedback","/join","/join/status"]:
     with urllib.request.urlopen(B+p) as r: check(r.status==200, f"page {p} renders")
 print("ALL PASS")

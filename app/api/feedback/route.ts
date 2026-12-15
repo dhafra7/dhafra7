@@ -4,6 +4,8 @@ import type { Feedback } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
+const rating = (v: unknown) => { const n = Number(v); return Number.isInteger(n) && n >= 1 && n <= 5 ? n : null; };
+
 export const POST = wrap(async (req) => {
   const b = await readJson<Partial<Feedback>>(req);
   if (!b) return bad("Invalid JSON");
@@ -18,6 +20,11 @@ export const POST = wrap(async (req) => {
     wouldUse: (b.wouldUse ?? "").trim(),
     missing: (b.missing ?? "").trim(),
     quote: (b.quote ?? "").trim(),
+    quoteOk: b.quoteOk === true,
+    ease: rating(b.ease),
+    excitement: rating(b.excitement),
+    wouldTravel: (["yes", "maybe", "no"] as const).includes(b.wouldTravel as "yes") ? b.wouldTravel! : "",
+    dhafraLink: (["live", "family", "neither"] as const).includes(b.dhafraLink as "live") ? b.dhafraLink! : "",
     submittedAt: new Date().toISOString(),
   };
   await getStore().put("feedback", f);

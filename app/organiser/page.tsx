@@ -3,7 +3,7 @@ import { useState } from "react";
 import { postJson } from "@/components/live";
 import EmirateIcon from "@/components/EmirateIcon";
 import { STATUS_LABEL } from "@/components/status";
-import { EMIRATES, JOIN_CHALLENGES, type Application, type Challenge, type ChallengeResult, type CrewApplicant, type Feedback, type Judge, type RosterEntry, type Shift, type Team } from "@/lib/types";
+import { AVAILABILITY, EMIRATES, FITNESS, JOIN_CHALLENGES, SQUAD_MAX, SQUAD_MIN, STRENGTHS, type Application, type Challenge, type ChallengeResult, type CrewApplicant, type Feedback, type Judge, type RosterEntry, type Shift, type Team } from "@/lib/types";
 
 interface Book {
   storage: string; teams: Team[]; challenges: Challenge[]; results: ChallengeResult[]; judges: Judge[];
@@ -58,37 +58,65 @@ export default function OrganiserPage() {
       </p>
       {error && <p className="error">{error}</p>}
 
-      <h2>Team applications ({book.applications.length})</h2>
-      <div className="card">
-        <table>
-          <thead><tr><th>Emirate</th><th className="num">Applications</th></tr></thead>
-          <tbody>
-            {EMIRATES.map((e) => (
-              <tr key={e}><td>{e}</td><td className="num">{book.applications.filter((a) => a.emirate === e).length}</td></tr>
-            ))}
-          </tbody>
-        </table>
-        <p><small>Total {book.applications.length}, of which {book.applications.filter((a) => a.from === "survey").length} came from the survey.</small></p>
-      </div>
-      <div className="card">
-        <table>
-          <thead><tr><th>Emirate</th><th>Name</th><th>Contact</th><th>18+</th><th>Challenge</th><th>Source</th><th>Date</th></tr></thead>
-          <tbody>
-            {book.applications.map((a) => (
-              <tr key={a.id}>
-                <td>{a.emirate}</td>
-                <td>{a.name}</td>
-                <td><small>{a.whatsapp}{a.whatsapp && a.email && <br />}{a.email}</small></td>
-                <td>{a.adult ? "Yes" : "No"}</td>
-                <td><small>{JOIN_CHALLENGES.find((c) => c.id === a.challenge)?.en ?? "–"}</small></td>
-                <td><small>{a.from || "direct"}</small></td>
-                <td><small>{new Date(a.updatedAt).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Dubai" })}</small></td>
-              </tr>
-            ))}
-            {book.applications.length === 0 && <tr><td colSpan={7} className="muted">No applications yet.</td></tr>}
-          </tbody>
-        </table>
-      </div>
+      <h2>Team selection ({book.applications.length} applications)</h2>
+      <p className="muted">
+        Shortlist people for a trial, then select {SQUAD_MIN} to {SQUAD_MAX} per emirate and make one of them captain.
+        Announcing the squad puts it in the standings. {book.applications.filter((a) => a.from === "survey").length} applications came from the survey.
+      </p>
+      {EMIRATES.map((e) => {
+        const apps = book.applications.filter((a) => a.emirate === e);
+        const picked = apps.filter((a) => a.status === "selected");
+        const hasCaptain = picked.some((a) => a.captain);
+        const team = book.teams.find((t) => t.emirate === e);
+        return (
+          <div className="card squad-board" key={e}>
+            <div className="head">
+              <h3><EmirateIcon emirate={e} />{e}</h3>
+              <small>
+                {apps.length} applied · {apps.filter((a) => a.status === "shortlisted").length} shortlisted · {picked.length}/{SQUAD_MAX} selected
+                {team && !team.placeholder && <> · <span className="sel-status selected">Announced: {team.name}</span></>}
+              </small>
+            </div>
+            {apps.length === 0 ? <p className="muted"><small>No applications yet.</small></p> : (
+              <table>
+                <thead><tr><th>Applicant</th><th>Strengths and fit</th><th>Why them</th><th>Status</th><th></th></tr></thead>
+                <tbody>
+                  {apps.map((a) => {
+                    const st = a.status ?? "applied";
+                    return (
+                      <tr key={a.id}>
+                        <td><b>{a.name}</b>{a.age ? ` (${a.age})` : ""}{a.captain && <> <span className="pill final">Captain</span></>}<br /><small>{a.town || "–"}<br />{a.whatsapp}{a.whatsapp && a.email && <br />}{a.email}<br />{a.id} · {a.from || "direct"}</small></td>
+                        <td><small>
+                          {(a.strengths ?? []).map((s) => STRENGTHS.find((x) => x.id === s)?.en).join(", ") || "–"}<br />
+                          Fitness: {FITNESS.find((x) => x.id === a.fitness)?.en ?? "–"}<br />
+                          Rounds: {AVAILABILITY.find((x) => x.id === a.availability)?.en ?? "–"}<br />
+                          Wants: {JOIN_CHALLENGES.find((c) => c.id === a.challenge)?.en ?? "–"}
+                        </small></td>
+                        <td><small>{a.about || "–"}</small></td>
+                        <td><span className={`sel-status ${st}`}>{st.replace("-", " ")}</span></td>
+                        <td className="acts">
+                          {st !== "shortlisted" && st !== "selected" && <button className="btn small secondary" onClick={() => act("set-status", { applicationId: a.id, status: "shortlisted" })}>Shortlist</button>}
+                          {st !== "selected" && <button className="btn small" onClick={() => act("set-status", { applicationId: a.id, status: "selected" })}>Select</button>}
+                          {st === "selected" && !a.captain && <button className="btn small secondary" onClick={() => act("set-captain", { applicationId: a.id })}>Make captain</button>}
+                          {st !== "reserve" && st !== "applied" && <button className="btn small secondary" onClick={() => act("set-status", { applicationId: a.id, status: "reserve" })}>Reserve</button>}
+                          {st !== "not-selected" && <button className="btn small secondary" onClick={() => act("set-status", { applicationId: a.id, status: "not-selected" })}>Not selected</button>}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            )}
+            {picked.length > 0 && (
+              <form className="announce" onSubmit={(ev) => { ev.preventDefault(); const name = new FormData(ev.currentTarget).get("teamName"); act("announce-squad", { emirate: e, teamName: String(name ?? "") }); }}>
+                <input name="teamName" placeholder={`Team ${e}`} defaultValue={team && !team.placeholder ? team.name : ""} aria-label={`Team name for ${e}`} />
+                <button className="btn small" disabled={picked.length < SQUAD_MIN || !hasCaptain}>{team && !team.placeholder ? "Update squad" : "Announce squad"}</button>
+                {(picked.length < SQUAD_MIN || !hasCaptain) && <small className="muted">Needs {SQUAD_MIN} to {SQUAD_MAX} selected and a captain.</small>}
+              </form>
+            )}
+          </div>
+        );
+      })}
 
       <h2>Teams</h2>
       <div className="card">
@@ -132,16 +160,16 @@ export default function OrganiserPage() {
       <h2>Youth crew ({book.applicants.length})</h2>
       <div className="card">
         <table>
-          <thead><tr><th>Code</th><th>Name</th><th>Town</th><th>Roles</th><th>Status</th><th>Quiz</th></tr></thead>
+          <thead><tr><th>Code</th><th>Name</th><th>Town and details</th><th>Roles</th><th>Status</th><th>Course</th></tr></thead>
           <tbody>
             {book.applicants.map((a) => (
               <tr key={a.id}>
                 <td><code>{a.id}</code></td>
                 <td>{a.name} ({a.age})<br /><small>{a.contact}</small></td>
-                <td>{a.town}</td>
+                <td>{a.town}<br /><small>{a.occupation}{a.days?.length ? ` · ${a.days.join(", ")}` : ""}{a.experience?.length ? <><br />{a.experience.join(", ")}</> : null}{a.why ? <><br /><em>{a.why}</em></> : null}{a.guardianName ? <><br />Guardian: {a.guardianName} {a.guardianContact}</> : null}</small></td>
                 <td><small>{a.rolesWanted.join(", ")}</small></td>
                 <td><span className={`pill ${a.status}`}>{a.status}</span></td>
-                <td>{a.quizScore ?? "–"}{a.certificateCode && <><br /><small>{a.certificateCode}</small></>}</td>
+                <td>{a.quizScore ?? 0}/4 core{Object.entries(a.lessons ?? {}).filter(([, v]) => v.passed).length > (a.quizScore ?? 0) && <><br /><small>+{Object.entries(a.lessons ?? {}).filter(([, v]) => v.passed).length - (a.quizScore ?? 0)} role</small></>}{a.certificateCode && <><br /><small>{a.certificateCode}</small></>}</td>
               </tr>
             ))}
             {book.applicants.length === 0 && <tr><td colSpan={6} className="muted">No applicants yet.</td></tr>}
@@ -166,11 +194,12 @@ export default function OrganiserPage() {
       <h2>Tester feedback ({book.feedback.length})</h2>
       {book.feedback.map((f) => (
         <div className="card" key={f.id}>
-          <strong>{f.testerRole}</strong> · script {f.script} · completed: {f.completed}{f.minutes != null && <> · {f.minutes} min</>}<br />
+          <strong>{f.testerRole}</strong> · script {f.script} · completed: {f.completed}{f.minutes != null && <> · {f.minutes} min</>}
+          {f.ease != null && <> · ease {f.ease}/5</>}{f.excitement != null && <> · excitement {f.excitement}/5</>}{f.wouldTravel && <> · would travel: {f.wouldTravel}</>}{f.dhafraLink && <> · Al Dhafra: {f.dhafraLink}</>}<br />
           {f.confusing && <p><small><strong>Confusing:</strong> {f.confusing}</small></p>}
           {f.wouldUse && <p><small><strong>Would take part:</strong> {f.wouldUse}</small></p>}
           {f.missing && <p><small><strong>Missing:</strong> {f.missing}</small></p>}
-          {f.quote && <p><em>&ldquo;{f.quote}&rdquo;</em></p>}
+          {f.quote && <p><em>&ldquo;{f.quote}&rdquo;</em> <small>{f.quoteOk ? "(may quote)" : "(not for quoting)"}</small></p>}
           <small className="muted">{new Date(f.submittedAt).toLocaleString("en-GB", { timeZone: "Asia/Dubai" })}</small>
         </div>
       ))}

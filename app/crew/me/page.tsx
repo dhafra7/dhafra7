@@ -47,7 +47,7 @@ export default function MePage() {
       <div className="grid">
         <div className="card">
           <h3 style={{ marginTop: 0 }}>Training</h3>
-          {a.certificateCode ? <p>Certified: <strong>{a.certificateCode}</strong> (score {a.quizScore}/5)</p> : <p>Not yet certified. <a href="/crew/learn">Do the five-minute module</a>.</p>}
+          {a.certificateCode ? <p>Certified: <strong>{a.certificateCode}</strong>. <a href="/crew/learn">Role lessons</a></p> : <p>Not yet certified ({a.quizScore ?? 0} of 4 core lessons passed). <a href="/crew/learn">Continue the crew course</a>.</p>}
         </div>
         <div className="card">
           <h3 style={{ marginTop: 0 }}>Hours and pay record</h3>

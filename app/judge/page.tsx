@@ -62,8 +62,9 @@ export default function JudgePage() {
       <main>
         <p className="eyebrow">For judges</p>
         <h1>Judge sign-in</h1>
+        <p className="lead">Each challenge is judged by a local master from Al Dhafra: a race marshal, a desert navigator and a Liwa cook. The organiser picks them and gives each one a PIN.</p>
         <form className="card" onSubmit={login}>
-          <p>Enter the PIN the organiser gave you. Demo PINs for the simulation: 1111 (timing marshal), 2222 (navigator), 3333 (majlis clerk).</p>
+          <p>Enter the PIN the organiser gave you. Demo PINs for the simulation: 1111 (timing marshal, relay), 2222 (Liwa navigator, night navigation), 3333 (cook-off head judge, machboos).</p>
           <label>PIN</label>
           <input inputMode="numeric" value={pin} onChange={(e) => setPin(e.target.value)} autoFocus />
           {error && <p className="error">{error}</p>}

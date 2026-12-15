@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { ok, readJson, wrap } from "@/lib/api";
 import { getStore, newId } from "@/lib/store";
-import { EMIRATES, JOIN_CHALLENGES, type Application, type Emirate } from "@/lib/types";
+import { AVAILABILITY, EMIRATES, FITNESS, JOIN_CHALLENGES, STRENGTHS, type Application, type Availability, type Emirate, type Fitness, type Strength } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
@@ -14,6 +14,12 @@ interface Body {
   consent: boolean;
   challenge: string;
   from: string;
+  age: number | string;
+  town: string;
+  strengths: string[];
+  fitness: string;
+  availability: string;
+  about: string;
   website: string; // honeypot: hidden from people, so only bots fill it
 }
 
@@ -54,6 +60,18 @@ export const POST = wrap(async (req) => {
   if (!whatsapp && !email) return reject("contact", "Give a WhatsApp number or an email");
   if (b.adult !== true) return reject("adult", "You need to be 18 or older to apply");
   if (b.consent !== true) return reject("consent", "Tick the box to agree that we may contact you");
+  const age = Number(b.age);
+  if (!Number.isInteger(age) || age < 18 || age > 70) return reject("age", "Give your age (18 or older)");
+  const town = String(b.town ?? "").trim().slice(0, 80);
+  if (town.length < 2) return reject("town", "Tell us where you live");
+  const strengths = [...new Set((Array.isArray(b.strengths) ? b.strengths : []).filter((s) => STRENGTHS.some((x) => x.id === s)))] as Strength[];
+  if (strengths.length === 0) return reject("strengths", "Pick at least one strength");
+  const fitness = FITNESS.find((x) => x.id === b.fitness)?.id as Fitness | undefined;
+  if (!fitness) return reject("fitness", "Tell us how active you are");
+  const availability = AVAILABILITY.find((x) => x.id === b.availability)?.id as Availability | undefined;
+  if (!availability) return reject("availability", "Tell us which rounds you can attend");
+  const about = String(b.about ?? "").trim().slice(0, 400);
+  if (about.length < 20) return reject("about", "Tell us in a sentence or two why you should be picked");
   const challenge = JOIN_CHALLENGES.find((c) => c.id === b.challenge)?.id ?? "";
   const from = String(b.from ?? "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 40);
 
@@ -72,9 +90,17 @@ export const POST = wrap(async (req) => {
     adult: true,
     challenge,
     from: from || existing?.from || "",
+    age,
+    town,
+    strengths,
+    fitness,
+    availability,
+    about,
+    status: existing?.status ?? "applied",
+    captain: existing?.captain ?? false,
     appliedAt: existing?.appliedAt ?? now,
     updatedAt: now,
   };
   await store.put("application", app);
-  return ok(await counts());
+  return ok({ ...(await counts()), id: app.id, updated: !!existing }, existing ? 200 : 201);
 });

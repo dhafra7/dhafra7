@@ -53,6 +53,29 @@ function memStore(): Store {
 }
 
 // ---------- supabase backend ----------
+// When the seed's wording changes (a renamed challenge or judge, a new shift title), bring the
+// stored copies up to date without a reset: only descriptive fields change, never status, scores or PINs.
+const SYNCED: Record<string, string[]> = {
+  challenge: ["title", "type", "description", "judgeRole", "unit"],
+  judge: ["name", "role"],
+  shift: ["title", "location"],
+};
+async function syncSeedText(client: SupabaseClient) {
+  for (const r of seedRecords()) {
+    const fields = SYNCED[r.kind];
+    if (!fields) continue;
+    const id = `${r.kind}:${r.id}`;
+    const { data } = await client.from("records").select("data").eq("id", id).maybeSingle();
+    if (!data) continue;
+    const cur = data.data as Record<string, unknown>;
+    const seed = r.data as Record<string, unknown>;
+    if (fields.every((f) => cur[f] === seed[f])) continue;
+    const next = { ...cur };
+    for (const f of fields) next[f] = seed[f];
+    await client.from("records").upsert({ id, kind: r.kind, data: next });
+  }
+}
+
 let sb: SupabaseClient | null = null;
 let seededOnce = false;
 
@@ -68,6 +91,8 @@ function supabaseStore(url: string, key: string): Store {
       const rows = seedRecords().map((r) => ({ id: `${r.kind}:${r.id}`, kind: r.kind, data: r.data }));
       const { error: e2 } = await client.from("records").upsert(rows);
       if (e2) throw new Error(`Supabase seed error: ${e2.message}`);
+    } else {
+      await syncSeedText(client);
     }
     seededOnce = true;
   }

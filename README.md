@@ -13,19 +13,20 @@ The championship is the product. This repository is the backbone that lets an or
 | Piece | Who uses it | What it does | Page |
 | --- | --- | --- | --- |
 | Team application | Any UAE resident aged 18 or older | Applies to be on their emirate's team, in English or Arabic. One record per phone or email; shows applications per emirate as counts only. | `/join` |
-| Team registration | A captain in any emirate | Claims the emirate's team: name, captain, up to four members. One team per emirate. | `/register` |
+| Apply to compete | Any resident, 18+ | Applies individually for their emirate (strengths, fitness, availability, why them), gets a reference and checks their status. | `/join`, `/join/status` |
+| Team selection | The organiser | Shortlists applicants for a trial, selects 3 to 5 per emirate, picks a captain and announces the squad, which then appears in the standings. | `/organiser`, `/register` |
 | Judge scoring | A local master or marshal | Signs in with a PIN, sees only their challenge, types one number per team (time, score or place), saves provisional or publishes. Ranks and points are computed server-side. | `/judge` |
 | Live season table | Everyone | Updates every 3 seconds. Per-challenge points, total, tie-breaks on first places. Provisional results show but do not count. | `/table` |
 | Big-screen overlay | Festival screen or stream | Dark, large-type table for a laptop on a big screen or an OBS browser source. | `/overlay` |
 | Youth crew sign-up | Al Dhafra youth, 16 to 30 | Applies with town, roles wanted and languages. Gets a crew code that works on any phone. | `/crew` |
-| Training module | The same young person | Five cards, five questions, pass mark 4. Issues a certificate code. | `/crew/learn` |
-| Shift rostering | The same young person | Books a paid shift at Round 1 (capacity enforced, module required). | `/crew/shifts` |
+| Crew course | The same young person | Four core mini lessons with mini tests issue a certificate; a role lesson unlocks shifts in that role. | `/crew/learn` |
+| Shift rostering | The same young person | Books a paid shift at Round 1 (capacity enforced, core course and role lesson required). | `/crew/shifts` |
 | Check-in and pay record | The same young person | Enters the shift lead's code on the day; hours and pay are logged for their CV. | `/crew/me` |
 | Round guide | A first-time visitor | Round 1 page: the three challenges, how to get there by the new train and by car, what is nearby, the Dhafra7 Souq. | `/` |
 | Organiser season book | The organiser | Team applications with counts per emirate, teams, judges and PINs, crew applicants, roster with check-in codes, tester feedback, JSON export, reset. | `/organiser` |
 | Tester feedback | External testers | Two-minute form; answers land in the season book. | `/feedback` |
 
-Demo PINs: judges `1111` (timing marshal, C1), `2222` (navigator, C2), `3333` (majlis clerk, C3); organiser `7777`. Shift check-in codes are in the organiser view. Change them with environment variables before sharing a public link if you wish.
+Demo PINs: judges `1111` (timing marshal, C1), `2222` (navigator, C2), `3333` (cook-off head judge, C3); organiser `7777`. Shift check-in codes are in the organiser view. Change them with environment variables before sharing a public link if you wish.
 
 ## Run it in two minutes
 
@@ -54,7 +55,7 @@ Thirty-eight checks: registration and duplicate rejection, judge permissions, pr
 
 Each challenge ranks the seven teams. First earns 7 points, second 6, down to 1. A round of three challenges is worth up to 21 points per team. Ties share rank and points (standard competition ranking). The season table sums points over all published challenges; tie-break is first places, then second places. Judges can correct a published result by publishing again; the organiser can reopen a challenge.
 
-Challenges have a scoring mode: `time` (lower wins, e.g. the relay), `points` (higher wins, e.g. the majlis vote out of 100) or `rank` (the judge enters places directly). Adding a challenge or a round is a data change in `lib/seed.ts`, not a code change.
+Challenges have a scoring mode: `time` (lower wins, e.g. the relay), `points` (higher wins, e.g. the cook-off tasting score out of 100) or `rank` (the judge enters places directly). Adding a challenge or a round is a data change in `lib/seed.ts`, not a code change.
 
 ## Repository map
 
@@ -63,7 +64,7 @@ app/                 Next.js pages (App Router) and API routes
   page.tsx           Championship page and Round 1 guide
   table/ overlay/    Live season table, big-screen overlay
   join/              Team application (English and Arabic)
-  register/ judge/   Team registration, judge phone screen
+  join/ register/ judge/   Apply to compete, how selection works, judge phone screen
   crew/              Apply, learn, shifts, my crew page
   organiser/         Season book
   feedback/          Tester feedback form
@@ -73,7 +74,7 @@ lib/
   types.ts           Data model
   scoring.ts         Ranking and points rules
   seed.ts            The simulated Round 1: challenges, placeholder teams, judges, shifts
-  module.ts          The crew training module content
+  module.ts          The crew course: lessons and mini tests
   guide.ts           Round 1 guide content with sources
   store.ts           Record store: in-memory, or Supabase when configured
 supabase/schema.sql  The one table the app needs

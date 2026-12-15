@@ -446,3 +446,50 @@ th { font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spa
 .join[dir="rtl"] select { background-position: 14px 52%, 20px 52%; padding-right: 14px; padding-left: 40px; }
 .join[dir="rtl"] .reg-done { text-align: right; }
 @media (max-width: 900px) { .join .reg-layout .join-counts { order: 0; } }
+
+/* ---------- Selection ---------- */
+.field-label { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; margin: 6px 0 2px; }
+.strengths { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; margin-bottom: 10px; }
+@media (max-width: 600px) { .strengths { grid-template-columns: 1fr; } }
+.ref-code { font-family: var(--font-display); letter-spacing: 0.06em; font-size: 1.1rem; }
+.reg-done h2 { font-size: 1rem; margin: 22px 0 4px; }
+.sel-status { display: inline-block; padding: 3px 8px; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; border: 1px solid currentColor; white-space: nowrap; }
+.sel-status.applied { color: var(--ink-3); }
+.sel-status.shortlisted { color: var(--blue); }
+.sel-status.selected { color: var(--green); }
+.sel-status.reserve { color: var(--sig-dark); }
+.sel-status.not-selected { color: var(--ink-3); text-decoration: line-through; }
+.sel-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin: 22px 0 8px; border-top: 2px solid var(--ink); }
+.sel-steps > div { padding: 20px 20px 24px 0; border-bottom: 1px solid var(--rule); }
+.sel-steps > div + div { padding-left: 20px; border-left: 1px solid var(--rule); }
+.sel-steps b { display: block; font-family: var(--font-display); font-weight: 800; text-transform: uppercase; margin: 10px 0 6px; }
+.sel-steps p { margin: 0; color: var(--ink-2); font-size: 0.93rem; }
+@media (max-width: 900px) { .sel-steps { grid-template-columns: 1fr 1fr; } .sel-steps > div:nth-child(3) { padding-left: 0; border-left: 0; } }
+@media (max-width: 560px) { .sel-steps { grid-template-columns: 1fr; } .sel-steps > div + div { padding-left: 0; border-left: 0; } }
+.squad-board { margin-top: 18px; }
+.squad-board .head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.squad-board h3 { margin: 0; display: flex; align-items: center; gap: 10px; }
+.squad-board .em-icon { width: 28px; height: 28px; }
+.squad-board td { vertical-align: top; }
+.squad-board .acts { display: flex; gap: 6px; flex-wrap: wrap; }
+.squad-board .acts .btn { padding: 6px 10px; font-size: 0.62rem; }
+.squad-board .announce { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
+.squad-board .announce input { max-width: 260px; margin: 0; }
+
+/* ---------- Crew course ---------- */
+.course-progress { height: 6px; background: var(--rule); margin: 18px 0 6px; }
+.course-progress div { height: 100%; background: var(--sig); transition: width .3s; }
+.lesson-list { border-top: 2px solid var(--ink); }
+.lesson-row { display: flex; width: 100%; justify-content: space-between; align-items: center; gap: 14px; padding: 16px 4px; background: none; border: 0; border-bottom: 1px solid var(--rule); text-align: start; cursor: pointer; font: inherit; color: var(--ink); }
+.lesson-row:hover b { color: var(--sig); }
+.lesson-title { display: flex; flex-direction: column; gap: 2px; }
+.lesson-title b { font-family: var(--font-display); text-transform: uppercase; font-weight: 800; }
+.lesson-title small { color: var(--ink-3); }
+
+/* ---------- Feedback scale ---------- */
+.scale { border: 0; padding: 0; margin: 18px 0 6px; }
+.scale legend { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 8px; padding: 0; }
+.scale div { display: flex; gap: 8px; }
+.scale label { position: relative; display: grid; place-items: center; width: 46px; height: 46px; border: 1px solid var(--rule-2); background: var(--white); cursor: pointer; font-weight: 700; margin: 0; letter-spacing: 0; }
+.scale label.on { background: var(--sig); border-color: var(--sig); color: #fff; }
+.scale input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }

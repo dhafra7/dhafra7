@@ -12,8 +12,8 @@ Paste into the dashboard form. Replace every bracket. Keep it in English. Last s
 
 Dhafra7 is a yearly championship in which seven teams of ordinary UAE residents, one per emirate, compete in challenges that can only happen in Al Dhafra, staged inside the festivals the region already holds. Al Dhafra's people are the judges, the vendors and the trained, paid crew. Software sits in the background. Our working core is that backbone, live at `https://dhafra7.com`:
 
-- **Championship engine.** Team registration by emirate (one team each, captain plus four). Judges sign in with a PIN on a phone and enter one number per team; the server ranks the teams, awards 7 down to 1 points, handles ties, and the season table updates within three seconds. Provisional results are visible but do not count until published. A big-screen overlay view exists for the festival ground or a stream.
-- **Youth crew academy.** A young person from Al Dhafra applies, completes a five-minute training module with a five-question check, receives a certificate, books a paid shift at the round (capacity enforced), checks in on the day with the shift lead's code, and sees hours and pay logged for their CV.
+- **Championship engine.** Team selection by emirate: residents apply individually, the organiser shortlists, trials and selects 3 to 5 people with a captain, then announces the squad. Judges sign in with a PIN on a phone and enter one number per team; the server ranks the teams, awards 7 down to 1 points, handles ties, and the season table updates within three seconds. Provisional results are visible but do not count until published. A big-screen overlay view exists for the festival ground or a stream.
+- **Youth crew academy.** A young person from Al Dhafra applies, completes a short crew course (four core mini lessons with mini tests, plus a lesson for their role), receives a certificate, books a paid shift at the round (capacity enforced), checks in on the day with the shift lead's code, and sees hours and pay logged for their CV.
 - **Round guide.** The public page for Round 1: the three challenges, how to reach Liwa by the new Etihad Rail service and by car with sources, what is nearby that weekend, and the Dhafra7 Souq stall list.
 - **Organiser season book.** Teams, judges, crew applicants, roster with check-ins, tester feedback, export and reset.
 
@@ -21,9 +21,9 @@ Dhafra7 is a yearly championship in which seven teams of ordinary UAE residents,
 
 ## Who tested it and what we learned
 
-**Tester 1.** Role: [e.g. university student, Dubai]. Date: [ ]. How: [video call / link sent]. Followed script A (team captain, then judge) on their own phone. Registered a team in [ ] minutes, scored seven teams and published in [ ] seconds, confirmed the table and the tie were correct. Confused by: [ ]. Said: "[quote]". We changed: [ ].
+**Tester 1.** Role: [e.g. university student, Dubai]. Date: [ ]. How: [video call / link sent]. Followed script A (apply to compete, then judge) on their own phone. Applied in [ ] minutes, scored seven teams and published in [ ] seconds, confirmed the table and the tie were correct. Confused by: [ ]. Said: "[quote]". We changed: [ ].
 
-**Tester 2.** Role: [e.g. secondary school teacher, Al Ain]. Date: [ ]. How: [ ]. Followed script B (Al Dhafra youth crew). Applied, passed the module with [ ]/5 on the [first/second] try, booked the [ ] shift, checked in, saw [ ] hours and AED [ ] logged. Confused by: [ ]. Would they want the job: [ ]. Missing: [ ]. We changed: [ ].
+**Tester 2.** Role: [e.g. secondary school teacher, Al Ain]. Date: [ ]. How: [ ]. Followed script B (Al Dhafra youth crew). Applied, passed the four core lessons [first time / after retrying one], passed the usher lesson, booked the [ ] shift, checked in, saw [ ] hours and AED [ ] logged. Confused by: [ ]. Would they want the job: [ ]. Missing: [ ]. We changed: [ ].
 
 [Tester 3, if any.]
 

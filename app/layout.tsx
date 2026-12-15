@@ -41,13 +41,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               and delivered by the people of the region. Milestone 3 working core, Tatweer Hackathon, Community track. Round 1 is a disclosed simulation.
             </p>
             <div className="links">
-              <Link href="/join">Join</Link>
+              <Link href="/join">Apply to compete</Link>
               <Link href="/table">Standings</Link>
               <Link href="/overlay">Broadcast view</Link>
-              <Link href="/register">Register a team</Link>
+              <Link href="/register">Team selection</Link>
               <Link href="/crew">Youth crew</Link>
-              <Link href="/judge">Judges</Link>
               <Link href="/feedback">Tester feedback</Link>
+              <Link href="/judge">Judges</Link>
               <Link href="/organiser">Organiser</Link>
             </div>
           </div>

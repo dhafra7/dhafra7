@@ -3,11 +3,16 @@ import { useEffect, useState } from "react";
 import SimBanner from "@/components/SimBanner";
 import { postJson } from "@/components/live";
 import { getCode, setCode } from "@/components/crewCode";
-import { AL_DHAFRA_TOWNS, CREW_ROLES, type CrewApplicant, type CrewRole } from "@/lib/types";
+import { AL_DHAFRA_TOWNS, CREW_DAYS, CREW_EXPERIENCE, CREW_OCCUPATIONS, CREW_ROLES, type CrewApplicant, type CrewRole } from "@/lib/types";
 
 export default function CrewApplyPage() {
-  const [f, setF] = useState({ name: "", age: "", town: "", contact: "", languages: "" });
+  const [f, setF] = useState({ name: "", age: "", town: "", contact: "", languages: "", occupation: "", why: "", guardianName: "", guardianContact: "" });
   const [roles, setRoles] = useState<CrewRole[]>([]);
+  const [experience, setExperience] = useState<string[]>([]);
+  const [days, setDays] = useState<string[]>([]);
+  const [guardianConsent, setGuardianConsent] = useState(false);
+  const minor = Number(f.age) >= 16 && Number(f.age) < 18;
+  const toggle = (list: string[], set: (v: string[]) => void, v: string, on: boolean) => set(on ? [...list, v] : list.filter((x) => x !== v));
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState<CrewApplicant | null>(null);
@@ -18,7 +23,7 @@ export default function CrewApplyPage() {
   async function submit(ev: React.FormEvent) {
     ev.preventDefault();
     setBusy(true); setError(null);
-    const { ok, data } = await postJson<{ applicant: CrewApplicant }>("/api/crew/apply", { ...f, age: Number(f.age), rolesWanted: roles });
+    const { ok, data } = await postJson<{ applicant: CrewApplicant }>("/api/crew/apply", { ...f, age: Number(f.age), rolesWanted: roles, experience, days, guardianConsent });
     setBusy(false);
     if (!ok) return setError(data.error ?? "Could not apply");
     setCode(data.applicant.id);
@@ -33,11 +38,11 @@ export default function CrewApplyPage() {
           Your crew code is <strong style={{ fontSize: "1.3rem" }}>{done.id}</strong>. Write it down. It is your login on this phone and any other.
         </div>
         <ul className="steps">
-          <li><strong>Next:</strong> <a href="/crew/learn">do the five-minute module</a> and get your certificate.</li>
-          <li>Then <a href="/crew/shifts">pick a paid shift</a> at Round 1.</li>
+          <li><strong>Next:</strong> <a href="/crew/learn">take the crew course</a>: four short core lessons, each with a mini test, give you your certificate.</li>
+          <li>Pass the lesson for each role you want, then <a href="/crew/shifts">pick a paid shift</a> at Round 1.</li>
           <li>On the day, check in with your shift lead&apos;s code on <a href="/crew/me">your crew page</a>.</li>
         </ul>
-        <p><a className="btn" href="/crew/learn">Start the module</a></p>
+        <p><a className="btn" href="/crew/learn">Start the course</a></p>
       </main>
     );
   }
@@ -78,6 +83,31 @@ export default function CrewApplyPage() {
         ))}
         <label>Languages you speak</label>
         <input value={f.languages} onChange={(e) => setF({ ...f, languages: e.target.value })} placeholder="Arabic, English, …" />
+        <label>Do you study or work?</label>
+        <select value={f.occupation} onChange={(e) => setF({ ...f, occupation: e.target.value })} required>
+          <option value="">Choose…</option>
+          {CREW_OCCUPATIONS.map((o) => <option key={o}>{o}</option>)}
+        </select>
+        <label>Experience (pick any)</label>
+        {CREW_EXPERIENCE.map((x) => (
+          <label className="check" key={x}><input type="checkbox" checked={experience.includes(x)} onChange={(e) => toggle(experience, setExperience, x, e.target.checked)} />{x}</label>
+        ))}
+        <label>Days you can work at a round</label>
+        {CREW_DAYS.map((x) => (
+          <label className="check" key={x}><input type="checkbox" checked={days.includes(x)} onChange={(e) => toggle(days, setDays, x, e.target.checked)} />{x}</label>
+        ))}
+        <label>Why do you want to join the crew?</label>
+        <textarea rows={3} value={f.why} onChange={(e) => setF({ ...f, why: e.target.value })} required minLength={15} maxLength={400} placeholder="One or two sentences" />
+        {minor && (
+          <>
+            <p className="muted"><small>You are under 18, so a parent or guardian must agree.</small></p>
+            <label>Parent or guardian&apos;s name</label>
+            <input value={f.guardianName} onChange={(e) => setF({ ...f, guardianName: e.target.value })} required />
+            <label>Parent or guardian&apos;s phone</label>
+            <input type="tel" value={f.guardianContact} onChange={(e) => setF({ ...f, guardianContact: e.target.value })} required />
+            <label className="check"><input type="checkbox" checked={guardianConsent} onChange={(e) => setGuardianConsent(e.target.checked)} required />My parent or guardian agrees that I join the crew.</label>
+          </>
+        )}
         {error && <p className="error">{error}</p>}
         <p><button className="btn" disabled={busy}>{busy ? "Sending…" : "Apply"}</button></p>
       </form>

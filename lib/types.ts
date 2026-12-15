@@ -37,8 +37,10 @@ export interface Team {
   captainName: string;
   captainContact: string;
   members: string[];
-  placeholder: boolean; // true until a real captain claims the emirate
+  placeholder: boolean; // true until the organiser announces the emirate's selected squad
   registeredAt: string;
+  squad?: string[]; // application ids of the selected people, captain first
+
 }
 
 export interface Round {
@@ -131,6 +133,10 @@ export const AL_DHAFRA_TOWNS = [
   "Other",
 ];
 
+export const CREW_OCCUPATIONS = ["School student", "University student", "Working", "Looking for work", "Other"];
+export const CREW_EXPERIENCE = ["Volunteered at an event", "Hospitality or retail job", "Filming or social media", "Sports or first aid training", "None yet"];
+export const CREW_DAYS = ["Thursday evening", "Friday", "Saturday", "Sunday"];
+
 export interface CrewApplicant {
   id: string; // short code like CREW-4F7K
   name: string;
@@ -140,8 +146,15 @@ export interface CrewApplicant {
   rolesWanted: CrewRole[];
   languages: string;
   status: "applied" | "certified" | "rostered" | "checked-in";
-  quizScore: number | null;
+  quizScore: number | null; // core lessons passed, out of 4 (kept for the organiser view)
   certificateCode: string | null;
+  lessons?: Record<string, { score: number; total: number; passed: boolean; at: string }>;
+  occupation?: string;
+  experience?: string[];
+  days?: string[];
+  why?: string;
+  guardianName?: string;
+  guardianContact?: string;
   appliedAt: string;
 }
 
@@ -176,6 +189,11 @@ export interface Feedback {
   wouldUse: string;
   missing: string;
   quote: string;
+  quoteOk?: boolean; // permission to quote the sentence above
+  ease?: number | null; // 1 to 5
+  excitement?: number | null; // 1 to 5
+  wouldTravel?: "yes" | "maybe" | "no" | "";
+  dhafraLink?: "live" | "family" | "neither" | "";
   submittedAt: string;
 }
 
@@ -202,6 +220,46 @@ export interface Application {
   adult: boolean;
   challenge: JoinChallenge | "";
   from: string; // the ?from= of the link they came by, or ""
+  // Selection details (optional for older records and survey sign-ups)
+  age?: number | null;
+  town?: string; // where they live
+  strengths?: Strength[];
+  fitness?: Fitness | "";
+  availability?: Availability | "";
+  about?: string; // why they should be picked, up to 400 characters
+  // Selection process, set by the organiser
+  status?: SelectionStatus;
+  captain?: boolean;
   appliedAt: string;
   updatedAt: string;
 }
+
+export type SelectionStatus = "applied" | "shortlisted" | "selected" | "reserve" | "not-selected";
+export const SELECTION_STATUSES: SelectionStatus[] = ["applied", "shortlisted", "selected", "reserve", "not-selected"];
+
+export const STRENGTHS = [
+  { id: "endurance", en: "Fitness and endurance", ar: "اللياقة والتحمل" },
+  { id: "desert", en: "Desert and navigation skills", ar: "مهارات الصحراء والاهتداء" },
+  { id: "heritage", en: "Heritage skills (falconry, camels, sea)", ar: "مهارات تراثية (الصقور، الإبل، البحر)" },
+  { id: "cooking", en: "Cooking Emirati food", ar: "الطبخ الإماراتي" },
+  { id: "teamwork", en: "Leading or organising a team", ar: "قيادة الفريق أو تنظيمه" },
+] as const;
+export type Strength = (typeof STRENGTHS)[number]["id"];
+
+export const FITNESS = [
+  { id: "regular", en: "I train most weeks", ar: "أتمرّن معظم الأسابيع" },
+  { id: "sometimes", en: "I am active sometimes", ar: "أمارس النشاط أحياناً" },
+  { id: "rarely", en: "I rarely exercise", ar: "نادراً ما أتمرّن" },
+] as const;
+export type Fitness = (typeof FITNESS)[number]["id"];
+
+export const AVAILABILITY = [
+  { id: "all", en: "I can attend every round", ar: "أستطيع حضور كل الجولات" },
+  { id: "most", en: "Most rounds", ar: "معظم الجولات" },
+  { id: "unsure", en: "Not sure yet", ar: "لست متأكداً بعد" },
+] as const;
+export type Availability = (typeof AVAILABILITY)[number]["id"];
+
+/** Squad size: a captain plus up to four members, and at least three people in all. */
+export const SQUAD_MIN = 3;
+export const SQUAD_MAX = 5;

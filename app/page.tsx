@@ -6,7 +6,7 @@ import { GUIDE } from "@/lib/guide";
 import { STATUS_LABEL } from "@/components/status";
 
 const ROLES: [string, string, string][] = [
-  ["Register a team", "/register", "Represent your emirate with a captain and up to four members."],
+  ["Apply to compete", "/join", "Apply on your own for your emirate. Squads are picked through a shortlist and a trial."],
   ["Judge a challenge", "/judge", "Score from your phone with a PIN. The standings update within seconds."],
   ["Join the youth crew", "/crew", "Al Dhafra youth, 16 to 30: apply, pass a five-minute module, book a paid shift."],
   ["Give tester feedback", "/feedback", "Two minutes to tell us what happened when you tried Dhafra7."],
@@ -33,7 +33,7 @@ export default async function Home() {
               established festivals, judged by the region&apos;s masters and delivered by its people.
             </p>
             <div className="actions">
-              <Link className="btn" href="/register">Register a team</Link>
+              <Link className="btn" href="/join">Apply to compete</Link>
               <Link className="btn secondary" href="/table">Full standings</Link>
             </div>
           </div>

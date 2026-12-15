@@ -1,6 +1,6 @@
 import { bad, ok, readJson, wrap } from "@/lib/api";
 import { getStore } from "@/lib/store";
-import type { Application, Challenge, ChallengeResult, CrewApplicant, Feedback, Judge, RosterEntry, Shift, Team } from "@/lib/types";
+import { SELECTION_STATUSES, SQUAD_MAX, SQUAD_MIN, type Application, type Challenge, type ChallengeResult, type CrewApplicant, type Emirate, type Feedback, type Judge, type RosterEntry, type SelectionStatus, type Shift, type Team } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
@@ -8,8 +8,9 @@ const PIN = () => process.env.ORGANISER_PIN || "7777";
 
 // Organiser's season book. POST {pin, action}
 //   action: "view" | "reset" | "release-team" | "reopen-challenge"
+//         | "set-status" {applicationId, status} | "set-captain" {applicationId} | "announce-squad" {emirate, teamName}
 export const POST = wrap(async (req) => {
-  const b = await readJson<{ pin: string; action: string; teamId?: string; challengeId?: string }>(req);
+  const b = await readJson<{ pin: string; action: string; teamId?: string; challengeId?: string; applicationId?: string; status?: SelectionStatus; emirate?: Emirate; teamName?: string }>(req);
   if (!b || String(b.pin ?? "").trim() !== PIN()) return bad("Organiser PIN not recognised", 401);
   const store = getStore();
 
@@ -18,7 +19,40 @@ export const POST = wrap(async (req) => {
   }
   if (b.action === "release-team" && b.teamId) {
     const t = await store.get<Team>("team", b.teamId);
-    if (t) await store.put("team", { ...t, name: `Team ${t.emirate}`, captainName: "Placeholder captain", captainContact: "", members: [], placeholder: true });
+    if (t) await store.put("team", { ...t, name: `Team ${t.emirate}`, captainName: "Placeholder captain", captainContact: "", members: [], squad: [], placeholder: true });
+  }
+  if (b.action === "set-status" || b.action === "set-captain") {
+    const a = b.applicationId ? await store.get<Application>("application", b.applicationId) : null;
+    if (!a) return bad("Application not found", 404);
+    if (b.action === "set-status") {
+      if (!b.status || !SELECTION_STATUSES.includes(b.status)) return bad("Unknown status");
+      if (b.status === "selected" && (a.status ?? "applied") !== "selected") {
+        const picked = (await store.list<Application>("application")).filter((x) => x.emirate === a.emirate && x.status === "selected");
+        if (picked.length >= SQUAD_MAX) return bad(`${a.emirate} already has ${SQUAD_MAX} people selected. Move someone to reserve first.`, 409);
+      }
+      await store.put("application", { ...a, status: b.status, captain: b.status === "selected" ? !!a.captain : false, updatedAt: new Date().toISOString() });
+    } else {
+      if (a.status !== "selected") return bad("Only a selected person can be captain", 409);
+      for (const x of await store.list<Application>("application")) {
+        if (x.emirate === a.emirate && x.captain && x.id !== a.id) await store.put("application", { ...x, captain: false });
+      }
+      await store.put("application", { ...a, captain: true });
+    }
+  }
+  if (b.action === "announce-squad") {
+    const team = (await store.list<Team>("team")).find((t) => t.emirate === b.emirate);
+    if (!team) return bad("Unknown emirate");
+    const picked = (await store.list<Application>("application")).filter((x) => x.emirate === b.emirate && x.status === "selected");
+    const captain = picked.find((x) => x.captain);
+    if (picked.length < SQUAD_MIN || picked.length > SQUAD_MAX) return bad(`Select ${SQUAD_MIN} to ${SQUAD_MAX} people for ${b.emirate} first (now ${picked.length})`, 409);
+    if (!captain) return bad(`Choose a captain for ${b.emirate} first`, 409);
+    const name = String(b.teamName ?? "").trim().slice(0, 60) || `Team ${b.emirate}`;
+    const others = picked.filter((x) => x !== captain);
+    await store.put("team", {
+      ...team, name, placeholder: false, registeredAt: new Date().toISOString(),
+      captainName: captain.name, captainContact: captain.whatsapp || captain.email,
+      members: others.map((x) => x.name), squad: [captain.id, ...others.map((x) => x.id)],
+    });
   }
   if (b.action === "reopen-challenge" && b.challengeId) {
     const c = await store.get<Challenge>("challenge", b.challengeId);

@@ -59,13 +59,13 @@ export function seedChallenges(): Challenge[] {
       id: "c3",
       roundId: ROUND_ID,
       order: 3,
-      title: "Gahwa and dates for the majlis",
+      title: "Firepit machboos cook-off",
       type: "Local knowledge or food",
       description:
-        "Each team prepares and serves gahwa and dates to a majlis of local families, following the proper order of service. The families score each team out of 100 by secret vote.",
-      judgeRole: "Majlis of local families (secret vote)",
+        "A Liwa cook gives the teams a 15-minute lesson, then each team cooks machboos over an open fire in 60 minutes. A panel of local cooks and festival visitors taste every pot and score each team out of 100.",
+      judgeRole: "Panel of Liwa cooks with festival visitors",
       scoringMode: "points",
-      unit: "average score out of 100",
+      unit: "average tasting score out of 100",
       status: "scheduled",
     },
   ];
@@ -103,8 +103,8 @@ export function seedJudges(): Judge[] {
     },
     {
       id: "j3",
-      name: "Majlis clerk",
-      role: "Collects the families' secret vote (simulated)",
+      name: "Cook-off head judge",
+      role: "Liwa cook who leads the tasting panel (simulated)",
       pin: process.env.JUDGE_PIN_MAJLIS || "3333",
       challengeIds: ["c3"],
     },
@@ -130,7 +130,7 @@ export function seedShifts(): Shift[] {
     mk("s2", "Marshal assistant", "Sand-ascent relay lanes", "2026-12-18", "15:00", "18:00", "Moreeb face, lane flags", 4, "LANE18"),
     mk("s3", "Camera assistant", "Night navigation follow cams", "2026-12-18", "18:30", "22:30", "Navigation course start", 3, "STAR18"),
     mk("s4", "Souq staff", "Dhafra7 Souq, evening session", "2026-12-18", "17:00", "22:00", "Dhafra7 Souq, heritage market side", 5, "SOUQ18"),
-    mk("s5", "Social presenter", "Majlis challenge clips", "2026-12-19", "16:00", "20:00", "Majlis tent", 2, "CLIP19"),
+    mk("s5", "Social presenter", "Cook-off clips", "2026-12-19", "16:00", "20:00", "Firepit kitchen", 2, "CLIP19"),
     mk("s6", "Usher", "Results and podium", "2026-12-19", "18:00", "21:00", "Main stage", 6, "STAGE19"),
   ];
 }

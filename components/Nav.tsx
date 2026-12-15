@@ -3,10 +3,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const LINKS = [
-  { href: "/join", label: "Join" },
+  { href: "/register", label: "Selection" },
   { href: "/table", label: "Standings" },
   { href: "/crew", label: "Youth crew" },
-  { href: "/judge", label: "Judges" },
   { href: "/feedback", label: "Tester feedback" },
 ];
 
@@ -18,7 +17,7 @@ export default function Nav() {
       {LINKS.map((l) => (
         <Link key={l.href} href={l.href} className={on(l.href) ? "active" : undefined}>{l.label}</Link>
       ))}
-      <Link href="/register" className="cta">Register a team</Link>
+      <Link href="/join" className="cta">Apply to compete</Link>
     </nav>
   );
 }

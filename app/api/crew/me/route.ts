@@ -27,5 +27,5 @@ export const GET = wrap(async (req) => {
     hoursWorked: detail.filter((d) => d.checkedInAt).reduce((n, d) => n + d.hours, 0),
     payAed: detail.reduce((n, d) => n + d.payAed, 0),
   };
-  return ok({ applicant: { ...a, contact: a.contact ? "on file" : "" }, roster: detail, totals });
+  return ok({ applicant: { ...a, contact: a.contact ? "on file" : "", guardianContact: a.guardianContact ? "on file" : "" }, roster: detail, totals });
 });
