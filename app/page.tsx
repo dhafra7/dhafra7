@@ -18,6 +18,9 @@ export const dynamic = "force-dynamic";
 
 const dayMonth = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
 
+// Photo credits shown on the challenge cards (placeholder images, licence not yet cleared).
+const PHOTO_CREDIT: Record<string, string> = { c1: "Photo © Ira Block" };
+
 export default async function Home() {
   const s = await publicState();
   const r = s.round;
@@ -112,6 +115,7 @@ export default async function Home() {
               <article key={c.id} className="challenge">
                 <div className="ch-photo" style={{ backgroundImage: `url(/photos/${c.id}.jpg)` }}>
                   <span className="ch-num">{String(c.order).padStart(2, "0")}</span>
+                  {PHOTO_CREDIT[c.id] && <span className="ch-credit">{PHOTO_CREDIT[c.id]}</span>}
                 </div>
                 <div className="challenge-body">
                   <div className="challenge-top">
