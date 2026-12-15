@@ -2,7 +2,17 @@
 import { useEffect, useRef, useState } from "react";
 import EmirateIcon from "@/components/EmirateIcon";
 import { postJson } from "@/components/live";
-import { AVAILABILITY, EMIRATES, EMIRATE_ARABIC, FITNESS, JOIN_CHALLENGES, STRENGTHS, type Emirate } from "@/lib/types";
+import { AVAILABILITY, DOC_MAX_BYTES, DOC_MAX_FILES, DOC_TYPES, EMIRATES, EMIRATE_ARABIC, FITNESS, GENDERS, JOIN_CHALLENGES, STRENGTHS, type Emirate } from "@/lib/types";
+
+type Doc = { name: string; type: string; data: string; size: number };
+
+const readAsBase64 = (file: File) =>
+  new Promise<string>((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(String(r.result).split(",")[1] ?? "");
+    r.onerror = () => reject(r.error);
+    r.readAsDataURL(file);
+  });
 
 type Lang = "en" | "ar";
 type Counts = { counts: Record<Emirate, number>; total: number; id?: string };
@@ -18,17 +28,26 @@ const TEXT = {
     aboutStep: "About you",
     name: "Full name",
     age: "Age",
+    gender: "Gender",
     town: "Where you live",
     townHint: "Town or area, for example Al Ain or Madinat Zayed.",
     bringStep: "What you bring",
     strengths: "Your strengths",
     strengthsHint: "Pick all that fit. A strong team mixes them.",
+    strengthOther: "Your other strength",
     fitness: "How active are you?",
     availability: "Which rounds can you attend?",
     about: "Why should we pick you?",
     aboutHint: "Two or three sentences: experience, sport, heritage skills, anything that helps.",
     whatsapp: "WhatsApp number",
+    whatsappHint: "A UAE mobile starting 05, or an international number with its country code.",
     email: "Email",
+    docsTitle: "Supporting documents",
+    docsHint: "Anything that backs up your application: a sports or club certificate, a race result, a heritage or first-aid course. PDF, JPG or PNG, up to 2 files, 1 MB each.",
+    docsPick: "Attach files",
+    docsRemove: "Remove",
+    docLink: "Or a link",
+    docLinkHint: "For example a Strava profile, a club page or a video of you in action. Must start with https://",
     contactHint: "Give at least one, so we can reach you.",
     challenge: "Which challenge would you most like to try?",
     optional: "Optional",
@@ -54,8 +73,13 @@ const TEXT = {
     errors: {
       emirate: "Choose your emirate.",
       name: "Write your full name.",
-      whatsapp: "That WhatsApp number does not look right.",
+      whatsapp: "That WhatsApp number does not look right. UAE numbers are 05 followed by 8 digits, for example 050 412 7389.",
       email: "That email does not look right.",
+      gender: "Choose your gender.",
+      strengthOther: "Tell us your other strength.",
+      docs: "Attach PDF, JPG or PNG files only, at most 2.",
+      docSize: "Each file must be 1 MB or smaller. Try a photo of the page instead of a scan.",
+      docLink: "The link must start with https://",
       contact: "Give a WhatsApp number or an email.",
       age: "Give your age (18 or older).",
       town: "Tell us where you live.",
@@ -78,17 +102,26 @@ const TEXT = {
     aboutStep: "معلوماتك",
     name: "الاسم الكامل",
     age: "العمر",
+    gender: "الجنس",
     town: "مكان السكن",
     townHint: "المدينة أو المنطقة، مثل العين أو مدينة زايد.",
     bringStep: "ما الذي تضيفه للفريق",
     strengths: "نقاط قوتك",
     strengthsHint: "اختر كل ما ينطبق عليك. الفريق القوي يجمع بينها.",
+    strengthOther: "نقطة قوتك الأخرى",
     fitness: "ما مستوى نشاطك؟",
     availability: "أي الجولات تستطيع حضورها؟",
     about: "لماذا نختارك؟",
     aboutHint: "جملتان أو ثلاث: خبرتك، رياضتك، مهاراتك التراثية، أي شيء يساعد.",
     whatsapp: "رقم الواتساب",
+    whatsappHint: "رقم متحرك إماراتي يبدأ بـ 05، أو رقم دولي مع رمز الدولة.",
     email: "البريد الإلكتروني",
+    docsTitle: "مستندات داعمة",
+    docsHint: "أي شيء يدعم طلبك: شهادة رياضية أو من نادٍ، نتيجة سباق، دورة تراثية أو دورة إسعافات أولية. ملفات PDF أو JPG أو PNG، ملفان كحد أقصى، 1 ميغابايت لكل ملف.",
+    docsPick: "أرفق ملفات",
+    docsRemove: "إزالة",
+    docLink: "أو رابط",
+    docLinkHint: "مثل حسابك في Strava أو صفحة نادٍ أو فيديو لك. يجب أن يبدأ بـ https://",
     contactHint: "اكتب واحداً منهما على الأقل لنتواصل معك.",
     challenge: "أي تحدٍّ تودّ أن تجرّبه أكثر؟",
     optional: "اختياري",
@@ -114,8 +147,13 @@ const TEXT = {
     errors: {
       emirate: "اختر إمارتك.",
       name: "اكتب اسمك الكامل.",
-      whatsapp: "رقم الواتساب غير صحيح.",
+      whatsapp: "رقم الواتساب غير صحيح. الأرقام الإماراتية تبدأ بـ 05 ثم 8 أرقام، مثل 050 412 7389.",
       email: "البريد الإلكتروني غير صحيح.",
+      gender: "اختر الجنس.",
+      strengthOther: "اكتب نقطة قوتك الأخرى.",
+      docs: "أرفق ملفات PDF أو JPG أو PNG فقط، ملفين كحد أقصى.",
+      docSize: "يجب ألا يتجاوز حجم كل ملف 1 ميغابايت.",
+      docLink: "يجب أن يبدأ الرابط بـ https://",
       contact: "اكتب رقم واتساب أو بريداً إلكترونياً.",
       age: "اكتب عمرك (18 سنة أو أكثر).",
       town: "أخبرنا أين تسكن.",
@@ -135,7 +173,8 @@ const emirateName = (e: Emirate, lang: Lang) => (lang === "ar" ? EMIRATE_ARABIC[
 export default function JoinForm() {
   const [lang, setLang] = useState<Lang>("en");
   const [from, setFrom] = useState("");
-  const [f, setF] = useState({ emirate: "" as Emirate | "", name: "", age: "", town: "", whatsapp: "", email: "", challenge: "", fitness: "", availability: "", about: "", website: "" });
+  const [f, setF] = useState({ emirate: "" as Emirate | "", name: "", age: "", town: "", whatsapp: "", email: "", challenge: "", fitness: "", availability: "", about: "", gender: "", strengthOther: "", docLink: "", website: "" });
+  const [docs, setDocs] = useState<Doc[]>([]);
   const [strengths, setStrengths] = useState<string[]>([]);
   const [ref, setRef] = useState("");
   const [adult, setAdult] = useState(false);
@@ -172,9 +211,10 @@ export default function JoinForm() {
     ev.preventDefault();
     if (!f.whatsapp.trim() && !f.email.trim()) return setError("contact");
     if (strengths.length === 0) return setError("strengths");
+    if (!f.gender) return setError("gender");
     setBusy(true); setError(null);
     try {
-      const { ok, data } = await postJson<Counts & { code?: string }>("/api/join", { ...f, strengths, adult, consent, from });
+      const { ok, data } = await postJson<Counts & { code?: string }>("/api/join", { ...f, strengths, adult, consent, from, docs: docs.map(({ name, type, data }) => ({ name, type, data })) });
       if (!ok) return setError(data.code ?? "other");
       setCounts(data);
       setRef(data.id ?? "");
@@ -184,6 +224,17 @@ export default function JoinForm() {
     } finally {
       setBusy(false);
     }
+  }
+
+  async function addFiles(list: FileList | null) {
+    if (!list) return;
+    const next = [...docs];
+    for (const file of Array.from(list)) {
+      if (next.length >= DOC_MAX_FILES || !DOC_TYPES.includes(file.type)) { setError("docs"); continue; }
+      if (file.size > DOC_MAX_BYTES) { setError("docSize"); continue; }
+      next.push({ name: file.name, type: file.type, size: file.size, data: await readAsBase64(file) });
+    }
+    setDocs(next);
   }
 
   const switcher = (
@@ -271,7 +322,13 @@ export default function JoinForm() {
               <label>{t.age}
                 <input type="number" inputMode="numeric" min={18} max={70} value={f.age} onChange={(e) => setF({ ...f, age: e.target.value })} required />
               </label>
-              <label>{t.town}
+              <label>{t.gender}
+                <select value={f.gender} onChange={(e) => setF({ ...f, gender: e.target.value })} required>
+                  <option value="">{t.pickOne}</option>
+                  {GENDERS.map((g) => <option key={g.id} value={g.id}>{g[lang]}</option>)}
+                </select>
+              </label>
+              <label className="wide">{t.town}
                 <input autoComplete="address-level2" value={f.town} onChange={(e) => setF({ ...f, town: e.target.value })} required minLength={2} maxLength={80} />
               </label>
               <small className="wide">{t.townHint}</small>
@@ -281,7 +338,7 @@ export default function JoinForm() {
               <label>{t.email}
                 <input type="email" dir="ltr" autoComplete="email" value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} maxLength={200} />
               </label>
-              <small className="wide">{t.contactHint}</small>
+              <small className="wide">{t.whatsappHint} {t.contactHint}</small>
             </div>
             <div className="join-trap" aria-hidden="true">
               <label>Website<input tabIndex={-1} autoComplete="off" value={f.website} onChange={(e) => setF({ ...f, website: e.target.value })} /></label>
@@ -300,6 +357,13 @@ export default function JoinForm() {
                 </label>
               ))}
             </div>
+            {strengths.includes("other") && (
+              <div className="reg-fields">
+                <label className="wide">{t.strengthOther}
+                  <input value={f.strengthOther} onChange={(e) => setF({ ...f, strengthOther: e.target.value })} required maxLength={80} />
+                </label>
+              </div>
+            )}
             <div className="reg-fields">
               <label>{t.fitness}
                 <select value={f.fitness} onChange={(e) => setF({ ...f, fitness: e.target.value })} required>
@@ -323,6 +387,32 @@ export default function JoinForm() {
                 <textarea rows={4} value={f.about} onChange={(e) => setF({ ...f, about: e.target.value })} required minLength={20} maxLength={400} />
               </label>
               <small className="wide">{t.aboutHint}</small>
+            </div>
+            <p className="field-label">{t.docsTitle} <span className="opt">({t.optional})</span></p>
+            <p className="muted"><small>{t.docsHint}</small></p>
+            <div className="doc-upload">
+              {docs.length < DOC_MAX_FILES && (
+                <label className="btn small secondary">
+                  {t.docsPick}
+                  <input type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" multiple hidden onChange={(e) => { addFiles(e.target.files); e.target.value = ""; }} />
+                </label>
+              )}
+              {docs.length > 0 && (
+                <ul className="doc-list">
+                  {docs.map((d, i) => (
+                    <li key={d.name + i}>
+                      <span dir="ltr">{d.name}</span> <small className="muted">{Math.ceil(d.size / 1024)} KB</small>
+                      <button type="button" className="link-btn" onClick={() => setDocs(docs.filter((_, j) => j !== i))}>{t.docsRemove}</button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+            <div className="reg-fields">
+              <label className="wide">{t.docLink} <span className="opt">({t.optional})</span>
+                <input type="url" dir="ltr" placeholder="https://" value={f.docLink} onChange={(e) => setF({ ...f, docLink: e.target.value })} maxLength={300} />
+              </label>
+              <small className="wide">{t.docLinkHint}</small>
             </div>
           </fieldset>
 

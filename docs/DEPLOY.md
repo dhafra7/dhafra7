@@ -62,7 +62,7 @@ The live link needs a shared store so a judge in Dubai and a viewer in Liwa see 
 ## Before the testers
 
 1. Open `/organiser` on the live link, PIN `7777`, click **Reset simulation** so the table is clean.
-2. Send tester A the link and `docs/TESTER_SCRIPT_A.md`; send tester B the link and `docs/TESTER_SCRIPT_B.md`.
+2. Send each tester the link and one script: `docs/TESTER_SCRIPT_A.md` (applicant), `docs/TESTER_SCRIPT_B.md` (judge) or `docs/TESTER_SCRIPT_C.md` (youth crew). Nobody does two roles: a judge never competes.
 3. Keep `/organiser` open yourself while they test. You will see their team, their scores, their crew code, their shift and their feedback arrive.
 4. After each tester, export JSON from the organiser view and save it under `docs/evidence/` in the repository. That export is your proof.
 

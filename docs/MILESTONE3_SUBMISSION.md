@@ -21,9 +21,11 @@ Dhafra7 is a yearly championship in which seven teams of ordinary UAE residents,
 
 ## Who tested it and what we learned
 
-**Tester 1.** Role: [e.g. university student, Dubai]. Date: [ ]. How: [video call / link sent]. Followed script A (apply to compete, then judge) on their own phone. Applied in [ ] minutes, scored seven teams and published in [ ] seconds, confirmed the table and the tie were correct. Confused by: [ ]. Said: "[quote]". We changed: [ ].
+**Tester 1.** Role: [e.g. university student, Dubai]. Date: [ ]. How: [video call / link sent]. Followed script A (applicant) on their own phone. Applied in [ ] minutes, [attached a document / did not], checked their status. Confused by: [ ]. Said: "[quote]". We changed: [ ].
 
-**Tester 2.** Role: [e.g. secondary school teacher, Al Ain]. Date: [ ]. How: [ ]. Followed script B (Al Dhafra youth crew). Applied, passed the four core lessons [first time / after retrying one], passed the usher lesson, booked the [ ] shift, checked in, saw [ ] hours and AED [ ] logged. Confused by: [ ]. Would they want the job: [ ]. Missing: [ ]. We changed: [ ].
+**Optional tester 3.** Role: [e.g. sports coach]. Followed script B (judge): scored seven teams and published in [ ] seconds, confirmed the table and the tie were correct. Said: "[quote]".
+
+**Tester 2.** Role: [e.g. secondary school teacher, Al Ain]. Date: [ ]. How: [ ]. Followed script C (Al Dhafra youth crew). Applied, passed the four core lessons [first time / after retrying one], passed the usher lesson, booked the [ ] shift, checked in, saw [ ] hours and AED [ ] logged. Confused by: [ ]. Would they want the job: [ ]. Missing: [ ]. We changed: [ ].
 
 [Tester 3, if any.]
 

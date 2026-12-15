@@ -42,6 +42,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </p>
             <div className="links">
               <Link href="/join">Apply to compete</Link>
+              <Link href="/season">Season calendar</Link>
+              <Link href="/visit">Plan your visit</Link>
+              <Link href="/about">About and FAQ</Link>
               <Link href="/table">Standings</Link>
               <Link href="/overlay">Broadcast view</Link>
               <Link href="/register">Team selection</Link>

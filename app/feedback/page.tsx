@@ -3,7 +3,7 @@ import { useState } from "react";
 import { postJson } from "@/components/live";
 
 export default function FeedbackPage() {
-  const [f, setF] = useState({ testerRole: "", script: "A", completed: "yes", minutes: "", confusing: "", wouldUse: "", missing: "", quote: "", ease: "", excitement: "", wouldTravel: "", dhafraLink: "" });
+  const [f, setF] = useState({ testerRole: "", script: "A", scriptOther: "", completed: "yes", minutes: "", confusing: "", wouldUse: "", missing: "", quote: "", ease: "", excitement: "", wouldTravel: "", dhafraLink: "" });
   const [quoteOk, setQuoteOk] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
@@ -26,10 +26,12 @@ export default function FeedbackPage() {
         <input value={f.testerRole} onChange={set("testerRole")} required />
         <label>Which script did you follow?</label>
         <select value={f.script} onChange={set("script")}>
-          <option value="A">A: apply to compete, then judge a challenge</option>
-          <option value="B">B: youth crew application and course</option>
-          <option value="other">Other / just explored</option>
+          <option value="A">A: applicant (apply to compete)</option>
+          <option value="B">B: judge (score a challenge)</option>
+          <option value="C">C: youth crew (application and course)</option>
+          <option value="other">Other</option>
         </select>
+        {f.script === "other" && <input aria-label="What did you try?" placeholder="What did you try? e.g. browsed the season calendar and visitor guide" value={f.scriptOther} onChange={set("scriptOther")} required maxLength={200} />}
         <label>Did you complete the script?</label>
         <select value={f.completed} onChange={set("completed")}>
           <option value="yes">Yes, all of it</option>

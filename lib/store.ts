@@ -16,7 +16,7 @@ export interface Store {
   reset(): Promise<void>; // wipe and reseed the simulation; team applications are real, so they stay
 }
 
-const KEPT_ON_RESET = "application";
+const KEPT_ON_RESET = ["application", "join-doc"]; // real applications and their documents survive a reset
 
 // ---------- memory backend ----------
 type MemMap = Map<string, { kind: string; data: unknown }>;
@@ -46,7 +46,7 @@ function memStore(): Store {
       m.delete(`${kind}:${id}`);
     },
     async reset() {
-      for (const [k, v] of m) if (v.kind !== KEPT_ON_RESET) m.delete(k);
+      for (const [k, v] of m) if (!KEPT_ON_RESET.includes(v.kind)) m.delete(k);
       for (const r of seedRecords()) m.set(`${r.kind}:${r.id}`, { kind: r.kind, data: r.data });
     },
   };
@@ -122,7 +122,7 @@ function supabaseStore(url: string, key: string): Store {
       if (error) throw new Error(error.message);
     },
     async reset() {
-      const { error } = await client.from("records").delete().neq("kind", KEPT_ON_RESET);
+      const { error } = await client.from("records").delete().not("kind", "in", `(${KEPT_ON_RESET.join(",")})`);
       if (error) throw new Error(error.message);
       seededOnce = false;
       await ensureSeeded();

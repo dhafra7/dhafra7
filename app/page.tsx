@@ -3,6 +3,8 @@ import SimBanner from "@/components/SimBanner";
 import Standings from "@/components/Standings";
 import { publicState } from "@/lib/api";
 import { GUIDE } from "@/lib/guide";
+import { BENEFITS, DRIVE, SRC, STAYS, TRAINS } from "@/lib/content";
+import SeasonTimeline from "@/components/SeasonTimeline";
 import { STATUS_LABEL } from "@/components/status";
 
 const ROLES: [string, string, string][] = [
@@ -87,6 +89,14 @@ export default async function Home() {
         </div>
       </section>
 
+      <section className="section">
+        <div className="section-head">
+          <div><p className="eyebrow">Season 1</p><h2>Where the season goes</h2></div>
+          <p>Every round sits inside a festival Al Dhafra already holds, moving from town to town across the region. <Link href="/season">Full season calendar</Link></p>
+        </div>
+        <SeasonTimeline compact />
+      </section>
+
       {r && (
         <section className="section">
           <div className="section-head">
@@ -120,52 +130,41 @@ export default async function Home() {
 
       <section className="section">
         <div className="section-head">
-          <div><p className="eyebrow">Spectator information</p><h2>Travel to the round</h2></div>
-          <p>Checked against public reports on 13 December 2026. Times and fares change; confirm with Etihad Rail before travelling.</p>
+          <div><p className="eyebrow">Plan your visit</p><h2>Getting to Liwa</h2></div>
+          <p>Checked against public sources on 15 December 2026. Times and fares change, so confirm before you travel. <Link href="/visit">Full visitor guide</Link></p>
         </div>
         <div className="travel-grid">
-          {GUIDE.gettingThere.map((g) => (
-            <article key={g.mode} className="info-card">
-              <h3>{g.mode}</h3>
-              <ul>{g.detail.split(/(?<=\.) (?=[A-Z])/).map((line) => <li key={line}>{line}</li>)}</ul>
-              {g.source && <a href={g.source} target="_blank" rel="noreferrer">Source</a>}
-              {g.source2 && <> · <a href={g.source2} target="_blank" rel="noreferrer">Festival train schedule</a></>}
-            </article>
-          ))}
+          <article className="info-card">
+            <h3>By train</h3>
+            <p>{TRAINS.summary}</p>
+            <p>{TRAINS.festival} Abu Dhabi departures: {TRAINS.toLiwa.join(", ")}.</p>
+            <small><a href={SRC.railFestival} target="_blank" rel="noreferrer">Source</a></small>
+          </article>
+          <article className="info-card">
+            <h3>By car</h3>
+            <ul>{DRIVE.slice(0, 3).map((d) => <li key={d}>{d}</li>)}</ul>
+            <small><a href={SRC.liwaGuide} target="_blank" rel="noreferrer">Source</a></small>
+          </article>
+          <article className="info-card">
+            <h3>Where to stay</h3>
+            <ul>{STAYS.slice(0, 4).map((s) => <li key={s.name}>{s.name}, {s.where}</li>)}</ul>
+            <small><Link href="/visit">More places to stay and see</Link></small>
+          </article>
         </div>
       </section>
 
       <section className="section">
         <div className="section-head">
-          <div><p className="eyebrow">Around the venue</p><h2>In the region that weekend</h2></div>
-          <p>Places within reach of the round for visiting teams, families and supporters.</p>
+          <div><p className="eyebrow">Who in Al Dhafra gains</p><h2>Built to keep money in the region</h2></div>
+          <p>{GUIDE.souqNote} <Link href="/about">About Dhafra7</Link></p>
         </div>
-        <div className="place-grid">
-          {GUIDE.nearby.map((n) => (
-            <article key={n.name} className="info-card place">
-              <div><h3>{n.name}</h3><p>{n.what}</p><small>{n.where} · {n.open}</small></div>
-            </article>
+        <div className="sel-steps">
+          {BENEFITS.map((b, i) => (
+            <div key={b.who}><span className="role-num">{String(i + 1).padStart(2, "0")}</span><b>{b.who}</b><p>{b.gain}</p></div>
           ))}
         </div>
       </section>
 
-      <section className="section">
-        <div className="section-head">
-          <div><p className="eyebrow">Local vendors</p><h2>Dhafra7 Souq</h2></div>
-          <p>{GUIDE.souqNote}</p>
-        </div>
-        <div className="souq-grid">
-          {GUIDE.souq.map((v) => (
-            <article key={v.stall} className="info-card stall">
-              <h3>{v.stall}</h3>
-              <p>{v.from}</p>
-              <small>{v.town} · {v.type}</small>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <p className="muted" style={{ marginTop: 32 }}><small>Storage mode: {s.storage}{s.storage === "memory" ? " (demo storage, resets when the server restarts)" : ""}.</small></p>
 
       <section className="crew-band on-dark">
         <div className="inner">

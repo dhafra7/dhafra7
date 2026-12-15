@@ -134,7 +134,10 @@ export const AL_DHAFRA_TOWNS = [
 ];
 
 export const CREW_OCCUPATIONS = ["School student", "University student", "Working", "Looking for work", "Other"];
-export const CREW_EXPERIENCE = ["Volunteered at an event", "Hospitality or retail job", "Filming or social media", "Sports or first aid training", "None yet"];
+export const CREW_EXPERIENCE = ["Volunteered at an event", "Hospitality or retail job", "Filming or social media", "Sports or first aid training", "None yet", "Other"];
+// Languages most spoken in the UAE, plus sign language, for the youth crew form.
+export const CREW_LANGUAGES = ["Arabic", "English", "Urdu", "Hindi", "Malayalam", "Tamil", "Bengali", "Tagalog", "Persian", "Pashto", "French", "Russian", "Chinese", "Emirati Sign Language", "Other"];
+
 export const CREW_DAYS = ["Thursday evening", "Friday", "Saturday", "Sunday"];
 
 export interface CrewApplicant {
@@ -182,7 +185,8 @@ export interface RosterEntry {
 export interface Feedback {
   id: string;
   testerRole: string;
-  script: "A" | "B" | "other";
+  script: "A" | "B" | "C" | "other"; // A applicant, B judge, C youth crew (before 15 Dec 14:00, B meant youth crew)
+  scriptOther?: string; // what they tried, when script is "other"
   completed: "yes" | "partly" | "no";
   minutes: number | null;
   confusing: string;
@@ -230,9 +234,24 @@ export interface Application {
   // Selection process, set by the organiser
   status?: SelectionStatus;
   captain?: boolean;
+  gender?: Gender;
+  strengthOther?: string;
+  docs?: { id: string; name: string; type: string; size: number }[]; // supporting documents, stored as "join-doc" records
+  docLink?: string; // optional link to documents or a profile
   appliedAt: string;
   updatedAt: string;
 }
+
+export type Gender = "male" | "female";
+export const GENDERS: { id: Gender; en: string; ar: string }[] = [
+  { id: "male", en: "Male", ar: "ذكر" },
+  { id: "female", en: "Female", ar: "أنثى" },
+];
+
+export interface JoinDoc { id: string; applicationId: string; name: string; type: string; size: number; data: string /* base64 */; uploadedAt: string }
+export const DOC_TYPES = ["application/pdf", "image/jpeg", "image/png"];
+export const DOC_MAX_BYTES = 1_000_000;
+export const DOC_MAX_FILES = 2;
 
 export type SelectionStatus = "applied" | "shortlisted" | "selected" | "reserve" | "not-selected";
 export const SELECTION_STATUSES: SelectionStatus[] = ["applied", "shortlisted", "selected", "reserve", "not-selected"];
@@ -243,6 +262,7 @@ export const STRENGTHS = [
   { id: "heritage", en: "Heritage skills (falconry, camels, sea)", ar: "مهارات تراثية (الصقور، الإبل، البحر)" },
   { id: "cooking", en: "Cooking Emirati food", ar: "الطبخ الإماراتي" },
   { id: "teamwork", en: "Leading or organising a team", ar: "قيادة الفريق أو تنظيمه" },
+  { id: "other", en: "Other", ar: "أخرى" },
 ] as const;
 export type Strength = (typeof STRENGTHS)[number]["id"];
 

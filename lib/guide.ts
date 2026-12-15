@@ -40,6 +40,6 @@ export const GUIDE = {
     { stall: "Dune photography prints", from: "Youth maker (placeholder)", town: "Liwa", type: "Creator" },
   ],
   souqNote:
-    "Sample stall list for the simulation. Stalls are allocated local-first: host town first, then the rest of Al Dhafra. Vendors sell through their own channels; the championship takes no commission.",
+    "Every round has the Seven Souq: stalls go to vendors from the host town first, then the rest of Al Dhafra, with no commission.",
   festivalSource: "https://gulfnews.com/uae/abu-dhabi/liwa-festival-2027-dates-nitro-circus-and-top-attractions-in-abu-dhabi-1.500715332",
 };

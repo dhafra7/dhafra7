@@ -1,6 +1,6 @@
 import { bad, ok, readJson, wrap } from "@/lib/api";
 import { getStore } from "@/lib/store";
-import { SELECTION_STATUSES, SQUAD_MAX, SQUAD_MIN, type Application, type Challenge, type ChallengeResult, type CrewApplicant, type Emirate, type Feedback, type Judge, type RosterEntry, type SelectionStatus, type Shift, type Team } from "@/lib/types";
+import { SELECTION_STATUSES, SQUAD_MAX, SQUAD_MIN, type Application, type Challenge, type ChallengeResult, type CrewApplicant, type Emirate, type Feedback, type JoinDoc, type Judge, type RosterEntry, type SelectionStatus, type Shift, type Team } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
@@ -8,12 +8,17 @@ const PIN = () => process.env.ORGANISER_PIN || "7777";
 
 // Organiser's season book. POST {pin, action}
 //   action: "view" | "reset" | "release-team" | "reopen-challenge"
-//         | "set-status" {applicationId, status} | "set-captain" {applicationId} | "announce-squad" {emirate, teamName}
+//         | "doc" {docId} | "set-status" {applicationId, status} | "set-captain" {applicationId} | "announce-squad" {emirate, teamName}
 export const POST = wrap(async (req) => {
-  const b = await readJson<{ pin: string; action: string; teamId?: string; challengeId?: string; applicationId?: string; status?: SelectionStatus; emirate?: Emirate; teamName?: string }>(req);
+  const b = await readJson<{ pin: string; action: string; teamId?: string; challengeId?: string; applicationId?: string; status?: SelectionStatus; emirate?: Emirate; teamName?: string; docId?: string }>(req);
   if (!b || String(b.pin ?? "").trim() !== PIN()) return bad("Organiser PIN not recognised", 401);
   const store = getStore();
 
+  // One supporting document, returned on its own so the season book stays light.
+  if (b.action === "doc") {
+    const doc = b.docId ? await store.get<JoinDoc>("join-doc", b.docId) : null;
+    return doc ? ok(doc) : bad("Document not found", 404);
+  }
   if (b.action === "reset") {
     await store.reset();
   }

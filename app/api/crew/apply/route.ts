@@ -10,7 +10,7 @@ interface Body {
   town: string;
   contact: string;
   rolesWanted: CrewRole[];
-  languages: string;
+  languages: string | string[];
   occupation: string;
   experience: string[];
   days: string[];
@@ -18,7 +18,14 @@ interface Body {
   guardianName: string;
   guardianContact: string;
   guardianConsent: boolean;
+  townOther: string;
+  occupationOther: string;
+  experienceOther: string;
+  languagesOther: string;
 }
+
+/** "Other" plus what they wrote, e.g. "Other: Abu Dhabi". */
+const withOther = (choice: string, text: unknown) => (choice === "Other" ? `Other: ${String(text ?? "").trim().slice(0, 60)}` : choice);
 
 export const POST = wrap(async (req) => {
   const b = await readJson<Body>(req);
@@ -27,11 +34,14 @@ export const POST = wrap(async (req) => {
   const age = Number(b.age);
   if (!Number.isFinite(age) || age < 16 || age > 30) return bad("Crew roles are for ages 16 to 30");
   if (!AL_DHAFRA_TOWNS.includes(b.town)) return bad("Pick your town");
+  if (b.town === "Other" && !b.townOther?.trim()) return bad("Write the name of your town");
   if (!b.contact?.trim()) return bad("A phone number or email is required");
   const roles = (b.rolesWanted ?? []).filter((r) => CREW_ROLES.includes(r));
   if (roles.length === 0) return bad("Pick at least one role you would like");
   if (!CREW_OCCUPATIONS.includes(b.occupation)) return bad("Tell us whether you study or work");
-  const experience = (b.experience ?? []).filter((x) => CREW_EXPERIENCE.includes(x));
+  if (b.occupation === "Other" && !b.occupationOther?.trim()) return bad("Tell us what you do");
+  const experience = (b.experience ?? []).filter((x) => CREW_EXPERIENCE.includes(x)).map((x) => withOther(x, b.experienceOther));
+  if (experience.includes("Other: ")) return bad("Describe your other experience");
   const days = (b.days ?? []).filter((x) => CREW_DAYS.includes(x));
   if (days.length === 0) return bad("Pick at least one day you can work");
   const why = String(b.why ?? "").trim().slice(0, 400);
@@ -41,6 +51,11 @@ export const POST = wrap(async (req) => {
     return bad("Under 18: a parent or guardian's name, phone and consent are required");
   }
 
+  const languages = (Array.isArray(b.languages) ? b.languages : String(b.languages ?? "").split(","))
+    .map((l) => String(l).trim().slice(0, 40)).filter(Boolean).slice(0, 16)
+    .flatMap((l) => (l === "Other" ? String(b.languagesOther ?? "").split(",").map((x) => x.trim().slice(0, 40)).filter(Boolean) : [l]));
+  if (languages.length === 0) return bad("Pick at least one language you speak");
+
   const store = getStore();
   let id = newId("CREW");
   while (await store.get("applicant", id)) id = newId("CREW");
@@ -48,11 +63,11 @@ export const POST = wrap(async (req) => {
     id,
     name: b.name.trim(),
     age,
-    town: b.town,
+    town: withOther(b.town, b.townOther),
     contact: b.contact.trim(),
     rolesWanted: roles,
-    languages: (b.languages ?? "").trim(),
-    occupation: b.occupation,
+    languages: languages.join(", "),
+    occupation: withOther(b.occupation, b.occupationOther),
     experience,
     days,
     why,

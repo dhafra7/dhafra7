@@ -493,3 +493,49 @@ th { font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spa
 .scale label { position: relative; display: grid; place-items: center; width: 46px; height: 46px; border: 1px solid var(--rule-2); background: var(--white); cursor: pointer; font-weight: 700; margin: 0; letter-spacing: 0; }
 .scale label.on { background: var(--sig); border-color: var(--sig); color: #fff; }
 .scale input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+
+/* ---------- Season timeline, visit, FAQ ---------- */
+.season { list-style: none; padding: 0; margin: 26px 0; position: relative; }
+.season::before { content: ""; position: absolute; left: 112px; top: 8px; bottom: 8px; width: 2px; background: var(--rule); }
+.season li { display: grid; grid-template-columns: 96px 1fr; gap: 32px; padding: 0 0 18px; position: relative; }
+.season li::before { content: ""; position: absolute; left: 107px; top: 22px; width: 12px; height: 12px; background: var(--paper); border: 2px solid var(--ink-3); }
+.season li.now::before, .season li.final::before { background: var(--sig); border-color: var(--sig); }
+.season .month { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.08em; padding-top: 18px; text-align: right; color: var(--ink-2); }
+.season .stop { background: var(--white); border: 1px solid var(--rule); padding: 14px 18px; }
+.season li.now .stop { border-left: 3px solid var(--sig); }
+.season li.proposed .stop { border-style: dashed; }
+.season .stop-top { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+.season .stop-top b { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; font-size: 0.95rem; }
+.season .where { margin: 4px 0 0; color: var(--sig-dark); font-weight: 600; font-size: 0.9rem; }
+.season .stop p { margin: 6px 0 0; color: var(--ink-2); font-size: 0.93rem; }
+.season.compact li { padding-bottom: 10px; }
+@media (max-width: 600px) { .season::before { left: 64px; } .season li { grid-template-columns: 52px 1fr; gap: 24px; } .season li::before { left: 59px; } .season .month { font-size: 0.66rem; } }
+.timetable { width: 100%; margin: 10px 0; }
+.timetable td, .timetable th { padding: 7px 6px; }
+.plain-list { margin: 18px 0; padding-left: 18px; color: var(--ink-2); }
+.plain-list li { margin: 8px 0; }
+.plain-list li::marker { color: var(--sig); }
+.faq { border-top: 2px solid var(--ink); margin-top: 18px; }
+.faq details { border-bottom: 1px solid var(--rule); padding: 16px 4px; }
+.faq summary { cursor: pointer; font-family: var(--font-display); font-weight: 800; text-transform: uppercase; font-size: 0.98rem; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+.faq summary::after { content: "+"; color: var(--sig); font-size: 1.2rem; }
+.faq details[open] summary::after { content: "–"; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq p { margin: 10px 0 0; color: var(--ink-2); max-width: 760px; }
+
+/* Supporting documents on the application form */
+.doc-upload { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 8px 0 14px; }
+.doc-upload label.btn { cursor: pointer; }
+.doc-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; width: 100%; }
+.doc-list li { display: flex; gap: 10px; align-items: center; padding: 8px 12px; border: 1px solid var(--rule); background: #fff; }
+.link-btn { background: none; border: 0; padding: 0; color: var(--sig); text-decoration: underline; cursor: pointer; font: inherit; margin-inline-start: auto; }
+.doc-open { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 6px; font-size: 13px; }
+.doc-open .link-btn { margin: 0; }
+
+/* Multi-select dropdown (checkbox list inside a details element) */
+.multi-select { position: relative; margin: 4px 0 12px; }
+.multi-select summary { list-style: none; cursor: pointer; padding: 10px 36px 10px 12px; border: 1px solid var(--rule-2); background: #fff; min-height: 42px; position: relative; }
+.multi-select summary::-webkit-details-marker { display: none; }
+.multi-select summary::after { content: "▾"; position: absolute; inset-inline-end: 12px; top: 50%; transform: translateY(-50%); color: var(--sig); }
+.multi-select[open] summary::after { content: "▴"; }
+.multi-options { border: 1px solid var(--rule-2); border-top: 0; background: #fff; padding: 6px 12px; max-height: 260px; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 0 12px; }

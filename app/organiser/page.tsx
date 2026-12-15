@@ -17,6 +17,13 @@ export default function OrganiserPage() {
   const [book, setBook] = useState<Book | null>(null);
   const [error, setError] = useState<string | null>(null);
 
+  async function openDoc(docId: string) {
+    const { ok, data } = await postJson<{ name: string; type: string; data: string }>("/api/organiser", { pin, action: "doc", docId });
+    if (!ok) return;
+    const bytes = Uint8Array.from(atob(data.data), (c) => c.charCodeAt(0));
+    window.open(URL.createObjectURL(new Blob([bytes], { type: data.type })), "_blank", "noopener");
+  }
+
   async function act(action: string, extra: Record<string, string> = {}) {
     setError(null);
     const { ok, data } = await postJson<Book>("/api/organiser", { pin, action, ...extra });
@@ -85,9 +92,10 @@ export default function OrganiserPage() {
                     const st = a.status ?? "applied";
                     return (
                       <tr key={a.id}>
-                        <td><b>{a.name}</b>{a.age ? ` (${a.age})` : ""}{a.captain && <> <span className="pill final">Captain</span></>}<br /><small>{a.town || "–"}<br />{a.whatsapp}{a.whatsapp && a.email && <br />}{a.email}<br />{a.id} · {a.from || "direct"}</small></td>
+                        <td><b>{a.name}</b>{a.age ? ` (${a.age})` : ""}{a.captain && <> <span className="pill final">Captain</span></>}<br /><small>{a.town || "–"}<br />{a.whatsapp}{a.whatsapp && a.email && <br />}{a.email}<br />{a.gender === "female" ? "Female" : a.gender === "male" ? "Male" : ""}{a.gender ? " · " : ""}{a.id} · {a.from || "direct"}</small>
+                          {(a.docs?.length || a.docLink) ? <div className="doc-open">{(a.docs ?? []).map((d) => <button key={d.id} type="button" className="link-btn" onClick={() => openDoc(d.id)}>{d.name}</button>)}{a.docLink && <a href={a.docLink} target="_blank" rel="noopener noreferrer nofollow">Link</a>}</div> : null}</td>
                         <td><small>
-                          {(a.strengths ?? []).map((s) => STRENGTHS.find((x) => x.id === s)?.en).join(", ") || "–"}<br />
+                          {(a.strengths ?? []).map((s) => (s === "other" && a.strengthOther ? `Other: ${a.strengthOther}` : STRENGTHS.find((x) => x.id === s)?.en)).join(", ") || "–"}<br />
                           Fitness: {FITNESS.find((x) => x.id === a.fitness)?.en ?? "–"}<br />
                           Rounds: {AVAILABILITY.find((x) => x.id === a.availability)?.en ?? "–"}<br />
                           Wants: {JOIN_CHALLENGES.find((c) => c.id === a.challenge)?.en ?? "–"}
@@ -194,7 +202,7 @@ export default function OrganiserPage() {
       <h2>Tester feedback ({book.feedback.length})</h2>
       {book.feedback.map((f) => (
         <div className="card" key={f.id}>
-          <strong>{f.testerRole}</strong> · script {f.script} · completed: {f.completed}{f.minutes != null && <> · {f.minutes} min</>}
+          <strong>{f.testerRole}</strong> · script {f.script}{f.scriptOther ? ` (${f.scriptOther})` : ""} · completed: {f.completed}{f.minutes != null && <> · {f.minutes} min</>}
           {f.ease != null && <> · ease {f.ease}/5</>}{f.excitement != null && <> · excitement {f.excitement}/5</>}{f.wouldTravel && <> · would travel: {f.wouldTravel}</>}{f.dhafraLink && <> · Al Dhafra: {f.dhafraLink}</>}<br />
           {f.confusing && <p><small><strong>Confusing:</strong> {f.confusing}</small></p>}
           {f.wouldUse && <p><small><strong>Would take part:</strong> {f.wouldUse}</small></p>}

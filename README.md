@@ -49,7 +49,7 @@ With the server running:
 BASE_URL=http://localhost:3000 python3 scripts/smoke-test.py
 ```
 
-Thirty-eight checks: registration and duplicate rejection, judge permissions, provisional versus published scoring, tie handling (two firsts share 7 points, the next team is third with 5), the season table, the full crew flow, feedback, the organiser book and reset. The script ends by resetting the simulation.
+82 checks, including registration and duplicate rejection, judge permissions, provisional versus published scoring, tie handling (two firsts share 7 points, the next team is third with 5), the season table, the full crew flow, feedback, the organiser book and reset. The script ends by resetting the simulation.
 
 ## How scoring works
 

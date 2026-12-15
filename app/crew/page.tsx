@@ -3,10 +3,11 @@ import { useEffect, useState } from "react";
 import SimBanner from "@/components/SimBanner";
 import { postJson } from "@/components/live";
 import { getCode, setCode } from "@/components/crewCode";
-import { AL_DHAFRA_TOWNS, CREW_DAYS, CREW_EXPERIENCE, CREW_OCCUPATIONS, CREW_ROLES, type CrewApplicant, type CrewRole } from "@/lib/types";
+import { AL_DHAFRA_TOWNS, CREW_DAYS, CREW_EXPERIENCE, CREW_LANGUAGES, CREW_OCCUPATIONS, CREW_ROLES, type CrewApplicant, type CrewRole } from "@/lib/types";
 
 export default function CrewApplyPage() {
-  const [f, setF] = useState({ name: "", age: "", town: "", contact: "", languages: "", occupation: "", why: "", guardianName: "", guardianContact: "" });
+  const [f, setF] = useState({ name: "", age: "", town: "", contact: "", occupation: "", why: "", guardianName: "", guardianContact: "", townOther: "", occupationOther: "", experienceOther: "", languagesOther: "" });
+  const [languages, setLanguages] = useState<string[]>([]);
   const [roles, setRoles] = useState<CrewRole[]>([]);
   const [experience, setExperience] = useState<string[]>([]);
   const [days, setDays] = useState<string[]>([]);
@@ -22,8 +23,9 @@ export default function CrewApplyPage() {
 
   async function submit(ev: React.FormEvent) {
     ev.preventDefault();
+    if (languages.length === 0) return setError("Pick at least one language you speak");
     setBusy(true); setError(null);
-    const { ok, data } = await postJson<{ applicant: CrewApplicant }>("/api/crew/apply", { ...f, age: Number(f.age), rolesWanted: roles, experience, days, guardianConsent });
+    const { ok, data } = await postJson<{ applicant: CrewApplicant }>("/api/crew/apply", { ...f, age: Number(f.age), rolesWanted: roles, languages, experience, days, guardianConsent });
     setBusy(false);
     if (!ok) return setError(data.error ?? "Could not apply");
     setCode(data.applicant.id);
@@ -72,6 +74,7 @@ export default function CrewApplyPage() {
           <option value="">Choose…</option>
           {AL_DHAFRA_TOWNS.map((t) => <option key={t}>{t}</option>)}
         </select>
+        {f.town === "Other" && <input aria-label="Your town" placeholder="Write your town" value={f.townOther} onChange={(e) => setF({ ...f, townOther: e.target.value })} required maxLength={60} />}
         <label>Phone or email</label>
         <input value={f.contact} onChange={(e) => setF({ ...f, contact: e.target.value })} required />
         <label>Roles you would like (pick any)</label>
@@ -81,17 +84,27 @@ export default function CrewApplyPage() {
             {r}
           </label>
         ))}
-        <label>Languages you speak</label>
-        <input value={f.languages} onChange={(e) => setF({ ...f, languages: e.target.value })} placeholder="Arabic, English, …" />
+        <label id="lang-label">Languages you speak</label>
+        <details className="multi-select">
+          <summary aria-labelledby="lang-label">{languages.length ? languages.join(", ") : "Choose one or more…"}</summary>
+          <div className="multi-options">
+            {CREW_LANGUAGES.map((l) => (
+              <label className="check" key={l}><input type="checkbox" checked={languages.includes(l)} onChange={(e) => toggle(languages, setLanguages, l, e.target.checked)} />{l}</label>
+            ))}
+          </div>
+        </details>
+        {languages.includes("Other") && <input aria-label="Other languages" placeholder="Which other languages? e.g. Swahili, Somali" value={f.languagesOther} onChange={(e) => setF({ ...f, languagesOther: e.target.value })} required maxLength={80} />}
         <label>Do you study or work?</label>
         <select value={f.occupation} onChange={(e) => setF({ ...f, occupation: e.target.value })} required>
           <option value="">Choose…</option>
           {CREW_OCCUPATIONS.map((o) => <option key={o}>{o}</option>)}
         </select>
+        {f.occupation === "Other" && <input aria-label="What you do" placeholder="Tell us what you do" value={f.occupationOther} onChange={(e) => setF({ ...f, occupationOther: e.target.value })} required maxLength={60} />}
         <label>Experience (pick any)</label>
         {CREW_EXPERIENCE.map((x) => (
           <label className="check" key={x}><input type="checkbox" checked={experience.includes(x)} onChange={(e) => toggle(experience, setExperience, x, e.target.checked)} />{x}</label>
         ))}
+        {experience.includes("Other") && <input aria-label="Other experience" placeholder="Describe your other experience" value={f.experienceOther} onChange={(e) => setF({ ...f, experienceOther: e.target.value })} required maxLength={60} />}
         <label>Days you can work at a round</label>
         {CREW_DAYS.map((x) => (
           <label className="check" key={x}><input type="checkbox" checked={days.includes(x)} onChange={(e) => toggle(days, setDays, x, e.target.checked)} />{x}</label>
