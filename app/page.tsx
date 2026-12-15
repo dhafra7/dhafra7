@@ -39,7 +39,7 @@ export default function Home() {
             <h1>Al Dhafra<br />Championship</h1>
             <p>
               Al Dhafra <strong>already holds big festivals</strong>. We add a year-long championship inside them:
-              each of the 7 emirates sends five residents, fans travel to cheer, and local people earn from every visit.
+              each of the 7 emirates sends up to five residents, fans travel to cheer, and local people earn from every visit.
             </p>
             <div className="actions">
               <Link className="btn light" href="/join">Apply to compete <Arrow /></Link>
