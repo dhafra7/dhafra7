@@ -10,7 +10,7 @@ const weekendStatus = { now: "Test round", planned: "Planned", proposed: "Propos
 
 const STEPS = [
   { title: "Apply", text: "Anyone 18 or older can apply. It is free.", icon: "M9 4h6M8 3h8v3H8zM6 5H5v16h14V5h-1M9 11h6M9 15h4" },
-  { title: "Get picked", text: "We choose 5 people for each emirate's team.", icon: "M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z" },
+  { title: "Get picked", text: "We choose up to 5 people for each emirate's team.", icon: "M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z" },
   { title: "Compete", text: "Each festival has 3 challenges. Points add up all year.", icon: "M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9 17h6v4" },
 ];
 

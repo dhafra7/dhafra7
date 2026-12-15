@@ -16,7 +16,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: { default: "Dhafra7: Al Dhafra Championship", template: "%s · Dhafra7" },
   description:
-    "Seven emirate teams compete at Al Dhafra's festivals all year. Local judges, a live table and paid work for young people.",
+    "Seven emirate teams compete at Al Dhafra's festivals all year. Local judges, a live leaderboard and paid work for young people.",
 };
 
 export const viewport: Viewport = { themeColor: "#2a0f06", width: "device-width", initialScale: 1 };

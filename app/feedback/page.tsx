@@ -4,6 +4,8 @@ import Arrow from "@/components/Arrow";
 import { postJson } from "@/components/live";
 import "./feedback.css";
 
+const SCRIPTS = "https://github.com/dhafra7/dhafra7/blob/main/docs/TESTER_SCRIPT_";
+
 export default function FeedbackPage() {
   const [f, setF] = useState({ testerRole: "", script: "A", scriptOther: "", completed: "yes", minutes: "", confusing: "", wouldUse: "", missing: "", quote: "", ease: "", excitement: "", wouldTravel: "", dhafraLink: "" });
   const [quoteOk, setQuoteOk] = useState(false);
@@ -23,7 +25,7 @@ export default function FeedbackPage() {
     return (
       <main className="feedback">
         <header className="page-header">
-          <p className="eyebrow">Milestone 3 testing</p>
+          <p className="eyebrow">Testing</p>
           <h1 ref={confirmation} tabIndex={-1}>Thank you</h1>
         </header>
         <p className="success feedback-sheet">Saved. We only use your role, never your name.</p>
@@ -33,7 +35,7 @@ export default function FeedbackPage() {
   return (
     <main className="feedback">
       <header className="page-header">
-        <p className="eyebrow">Milestone 3 testing</p>
+        <p className="eyebrow">Testing</p>
         <h1>Tester feedback</h1>
         <p className="lead">Two minutes. We record your role, not your name.</p>
       </header>
@@ -41,7 +43,9 @@ export default function FeedbackPage() {
         <label className="field">Your role <span className="opt">(e.g. university student, teacher, parent, Al Dhafra resident)</span>
           <input value={f.testerRole} onChange={set("testerRole")} required />
         </label>
-        <label className="field">Which script did you follow?
+        <label className="field">Which script did you follow? <span className="opt">(read {["A", "B", "C"].map((x, i) => (
+            <span key={x}>{i ? (i === 2 ? " or " : ", ") : ""}<a href={`${SCRIPTS}${x}.md`} target="_blank" rel="noreferrer" aria-label={`Tester script ${x}, opens in a new tab`}>{x}</a></span>
+          ))})</span>
           <select value={f.script} onChange={set("script")}>
             <option value="A">A: applicant (apply to compete)</option>
             <option value="B">B: judge (score a challenge)</option>

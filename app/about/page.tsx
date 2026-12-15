@@ -51,7 +51,7 @@ export default function AboutPage() {
             <h2>What works today</h2>
             <ul>
               <li>Apply to compete, and team selection.</li>
-              <li>Judges score on a phone. The table updates live.</li>
+              <li>Judges score on a phone. The leaderboard updates live.</li>
               <li>Youth crew course, shifts and check-in.</li>
             </ul>
           </div>

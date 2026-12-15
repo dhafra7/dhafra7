@@ -12,7 +12,7 @@ const STEPS: [string, string][] = [
   ["Apply", "Anyone 18 or older can apply for the emirate they live in."],
   ["Shortlist", "We read every application and choose a shortlist."],
   ["Trial", "The shortlist does a short trial: a run, a heritage skill and a quiz."],
-  ["Squad announced", `We pick up to ${SQUAD_MAX} people per emirate, and one captain. The team then appears in the table.`],
+  ["Squad announced", `We pick up to ${SQUAD_MAX} people per emirate, one of them captain. The team then appears on the Leaderboard.`],
 ];
 
 // Teams are no longer claimed on a first-come basis. This page explains the selection

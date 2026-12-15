@@ -20,7 +20,7 @@ export const LESSONS: Lesson[] = [
   {
     id: "basics", title: "Round day basics", minutes: 3,
     cards: [
-      { heading: "What Dhafra7 is", body: "Seven teams, one per emirate, compete in three challenges over a festival weekend. First place in a challenge earns 7 points, last place earns 1. Points carry across rounds all year on one season table. You are part of the crew that makes the round run." },
+      { heading: "What Dhafra7 is", body: "Seven teams, one per emirate, compete in three challenges over a festival weekend. First place in a challenge earns 7 points, last place earns 1. Points carry across rounds all year on one season leaderboard. You are part of the crew that makes the round run." },
       { heading: "Your shift", body: "Arrive 15 minutes before your shift starts. Find your shift lead at the location on your roster. Your lead shows you a check-in code: enter it on your crew page to start your paid hours. If you cannot come, cancel on your crew page at least 24 hours before." },
     ],
     questions: [
