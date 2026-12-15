@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Arrow from "@/components/Arrow";
-import { BENEFITS, FAQ } from "@/lib/content";
+import { BENEFITS, FAQ, WHO_PAYS } from "@/lib/content";
 import "./about.css";
 
 export const metadata: Metadata = { title: "About and FAQ" };
@@ -38,6 +38,31 @@ export default function AboutPage() {
               <p>{b.gain}</p>
             </article>
           ))}
+        </div>
+      </section>
+
+      <section className="section about-status">
+        <div className="about-two">
+          <div>
+            <h2>Who pays</h2>
+            <ul>{WHO_PAYS.map((l) => <li key={l}>{l}</li>)}</ul>
+          </div>
+          <div>
+            <h2>What works today</h2>
+            <ul>
+              <li>Apply to compete, and team selection.</li>
+              <li>Judges score on a phone. The table updates live.</li>
+              <li>Youth crew course, shifts and check-in.</li>
+            </ul>
+          </div>
+          <div>
+            <h2>What we still need</h2>
+            <ul>
+              <li>Each festival must agree to host a round.</li>
+              <li>Sponsors for the teams.</li>
+              <li>A first real round. Round 1 on this site is a test.</li>
+            </ul>
+          </div>
         </div>
       </section>
 

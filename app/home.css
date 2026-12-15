@@ -266,3 +266,10 @@
 .home-already ul { list-style: none; padding: 0; margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .home-already li { border: 1px solid #ffffff55; color: #fff; padding: 6px 12px; font-size: 14px; font-weight: 600; background: #ffffff12; }
 .challenge-dialog .body p + p { margin-top: 12px; }
+.home-hero p.home-problem { font-size: 15px; color: #ffd9c2; margin: -6px 0 14px; max-width: 640px; }
+.home-hero p.home-problem strong { color: #fff; }
+.home-hero p.home-problem a { color: #ffd9c2; font-size: 13px; }
+.home-pays { background: white; border: 1px solid var(--line); padding: 20px 24px; margin-bottom: 22px; }
+.home-pays h3 { font-size: 18px; margin-bottom: 8px; }
+.home-pays ul { margin: 0; padding-left: 18px; color: var(--body); font-size: 16px; line-height: 1.6; }
+.home-gains > div.home-pays { display: block; margin-top: 0; }

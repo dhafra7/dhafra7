@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Arrow from "@/components/Arrow";
 import LiwaBackdrop from "@/components/LiwaBackdrop";
-import { SEASON } from "@/lib/content";
+import { SEASON, SRC, WHO_PAYS } from "@/lib/content";
 import "./home.css";
 
 // The home page tells the idea as a story in four parts:
@@ -38,6 +38,10 @@ export default function Home() {
         <div className="wrap">
           <div className="eyebrow">Season 2026–27 <span lang="ar" dir="rtl">بطولة الظفرة</span></div>
           <h1>Al Dhafra<br />Championship</h1>
+          <p className="home-problem">
+            Over 700,000 people visited the last Liwa festival. <strong>How do we bring them back?</strong>{" "}
+            <a href={SRC.liwaVisitors} target="_blank" rel="noreferrer">Source</a>
+          </p>
           <p className="home-tagline">A year-long championship between the 7 emirates, held in Al Dhafra.</p>
           <p className="home-intro">
             Al Dhafra <strong>already holds big festivals</strong> every year. We add a championship inside them.
@@ -81,6 +85,10 @@ export default function Home() {
               </article>
             ))}
           </div>
+          <div className="home-pays">
+            <h3>Who pays</h3>
+            <ul>{WHO_PAYS.map((l) => <li key={l}>{l}</li>)}</ul>
+          </div>
           <Link className="go" href="/about">More about Dhafra7 <Arrow /></Link>
         </section>
 
@@ -102,7 +110,7 @@ export default function Home() {
               );
             })}
           </ol>
-          <p>Round 1 is a test. The festival and dates are real. Later dates may change.</p>
+          <p>This season is a proposal. Each festival must agree first. Round 1 on this site is a test.</p>
         </section>
       </div>
 
