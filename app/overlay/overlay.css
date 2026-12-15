@@ -49,6 +49,8 @@ main.overlay {
   gap: max(8px, calc(.6 * var(--hu))) max(10px, calc(1.1 * var(--hu)));
 }
 
+.overlay .ov-home { display: inline-flex; line-height: 0; }
+
 .overlay .ov-wordmark {
   width: auto;
   height: max(20px, calc(2.1 * var(--hu)));

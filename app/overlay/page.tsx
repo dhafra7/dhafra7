@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useEffect } from "react";
 import { Wordmark } from "@/components/Logo";
 import Standings, { hasFinalResults } from "@/components/Standings";
@@ -22,7 +23,7 @@ export default function OverlayPage() {
         <div className="ov-inner">
           <header className="ov-head">
             <div className="ov-id">
-              <Wordmark className="ov-wordmark" size={36} />
+              <Link href="/" className="ov-home" aria-label="Dhafra7 home"><Wordmark className="ov-wordmark" size={36} /></Link>
               <h1 className="ov-title">Standings</h1>
             </div>
           </header>
@@ -45,7 +46,7 @@ export default function OverlayPage() {
       <div className="ov-inner">
         <header className="ov-head">
           <div className="ov-id">
-            <Wordmark className="ov-wordmark" size={36} />
+            <Link href="/" className="ov-home" aria-label="Dhafra7 home"><Wordmark className="ov-wordmark" size={36} /></Link>
             <h1 className="ov-title">Standings</h1>
             <span className="ov-round">
               <span className="ov-round-prefix">Al Dhafra Championship · </span>
