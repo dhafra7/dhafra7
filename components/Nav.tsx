@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Arrow from "./Arrow";
 
 const primary = [
@@ -22,8 +22,32 @@ const extra = [
   ["/feedback", "Tester feedback"],
 ];
 
-export default function Nav() {
+export default function SiteHeader({ children }: { children: React.ReactNode }) {
   const path = usePathname();
+  const home = path === "/";
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    if (!home) return;
+    function update() {
+      setScrolled(window.scrollY > 0);
+    }
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, [home]);
+
+  return (
+    <header className="site-header" data-home={home ? (scrolled ? "scrolled" : "top") : undefined}>
+      <div className="wrap mast">
+        {children}
+        <Nav path={path} />
+      </div>
+    </header>
+  );
+}
+
+function Nav({ path }: { path: string }) {
   const menu = useRef<HTMLDetailsElement>(null);
 
   useEffect(() => {

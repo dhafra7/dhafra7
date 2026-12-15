@@ -10,7 +10,7 @@ import "@fontsource/noto-kufi-arabic/400.css";
 import "@fontsource/noto-kufi-arabic/600.css";
 import Arrow from "@/components/Arrow";
 import { Wordmark } from "@/components/Logo";
-import Nav from "@/components/Nav";
+import SiteHeader from "@/components/Nav";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -34,12 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <body>
         <a className="skip" href="#content">Skip to content</a>
-        <header className="site-header">
-          <div className="wrap mast">
-            <Brand />
-            <Nav />
-          </div>
-        </header>
+        <SiteHeader><Brand /></SiteHeader>
         <div id="content" tabIndex={-1}>{children}</div>
         <footer className="site-footer">
           <div className="wrap">

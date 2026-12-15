@@ -380,6 +380,20 @@ tfoot { border-top: 2px solid var(--night); font-weight: 760; }
 .skip { position: absolute; top: -100px; left: 8px; background: white; padding: 10px; z-index: 10; }
 .skip:focus { top: 10px; }
 .site-header { background: white; position: relative; z-index: 4; }
+html:has(.site-header[data-home]) { scroll-padding-top: 80px; }
+.site-header[data-home] { position: fixed; inset: 0 0 auto; }
+.site-header[data-home="scrolled"] { box-shadow: 0 1px 0 #2a0f061a, 0 6px 20px #2a0f060d; }
+.site-header[data-home="top"] { background: transparent; color: white; }
+.site-header[data-home="top"] :is(.brand, .desktop-nav a) { color: white; }
+.site-header[data-home="top"] .desktop-nav a:hover { text-decoration-color: var(--soft); }
+.site-header[data-home="top"] .mast { border-bottom: 1px solid #fff4; }
+@media (min-width: 701px) {
+  .site-header[data-home="top"] .mast { min-height: 88px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-header[data-home] { transition: box-shadow .2s ease-out; }
+  .site-header[data-home] .mast { transition: min-height .2s ease-out; }
+}
 .mast, .brand, .desktop-nav { display: flex; align-items: center; }
 .mast { min-height: 68px; gap: 24px; justify-content: space-between; }
 .brand { width: fit-content; min-width: 0; min-height: 44px; color: var(--night); }

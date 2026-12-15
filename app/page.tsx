@@ -34,16 +34,17 @@ export default function Home() {
       <section className="land on-dark home-hero">
         <LiwaBackdrop />
         <div className="wrap home-cover">
-          <div className="eyebrow">Proposed season 2026–27 <span lang="ar" dir="rtl">بطولة الظفرة</span></div>
-          <h1>Al Dhafra<br />Championship</h1>
-          <p className="home-tagline">A year-long championship between the 7 emirates, held in Al Dhafra.</p>
-          <p>
-            Al Dhafra <strong>already holds big festivals</strong> every year. We add a championship inside them.
-            Every emirate sends a team of five residents. Fans travel to cheer for their emirate. Local people earn from every visit.
-          </p>
-          <div className="actions">
-            <Link className="btn light" href="/join">Apply to compete <Arrow /></Link>
-            <Link className="go" href="/season">See the season <Arrow /></Link>
+          <div className="home-intro">
+            <div className="eyebrow">Proposed season 2026–27 <span lang="ar" dir="rtl">بطولة الظفرة</span></div>
+            <h1>Al Dhafra<br />Championship</h1>
+            <p>
+              Al Dhafra <strong>already holds big festivals</strong>. We add a year-long championship inside them:
+              each of the 7 emirates sends five residents, fans travel to cheer, and local people earn from every visit.
+            </p>
+            <div className="actions">
+              <Link className="btn light" href="/join">Apply to compete <Arrow /></Link>
+              <Link className="go" href="/season">See the season <Arrow /></Link>
+            </div>
           </div>
           <aside className="home-attendance">
             <strong>700,000+</strong>
@@ -54,9 +55,16 @@ export default function Home() {
           </aside>
         </div>
         <ul className="wrap home-festivals" aria-label="Season festivals">
-          {SEASON.map((stop) => (
-            <li key={stop.round}><a href={stop.source} target="_blank" rel="noreferrer">{stop.festival}</a></li>
+          {SEASON.map((stop, i) => (
+            <li key={stop.round}>
+              <a href={stop.source} target="_blank" rel="noreferrer">
+                <span aria-hidden="true">0{i + 1}</span>
+                {stop.festival}
+                <Arrow diagonal />
+              </a>
+            </li>
           ))}
+          <li><a href="#how">How it works <Arrow /></a></li>
         </ul>
       </section>
 
