@@ -2,7 +2,7 @@
 
 **Tatweer Hackathon 2026, Track 2 (Community). Milestone 3 working core.**
 
-Seven teams of ordinary UAE residents, one per emirate, compete through the year in challenges that can only happen in Al Dhafra: a sand-ascent relay on Tal Moreeb, night navigation by the stars, presenting a camel to real mazayna judges, rowing at Mirfa, grading dates in Liwa. Each round is staged inside a festival the region already holds, so the championship tours the whole region. Al Dhafra's people are the judges, the vendors, the trained crew and the makers of the merchandise. Points carry across rounds on one season table, like a Formula 1 season.
+Seven teams of ordinary UAE residents, one per emirate, compete through the year in challenges that can only happen in Al Dhafra: hauling well water up a dune, raising a palm-frond arish, presenting a camel to real mazayna judges, rowing at Mirfa, grading dates in Liwa. Each round is staged inside a festival the region already holds, so the championship tours the whole region. Al Dhafra's people are the judges, the vendors, the trained crew and the makers of the merchandise. Points carry across rounds on one season table, like a Formula 1 season.
 
 The championship is the product. This repository is the backbone that lets an organiser run it. Nothing to download: every screen is a web page that works on a phone.
 
@@ -26,7 +26,7 @@ The championship is the product. This repository is the backbone that lets an or
 | Organiser season book | The organiser | Team applications with counts per emirate, teams, judges and PINs, crew applicants, roster with check-in codes, tester feedback, JSON export, reset. | `/organiser` |
 | Tester feedback | External testers | Two-minute form; answers land in the season book. | `/feedback` |
 
-Demo PINs: judges `1111` (timing marshal, C1), `2222` (navigator, C2), `3333` (cook-off head judge, C3); organiser `7777`. Shift check-in codes are in the organiser view. Change them with environment variables before sharing a public link if you wish.
+Demo PINs: judges `1111` (head marshal, C1 The Well Run), `2222` (palm-frond master, C2 Raise the Arish), `3333` (head cook, C3 Firepit Machboos); organiser `7777`. Shift check-in codes are in the organiser view. Change them with environment variables before sharing a public link if you wish.
 
 ## Run it in two minutes
 
@@ -55,7 +55,7 @@ BASE_URL=http://localhost:3000 python3 scripts/smoke-test.py
 
 Each challenge ranks the seven teams. First earns 7 points, second 6, down to 1. A round of three challenges is worth up to 21 points per team. Ties share rank and points (standard competition ranking). The season table sums points over all published challenges; tie-break is first places, then second places. Judges can correct a published result by publishing again; the organiser can reopen a challenge.
 
-Challenges have a scoring mode: `time` (lower wins, e.g. the relay), `points` (higher wins, e.g. the cook-off tasting score out of 100) or `rank` (the judge enters places directly). Adding a challenge or a round is a data change in `lib/seed.ts`, not a code change.
+Challenges have a scoring mode: `time` (lower wins, e.g. the Well Run), `points` (higher wins, e.g. the machboos tasting score) or `rank` (the judge enters places directly). Adding a challenge or a round is a data change in `lib/seed.ts`, not a code change.
 
 ## Repository map
 

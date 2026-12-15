@@ -2,12 +2,12 @@
 
 **Time:** about 7 minutes. **Device:** your own phone or a laptop. **You need:** the live link we send you, and the judge PIN `1111`.
 
-You are a local master from Al Dhafra, invited by the organiser to judge one challenge at Round 1. Judges never compete: they are picked by the organiser for what they know (timing, navigation, cooking). Round 1 is a simulation: the festival is real, the teams and scores are not. We record your role (for example "sports coach"), never your name.
+You are a local master from Al Dhafra, invited by the organiser to judge one challenge at Round 1. Judges never compete: they are picked by the organiser for what they know (race timing, palm-frond building, cooking). Round 1 is a simulation: the festival is real, the teams and scores are not. We record your role (for example "sports coach"), never your name.
 
 ## Part 1: score the challenge (4 minutes)
 
-1. Open the link. Scroll to the bottom of the page and tap **Judges**. Enter PIN `1111`. You are now the timing marshal for Challenge 1, the Moreeb sand-ascent relay.
-2. Type a time in seconds for each of the seven teams (any numbers, for example 140 to 190). Give two teams the same time on purpose.
+1. Open the link. Scroll to the bottom of the page and tap **Judges**. Enter PIN `1111`. You are now the head marshal for Challenge 1, The Well Run: each team hauls water from a well and carries it up a dune, and the clock stops when its tank reaches 150 litres.
+2. Type a time in seconds for each of the seven teams (any numbers, for example 600 to 900, which is 10 to 15 minutes). Give two teams the same time on purpose.
 3. Tap **Save provisional**. Tap **Open the standings in a new tab**. The points should still be 0 (provisional results score nothing).
 4. Go back and tap **Publish to standings**. Within three seconds the standings should show points: 7 for the fastest, 1 for the slowest. The two tied teams should share the same points.
 5. Change one team's time and publish again. Did the standings change?

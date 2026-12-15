@@ -46,13 +46,13 @@ export const LESSONS: Lesson[] = [
   {
     id: "safety", title: "Safety and heat", minutes: 3,
     cards: [
-      { heading: "On the dune", body: "Stay behind the lane flags during the sand-ascent relay and off the course during night navigation. Only marshals go on the course. If someone is hurt, call the shift lead on the radio or run to the nearest medical tent. Do not move an injured person." },
-      { heading: "Heat and fire", body: "Drink water every 30 minutes, even in winter. Tell your lead at once if you or anyone feels dizzy or sick. At the machboos cook-off, keep visitors, and children above all, two metres from the open fires." },
+      { heading: "On the dune", body: "Stay behind the lane flags during the Well Run, and keep visitors back from the arish builds and the wind-test fan. Only marshals go on the lanes. If someone is hurt, call the shift lead on the radio or run to the nearest medical tent. Do not move an injured person." },
+      { heading: "Heat and fire", body: "Drink water every 30 minutes, even in winter. Tell your lead at once if you or anyone feels dizzy or sick. At the machboos firepits, keep visitors, and children above all, two metres from the open fires." },
     ],
     questions: [
       { q: "Someone falls on the dune and looks hurt. What do you do first?", options: ["Carry them to the tent", "Call the shift lead or run to the medical tent, without moving them", "Film it", "Keep working"], answer: 1 },
       { q: "How often should you drink water on shift?", options: ["Only when thirsty", "Every 30 minutes", "Once at lunch", "Never on shift"], answer: 1 },
-      { q: "How close can visitors stand to the cook-off fires?", options: ["Anywhere", "No closer than two metres", "Children can go closer", "Only judges keep away"], answer: 1 },
+      { q: "How close can visitors stand to the firepits?", options: ["Anywhere", "No closer than two metres", "Children can go closer", "Only judges keep away"], answer: 1 },
     ],
     passMark: 2,
   },

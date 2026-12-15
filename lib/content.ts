@@ -29,7 +29,7 @@ export type SeasonStop = {
 // holds. Round 1's festival dates are confirmed; later festivals publish their dates nearer the time, so their
 // windows are expected from the last edition and the round dates are provisional.
 export const SEASON: SeasonStop[] = [
-  { round: "Round 1", month: "Dec 2026", when: "Fri 18 – Sat 19 Dec 2026", festival: "Liwa International Festival", place: "Tal Moreeb, Liwa", festivalWindow: "Festival runs 11 Dec 2026 – 2 Jan 2027 (confirmed)", status: "now", note: "Dune relay, night navigation by the stars, firepit machboos cook-off.", source: SRC.liwaFestival },
+  { round: "Round 1", month: "Dec 2026", when: "Fri 18 – Sat 19 Dec 2026", festival: "Liwa International Festival", place: "Tal Moreeb, Liwa", festivalWindow: "Festival runs 11 Dec 2026 – 2 Jan 2027 (confirmed)", status: "now", note: "The Well Run, Raise the Arish, Firepit Machboos.", source: SRC.liwaFestival },
   { round: "Round 2", month: "Mar 2027", when: "Fri 12 – Sat 13 Mar 2027 (proposed)", festival: "Spring round at Al Mirfa", place: "Al Mirfa beach", festivalWindow: "No large festival runs in spring yet: this round needs a host partner", status: "proposed", note: "Fills the February to June gap in the region's calendar.", source: "" },
   { round: "Round 3", month: "Jul 2027", when: "Fri 16 – Sat 17 Jul 2027", festival: "Liwa Dates Festival", place: "Liwa", festivalWindow: "Festival expected mid to late July 2027 (last edition 14 – 23 Jul 2026)", status: "planned", note: "Evening challenges, after the summer heat of the day.", source: SRC.liwaDates },
   { round: "Round 4", month: "Oct 2027", when: "Fri 22 – Sat 23 Oct 2027", festival: "Al Dhafra Dates Festival", place: "Madinat Zayed", festivalWindow: "Festival expected mid to late October 2027 (last edition 16 – 25 Oct 2026)", status: "planned", note: "Date-farming skills and local knowledge.", source: SRC.dhafraDates },
@@ -78,7 +78,7 @@ export const STAYS = [
 
 export const BENEFITS = [
   { who: "Local vendors", gain: "A stall at every round in the Seven Souq. Places go to the host town first, then the rest of Al Dhafra. No commission: vendors sell through their own channels, and visitors can keep ordering after they go home." },
-  { who: "Local masters", gain: "Al Dhafra's marshals, navigators and cooks set and judge the challenges, and are paid a judging fee for what they know." },
+  { who: "Local masters", gain: "Al Dhafra's marshals, craft masters and cooks teach, set and judge the challenges, and are paid for what they know. Round 1 also buys palm trunks and fronds from Liwa farms, frond mats from local craftswomen and ingredients from village vendors." },
   { who: "Young people", gain: "Paid, certified shifts at every round for ages 16 to 30: ushers, marshal assistants, camera assistants, presenters and souq staff. Every hour is logged for their CV." },
   { who: "Host festivals and towns", gain: "Teams, families and fans from all seven emirates come to the festival, and stay, eat and shop nearby. Rounds move between towns, so the whole region gets visitors." },
 ];
@@ -86,8 +86,8 @@ export const BENEFITS = [
 export const FAQ: [string, string][] = [
   ["Is Dhafra7 happening for real?", "Dhafra7 is being built for the Tatweer Hackathon. Round 1 is a declared simulation: the Liwa International Festival, its dates and Tal Moreeb are real, but the teams, scores and shifts on this site are test data. The next step is a pilot round inside a real festival with its organisers."],
   ["Who can compete?", "Anyone 18 or older can apply to represent the emirate they live in. Applying is free. Squads are picked through a shortlist and a short trial: up to five people per emirate, one of them captain, plus reserves."],
-  ["How are points scored?", "Each round has three challenges: physical, heritage skill, and local knowledge or food. In each challenge, first place earns 7 points and seventh earns 1. Points add up across the season on one table."],
-  ["Who judges?", "Local masters from Al Dhafra, picked by the organiser: for Round 1, a race marshal, a desert navigator and a Liwa cook. Judges enter results on their phones and the standings update within seconds."],
+  ["How are points scored?", "Each round has three challenges: physical, heritage skill and cooking. In each challenge, first place earns 7 points and seventh earns 1. Points add up across the season on one table."],
+  ["Who judges?", "Local masters from Al Dhafra, picked by the organiser: for Round 1, a head marshal, a palm-frond master and three Liwa cooks. Judges enter results on their phones and the standings update within seconds."],
   ["How do I watch?", "Come to the round at the host festival, or follow the live standings on this site. The broadcast view is the big-screen version for the festival ground or a stream."],
   ["How do I get to Liwa without a car?", "Take Etihad Rail to Liwa station: about 80 minutes from Abu Dhabi, with extra trains during the festival. Transport from the station to Tal Moreeb is not published yet, so plan a taxi or a lift."],
   ["Can young people from Al Dhafra work at the rounds?", "Yes. The youth crew is for ages 16 to 30, with a parent's consent under 18. Apply, take the short crew course, then book paid shifts. No driving licence is needed."],

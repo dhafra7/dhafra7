@@ -65,7 +65,7 @@ export interface Challenge {
   roundId: string;
   order: number;
   title: string;
-  type: "Physical" | "Heritage skill" | "Local knowledge or food";
+  type: "Physical" | "Heritage skill" | "Cooking";
   description: string;
   judgeRole: string;
   scoringMode: ScoringMode;
@@ -202,8 +202,8 @@ export interface Feedback {
 }
 
 export const JOIN_CHALLENGES = [
-  { id: "dune-relay", en: "Dune relay at Tal Moreeb", ar: "سباق تتابع على كثيب تل مرعب" },
-  { id: "stars", en: "Night navigation by the stars", ar: "الاهتداء بالنجوم ليلاً" },
+  { id: "dune-relay", en: "The Well Run: haul water and carry it up the dune", ar: "تحدي البئر: سحب الماء وحمله إلى أعلى الكثيب" },
+  { id: "stars", en: "Raise the Arish: build a palm-frond house", ar: "بناء العريش من سعف النخيل" },
   { id: "food", en: "Local food contest", ar: "مسابقة الأكل المحلي" },
   { id: "camel", en: "Camel presentation", ar: "عرض الإبل" },
   { id: "falconry", en: "Falconry", ar: "الصقارة" },
@@ -262,7 +262,7 @@ export const SELECTION_STATUSES: SelectionStatus[] = ["applied", "shortlisted", 
 
 export const STRENGTHS = [
   { id: "endurance", en: "Fitness and endurance", ar: "اللياقة والتحمل" },
-  { id: "desert", en: "Desert and navigation skills", ar: "مهارات الصحراء والاهتداء" },
+  { id: "desert", en: "Desert and building skills", ar: "مهارات الصحراء والبناء" },
   { id: "heritage", en: "Heritage skills (falconry, camels, sea)", ar: "مهارات تراثية (الصقور، الإبل، البحر)" },
   { id: "cooking", en: "Cooking Emirati food", ar: "الطبخ الإماراتي" },
   { id: "teamwork", en: "Leading or organising a team", ar: "قيادة الفريق أو تنظيمه" },
