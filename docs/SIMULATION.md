@@ -1,6 +1,6 @@
 # What is simulated and what is real
 
-Round 1 is a simulation built on real places and public data. This page lists what is real and what is simulated; the site repeats the notice on every public page.
+Round 1 is a simulation built on real places and public data. This page lists what is real and what is simulated. The leaderboard, team selection and crew pages show a notice, and every page's footer says Round 1 is a test round.
 
 ## Real and public
 
