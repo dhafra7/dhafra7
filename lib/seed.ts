@@ -36,10 +36,10 @@ export function seedChallenges(): Challenge[] {
       title: "The Well Run",
       type: "Physical",
       description:
-        "Before taps, Liwa's water came up from wells at the foot of the dunes, one bucket at a time. One team member hauls a 10 L bucket from a mock well by rope and pulley; two carriers take turns running full jerrycans up a 30 m dune lane into a clear tank. First to the 150 L line stops the clock (15-minute cap). Spilled water is lost, and leaving the lane or dropping a jerrycan means a 10-second freeze in the penalty box.",
-      judgeRole: "Head marshal with a youth-crew marshal at every tank",
+        "Long ago, Liwa's water came from wells, one bucket at a time. One player pulls water up from a well with a rope. Two players carry it in jerrycans up a 30 m dune to a tank. The first team to fill 150 L wins. Time limit: 15 minutes. Spilled water is lost. Leaving the lane or dropping a jerrycan costs 10 seconds.",
+      judgeRole: "Head marshal, with a youth crew helper at each tank",
       scoringMode: "time",
-      unit: "seconds to the 150 L line (at the 15-min cap: 900 + 5 per litre short)",
+      unit: "seconds to fill 150 L (if time runs out: 900, plus 5 for each litre missing)",
       status: "scheduled",
     },
     {
@@ -49,10 +49,10 @@ export function seedChallenges(): Challenge[] {
       title: "Raise the Arish",
       type: "Heritage skill",
       description:
-        "Liwa's families once lived in houses made from their own date palms. After a 10-minute lesson from a master, each team builds a palm-frond arish from the same kit of trunks, frond poles, woven mats and coir rope, then rings its bell (30-minute cap). Then come the penalties, live: +30 s for every lashing the master can pull loose, +1 min for every mat or pole that moves in a 20-second shamal wind test, +1 min if the team can't all sit inside in the shade.",
+        "Liwa families once lived in houses made from date palms. A master teaches each team for 10 minutes. Then each team builds a palm-frond house (arish) from the same kit and rings a bell. Time limit: 30 minutes. Penalties: +30 seconds for each loose knot, +1 minute for each part that moves in a wind test, +1 minute if the whole team can't sit inside.",
       judgeRole: "Palm-frond master from the Liwa heritage village",
       scoringMode: "time",
-      unit: "build time in seconds, penalties included",
+      unit: "seconds to build, with penalties added",
       status: "scheduled",
     },
     {
@@ -62,10 +62,10 @@ export function seedChallenges(): Challenge[] {
       title: "Firepit Machboos",
       type: "Cooking",
       description:
-        "A 10-minute market run with AED 150 in tokens at a table stocked by Liwa farms and village vendors, then 75 minutes to cook machboos over fire. Each team's local mentor can be called in once for 2 minutes, at a cost of 3 points. At lids down, the chicken is probed on camera (under 74\u00b0C scores zero for chicken), three Liwa cooks taste blind, and the visitors' favourite earns a 5-point bonus.",
-      judgeRole: "Three Liwa cooks tasting blind, plus the visitors' vote",
+        "Each team gets AED 150 in tokens and 10 minutes to shop at a market of Liwa farms and vendors. Then they have 75 minutes to cook machboos over a fire. A team can call its local helper once, for 2 minutes, but loses 3 points. Three Liwa cooks taste each dish without knowing whose it is. The visitors' favourite gets 5 extra points. Raw chicken scores zero.",
+      judgeRole: "Three Liwa cooks, plus a visitors' vote",
       scoringMode: "points",
-      unit: "blind tasting out of 30, plus visitor bonus, minus penalties",
+      unit: "tasting score out of 30, plus visitor bonus, minus penalties",
       status: "scheduled",
     },
   ];

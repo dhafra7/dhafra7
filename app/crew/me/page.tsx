@@ -32,7 +32,7 @@ export default function MePage() {
     setError(null); setMsg(null);
     const { ok, data } = await postJson<{ alreadyCheckedIn?: boolean }>("/api/crew/checkin", { code, shiftId, checkinCode: codes[shiftId] ?? "" });
     if (!ok) return setError(data.error ?? "Could not check in");
-    setMsg(data.alreadyCheckedIn ? "You were already checked in." : "Checked in. Your hours are now counting. Have a good shift.");
+    setMsg(data.alreadyCheckedIn ? "You were already checked in." : "Checked in. Have a good shift.");
     load(code);
   }
 
@@ -72,7 +72,7 @@ export default function MePage() {
             <div><b>{me.totals.hoursWorked} h</b><span>worked</span></div>
             <div><b>AED {me.totals.payAed}</b><span>earned (simulation)</span></div>
           </div>
-          <small>Hours count from check-in. This record is yours to show on a CV.</small>
+          <small>You can show this on your CV.</small>
         </section>
       </div>
       <h2 className="crew-section-title">My shifts</h2>
@@ -103,7 +103,7 @@ export default function MePage() {
         <a className="go" href="/crew/shifts">More shifts <Arrow /></a>
         <a className="link-btn" href="/crew" onClick={() => clearCode()}>Sign out on this device</a>
       </div>
-      <p className="crew-note">For the simulation, the shift lead&apos;s check-in codes are in the organiser view. Tester B gets one in their script.</p>
+      <p className="crew-note">Testing? Use the check-in code in your tester script.</p>
     </main>
   );
 }

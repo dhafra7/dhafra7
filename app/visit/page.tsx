@@ -7,10 +7,10 @@ import "./visit.css";
 export const metadata: Metadata = { title: "Plan your visit" };
 
 const TIPS = [
-  "Winter days are warm but nights in the desert are cold: bring a jacket for the evening challenges.",
-  "Carry water and sun protection, even in December.",
-  "Ask before photographing people, especially families and children.",
-  "The festival has prayer areas, food and first aid; check the official Liwa festival app for the latest programme.",
+  "Days are warm but nights are cold. Bring a jacket.",
+  "Bring water and sun cream, even in December.",
+  "Ask before you take photos of people, especially families.",
+  "The festival has prayer rooms, food and first aid. See the Liwa festival app for the programme.",
 ];
 
 export default function VisitPage() {
@@ -20,8 +20,7 @@ export default function VisitPage() {
         <p className="eyebrow">Round 1 · Liwa International Festival · 11 Dec 2026 – 2 Jan 2027</p>
         <h1>Plan your visit</h1>
         <p className="lead">
-          How to get to Liwa, where to stay and what to see while you are there. Checked against public sources on 15 December 2026.
-          Times, fares and opening days change, so confirm before you travel.
+          How to get to Liwa, where to stay and what to see. Checked on 15 December 2026. Check times before you go.
         </p>
       </header>
 
@@ -168,7 +167,7 @@ export default function VisitPage() {
             <h2>Places to see</h2>
           </div>
           <p>
-            Within reach of the round for teams, families and supporters.
+            Close to the round.
           </p>
         </div>
         <div className="visit-places">
@@ -194,7 +193,7 @@ export default function VisitPage() {
             <h2>Where to stay</h2>
           </div>
           <p>
-            Rooms go fast during the festival, so book early. Listed for information only; Dhafra7 has no booking arrangement with them.{" "}
+            Book early during the festival. We have no deal with these places.{" "}
             <a className="visit-src" href={SRC.stays} target="_blank" rel="noreferrer">
               Source <Arrow diagonal />
             </a>
@@ -220,7 +219,7 @@ export default function VisitPage() {
             <h2>Tips for first-time visitors</h2>
           </div>
           <p>
-            Practical preparation and local etiquette for desert festival days and evenings.
+            What to bring and how to behave.
           </p>
         </div>
         <ol className="visit-list">

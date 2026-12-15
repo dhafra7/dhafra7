@@ -78,7 +78,7 @@ export default function LearnPage() {
         <header className="page-header">
           <p className="eyebrow">Youth crew · course</p>
           <h1>Crew course</h1>
-          <p className="lead">Short lessons, each with a mini test. Pass the four core lessons to get certified, then pass the lesson for each role you want to work.</p>
+          <p className="lead">Pass the 4 main lessons. Then pass the lesson for the job you want.</p>
           <p className="crew-meta">Crew code <b dir="ltr">{code}</b></p>
         </header>
         <div className="course-progress">
@@ -93,7 +93,7 @@ export default function LearnPage() {
         </section>
         <section className="course-section">
           <h2>Role lessons</h2>
-          <p className="muted">Pass a role lesson before booking a shift in that role. Your chosen roles are listed first.</p>
+          <p className="muted">Pass this before you book a shift in that job.</p>
           <ul className="lesson-list">{roleLessons.map(row)}</ul>
         </section>
         {certified && <p className="course-shift"><a className="btn" href="/crew/shifts">Pick a shift <Arrow /></a></p>}

@@ -13,9 +13,8 @@ export default function AboutPage() {
         <p className="eyebrow">About Dhafra7</p>
         <h1>Why Dhafra7 exists</h1>
         <p className="lead">
-          Hundreds of thousands of people visit Al Dhafra for its festivals, then go home, and most of what they spend leaves with them.
-          Dhafra7 gives them a reason to come back all year: a team from their own emirate to cheer for, in a season of rounds held
-          inside Al Dhafra&apos;s own festivals, judged and run by the people of the region.
+          Many people visit Al Dhafra for its festivals, then go home. Dhafra7 gives them a reason to come back all year:
+          a team from their own emirate to cheer for. Local people judge and run every round, and get paid for it.
         </p>
       </header>
 
@@ -26,7 +25,7 @@ export default function AboutPage() {
             <h2>Who benefits</h2>
           </div>
           <p>
-            The championship is designed so that the money from each round stays with local people.
+            The money from each round stays with local people.
           </p>
         </div>
         <div className="about-benefits">

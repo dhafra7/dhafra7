@@ -30,7 +30,7 @@ export default function ShiftsPage() {
     setError(null); setMsg(null);
     const { ok, data } = await postJson("/api/crew/shifts", { code, shiftId, cancel });
     if (!ok) return setError(data.error ?? "Could not book");
-    setMsg(cancel ? "Shift cancelled." : "You are on the roster. See you there. Check in with your shift lead's code on the day.");
+    setMsg(cancel ? "Shift cancelled." : "Booked. On the day, check in with your leader's code.");
     load(code);
   }
 
@@ -39,7 +39,7 @@ export default function ShiftsPage() {
       <header className="page-header">
         <p className="eyebrow">Youth crew</p>
         <h1>Round 1 shifts</h1>
-        <p className="lead">Liwa, 18 to 19 December (simulation). Times are Gulf Standard Time. Pay is AED 40 an hour, logged when you check in.</p>
+        <p className="lead">Liwa, 18 to 19 December (test round). Pay: AED 40 an hour.</p>
         {!code && <p className="notice"><strong><a href="/crew">Apply first</a> to book.</strong></p>}
       </header>
       {error && <p className="error" role="alert">{error}</p>}

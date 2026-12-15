@@ -26,7 +26,7 @@ export default function FeedbackPage() {
           <p className="eyebrow">Milestone 3 testing</p>
           <h1 ref={confirmation} tabIndex={-1}>Thank you</h1>
         </header>
-        <p className="success feedback-sheet">Your feedback is saved. It goes into our Milestone 3 write-up under your role only, never your name.</p>
+        <p className="success feedback-sheet">Saved. We only use your role, never your name.</p>
       </main>
     );
   }

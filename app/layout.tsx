@@ -16,7 +16,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: { default: "Dhafra7: Al Dhafra Championship", template: "%s · Dhafra7" },
   description:
-    "Seven emirate teams, one season, staged inside Al Dhafra's festivals. Live season table, judge scoring and a paid youth crew from the region.",
+    "Seven emirate teams compete at Al Dhafra's festivals all year. Local judges, a live table and paid work for young people.",
 };
 
 export const viewport: Viewport = { themeColor: "#2a0f06", width: "device-width", initialScale: 1 };
@@ -71,7 +71,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </div>
             </nav>
             <div className="footnote">
-              <span>Tatweer Hackathon · Community track · Milestone 3 &nbsp; / &nbsp; Round 1 is a disclosed simulation.</span>
+              <span>Tatweer Hackathon · Community track &nbsp; / &nbsp; Round 1 is a test round.</span>
               <Link className="go" href="/contact">Contact us <Arrow /></Link>
             </div>
           </div>

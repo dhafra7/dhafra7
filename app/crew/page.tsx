@@ -64,14 +64,14 @@ export default function CrewApplyPage() {
           <section className="crew-code-card">
             <span className="label">Your crew code</span>
             <b>{done.id}</b>
-            <p>Write it down. It is your login on this device and any other.</p>
+            <p>Write it down. You need it to log in.</p>
           </section>
           <section className="sheet">
             <h2>What to do next</h2>
             <ol className="crew-next">
-              <li><strong>Next:</strong> <a href="/crew/learn">take the crew course</a>: four short core lessons, each with a mini test, give you your certificate.</li>
-              <li>Pass the lesson for each role you want, then <a href="/crew/shifts">pick a paid shift</a> at Round 1.</li>
-              <li>On the day, check in with your shift lead&apos;s code on <a href="/crew/me">your crew page</a>.</li>
+              <li><a href="/crew/learn">Do the crew course</a>: 4 short lessons, each with a quick test.</li>
+              <li>Pass the lesson for your role, then <a href="/crew/shifts">book a shift</a>.</li>
+              <li>On the day, check in on <a href="/crew/me">your crew page</a> with the code your leader gives you.</li>
             </ol>
             <a className="btn" href="/crew/learn">Start the course <Arrow /></a>
           </section>
@@ -88,8 +88,7 @@ export default function CrewApplyPage() {
           <p className="eyebrow">Al Dhafra youth · ages 16 to 30</p>
           <h1>Join the youth crew</h1>
           <p className="lead">
-            Paid, certified shifts at every round: ushers, marshal assistants, camera assistants, social presenters and souq staff.
-            Ages 16 to 30, no driving licence needed. Hours are logged for your CV. Round 1 shifts pay AED 40 an hour (simulation figure).
+            Paid work at every round for ages 16 to 30. Do a short course, then book shifts. No driving licence needed.
           </p>
         </div>
       </section>

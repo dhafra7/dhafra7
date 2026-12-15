@@ -15,11 +15,11 @@ const TEXT = {
     check: "Check", checking: "Checking…", notFound: "No application matches that reference and contact.", failed: "Could not check right now. Please try again.",
     label: { applied: "Received", shortlisted: "Shortlisted", selected: "Selected", reserve: "Reserve", "not-selected": "Not selected this season" } as Record<SelectionStatus, string>,
     say: {
-      applied: "We have your application and will review it with the others for your emirate.",
+      applied: "We have your application. We will read it soon.",
       shortlisted: "You are on the shortlist. We will contact you on WhatsApp or email with your trial time.",
       selected: "You are in your emirate's squad. The organiser will contact you before the first round.",
       reserve: "You are a reserve. If a place opens in the squad, we will contact you first.",
-      "not-selected": "Thank you for applying. You were not picked this season, and you are welcome to apply again next season.",
+      "not-selected": "Thank you for applying. You were not picked this season. Please apply again next season.",
     } as Record<SelectionStatus, string>,
     captain: "You are the team captain.", announced: (n: string) => `Squad announced: ${n}.`, apply: "Apply to compete",
   },

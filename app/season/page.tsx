@@ -1,43 +1,54 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Arrow from "@/components/Arrow";
+import RoundProgramme from "@/components/RoundProgramme";
 import SeasonTimeline from "@/components/SeasonTimeline";
+import { publicState } from "@/lib/api";
+import "../home.css";
 import "./season.css";
 
 export const metadata: Metadata = { title: "Season calendar" };
 
-export default function SeasonPage() {
+export const revalidate = 10;
+
+export default async function SeasonPage() {
+  const { round, challenges } = await publicState();
   return (
     <main className="season-page">
       <header className="page-header">
         <p className="eyebrow">Season 1 · December 2026 to December 2027</p>
         <h1>Season calendar</h1>
         <p className="lead">
-          Every round is held inside a festival Al Dhafra already runs, so the stage, the crowd and the facilities are already there.
-          Rounds move from town to town, from Liwa to Madinat Zayed, Dalma Island and Al Sila, so the whole region gets visitors.
+          Each round is at a festival in a different Al Dhafra town.
         </p>
       </header>
 
+      {round && (
+        <section className="season-round" aria-label="Round 1">
+          <RoundProgramme round={round} challenges={challenges} />
+        </section>
+      )}
+
+      <h2 className="season-all">All rounds</h2>
       <div className="season-legend" aria-label="Schedule status key">
         <span className="season-legend-item">
-          <span className="badge final">Confirmed festival</span> Competition weekend &amp; festival dates fixed
+          <span className="badge final">Confirmed</span> Dates are fixed
         </span>
         <span className="season-legend-item">
-          <span className="badge scheduled">Provisional</span> Expected from last edition
+          <span className="badge scheduled">Provisional</span> Dates may change
         </span>
         <span className="season-legend-item">
-          <span className="badge reserve">Proposed · needs host</span> Open spring slot
+          <span className="badge reserve">Proposed</span> Needs a host
         </span>
         <span className="season-legend-item">
-          <span className="badge simulation">Simulation</span> Disclosed test fixture
+          <span className="badge simulation">Simulation</span> Test round
         </span>
       </div>
 
       <SeasonTimeline />
 
       <p className="notice season-footnote">
-        Round 1 dates are confirmed. Later round dates are provisional: each festival publishes its dates nearer the time, so we show the window expected from its last edition and will fix the round weekend once the festival confirms.
-        Round 2 is a proposal to fill the spring, when no large Al Dhafra festival runs.
+        Festivals share their dates a few months before. Until then, we use last year&apos;s dates.
       </p>
 
       <div className="actions season-actions">

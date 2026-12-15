@@ -9,10 +9,10 @@ import { useEffect, useState } from "react";
 import "./register.css";
 
 const STEPS: [string, string][] = [
-  ["Apply on your own", "Anyone 18 or older applies for the emirate they live in, with their strengths, fitness and availability."],
-  ["Shortlist", "The organiser reviews every application for each emirate and shortlists the strongest mix of skills."],
-  ["Trial", "Shortlisted applicants take a short trial: a fitness run, a heritage skill and a local-knowledge round."],
-  ["Squad announced", `Up to ${SQUAD_MAX} people per emirate are selected, one as captain, with reserves. The squad then appears in the standings.`],
+  ["Apply", "Anyone 18 or older can apply for the emirate they live in."],
+  ["Shortlist", "We read every application and choose a shortlist."],
+  ["Trial", "The shortlist does a short trial: a run, a heritage skill and a quiz."],
+  ["Squad announced", `We pick up to ${SQUAD_MAX} people per emirate, and one captain. The team then appears in the table.`],
 ];
 
 // Teams are no longer claimed on a first-come basis. This page explains the selection
@@ -31,8 +31,7 @@ export default function SelectionPage() {
         <p className="eyebrow">Season 2026–27 · Team selection</p>
         <h1>How teams are chosen</h1>
         <p className="lead">
-          Every emirate&apos;s team is picked from individual applications, so squads are balanced and fair.
-          Nobody claims an emirate on a first-come basis.
+          People apply one by one. Then we pick the best mix for each emirate.
         </p>
         <div className="actions">
           <Link className="btn" href="/join">Apply to compete <Arrow /></Link>
@@ -53,7 +52,7 @@ export default function SelectionPage() {
       <section className="section">
         <div className="section-head">
           <h2>Selection status</h2>
-          <p className="muted">Application numbers update live. Names appear only once the organiser announces a squad.</p>
+          <p className="muted">We show names only after a team is announced.</p>
         </div>
         <div className="table-wrap selection-table">
           <table>

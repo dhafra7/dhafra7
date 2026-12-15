@@ -35,8 +35,8 @@ export default function SeasonTimeline({ compact = false }: { compact?: boolean 
                 <span className="season-place">{s.place}</span>
                 <div className="season-badges">
                   {isNow && <span className="badge simulation">Simulation</span>}
-                  {isNow && <span className="badge final">Confirmed festival</span>}
-                  {isProposed && <span className="badge reserve">Proposed · needs host</span>}
+                  {isNow && <span className="badge final">Confirmed</span>}
+                  {isProposed && <span className="badge reserve">Proposed</span>}
                   {s.status === "planned" && <span className="badge scheduled">Provisional</span>}
                   {isFinal && (
                     <>

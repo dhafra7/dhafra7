@@ -34,7 +34,7 @@ export default function ContactPage() {
       <header className="page-header">
         <p className="eyebrow">Get in touch</p>
         <h1>Contact us</h1>
-        <p className="lead">Questions about competing, the youth crew, judging, selling at the souq or partnering with Dhafra7? Send us a message and the organising team will reply by email or WhatsApp, usually within two working days.</p>
+        <p className="lead">Send us a message. We reply by email or WhatsApp within 2 working days.</p>
       </header>
       {done ? (
         <section className="sheet contact-sheet contact-done">

@@ -4,7 +4,7 @@ export default function SimBanner({ note }: { note?: string }) {
       <span className="tag">Simulation</span>
       <span>
         {note ??
-          "Round 1 is a disclosed simulation for Milestone 3. The Liwa International Festival, its dates and Tal Moreeb are real; the teams, judges, scores and shifts are placeholders."}
+          "Round 1 is a test. The festival, dates and place are real. The teams, judges, scores and shifts are not."}
       </span>
     </div>
   );

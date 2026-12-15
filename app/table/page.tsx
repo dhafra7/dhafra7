@@ -68,8 +68,8 @@ export default function TablePage() {
         <div className="table-board-foot">
           <p>
             {hasFinalResults(state.standings)
-              ? "C1 to C3 are the three challenges of this round. Only final results count toward points; provisional results are shown below but score nothing yet."
-              : "No final results yet. C1 to C3 are the three challenges of this round. Only final results count toward points; provisional results are shown below but score nothing yet."}
+              ? "C1 to C3 are this round's 3 challenges. Only final results get points."
+              : "No final results yet. C1 to C3 are this round's 3 challenges."}
           </p>
           <Link className="go" href="/overlay">Broadcast view <Arrow diagonal /></Link>
         </div>
@@ -157,7 +157,7 @@ export default function TablePage() {
                         })}{" "}
                         UAE time.
                       </span>
-                      {isProvisional && <span>* Provisional — does not count toward standings until published as Final.</span>}
+                      {isProvisional && <span>* Not final yet. No points until the judge publishes.</span>}
                     </div>
                   </>
                 ) : (

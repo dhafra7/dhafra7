@@ -242,3 +242,26 @@
   .home-hero .eyebrow { font-size: 10px; gap: 7px; letter-spacing: .07em; }
   .home-hero .eyebrow span { font-size: 13px; padding-left: 8px; }
 }
+
+/* Story home: how it works, who gains */
+.home-hero .home-tagline { font-family: var(--display); text-transform: uppercase; font-size: clamp(22px, 2vw, 30px); line-height: 1.2; color: #fff; margin-bottom: 10px; letter-spacing: .01em; }
+.home-steps ol { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.home-steps li { background: white; border: 1px solid var(--line); padding: 28px 24px; }
+.home-steps li svg { color: var(--rust); display: block; margin-bottom: 18px; }
+.home-steps li .step { margin-bottom: 10px; }
+.home-steps h3 { font-size: 22px; margin: 10px 0 8px; }
+.home-steps p, .home-gains p { font-size: 17px; color: var(--body); line-height: 1.5; }
+.home-gains > div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 28px 0 22px; }
+.home-gains article { border-top: 3px solid var(--rust); padding-top: 18px; }
+.home-gains h3 { font-size: 20px; margin-bottom: 8px; }
+.home-round-solo { display: block; }
+@media (max-width: 760px) {
+  .home-steps ol, .home-gains > div { grid-template-columns: 1fr; }
+}
+.home-hero .home-tagline { max-width: 640px; }
+.home-hero p.home-intro { max-width: 600px; }
+.home-hero p.home-intro strong { color: #fff; }
+.home-already { margin-top: 22px; max-width: 640px; }
+.home-already .label { color: var(--soft, #f4c9ae); font-size: 11px; letter-spacing: .08em; }
+.home-already ul { list-style: none; padding: 0; margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.home-already li { border: 1px solid #ffffff55; color: #fff; padding: 6px 12px; font-size: 14px; font-weight: 600; background: #ffffff12; }

@@ -76,7 +76,7 @@ export default function JudgePage() {
     setMsg(
       finalise
         ? "Published. The standings have updated."
-        : "Saved as provisional. Everyone can see these results marked Provisional, but they score no points until you publish.",
+        : "Saved. These results do not count yet. Press Publish when you are sure.",
     );
   }
 
@@ -87,12 +87,12 @@ export default function JudgePage() {
           <p className="eyebrow">For judges</p>
           <h1>Judge sign-in</h1>
           <p className="lead">
-            Each challenge is judged by a local master from Al Dhafra: a head marshal, a palm-frond master and a Liwa cook. The organiser picks them and gives each one a PIN.
+            The organiser gives each judge a PIN.
           </p>
         </header>
         <form className="sheet pin-form" onSubmit={login}>
           <p className="notice">
-            Enter the PIN the organiser gave you. Demo PINs for the simulation: <strong>1111</strong> (head marshal, The Well Run), <strong>2222</strong> (palm-frond master, Raise the Arish), <strong>3333</strong> (head cook, Firepit Machboos).
+            Test PINs: <strong>1111</strong> The Well Run, <strong>2222</strong> Raise the Arish, <strong>3333</strong> Firepit Machboos.
           </p>
           <label className="field" htmlFor="judge-pin">
             PIN
@@ -126,10 +126,10 @@ export default function JudgePage() {
         : "place 1–7";
   const hint =
     challenge?.scoringMode === "time"
-      ? "Lower time wins. Enter total seconds, e.g. 154.3."
+      ? "Fastest wins. Type the time in seconds, for example 154."
       : challenge?.scoringMode === "points"
-        ? "Higher score wins. Enter the team's final score after penalties (0 to 100)."
-        : "Enter the finishing place, 1 to 7.";
+        ? "Highest wins. Type the final score (0 to 100)."
+        : "Type the place, 1 to 7.";
 
   return (
     <main className="judge-page">
@@ -165,7 +165,7 @@ export default function JudgePage() {
 
           <div className="notice judge-hint">
             <span className="judge-unit">Unit: {challenge.unit}</span>
-            <span>{hint} Ties share points. 1st place earns 7 points, 7th earns 1.</span>
+            <span>{hint} Same result = same points.</span>
           </div>
 
           <div className="judge-rows">
@@ -204,7 +204,7 @@ export default function JudgePage() {
 
           <div className="judge-foot">
             <small>
-              Published results can be corrected: change a number and publish again. The organiser can reopen a challenge.
+              Made a mistake? Change the number and publish again.
             </small>
             <a className="go" href="/table" target="_blank" rel="noreferrer">
               Open the standings in a new tab <Arrow diagonal />
