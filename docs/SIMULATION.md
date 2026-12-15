@@ -1,6 +1,6 @@
 # What is simulated and what is real
 
-The organisers allow a simulation using real coordinates or public data, as long as it is declared. This file is that declaration, and the app repeats it on every public page.
+Round 1 is a simulation built on real places and public data. This page lists what is real and what is simulated; the site repeats the notice on every public page.
 
 ## Real and public
 
@@ -24,4 +24,4 @@ The organisers allow a simulation using real coordinates or public data, as long
 
 ## Not yet real
 
-No festival organiser has agreed to stage a round. No judge, vendor or young person has been recruited. The partner conversations are listed in `docs/PROOF.md` with their status.
+No festival organiser has agreed to stage a round. No judge, vendor or young person has been recruited.

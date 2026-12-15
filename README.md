@@ -1,12 +1,12 @@
 # Dhafra7: Al Dhafra Championship
 
-**Tatweer Hackathon 2026, Track 2 (Community). Milestone 3 working core.**
+**Tatweer Hackathon 2026, Track 2 (Community).**
 
 Seven teams of ordinary UAE residents, one per emirate, compete through the year in challenges that can only happen in Al Dhafra: hauling well water up a dune, raising a palm-frond arish, presenting a camel to real mazayna judges, rowing at Mirfa, grading dates in Liwa. Each round is staged inside a festival the region already holds, so the championship tours the whole region. Al Dhafra's people are the judges, the vendors, the trained crew and the makers of the merchandise. Points carry across rounds on one season table, like a Formula 1 season.
 
 The championship is the product. This repository is the backbone that lets an organiser run it. Nothing to download: every screen is a web page that works on a phone.
 
-> **Disclosed simulation.** Round 1 in this repository is a simulation built for Milestone 3. The Liwa International Festival (11 Dec 2026 to 2 Jan 2027), Tal Moreeb and its coordinates, the Etihad Rail times and fares are real and public. The seven teams, the judges, every score, the crew shifts and the souq stalls are placeholders. No real event has been staged. See [docs/SIMULATION.md](docs/SIMULATION.md).
+> **Disclosed simulation.** Round 1 in this repository is a simulation. The Liwa International Festival (11 Dec 2026 to 2 Jan 2027), Tal Moreeb and its coordinates, the Etihad Rail times and fares are real and public. The seven teams, the judges, every score, the crew shifts and the souq stalls are placeholders. No real event has been staged. See [docs/SIMULATION.md](docs/SIMULATION.md).
 
 ## What works today
 
@@ -39,7 +39,7 @@ npm run dev
 
 Open http://localhost:3000. With no database configured the app runs on **in-memory demo storage**: everything works, and it resets when you stop the server. That is enough to develop and to rehearse the tester scripts.
 
-For a **live link that testers anywhere can open**, follow [docs/DEPLOY.md](docs/DEPLOY.md): a free Supabase project (one SQL file) and a free Vercel deployment. About 20 minutes.
+For a shared, live deployment: create a Supabase project and run `supabase/schema.sql` in its SQL editor, then deploy the repository on Vercel with `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` set. The service role key is secret and goes only into Vercel's environment variables. Set `ORGANISER_PIN`, `JUDGE_PIN_TIMING`, `JUDGE_PIN_NAVIGATOR` and `JUDGE_PIN_MAJLIS` to replace the demo PINs; the simulated round is seeded on first load.
 
 ## Smoke test
 
@@ -79,7 +79,7 @@ lib/
   store.ts           Record store: in-memory, or Supabase when configured
 supabase/schema.sql  The one table the app needs
 scripts/smoke-test.py
-docs/                Deploy guide, tester scripts, feedback form, Milestone 3 submission draft, AI disclosure, proof plan
+docs/                Design reference, simulation statement, tester scripts, credits, AI disclosure
 ```
 
 ## Stack
@@ -88,7 +88,7 @@ Next.js 15 (React 19, TypeScript), one Postgres table on Supabase, deployed on V
 
 ## Team
 
-Three team members. Every commit in this repository is made by a registered team member, as the hackathon rules require. See [docs/AI_DISCLOSURE.md](docs/AI_DISCLOSURE.md) for how AI tools were used.
+Three team members. Every commit in this repository is made by a team member. See [docs/AI_DISCLOSURE.md](docs/AI_DISCLOSURE.md) for how AI tools were used.
 
 ## Licence
 
