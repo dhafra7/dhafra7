@@ -49,8 +49,10 @@ export default function Home() {
             </div>
           </aside>
         </div>
-        <ul className="wrap home-festivals" aria-label="Season festivals" tabIndex={0}>
-          {SEASON.map((stop) => <li key={stop.round}>{stop.festival}</li>)}
+        <ul className="wrap home-festivals" aria-label="Season festivals">
+          {SEASON.map((stop) => (
+            <li key={stop.round}><a href={stop.source} target="_blank" rel="noreferrer">{stop.festival}</a></li>
+          ))}
         </ul>
       </section>
 
