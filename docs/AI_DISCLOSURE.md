@@ -36,4 +36,4 @@ All AI-assisted outputs are subject to review by team members, who remain respon
 
 ## Photos on the website
 
-The photos in `public/photos/` (hero dunes, night sky, desert walker, gahwa and dates) are placeholder images collected by the team for the prototype. Their source and licence are not yet confirmed. Before public launch they will be replaced with our own photography or properly licensed and credited images.
+The photos in `public/photos/` (hero dunes, night sky, desert walker, and the machboos dish for Challenge 3, which was cropped to remove a third-party watermark) are placeholder images collected by the team for the prototype. Their source and licence are not yet confirmed. Before public launch they will be replaced with our own photography or properly licensed and credited images.
