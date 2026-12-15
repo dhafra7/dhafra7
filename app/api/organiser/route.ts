@@ -1,6 +1,6 @@
 import { bad, ok, readJson, wrap } from "@/lib/api";
 import { getStore } from "@/lib/store";
-import type { Challenge, ChallengeResult, CrewApplicant, Feedback, Judge, RosterEntry, Shift, Team } from "@/lib/types";
+import type { Application, Challenge, ChallengeResult, CrewApplicant, Feedback, Judge, RosterEntry, Shift, Team } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
@@ -25,7 +25,7 @@ export const POST = wrap(async (req) => {
     if (c) await store.put("challenge", { ...c, status: "live" });
   }
 
-  const [teams, challenges, results, judges, applicants, shifts, roster, feedback] = await Promise.all([
+  const [teams, challenges, results, judges, applicants, shifts, roster, feedback, applications] = await Promise.all([
     store.list<Team>("team"),
     store.list<Challenge>("challenge"),
     store.list<ChallengeResult>("result"),
@@ -34,11 +34,13 @@ export const POST = wrap(async (req) => {
     store.list<Shift>("shift"),
     store.list<RosterEntry>("roster"),
     store.list<Feedback>("feedback"),
+    store.list<Application>("application"),
   ]);
   teams.sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }));
   challenges.sort((a, b) => a.order - b.order);
   shifts.sort((a, b) => a.startsAt.localeCompare(b.startsAt));
   applicants.sort((a, b) => b.appliedAt.localeCompare(a.appliedAt));
   feedback.sort((a, b) => b.submittedAt.localeCompare(a.submittedAt));
-  return ok({ storage: store.mode, teams, challenges, results, judges, applicants, shifts, roster, feedback });
+  applications.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+  return ok({ storage: store.mode, teams, challenges, results, judges, applicants, shifts, roster, feedback, applications });
 });

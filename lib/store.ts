@@ -13,8 +13,10 @@ export interface Store {
   get<T>(kind: string, id: string): Promise<T | null>;
   put<T extends { id: string }>(kind: string, record: T): Promise<T>;
   remove(kind: string, id: string): Promise<void>;
-  reset(): Promise<void>; // wipe and reseed the simulation
+  reset(): Promise<void>; // wipe and reseed the simulation; team applications are real, so they stay
 }
+
+const KEPT_ON_RESET = "application";
 
 // ---------- memory backend ----------
 type MemMap = Map<string, { kind: string; data: unknown }>;
@@ -44,7 +46,7 @@ function memStore(): Store {
       m.delete(`${kind}:${id}`);
     },
     async reset() {
-      m.clear();
+      for (const [k, v] of m) if (v.kind !== KEPT_ON_RESET) m.delete(k);
       for (const r of seedRecords()) m.set(`${r.kind}:${r.id}`, { kind: r.kind, data: r.data });
     },
   };
@@ -95,7 +97,7 @@ function supabaseStore(url: string, key: string): Store {
       if (error) throw new Error(error.message);
     },
     async reset() {
-      const { error } = await client.from("records").delete().neq("id", "");
+      const { error } = await client.from("records").delete().neq("kind", KEPT_ON_RESET);
       if (error) throw new Error(error.message);
       seededOnce = false;
       await ensureSeeded();

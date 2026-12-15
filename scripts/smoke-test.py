@@ -1,7 +1,7 @@
 # Smoke test for Dhafra7 working core. Run against a fresh server:
 #   BASE_URL=http://localhost:3000 python3 scripts/smoke-test.py
 # It registers a team, scores all three challenges, runs a youth through the
-# crew flow, saves feedback, and finally RESETS the simulation.
+# crew flow, saves feedback and a team application, and finally RESETS the simulation.
 import json, urllib.request, sys
 import os
 B=os.environ.get("BASE_URL","http://localhost:3000")
@@ -45,10 +45,18 @@ s,j=call("/api/crew/checkin",{"code":code,"shiftId":"s1","checkinCode":"WRONG"})
 s,j=call("/api/crew/checkin",{"code":code,"shiftId":"s1","checkinCode":"gate18"}); check(s==200 and j["entry"]["checkedInAt"], "check-in works (case-insensitive)")
 s,j=call(f"/api/crew/me?code={code}"); check(j["applicant"]["status"]=="checked-in" and j["totals"]["payAed"]==160 and j["totals"]["hoursWorked"]==4, "pay record: 4 h x AED 40 = 160")
 s,j=call("/api/feedback",{"testerRole":"student","script":"B","completed":"yes","minutes":6,"confusing":"nothing","wouldUse":"yes","missing":"","quote":"nice"}); check(s==201, "feedback saved")
+# team applications
+app={"emirate":"Ajman","name":"Tester C","whatsapp":"050 123 4567","email":"","adult":True,"consent":True,"challenge":"stars","from":"survey"}
+s,j=call("/api/join",app); check(s==201 and j["counts"]["Ajman"]==1 and j["total"]==1, "application saved and counted")
+s,j=call("/api/join",{**app,"emirate":"Dubai","whatsapp":"+971501234567"}); check(s==200 and j["total"]==1 and j["counts"]["Dubai"]==1, "same number applying again updates the one record")
+s,j=call("/api/join",{**app,"whatsapp":"","email":""}); check(s==400, "application without contact rejected")
+s,j=call("/api/join",{**app,"whatsapp":"0509999999","website":"x"}); check(s==400, "honeypot rejected")
+s,j=call("/api/join"); check(j["total"]==1 and "name" not in json.dumps(j), "public counts carry no names")
 s,j=call("/api/organiser",{"pin":"1","action":"view"}); check(s==401, "organiser wrong pin")
 s,j=call("/api/organiser",{"pin":"7777","action":"view"}); check(s==200 and len(j["applicants"])==1 and len(j["feedback"])==1 and j["shifts"][0]["checkinCode"], "organiser book shows applicants, feedback, check-in codes")
+check(j["applications"][0]["name"]=="Tester C" and j["applications"][0]["from"]=="survey", "organiser book shows team applications")
 s,j=call("/api/organiser",{"pin":"7777","action":"reopen-challenge","challengeId":"c1"}); check([c for c in j["challenges"] if c["id"]=="c1"][0]["status"]=="live", "organiser reopens challenge")
 s,j=call("/api/organiser",{"pin":"7777","action":"reset"}); check(len(j["applicants"])==0 and all(t["placeholder"] for t in j["teams"]), "reset restores simulation")
-for p in ["/","/table","/overlay","/register","/judge","/crew","/crew/learn","/crew/shifts","/crew/me","/organiser","/feedback"]:
+for p in ["/","/table","/overlay","/register","/judge","/crew","/crew/learn","/crew/shifts","/crew/me","/organiser","/feedback","/join"]:
     with urllib.request.urlopen(B+p) as r: check(r.status==200, f"page {p} renders")
 print("ALL PASS")

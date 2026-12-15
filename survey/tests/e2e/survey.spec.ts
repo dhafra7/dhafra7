@@ -94,13 +94,13 @@ function expectedRow(steps: Walk) {
 }
 
 /** One walk per track. The visitor walk goes through a real redirect, as Apps Script answers. */
-const BRANCHES: { name: string; lang: string; track: string; steps: Walk; viaRedirect?: boolean; invite: boolean }[] = [
+const BRANCHES: { name: string; lang: string; track: string; steps: Walk; viaRedirect?: boolean; invite: 'join' | 'share' | 'none' }[] = [
   {
     name: 'a visitor from Dubai, leaving Other empty',
     lang: 'en',
     track: 'Visitor',
     viaRedirect: true,
-    invite: true,
+    invite: 'join',
     steps: [
       ['about', { q1: 'dubai', q2: '21-30' }],
       ['q3', ['no']],
@@ -117,7 +117,7 @@ const BRANCHES: { name: string; lang: string; track: string; steps: Walk; viaRed
     name: 'a young person in Al Dhafra, in Arabic',
     lang: 'ar',
     track: 'Local youth',
-    invite: true,
+    invite: 'join',
     steps: [
       ['about', { q1: 'al-dhafra', q2: '16-20' }],
       ['q3', ['no']],
@@ -135,7 +135,7 @@ const BRANCHES: { name: string; lang: string; track: string; steps: Walk; viaRed
     name: 'an adult in Al Dhafra',
     lang: 'en',
     track: 'Local adult',
-    invite: true,
+    invite: 'join',
     steps: [
       ['about', { q1: 'al-dhafra', q2: '46-plus' }],
       ['q3', ['no']],
@@ -151,7 +151,7 @@ const BRANCHES: { name: string; lang: string; track: string; steps: Walk; viaRed
     name: 'a seller from Sharjah, in Arabic',
     lang: 'ar',
     track: 'Seller',
-    invite: true,
+    invite: 'join',
     steps: [
       ['about', { q1: 'sharjah', q2: '31-45' }],
       ['q3', ['decides']],
@@ -168,7 +168,7 @@ const BRANCHES: { name: string; lang: string; track: string; steps: Walk; viaRed
     name: 'someone abroad',
     lang: 'en',
     track: 'From abroad',
-    invite: true,
+    invite: 'share',
     steps: [
       ['about', { q1: 'outside-uae', q2: '31-45' }],
       ['q4_trips', ['none']],
@@ -183,7 +183,7 @@ const BRANCHES: { name: string; lang: string; track: string; steps: Walk; viaRed
     name: 'someone under 16',
     lang: 'en',
     track: 'Under 16',
-    invite: false,
+    invite: 'none',
     steps: [
       ['about', { q1: 'dubai', q2: UNDER_16 }],
       ['q4_trips', ['two-three']],
@@ -205,10 +205,11 @@ for (const branch of BRANCHES) {
     await expect(page.locator('html')).toHaveAttribute('dir', branch.lang === 'ar' ? 'rtl' : 'ltr')
     await walk(page, steps, steps.length)
     await expect(doneHeading(page)).toBeVisible()
-    // The sign-up link says only where the visit came from. Under-16s are not invited.
-    if (branch.invite && JOIN_URL) await expect(page.locator('.done a')).toHaveAttribute('href', JOIN_URL)
-    else if (branch.invite) await expect(page.locator('.done .link-button')).toHaveCount(1)
-    else await expect(page.locator('.done a, .done .link-button')).toHaveCount(0)
+    // The application link says only where the visit came from. Under-16s get nothing, people abroad only the share link.
+    if (branch.invite === 'join' && JOIN_URL) await expect(page.locator('.done a')).toHaveAttribute('href', JOIN_URL)
+    else if (branch.invite === 'none') await expect(page.locator('.done a, .done .link-button')).toHaveCount(0)
+    else await expect(page.locator('.done a')).toHaveCount(0)
+    if (branch.invite !== 'none') await expect(page.locator('.done .link-button')).toHaveCount(1)
 
     const rows: Record<string, unknown>[] = local ? local.script.table('Responses') : await (await fetch(`${EXEC_ORIGIN}/rows`)).json()
     const mine = rows.filter((r) => r[questionById.q10.column] === notes)

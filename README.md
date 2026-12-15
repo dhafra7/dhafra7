@@ -12,6 +12,7 @@ The championship is the product. This repository is the backbone that lets an or
 
 | Piece | Who uses it | What it does | Page |
 | --- | --- | --- | --- |
+| Team application | Any UAE resident aged 18 or older | Applies to be on their emirate's team, in English or Arabic. One record per phone or email; shows applications per emirate as counts only. | `/join` |
 | Team registration | A captain in any emirate | Claims the emirate's team: name, captain, up to four members. One team per emirate. | `/register` |
 | Judge scoring | A local master or marshal | Signs in with a PIN, sees only their challenge, types one number per team (time, score or place), saves provisional or publishes. Ranks and points are computed server-side. | `/judge` |
 | Live season table | Everyone | Updates every 3 seconds. Per-challenge points, total, tie-breaks on first places. Provisional results show but do not count. | `/table` |
@@ -21,7 +22,7 @@ The championship is the product. This repository is the backbone that lets an or
 | Shift rostering | The same young person | Books a paid shift at Round 1 (capacity enforced, module required). | `/crew/shifts` |
 | Check-in and pay record | The same young person | Enters the shift lead's code on the day; hours and pay are logged for their CV. | `/crew/me` |
 | Round guide | A first-time visitor | Round 1 page: the three challenges, how to get there by the new train and by car, what is nearby, the Dhafra7 Souq. | `/` |
-| Organiser season book | The organiser | Teams, judges and PINs, crew applicants, roster with check-in codes, tester feedback, JSON export, reset. | `/organiser` |
+| Organiser season book | The organiser | Team applications with counts per emirate, teams, judges and PINs, crew applicants, roster with check-in codes, tester feedback, JSON export, reset. | `/organiser` |
 | Tester feedback | External testers | Two-minute form; answers land in the season book. | `/feedback` |
 
 Demo PINs: judges `1111` (timing marshal, C1), `2222` (navigator, C2), `3333` (majlis clerk, C3); organiser `7777`. Shift check-in codes are in the organiser view. Change them with environment variables before sharing a public link if you wish.
@@ -61,11 +62,12 @@ Challenges have a scoring mode: `time` (lower wins, e.g. the relay), `points` (h
 app/                 Next.js pages (App Router) and API routes
   page.tsx           Championship page and Round 1 guide
   table/ overlay/    Live season table, big-screen overlay
+  join/              Team application (English and Arabic)
   register/ judge/   Team registration, judge phone screen
   crew/              Apply, learn, shifts, my crew page
   organiser/         Season book
   feedback/          Tester feedback form
-  api/               JSON endpoints (state, teams, judge, scores, crew/*, feedback, organiser)
+  api/               JSON endpoints (state, join, teams, judge, scores, crew/*, feedback, organiser)
 components/          Standings table, simulation banner, polling hook
 lib/
   types.ts           Data model

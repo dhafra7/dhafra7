@@ -3,15 +3,15 @@ import { useState } from "react";
 import { postJson } from "@/components/live";
 import EmirateIcon from "@/components/EmirateIcon";
 import { STATUS_LABEL } from "@/components/status";
-import type { Challenge, ChallengeResult, CrewApplicant, Feedback, Judge, RosterEntry, Shift, Team } from "@/lib/types";
+import { EMIRATES, JOIN_CHALLENGES, type Application, type Challenge, type ChallengeResult, type CrewApplicant, type Feedback, type Judge, type RosterEntry, type Shift, type Team } from "@/lib/types";
 
 interface Book {
   storage: string; teams: Team[]; challenges: Challenge[]; results: ChallengeResult[]; judges: Judge[];
-  applicants: CrewApplicant[]; shifts: Shift[]; roster: RosterEntry[]; feedback: Feedback[];
+  applicants: CrewApplicant[]; shifts: Shift[]; roster: RosterEntry[]; feedback: Feedback[]; applications: Application[];
 }
 
-// The organiser's season book: who is registered, who is judging, who is on
-// the crew and on which shift, what testers said. Also resets the simulation.
+// The organiser's season book: who applied to a team, who is registered, who is
+// judging, who is on the crew and on which shift, what testers said. Also resets the simulation.
 export default function OrganiserPage() {
   const [pin, setPin] = useState("");
   const [book, setBook] = useState<Book | null>(null);
@@ -53,10 +53,42 @@ export default function OrganiserPage() {
       <p className="row">
         <button className="btn small secondary" onClick={() => act("view")}>Refresh</button>
         <button className="btn small secondary" onClick={download}>Export JSON</button>
-        <button className="btn small danger" onClick={() => { if (confirm("Reset the simulation? All registrations, scores, crew and feedback will be wiped.")) act("reset"); }}>Reset simulation</button>
+        <button className="btn small danger" onClick={() => { if (confirm("Reset the simulation? All registrations, scores, crew and feedback will be wiped. Team applications are kept.")) act("reset"); }}>Reset simulation</button>
         <small>Storage: {book.storage}</small>
       </p>
       {error && <p className="error">{error}</p>}
+
+      <h2>Team applications ({book.applications.length})</h2>
+      <div className="card">
+        <table>
+          <thead><tr><th>Emirate</th><th className="num">Applications</th></tr></thead>
+          <tbody>
+            {EMIRATES.map((e) => (
+              <tr key={e}><td>{e}</td><td className="num">{book.applications.filter((a) => a.emirate === e).length}</td></tr>
+            ))}
+          </tbody>
+        </table>
+        <p><small>Total {book.applications.length}, of which {book.applications.filter((a) => a.from === "survey").length} came from the survey.</small></p>
+      </div>
+      <div className="card">
+        <table>
+          <thead><tr><th>Emirate</th><th>Name</th><th>Contact</th><th>18+</th><th>Challenge</th><th>Source</th><th>Date</th></tr></thead>
+          <tbody>
+            {book.applications.map((a) => (
+              <tr key={a.id}>
+                <td>{a.emirate}</td>
+                <td>{a.name}</td>
+                <td><small>{a.whatsapp}{a.whatsapp && a.email && <br />}{a.email}</small></td>
+                <td>{a.adult ? "Yes" : "No"}</td>
+                <td><small>{JOIN_CHALLENGES.find((c) => c.id === a.challenge)?.en ?? "–"}</small></td>
+                <td><small>{a.from || "direct"}</small></td>
+                <td><small>{new Date(a.updatedAt).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Dubai" })}</small></td>
+              </tr>
+            ))}
+            {book.applications.length === 0 && <tr><td colSpan={7} className="muted">No applications yet.</td></tr>}
+          </tbody>
+        </table>
+      </div>
 
       <h2>Teams</h2>
       <div className="card">

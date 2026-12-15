@@ -54,11 +54,11 @@ function loadDraft(): Draft | undefined {
 /** Every step this respondent can stand on, in order, from the cover to where their answers lead. */
 const trailFor = (r: Responses): Step[] => ['cover', ...pathFor(r)]
 
-/** What the end screen offers: nothing for under-16s, updates for people abroad, sign-up for the rest. */
-export type Invite = 'none' | 'follow' | 'join'
+/** What the end screen offers: nothing for under-16s, only the share link for people abroad, a team application for the rest. */
+export type Invite = 'none' | 'share' | 'join'
 const inviteFor = (r: Responses): Invite => {
   const track = trackFor(r)
-  return track === 'under16' ? 'none' : track === 'abroad' ? 'follow' : 'join'
+  return track === 'under16' ? 'none' : track === 'abroad' ? 'share' : 'join'
 }
 
 const rank = (step: Step) =>

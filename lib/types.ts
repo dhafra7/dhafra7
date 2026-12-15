@@ -178,3 +178,30 @@ export interface Feedback {
   quote: string;
   submittedAt: string;
 }
+
+export const JOIN_CHALLENGES = [
+  { id: "dune-relay", en: "Dune relay at Tal Moreeb", ar: "سباق تتابع على كثيب تل مرعب" },
+  { id: "stars", en: "Night navigation by the stars", ar: "الاهتداء بالنجوم ليلاً" },
+  { id: "food", en: "Local food contest", ar: "مسابقة الأكل المحلي" },
+  { id: "camel", en: "Camel presentation", ar: "عرض الإبل" },
+  { id: "falconry", en: "Falconry", ar: "الصقارة" },
+  { id: "rowing", en: "Traditional boat rowing", ar: "التجديف بقارب تقليدي" },
+  { id: "dates", en: "Date harvest and grading", ar: "حصاد التمور وفرزها" },
+  { id: "beach-games", en: "Emirati beach games", ar: "ألعاب شاطئية إماراتية" },
+] as const;
+
+export type JoinChallenge = (typeof JOIN_CHALLENGES)[number]["id"];
+
+/** One person applying to be on their emirate's team. One record per phone or email. */
+export interface Application {
+  id: string; // JOIN-XXXX
+  emirate: Emirate;
+  name: string;
+  whatsapp: string; // "+" and digits, or ""
+  email: string; // lower case, or ""
+  adult: boolean;
+  challenge: JoinChallenge | "";
+  from: string; // the ?from= of the link they came by, or ""
+  appliedAt: string;
+  updatedAt: string;
+}

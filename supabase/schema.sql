@@ -2,7 +2,7 @@
 -- Supabase SQL editor (Project > SQL Editor > New query > paste > Run).
 create table if not exists public.records (
   id text primary key,          -- "<kind>:<id>", e.g. "team:t1"
-  kind text not null,           -- round | challenge | team | judge | result | applicant | shift | roster | feedback
+  kind text not null,           -- round | challenge | team | judge | result | applicant | shift | roster | feedback | application
   data jsonb not null,
   created_at timestamptz not null default now()
 );

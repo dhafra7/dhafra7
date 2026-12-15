@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const LINKS = [
+  { href: "/join", label: "Join" },
   { href: "/table", label: "Standings" },
   { href: "/crew", label: "Youth crew" },
   { href: "/judge", label: "Judges" },

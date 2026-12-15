@@ -4,15 +4,15 @@ import { JOIN_URL, SURVEY_URL } from '../config'
 import { translator, type Translate } from '../i18n'
 import { ArrowForward, Tick } from './Icons'
 
-/** Sign-up and a share-link button after the survey. Under-16s get neither, and people abroad are offered updates rather than a team. */
+/** A team application and a share-link button after the survey. Under-16s get neither, and people abroad get only the share link. */
 function NextSteps({ t, invite }: { t: Translate; invite: Invite }) {
   const [copied, setCopied] = useState(false)
   if (invite === 'none') return null
   return (
     <div class="done__cta">
-      {JOIN_URL && (
+      {JOIN_URL && invite === 'join' && (
         <>
-          <p class="done__cta-lead">{t(invite === 'follow' ? 'doneFollowLead' : 'doneCtaLead')}</p>
+          <p class="done__cta-lead">{t('doneCtaLead')}</p>
           <a class="button button--primary button--large" href={JOIN_URL}>
             {t('doneCtaButton')}
             <ArrowForward />

@@ -130,7 +130,7 @@ input, select, textarea {
 input::placeholder, textarea::placeholder { color: var(--ink-3); }
 input:focus, select:focus, textarea:focus { outline: none; border-color: var(--sig); box-shadow: 0 0 0 3px rgba(217, 83, 30, 0.15); }
 select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--ink-2) 50%), linear-gradient(135deg, var(--ink-2) 50%, transparent 50%); background-position: calc(100% - 20px) 52%, calc(100% - 14px) 52%; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 40px; }
-input[type="checkbox"], input[type="radio"] { width: 17px; height: 17px; margin: 0 12px 0 0; accent-color: var(--sig); flex-shrink: 0; }
+input[type="checkbox"], input[type="radio"] { width: 17px; height: 17px; margin: 0; margin-inline-end: 12px; accent-color: var(--sig); flex-shrink: 0; }
 .check { display: flex; align-items: center; font-weight: 500; font-size: 0.95rem; letter-spacing: 0; text-transform: none; margin: 6px 0; padding: 11px 14px; border: 1px solid var(--rule); border-radius: 0; background: var(--white); cursor: pointer; }
 .check:has(input:checked) { border-color: var(--sig); background: #fdf3ee; }
 .error { color: #7a1a12; background: #fbefed; border-left: 3px solid var(--red); padding: 11px 14px; margin: 12px 0; }
@@ -334,7 +334,7 @@ th { font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spa
   cursor: pointer; text-transform: none; letter-spacing: 0; font-size: 1rem; transition: border-color .15s, box-shadow .15s;
 }
 .em-card:hover { border-color: var(--sig-soft); }
-.em-card input { position: absolute; top: 10px; right: 10px; margin: 0; }
+.em-card input { position: absolute; top: 10px; inset-inline-end: 10px; margin: 0; }
 .em-card .em-icon { width: 46px; height: 46px; margin-bottom: 6px; }
 .em-card b { font-weight: 700; font-size: 0.98rem; }
 .em-card .ar { margin: 0; font-size: 0.95rem; color: var(--ink-2); }
@@ -414,3 +414,32 @@ th { font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spa
 .reg-done .em-icon { color: var(--sig); margin-bottom: 8px; }
 .reg-form legend { float: left; width: 100%; }
 .reg-form legend + * { clear: both; }
+
+/* ---------- Join (English and Arabic) ---------- */
+.join-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.join-top .eyebrow { margin: 0; }
+.join-lang { font-family: var(--font-ar); letter-spacing: 0; text-transform: none; font-size: 0.85rem; }
+.join h1 { margin-top: 14px; }
+.join .reg-fields > small { margin-top: 6px; }
+.join .opt { text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--ink-3); }
+.join .reg-fields select { margin-top: 7px; text-transform: none; letter-spacing: 0; font-weight: 400; }
+.join .check { align-items: flex-start; line-height: 1.45; }
+.join .check input { margin-top: 2px; }
+.join .em-card { padding-top: 22px; }
+.join-trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.join-counts { margin-top: 0; }
+.join-counts h2 { margin: 0 0 6px; font-size: 1.1rem; }
+.join-counts td, .join-counts th { padding: 9px 4px; }
+.join-counts .num { font-family: var(--font-display); font-weight: 800; font-size: 1.1rem; }
+.join-counts tfoot th, .join-counts tfoot td { border-top: 2px solid var(--ink); border-bottom: 0; }
+.join-counts tfoot th { font-size: 0.8rem; }
+.join th, .join td { text-align: start; }
+.join .num { text-align: end; }
+.join:lang(ar), .join:lang(ar) * { font-family: var(--font-ar); letter-spacing: 0; }
+.join:lang(ar) h1 { line-height: 1.35; font-weight: 600; }
+.join:lang(ar) h2, .join:lang(ar) legend, .join:lang(ar) .btn { font-weight: 600; }
+.join:lang(ar) .lead { line-height: 1.8; }
+.join .join-lang:lang(en) { font-family: var(--font-display); letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.72rem; }
+.join[dir="rtl"] select { background-position: 14px 52%, 20px 52%; padding-right: 14px; padding-left: 40px; }
+.join[dir="rtl"] .reg-done { text-align: right; }
+@media (max-width: 900px) { .join .reg-layout .join-counts { order: 0; } }
