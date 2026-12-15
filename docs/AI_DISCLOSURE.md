@@ -37,3 +37,7 @@ All AI-assisted outputs are subject to review by team members, who remain respon
 ## Photos on the website
 
 The cover photo (`public/photos/hero.jpg`) is an Unsplash photo used under the Unsplash License; its source is listed in `docs/CREDITS.md`. The challenge photos in `public/photos/` are placeholder images collected by the team for the prototype: the well for Challenge 1, The Well Run, which carries the photographer's own "© Ira Block" mark and is credited on the card; the palm-frond arish for Challenge 2, Raise the Arish; and the machboos dish for Challenge 3, Firepit Machboos, from MadGuru.dk, cropped so its watermark sits outside the frame and credited on the card instead. All three were cropped and colour-graded to match the site. Their licences are not yet confirmed. Before public launch they will be replaced with our own photography or properly licensed and credited images.
+
+## Demo video
+
+The demo video narration is an AI-generated voice (Kokoro v1.0, open-source text-to-speech, Apache 2.0) reading a script the team approved.
