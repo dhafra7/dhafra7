@@ -46,4 +46,4 @@ Live demo: `https://dhafra7.com` (judge PIN 1111, organiser PIN 7777).
 
 ## AI disclosure
 
-See `docs/AI_DISCLOSURE.md`. In short: AI (Claude) was used for research, drafting and generating the first version of the code and documents; all decisions, testing, partner contact and commits are the team's.
+Our team set the requirements, reviewed and tested the site, and handled outreach directly. We used Claude, ChatGPT and Gemini for research, code generation, interface improvements, illustrations and drafting. See `docs/AI_DISCLOSURE.md` for details.
