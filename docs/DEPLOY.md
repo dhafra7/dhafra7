@@ -6,16 +6,16 @@ Rule from the organisers: **every commit must come from a registered team member
 
 ## Stage 1: the repository (one team member, 5 minutes)
 
-1. On GitHub, click **New repository**. Name it `the-seven` (or anything). Private is fine for now; the hackathon form asks for a repository link, so make it public or add the organisers as collaborators before 15 December 23:59.
+1. On GitHub, click **New repository**. Name it `dhafra7` (or anything). Private is fine for now; the hackathon form asks for a repository link, so make it public or add the organisers as collaborators before 15 December 23:59.
 2. On your laptop, unzip the delivered folder and open a terminal inside it.
 3. Run:
 
    ```bash
    git init
    git add .
-   git commit -m "The Seven: Milestone 3 working core"
+   git commit -m "Dhafra7: Milestone 3 working core"
    git branch -M main
-   git remote add origin https://github.com/<your-user>/the-seven.git
+   git remote add origin https://github.com/<your-user>/dhafra7.git
    git push -u origin main
    ```
 
@@ -50,13 +50,13 @@ The live link needs a shared store so a judge in Dubai and a viewer in Liwa see 
 
 ## Stage 3: the live link on Vercel (10 minutes, free)
 
-1. Go to vercel.com, sign in with GitHub, **Add New > Project**, pick the `the-seven` repository, click **Import**.
+1. Go to vercel.com, sign in with GitHub, **Add New > Project**, pick the `dhafra7` repository, click **Import**.
 2. Framework preset: Next.js (detected automatically). Leave build settings alone.
 3. Open **Environment Variables** and add:
    - `SUPABASE_URL` = your Project URL
    - `SUPABASE_SERVICE_ROLE_KEY` = your service_role key
    - Optional: `ORGANISER_PIN`, `JUDGE_PIN_TIMING`, `JUDGE_PIN_NAVIGATOR`, `JUDGE_PIN_MAJLIS` if you want different PINs from the demo ones.
-4. Click **Deploy**. Two to three minutes later you get a link like `https://the-seven-xxxx.vercel.app`. Open it on your phone.
+4. Click **Deploy**. Two to three minutes later you get a link like `https://dhafra7-xxxx.vercel.app`. Open it on your phone.
 5. Every later `git push` to `main` redeploys automatically.
 
 ## Before the testers

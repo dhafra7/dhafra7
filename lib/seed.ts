@@ -1,5 +1,5 @@
 // The disclosed simulated round.
-// Round 1 of The Seven is simulated inside the real Liwa International Festival
+// Round 1 of Dhafra7 is simulated inside the real Liwa International Festival
 // (11 Dec 2026 to 2 Jan 2027, Tal Moreeb, Al Dhafra). Coordinates are real
 // (approximate centre of the Tal Moreeb festival ground). Team names, judges,
 // shifts and results are placeholders. Nothing here has been staged for real.
@@ -129,7 +129,7 @@ export function seedShifts(): Shift[] {
     mk("s1", "Usher", "Arrival and team parade", "2026-12-18", "14:00", "18:00", "Main gate, Tal Moreeb ground", 6, "GATE18"),
     mk("s2", "Marshal assistant", "Sand-ascent relay lanes", "2026-12-18", "15:00", "18:00", "Moreeb face, lane flags", 4, "LANE18"),
     mk("s3", "Camera assistant", "Night navigation follow cams", "2026-12-18", "18:30", "22:30", "Navigation course start", 3, "STAR18"),
-    mk("s4", "Souq staff", "Seven Souq, evening session", "2026-12-18", "17:00", "22:00", "Seven Souq, heritage market side", 5, "SOUQ18"),
+    mk("s4", "Souq staff", "Dhafra7 Souq, evening session", "2026-12-18", "17:00", "22:00", "Dhafra7 Souq, heritage market side", 5, "SOUQ18"),
     mk("s5", "Social presenter", "Majlis challenge clips", "2026-12-19", "16:00", "20:00", "Majlis tent", 2, "CLIP19"),
     mk("s6", "Usher", "Results and podium", "2026-12-19", "18:00", "21:00", "Main stage", 6, "STAGE19"),
   ];

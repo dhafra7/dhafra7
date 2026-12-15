@@ -19,7 +19,7 @@ The organisers allow a simulation using real coordinates or public data, as long
 - The three judges, their names and PINs.
 - Every score and every time.
 - The six crew shifts, their times, capacities, pay rate (AED 40 an hour) and check-in codes.
-- The Seven Souq stall list.
+- Dhafra7 Souq stall list.
 - Round dates 18 to 19 December 2026 inside the festival window.
 
 ## Not yet real

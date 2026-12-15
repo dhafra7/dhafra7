@@ -6,15 +6,15 @@ Paste into the dashboard form. Replace every bracket. Keep it in English. Last s
 
 ## Repository
 
-`https://github.com/[your-user]/the-seven`
+`https://github.com/dhafra7/dhafra7`
 
 ## What works today
 
-The Seven is a yearly championship in which seven teams of ordinary UAE residents, one per emirate, compete in challenges that can only happen in Al Dhafra, staged inside the festivals the region already holds. Al Dhafra's people are the judges, the vendors and the trained, paid crew. Software sits in the background. Our working core is that backbone, live at `https://[your-app].vercel.app`:
+Dhafra7 is a yearly championship in which seven teams of ordinary UAE residents, one per emirate, compete in challenges that can only happen in Al Dhafra, staged inside the festivals the region already holds. Al Dhafra's people are the judges, the vendors and the trained, paid crew. Software sits in the background. Our working core is that backbone, live at `https://dhafra7.com`:
 
 - **Championship engine.** Team registration by emirate (one team each, captain plus four). Judges sign in with a PIN on a phone and enter one number per team; the server ranks the teams, awards 7 down to 1 points, handles ties, and the season table updates within three seconds. Provisional results are visible but do not count until published. A big-screen overlay view exists for the festival ground or a stream.
 - **Youth crew academy.** A young person from Al Dhafra applies, completes a five-minute training module with a five-question check, receives a certificate, books a paid shift at the round (capacity enforced), checks in on the day with the shift lead's code, and sees hours and pay logged for their CV.
-- **Round guide.** The public page for Round 1: the three challenges, how to reach Liwa by the new Etihad Rail service and by car with sources, what is nearby that weekend, and the Seven Souq stall list.
+- **Round guide.** The public page for Round 1: the three challenges, how to reach Liwa by the new Etihad Rail service and by car with sources, what is nearby that weekend, and the Dhafra7 Souq stall list.
 - **Organiser season book.** Teams, judges, crew applicants, roster with check-ins, tester feedback, export and reset.
 
 **Simulation, declared.** Round 1 in the app is a simulation inside the real Liwa International Festival (11 Dec 2026 to 2 Jan 2027, Tal Moreeb, 22.983 N 53.783 E). Festival, dates, venue, train times and fares are real and sourced on the page. Teams, judges, scores, shifts and stalls are placeholders. No event has been staged. Details in `docs/SIMULATION.md`.
@@ -34,7 +34,7 @@ Raw feedback exports: `docs/evidence/`.
 ## Link that shows it working
 
 [Video link, two to three minutes: 30 seconds on the idea, 90 seconds of a judge publishing and the table and overlay changing, then the crew flow, 30 seconds of what testers said.]
-Live demo: `https://[your-app].vercel.app` (judge PIN 1111, organiser PIN 7777).
+Live demo: `https://dhafra7.com` (judge PIN 1111, organiser PIN 7777).
 
 ## Evidence of who gains (optional but strong)
 

@@ -1,4 +1,4 @@
-# The Seven: Al Dhafra Championship
+# Dhafra7: Al Dhafra Championship
 
 **Tatweer Hackathon 2026, Track 2 (Community). Milestone 3 working core.**
 
@@ -20,7 +20,7 @@ The championship is the product. This repository is the backbone that lets an or
 | Training module | The same young person | Five cards, five questions, pass mark 4. Issues a certificate code. | `/crew/learn` |
 | Shift rostering | The same young person | Books a paid shift at Round 1 (capacity enforced, module required). | `/crew/shifts` |
 | Check-in and pay record | The same young person | Enters the shift lead's code on the day; hours and pay are logged for their CV. | `/crew/me` |
-| Round guide | A first-time visitor | Round 1 page: the three challenges, how to get there by the new train and by car, what is nearby, the Seven Souq. | `/` |
+| Round guide | A first-time visitor | Round 1 page: the three challenges, how to get there by the new train and by car, what is nearby, the Dhafra7 Souq. | `/` |
 | Organiser season book | The organiser | Teams, judges and PINs, crew applicants, roster with check-in codes, tester feedback, JSON export, reset. | `/organiser` |
 | Tester feedback | External testers | Two-minute form; answers land in the season book. | `/feedback` |
 
@@ -30,7 +30,7 @@ Demo PINs: judges `1111` (timing marshal, C1), `2222` (navigator, C2), `3333` (m
 
 ```bash
 git clone <your repo url>
-cd the-seven
+cd dhafra7
 npm install
 npm run dev
 ```

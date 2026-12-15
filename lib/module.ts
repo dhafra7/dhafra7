@@ -8,7 +8,7 @@ export const MODULE = {
   minutes: 5,
   cards: [
     {
-      heading: "What The Seven is",
+      heading: "What Dhafra7 is",
       body: "Seven teams, one per emirate, compete in three challenges over a festival weekend. First place in a challenge earns 7 points, last place earns 1. Points carry across rounds all year on one season table. You are part of the crew that makes the round run.",
     },
     {

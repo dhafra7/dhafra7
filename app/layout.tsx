@@ -10,7 +10,7 @@ const display = Montserrat({ subsets: ["latin"], weight: ["600", "700", "800", "
 const arabic = Noto_Kufi_Arabic({ subsets: ["arabic"], weight: ["400", "600"], variable: "--font-arabic", display: "swap" });
 
 export const metadata: Metadata = {
-  title: { default: "The Seven: Al Dhafra Championship", template: "%s · The Seven" },
+  title: { default: "Dhafra7: Al Dhafra Championship", template: "%s · Dhafra7" },
   description:
     "Seven emirate teams, one season, staged inside Al Dhafra's festivals. Live season table, judge scoring and a paid youth crew from the region.",
 };
@@ -23,9 +23,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <header className="site-header">
           <div className="inner">
-            <Link href="/" className="brand" aria-label="The Seven home">
+            <Link href="/" className="brand" aria-label="Dhafra7 home">
               <Logo />
-              <span className="word"><b>The Seven</b><span>Al Dhafra Championship</span></span>
+              <span className="word"><b>Dhafra7</b><span>Al Dhafra Championship</span></span>
             </Link>
             <Nav />
           </div>
@@ -34,7 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <footer className="footer">
           <div className="inner">
             <p>
-              <span className="fname">The Seven · Al Dhafra Championship</span>
+              <span className="fname">Dhafra7 · Al Dhafra Championship</span>
               A season-long championship between teams from the seven emirates, staged inside Al Dhafra&apos;s established festivals
               and delivered by the people of the region. Milestone 3 working core, Tatweer Hackathon, Community track. Round 1 is a disclosed simulation.
             </p>

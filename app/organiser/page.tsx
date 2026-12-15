@@ -43,7 +43,7 @@ export default function OrganiserPage() {
   const name = (id: string) => book.applicants.find((a) => a.id === id)?.name ?? id;
   const download = () => {
     const blob = new Blob([JSON.stringify(book, null, 2)], { type: "application/json" });
-    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `the-seven-export-${new Date().toISOString().slice(0, 10)}.json`; a.click();
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `dhafra7-export-${new Date().toISOString().slice(0, 10)}.json`; a.click();
   };
 
   return (

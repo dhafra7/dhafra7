@@ -1,4 +1,4 @@
-// Scoring rules for The Seven.
+// Scoring rules for Dhafra7.
 // Each challenge ranks the seven teams. 1st = 7 points, 2nd = 6 ... 7th = 1.
 // Ties share the same rank and the same points (standard competition ranking).
 // Season table = sum of points over all final challenges; tie-break on

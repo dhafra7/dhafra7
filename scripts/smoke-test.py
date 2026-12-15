@@ -1,4 +1,4 @@
-# Smoke test for The Seven working core. Run against a fresh server:
+# Smoke test for Dhafra7 working core. Run against a fresh server:
 #   BASE_URL=http://localhost:3000 python3 scripts/smoke-test.py
 # It registers a team, scores all three challenges, runs a youth through the
 # crew flow, saves feedback, and finally RESETS the simulation.

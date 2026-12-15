@@ -11,14 +11,14 @@ export default function OverlayPage() {
     document.body.classList.add("overlay-body");
     return () => document.body.classList.remove("overlay-body");
   }, []);
-  if (!state) return <main className="overlay on-dark"><h1>The Seven</h1></main>;
+  if (!state) return <main className="overlay on-dark"><h1>Dhafra7</h1></main>;
   const live = state.challenges.find((c) => c.status === "live");
   return (
     <main className="overlay on-dark">
       <div className="ov-head">
         <div>
           <h1>Standings</h1>
-          <p className="ov-sub">The Seven · Al Dhafra Championship · {state.round?.name ?? "Season"} · Simulation</p>
+          <p className="ov-sub">Dhafra7 · Al Dhafra Championship · {state.round?.name ?? "Season"} · Simulation</p>
         </div>
         <div className="now">{live ? <>Now scoring<b>{live.title}</b></> : <>Season 2026–27<b>Overall</b></>}</div>
       </div>

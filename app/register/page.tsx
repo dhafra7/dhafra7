@@ -74,7 +74,7 @@ export default function RegisterPage() {
         <div className="reg-layout">
           <div className="card reg-done">
             <EmirateIcon emirate={done.emirate} size={64} />
-            <p className="success"><strong>{done.name}</strong> now represents <strong>{done.emirate}</strong> in The Seven.</p>
+            <p className="success"><strong>{done.name}</strong> now represents <strong>{done.emirate}</strong> in Dhafra7.</p>
             <p>Captain: {done.captainName}{done.members.length > 0 && <><br />Members: {done.members.join(", ")}</>}</p>
             <p>Your team now appears in the standings under {done.emirate}. Points arrive once the judges publish each challenge.</p>
             <p><a className="btn" href="/table">View the standings</a></p>
@@ -89,7 +89,7 @@ export default function RegisterPage() {
     <main>
       <p className="eyebrow">Season 2026–27 · Team entry</p>
       <h1>Represent your emirate</h1>
-      <p className="lead">Join The Seven for a season of sport, heritage and local-knowledge challenges across Al Dhafra.</p>
+      <p className="lead">Join Dhafra7 for a season of sport, heritage and local-knowledge challenges across Al Dhafra.</p>
       <div className="reg-layout">
         <form className="card reg-form" onSubmit={submit}>
           <fieldset disabled={busy}>

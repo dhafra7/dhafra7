@@ -9,7 +9,7 @@ const ROLES: [string, string, string][] = [
   ["Register a team", "/register", "Represent your emirate with a captain and up to four members."],
   ["Judge a challenge", "/judge", "Score from your phone with a PIN. The standings update within seconds."],
   ["Join the youth crew", "/crew", "Al Dhafra youth, 16 to 30: apply, pass a five-minute module, book a paid shift."],
-  ["Give tester feedback", "/feedback", "Two minutes to tell us what happened when you tried The Seven."],
+  ["Give tester feedback", "/feedback", "Two minutes to tell us what happened when you tried Dhafra7."],
 ];
 
 export const dynamic = "force-dynamic";
@@ -25,7 +25,7 @@ export default async function Home() {
         <div className="shade" />
         <div className="hero">
           <div>
-            <p className="eyebrow">The Seven · Season 2026–27</p>
+            <p className="eyebrow">Dhafra7 · Season 2026–27</p>
             <h1>Al Dhafra<br />Championship</h1>
             <p className="ar-title" lang="ar">بطولة الظفرة</p>
             <p className="lead">
@@ -151,7 +151,7 @@ export default async function Home() {
 
       <section className="section">
         <div className="section-head">
-          <div><p className="eyebrow">Local vendors</p><h2>The Seven Souq</h2></div>
+          <div><p className="eyebrow">Local vendors</p><h2>Dhafra7 Souq</h2></div>
           <p>{GUIDE.souqNote}</p>
         </div>
         <div className="souq-grid">

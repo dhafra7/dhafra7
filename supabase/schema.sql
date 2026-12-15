@@ -1,4 +1,4 @@
--- The Seven: one table holds every record as JSON. Run this once in the
+-- Dhafra7: one table holds every record as JSON. Run this once in the
 -- Supabase SQL editor (Project > SQL Editor > New query > paste > Run).
 create table if not exists public.records (
   id text primary key,          -- "<kind>:<id>", e.g. "team:t1"

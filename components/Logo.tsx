@@ -1,4 +1,4 @@
-// The Seven mark: a heptagon, one side per emirate team, with a solid heptagon at its heart.
+// Dhafra7 mark: a heptagon, one side per emirate team, with a solid heptagon at its heart.
 export default function Logo({ size = 32, className = "mark" }: { size?: number; className?: string }) {
   const hept = (r: number) =>
     Array.from({ length: 7 }, (_, i) => {

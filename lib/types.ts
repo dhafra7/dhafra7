@@ -1,4 +1,4 @@
-// Shared data types for The Seven championship engine and crew academy.
+// Shared data types for Dhafra7 championship engine and crew academy.
 // Everything is stored as small JSON records (see lib/store.ts).
 
 export type Emirate =
