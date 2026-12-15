@@ -15,7 +15,7 @@ export default function SeasonPage() {
       </p>
       <SeasonTimeline />
       <p className="muted"><small>
-        Dates for later rounds are the latest published editions of each festival; the organisers confirm new dates each year.
+        Round 1 dates are confirmed. Later round dates are provisional: each festival publishes its dates nearer the time, so we show the window expected from its last edition and will fix the round weekend once the festival confirms.
         Round 2 is a proposal to fill the spring, when no large Al Dhafra festival runs.
       </small></p>
       <p className="row"><Link className="btn" href="/join">Apply to compete</Link><Link className="btn secondary" href="/visit">Plan your visit</Link></p>

@@ -248,6 +248,10 @@ export const GENDERS: { id: Gender; en: string; ar: string }[] = [
   { id: "female", en: "Female", ar: "أنثى" },
 ];
 
+// Contact form messages, read by the organiser.
+export const CONTACT_TOPICS = ["Competing for my emirate", "Youth crew", "Judging", "Selling at the souq", "Partnering or sponsoring", "Press and media", "Other"];
+export interface ContactMessage { id: string; name: string; contact: string; topic: string; message: string; sentAt: string }
+
 export interface JoinDoc { id: string; applicationId: string; name: string; type: string; size: number; data: string /* base64 */; uploadedAt: string }
 export const DOC_TYPES = ["application/pdf", "image/jpeg", "image/png"];
 export const DOC_MAX_BYTES = 1_000_000;

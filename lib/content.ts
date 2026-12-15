@@ -17,19 +17,25 @@ export const SRC = {
 };
 
 export type SeasonStop = {
-  round: string; month: string; festival: string; place: string; dates: string;
+  round: string;
+  month: string; // short label on the timeline, e.g. "Jul 2027"
+  when: string; // the championship's own dates for this round
+  festival: string; place: string;
+  festivalWindow: string; // when the host festival runs, or is expected to
   status: "now" | "planned" | "proposed" | "final"; note: string; source: string;
 };
 
-// Season 1: each round sits inside a festival Al Dhafra already holds.
+// Season 1, December 2026 to December 2027. Each round is a Friday and Saturday inside a festival Al Dhafra already
+// holds. Round 1's festival dates are confirmed; later festivals publish their dates nearer the time, so their
+// windows are expected from the last edition and the round dates are provisional.
 export const SEASON: SeasonStop[] = [
-  { round: "Round 1", month: "Dec – Jan", festival: "Liwa International Festival", place: "Tal Moreeb, Liwa", dates: "11 Dec 2026 – 2 Jan 2027", status: "now", note: "Dune relay, night navigation by the stars, firepit machboos cook-off.", source: SRC.liwaFestival },
-  { round: "Round 2", month: "Mar", festival: "Spring round (proposed, no festival yet)", place: "Al Mirfa beach", dates: "Date to agree with partners", status: "proposed", note: "Fills the February to June gap, when no large Al Dhafra festival runs. Needs a host partner.", source: "" },
-  { round: "Round 3", month: "Jul", festival: "Liwa Dates Festival", place: "Liwa", dates: "2026 edition: 14 – 23 Jul", status: "planned", note: "Evening challenges, held after the summer heat of the day.", source: SRC.liwaDates },
-  { round: "Round 4", month: "Oct", festival: "Al Dhafra Dates Festival", place: "Madinat Zayed", dates: "2026 edition: 16 – 25 Oct", status: "planned", note: "Date-farming skills and local knowledge.", source: SRC.dhafraDates },
-  { round: "Round 5", month: "Nov", festival: "Historic Dalma Race Festival", place: "Dalma Island", dates: "2026 edition: 30 Oct – 15 Nov", status: "planned", note: "Sea and island heritage.", source: SRC.dalma },
-  { round: "Round 6", month: "Nov", festival: "Al Sila Marine Festival", place: "Al Sila", dates: "2025 edition: 7 – 16 Nov", status: "planned", note: "Marine heritage on the western coast.", source: SRC.sila },
-  { round: "Final", month: "Dec", festival: "Al Dhafra Festival", place: "Madinat Zayed", dates: "2026 finale: 12 – 19 Dec", status: "final", note: "The season final, beside the camel mazayna finale. Season 2 then opens at Liwa.", source: SRC.dhafraFestival },
+  { round: "Round 1", month: "Dec 2026", when: "Fri 18 – Sat 19 Dec 2026", festival: "Liwa International Festival", place: "Tal Moreeb, Liwa", festivalWindow: "Festival runs 11 Dec 2026 – 2 Jan 2027 (confirmed)", status: "now", note: "Dune relay, night navigation by the stars, firepit machboos cook-off.", source: SRC.liwaFestival },
+  { round: "Round 2", month: "Mar 2027", when: "Fri 12 – Sat 13 Mar 2027 (proposed)", festival: "Spring round at Al Mirfa", place: "Al Mirfa beach", festivalWindow: "No large festival runs in spring yet: this round needs a host partner", status: "proposed", note: "Fills the February to June gap in the region's calendar.", source: "" },
+  { round: "Round 3", month: "Jul 2027", when: "Fri 16 – Sat 17 Jul 2027", festival: "Liwa Dates Festival", place: "Liwa", festivalWindow: "Festival expected mid to late July 2027 (last edition 14 – 23 Jul 2026)", status: "planned", note: "Evening challenges, after the summer heat of the day.", source: SRC.liwaDates },
+  { round: "Round 4", month: "Oct 2027", when: "Fri 22 – Sat 23 Oct 2027", festival: "Al Dhafra Dates Festival", place: "Madinat Zayed", festivalWindow: "Festival expected mid to late October 2027 (last edition 16 – 25 Oct 2026)", status: "planned", note: "Date-farming skills and local knowledge.", source: SRC.dhafraDates },
+  { round: "Round 5", month: "Nov 2027", when: "Fri 5 – Sat 6 Nov 2027", festival: "Historic Dalma Race Festival", place: "Dalma Island", festivalWindow: "Festival expected late October to mid November 2027 (last edition 30 Oct – 15 Nov 2026)", status: "planned", note: "Sea and island heritage.", source: SRC.dalma },
+  { round: "Round 6", month: "Nov 2027", when: "Fri 12 – Sat 13 Nov 2027", festival: "Al Sila Marine Festival", place: "Al Sila", festivalWindow: "Festival expected in November 2027 (last published edition 7 – 16 Nov 2025)", status: "planned", note: "Marine heritage on the western coast.", source: SRC.sila },
+  { round: "Final", month: "Dec 2027", when: "Fri 17 – Sat 18 Dec 2027", festival: "Al Dhafra Festival", place: "Madinat Zayed", festivalWindow: "Festival finale expected mid December 2027 (last finale 12 – 19 Dec 2026)", status: "final", note: "The season final, beside the camel mazayna finale. Season 2 then opens at Liwa.", source: SRC.dhafraFestival },
 ];
 
 export const TRAINS = {

@@ -1,6 +1,6 @@
 import { bad, ok, readJson, wrap } from "@/lib/api";
 import { getStore } from "@/lib/store";
-import { SELECTION_STATUSES, SQUAD_MAX, SQUAD_MIN, type Application, type Challenge, type ChallengeResult, type CrewApplicant, type Emirate, type Feedback, type JoinDoc, type Judge, type RosterEntry, type SelectionStatus, type Shift, type Team } from "@/lib/types";
+import { SELECTION_STATUSES, SQUAD_MAX, SQUAD_MIN, type Application, type Challenge, type ChallengeResult, type CrewApplicant, type Emirate, type ContactMessage, type Feedback, type JoinDoc, type Judge, type RosterEntry, type SelectionStatus, type Shift, type Team } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
@@ -64,7 +64,7 @@ export const POST = wrap(async (req) => {
     if (c) await store.put("challenge", { ...c, status: "live" });
   }
 
-  const [teams, challenges, results, judges, applicants, shifts, roster, feedback, applications] = await Promise.all([
+  const [teams, challenges, results, judges, applicants, shifts, roster, feedback, applications, messages] = await Promise.all([
     store.list<Team>("team"),
     store.list<Challenge>("challenge"),
     store.list<ChallengeResult>("result"),
@@ -74,6 +74,7 @@ export const POST = wrap(async (req) => {
     store.list<RosterEntry>("roster"),
     store.list<Feedback>("feedback"),
     store.list<Application>("application"),
+    store.list<ContactMessage>("message"),
   ]);
   teams.sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }));
   challenges.sort((a, b) => a.order - b.order);
@@ -81,5 +82,6 @@ export const POST = wrap(async (req) => {
   applicants.sort((a, b) => b.appliedAt.localeCompare(a.appliedAt));
   feedback.sort((a, b) => b.submittedAt.localeCompare(a.submittedAt));
   applications.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
-  return ok({ storage: store.mode, teams, challenges, results, judges, applicants, shifts, roster, feedback, applications });
+  messages.sort((a, b) => b.sentAt.localeCompare(a.sentAt));
+  return ok({ storage: store.mode, teams, challenges, results, judges, applicants, shifts, roster, feedback, applications, messages });
 });

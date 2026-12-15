@@ -3,11 +3,11 @@ import { useState } from "react";
 import { postJson } from "@/components/live";
 import EmirateIcon from "@/components/EmirateIcon";
 import { STATUS_LABEL } from "@/components/status";
-import { AVAILABILITY, EMIRATES, FITNESS, JOIN_CHALLENGES, SQUAD_MAX, SQUAD_MIN, STRENGTHS, type Application, type Challenge, type ChallengeResult, type CrewApplicant, type Feedback, type Judge, type RosterEntry, type Shift, type Team } from "@/lib/types";
+import { AVAILABILITY, EMIRATES, FITNESS, JOIN_CHALLENGES, SQUAD_MAX, SQUAD_MIN, STRENGTHS, type Application, type Challenge, type ChallengeResult, type CrewApplicant, type ContactMessage, type Feedback, type Judge, type RosterEntry, type Shift, type Team } from "@/lib/types";
 
 interface Book {
   storage: string; teams: Team[]; challenges: Challenge[]; results: ChallengeResult[]; judges: Judge[];
-  applicants: CrewApplicant[]; shifts: Shift[]; roster: RosterEntry[]; feedback: Feedback[]; applications: Application[];
+  applicants: CrewApplicant[]; shifts: Shift[]; roster: RosterEntry[]; feedback: Feedback[]; applications: Application[]; messages: ContactMessage[];
 }
 
 // The organiser's season book: who applied to a team, who is registered, who is
@@ -198,6 +198,15 @@ export default function OrganiserPage() {
           </div>
         );
       })}
+
+      <h2>Contact messages ({book.messages.length})</h2>
+      {book.messages.map((m) => (
+        <div className="card" key={m.id}>
+          <strong>{m.topic}</strong> · {m.name} · <span dir="ltr">{m.contact}</span> · <small className="muted">{new Date(m.sentAt).toLocaleString("en-GB", { timeZone: "Asia/Dubai" })}</small>
+          <p style={{ whiteSpace: "pre-wrap", marginBottom: 0 }}>{m.message}</p>
+        </div>
+      ))}
+      {book.messages.length === 0 && <p className="muted">No messages yet.</p>}
 
       <h2>Tester feedback ({book.feedback.length})</h2>
       {book.feedback.map((f) => (

@@ -9,6 +9,7 @@ const LINKS = [
   { href: "/register", label: "Selection" },
   { href: "/crew", label: "Youth crew" },
   { href: "/feedback", label: "Feedback" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export default function Nav() {

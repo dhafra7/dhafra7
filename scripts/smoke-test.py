@@ -95,11 +95,15 @@ s,j=call("/api/organiser",{**P,"action":"set-captain","applicationId":ids[3]}); 
 s,j=call("/api/organiser",{**P,"action":"set-captain","applicationId":ids[1]}); check(s==200, "captain chosen")
 s,j=call("/api/organiser",{**P,"action":"announce-squad","emirate":"Ajman","teamName":"Ajman Falcons"}); t2=[x for x in j["teams"] if x["emirate"]=="Ajman"][0]; check(s==200 and not t2["placeholder"] and t2["captainName"]=="Tester 2" and len(t2["members"])==2, "squad announced with captain and members")
 s,j=call(f"/api/join/status?id={ids[1]}&contact=050{run}2"); check(j["status"]=="selected" and j["captain"] and j["teamName"]=="Ajman Falcons", "selected captain sees the announced squad")
+s,j=call("/api/contact",{"name":"Tester","contact":"tester@example.com","topic":"Selling at the souq","message":"Can I bring my dates to Round 1?"}); check(s==201, "contact message sent")
+s,j=call("/api/contact",{"name":"Tester","contact":"nope","topic":"Youth crew","message":"Hello there friends"}); check(s==400, "contact without a way to reply rejected")
+s,j=call("/api/contact",{"name":"Tester","contact":"0501112233","topic":"Other","message":"Hello there friends"}); check(s==400, "contact 'Other' needs the topic written")
 s,j=call("/api/organiser",{"pin":"1","action":"view"}); check(s==401, "organiser wrong pin")
+s,j=call("/api/organiser",{"pin":"7777","action":"view"}); check(any(m["topic"]=="Selling at the souq" for m in j["messages"]), "organiser sees contact messages")
 s,j=call("/api/organiser",{"pin":"7777","action":"view"}); check(s==200 and len(j["applicants"])==3 and len(j["feedback"])==1 and j["shifts"][0]["checkinCode"], "organiser book shows applicants, feedback, check-in codes")
 check(any(a["id"]==first and a["from"]=="survey" and a["town"]=="Al Ain" for a in j["applications"]), "organiser book shows team applications with details")
 s,j=call("/api/organiser",{"pin":"7777","action":"reopen-challenge","challengeId":"c1"}); check([c for c in j["challenges"] if c["id"]=="c1"][0]["status"]=="live", "organiser reopens challenge")
 s,j=call("/api/organiser",{"pin":"7777","action":"reset"}); check(len(j["applicants"])==0 and all(t["placeholder"] for t in j["teams"]), "reset restores simulation")
-for p in ["/","/table","/overlay","/register","/judge","/crew","/crew/learn","/crew/shifts","/crew/me","/organiser","/feedback","/join","/join/status","/season","/visit","/about"]:
+for p in ["/","/table","/overlay","/register","/judge","/crew","/crew/learn","/crew/shifts","/crew/me","/organiser","/feedback","/join","/join/status","/season","/visit","/about","/contact"]:
     with urllib.request.urlopen(B+p) as r: check(r.status==200, f"page {p} renders")
 print("ALL PASS")
