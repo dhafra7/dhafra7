@@ -98,6 +98,13 @@
 .challenge-dialog p { font-size: 16px; line-height: 1.6; margin: 0; }
 .challenge-dialog small { display: block; margin-top: 14px; font-size: 14px; color: var(--body); }
 .challenge-dialog form { margin-top: 22px; display: flex; justify-content: flex-end; }
+/* Wide screens: photo beside the text so the whole dialog fits a laptop screen */
+@media (min-width: 761px) {
+  .challenge-dialog { width: min(980px, calc(100vw - 48px)); }
+  .challenge-dialog[open] { display: grid; grid-template-columns: 2fr 3fr; }
+  .home-round .challenge-dialog .still { aspect-ratio: auto; min-height: 320px; }
+  .challenge-dialog .body { padding: 28px 32px; }
+}
 .home-round .board-note {
   display: flex;
   align-items: center;
