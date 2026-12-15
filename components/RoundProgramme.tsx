@@ -1,12 +1,10 @@
-import Image from "next/image";
 import Arrow from "@/components/Arrow";
-import ChallengeDetails from "@/components/ChallengeDetails";
-import { STATUS_LABEL } from "@/components/status";
-import { SRC } from "@/lib/content";
+import ChallengeCard from "@/components/ChallengeCard";
 import type { Challenge, Round } from "@/lib/types";
 
-// Photo credits shown on the challenge cards (placeholder images, licence not yet cleared).
-const PHOTO_CREDIT: Record<string, string> = { c1: "Photo © Ira Block", c3: "Photo: MadGuru.dk" };
+// Photo credits, shown on each challenge card and its details (placeholder images, licence not yet cleared).
+// Non-breaking spaces keep each credit to two lines on the small phone thumbnails.
+const PHOTO_CREDIT: Record<string, string> = { c1: "Photo\u00a0© Ira\u00a0Block", c3: "Photo: MadGuru.dk" };
 
 // The current round: date strip and its three challenges. Shown on the season page.
 export default function RoundProgramme({ round, challenges }: { round: Round; challenges: Challenge[] }) {
@@ -41,29 +39,8 @@ export default function RoundProgramme({ round, challenges }: { round: Round; ch
             <h2>The 3 challenges</h2>
           </div>
           <div className="posters">
-            {challenges.map((c) => (
-              <article key={c.id}>
-                <div className="still">
-                  <Image src={`/photos/${c.id}.jpg`} alt="" fill unoptimized />
-                  <span>C{c.order}</span>
-                  {PHOTO_CREDIT[c.id] && <small className="credit">{PHOTO_CREDIT[c.id]}</small>}
-                </div>
-                <div className="story">
-                  <span className="label">{c.type}</span>
-                  <h3>{c.title}</h3>
-                  <p className={`badge ${c.status}`}>{STATUS_LABEL[c.status]}</p>
-                  <ChallengeDetails id={c.id} order={c.order} type={c.type} title={c.title} description={c.description} judgeRole={c.judgeRole} credit={PHOTO_CREDIT[c.id]} />
-                </div>
-              </article>
-            ))}
+            {challenges.map((c) => <ChallengeCard key={c.id} challenge={c} credit={PHOTO_CREDIT[c.id]} />)}
           </div>
-          {round.isSimulation && (
-            <p className="notice">
-              <strong>Round {round.number} is a test.</strong> The festival, dates and place are real.
-              The teams, judges and scores are not.{" "}
-              <a href={SRC.liwaFestival} target="_blank" rel="noreferrer">Festival dates <Arrow diagonal /></a>
-            </p>
-          )}
         </section>
       </div>
     </>
