@@ -10,4 +10,4 @@ On 13 December 2026, we checked festival dates, venue coordinates, train times a
 
 Team members coordinate user testing and speak directly with local organisations and vendors. We do not use AI to generate feedback, survey responses, registrations or evidence of partnerships. The [Round 1 simulation](SIMULATION.md) uses clearly labelled sample data.
 
-The demo video narration is an AI-generated voice (Kokoro v1.0, open-source text-to-speech, Apache 2.0) reading a script the team approved.
+The demo video narration is an AI-generated voice (ElevenLabs text-to-speech, eleven_v4 model, library voice "Christian") reading a script the team approved.
