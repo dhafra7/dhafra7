@@ -19,7 +19,7 @@ export const dynamic = "force-dynamic";
 const dayMonth = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
 
 // Photo credits shown on the challenge cards (placeholder images, licence not yet cleared).
-const PHOTO_CREDIT: Record<string, string> = { c1: "Photo © Ira Block" };
+const PHOTO_CREDIT: Record<string, string> = { c1: "Photo © Ira Block", c3: "Photo: MadGuru.dk" };
 
 export default async function Home() {
   const s = await publicState();
