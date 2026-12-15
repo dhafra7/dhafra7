@@ -53,7 +53,12 @@ export function computeStandings(teams: Team[], challenges: Challenge[], results
   const list = [...byTeam.values()].sort(
     (a, b) => b.points - a.points || b.firsts - a.firsts || b.seconds - a.seconds || a.emirate.localeCompare(b.emirate),
   );
-  list.forEach((s, i) => (s.position = i + 1));
+  // Teams level on points, firsts and seconds share a position, like ties within a challenge.
+  list.forEach((s, i) => {
+    const prev = list[i - 1];
+    const level = prev && prev.points === s.points && prev.firsts === s.firsts && prev.seconds === s.seconds;
+    s.position = level ? prev.position : i + 1;
+  });
   return list;
 }
 

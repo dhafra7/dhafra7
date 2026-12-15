@@ -12,7 +12,7 @@ export interface PublicState {
   generatedAt: string;
 }
 
-/** Polls /api/state every `ms` milliseconds. Simple and good enough for a live table. */
+/** Polls /api/state every `ms` milliseconds while the tab is visible, and right away when it comes back into view. */
 export function useLiveState(ms = 3000) {
   const [state, setState] = useState<PublicState | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -29,9 +29,11 @@ export function useLiveState(ms = 3000) {
         if (alive) setError(e instanceof Error ? e.message : "Network error");
       }
     };
+    const onVisible = () => { if (!document.hidden) load(); };
     load();
-    const t = setInterval(load, ms);
-    return () => { alive = false; clearInterval(t); };
+    const t = setInterval(() => { if (!document.hidden) load(); }, ms);
+    document.addEventListener("visibilitychange", onVisible);
+    return () => { alive = false; clearInterval(t); document.removeEventListener("visibilitychange", onVisible); };
   }, [ms]);
   return { state, error };
 }

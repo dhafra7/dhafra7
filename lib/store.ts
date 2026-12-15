@@ -53,12 +53,12 @@ function memStore(): Store {
 }
 
 // ---------- supabase backend ----------
-// When the seed's wording changes (a renamed challenge or judge, a new shift title), bring the
-// stored copies up to date without a reset: only descriptive fields change, never status, scores or PINs.
+// When the seed's wording or shift times change (a renamed challenge or judge, a moved shift), bring the
+// stored copies up to date without a reset: never status, scores, PINs or check-in codes.
 const SYNCED: Record<string, string[]> = {
   challenge: ["title", "type", "description", "judgeRole", "unit"],
   judge: ["name", "role"],
-  shift: ["title", "location"],
+  shift: ["title", "location", "startsAt", "endsAt"],
 };
 async function syncSeedText(client: SupabaseClient) {
   const seeds = seedRecords().filter((r) => SYNCED[r.kind]);

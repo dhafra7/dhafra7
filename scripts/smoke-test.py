@@ -26,22 +26,25 @@ s,j=call("/api/scores",{"pin":"1111","challengeId":"c1","entries":[{"teamId":tea
 s,j=call("/api/state"); check(all(x["points"]==0 for x in j["standings"]), "provisional results do not count on table")
 s,j=call("/api/scores",{"pin":"1111","challengeId":"c1","entries":[{"teamId":teams[0],"raw":150.2},{"teamId":teams[1],"raw":140.0}],"finalise":True}); check(s==400, "publish blocked until all 7 teams have a result")
 times=[150.2,140.0,161.5,140.0,170.0,155.3,180.1]
+s,j=call("/api/scores",{"pin":"1111","challengeId":"c1","entries":[{"teamId":t,"raw":v} for t,v in zip(teams[:6]+teams[:1],times)],"finalise":True}); check(s==400, "publish blocked when one team is entered twice")
 s,j=call("/api/scores",{"pin":"1111","challengeId":"c1","entries":[{"teamId":t,"raw":v} for t,v in zip(teams,times)],"finalise":True}); check(s==200 and j["status"]=="final", "C1 published")
 ent={e["teamId"]:e for e in j["result"]["entries"]}
 check(ent[teams[1]]["rank"]==1 and ent[teams[3]]["rank"]==1 and ent[teams[1]]["points"]==7 and ent[teams[0]]["rank"]==3 and ent[teams[0]]["points"]==5, "tie handling: two firsts share 7 pts, next is 3rd with 5")
+s,j=call("/api/state"); pos={x["teamId"]:x["position"] for x in j["standings"]}; check(pos[teams[1]]==pos[teams[3]]==1 and pos[teams[0]]==3, "season table: level teams share a position")
 s,j=call("/api/scores",{"pin":"2222","challengeId":"c2","entries":[{"teamId":t,"raw":600+i*10} for i,t in enumerate(teams)],"finalise":True}); check(s==200, "C2 published")
 s,j=call("/api/scores",{"pin":"3333","challengeId":"c3","entries":[{"teamId":t,"raw":60+i*5} for i,t in enumerate(teams)],"finalise":True}); check(s==200, "C3 published (points mode)")
 s,j=call("/api/state"); top=j["standings"][0]; check(top["teamId"]==teams[1] and top["points"]==7+6+2, "season table leader correct (Dubai 15 pts)")
 print("   table:", [(x["emirate"],x["points"]) for x in j["standings"]])
 # crew
-crew={"name":"Tester B","age":19,"town":"Madinat Zayed","contact":"05y","rolesWanted":["Usher","Souq staff"],"languages":"Arabic, English","occupation":"University student","experience":["Volunteered at an event"],"days":["Friday","Saturday"],"why":"I want to help visitors enjoy Liwa."}
+crew={"name":"Tester B","age":19,"town":"Madinat Zayed","contact":"0501234500","rolesWanted":["Usher","Souq staff"],"languages":"Arabic, English","occupation":"University student","experience":["Volunteered at an event"],"days":["Friday","Saturday"],"why":"I want to help visitors enjoy Liwa."}
 s,j=call("/api/crew/apply",crew); check(s==201, "crew application accepted"); code=j["applicant"]["id"]; print("   code",code)
+s,j=call("/api/crew/apply",{**crew,"contact":"a"}); check(s==400, "crew contact must be a phone or email")
 s,j=call("/api/crew/apply",{**crew,"name":"Kid","age":12}); check(s==400, "under-16 rejected")
 s,j=call("/api/crew/apply",{**crew,"town":"Other"}); check(s==400, "crew town 'Other' needs a name written")
 s,j=call("/api/crew/apply",{**crew,"town":"Other","townOther":"Abu Dhabi","languages":["Arabic","Other"],"languagesOther":"Swahili"}); check(s==201 and j["applicant"]["town"]=="Other: Abu Dhabi" and "Swahili" in j["applicant"]["languages"], "crew 'Other' answers keep what was written")
 s,j=call("/api/crew/apply",{**crew,"languages":[]}); check(s==400, "crew needs at least one language")
 s,j=call("/api/crew/apply",{**crew,"name":"Teen","age":16}); check(s==400, "under-18 without guardian consent rejected")
-s,j=call("/api/crew/apply",{**crew,"name":"Teen","age":16,"guardianName":"Parent","guardianContact":"050","guardianConsent":True}); check(s==201 and j["applicant"]["guardianName"]=="Parent", "under-18 with guardian consent accepted")
+s,j=call("/api/crew/apply",{**crew,"name":"Teen","age":16,"guardianName":"Parent","guardianContact":"0501234501","guardianConsent":True}); check(s==201 and j["applicant"]["guardianName"]=="Parent" and j["applicant"]["guardianContact"]=="on file", "under-18 with guardian consent accepted, guardian contact masked")
 s,j=call("/api/crew/shifts",{"code":code,"shiftId":"s1"}); check(s==403, "booking blocked before course")
 s,j=call("/api/crew/quiz",{"code":code,"lessonId":"basics","answers":[0,0,0]}); check(s==200 and not j["passed"], "failing mini test reported")
 for lid,ans in [("basics",[2,1,1]),("visitors",[2,0,1]),("safety",[1,1,1])]:

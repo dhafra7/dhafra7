@@ -24,6 +24,9 @@ interface Body {
   languagesOther: string;
 }
 
+/** An email, or a phone number with at least 9 digits. */
+const isContact = (s: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s) || s.replace(/\D/g, "").length >= 9;
+
 /** "Other" plus what they wrote, e.g. "Other: Abu Dhabi". */
 const withOther = (choice: string, text: unknown) => (choice === "Other" ? `Other: ${String(text ?? "").trim().slice(0, 60)}` : choice);
 
@@ -35,7 +38,7 @@ export const POST = wrap(async (req) => {
   if (!Number.isFinite(age) || age < 16 || age > 30) return bad("Crew roles are for ages 16 to 30");
   if (!AL_DHAFRA_TOWNS.includes(b.town)) return bad("Pick your town");
   if (b.town === "Other" && !b.townOther?.trim()) return bad("Write the name of your town");
-  if (!b.contact?.trim()) return bad("A phone number or email is required");
+  if (!isContact(String(b.contact ?? "").trim())) return bad("A valid phone number or email is required");
   const roles = (b.rolesWanted ?? []).filter((r) => CREW_ROLES.includes(r));
   if (roles.length === 0) return bad("Pick at least one role you would like");
   if (!CREW_OCCUPATIONS.includes(b.occupation)) return bad("Tell us whether you study or work");
@@ -47,7 +50,7 @@ export const POST = wrap(async (req) => {
   const why = String(b.why ?? "").trim().slice(0, 400);
   if (why.length < 15) return bad("Tell us in a sentence why you want to join the crew");
   const minor = age < 18;
-  if (minor && (!b.guardianName?.trim() || !b.guardianContact?.trim() || b.guardianConsent !== true)) {
+  if (minor && (!b.guardianName?.trim() || !isContact(String(b.guardianContact ?? "").trim()) || b.guardianConsent !== true)) {
     return bad("Under 18: a parent or guardian's name, phone and consent are required");
   }
 
@@ -84,5 +87,5 @@ export const POST = wrap(async (req) => {
 });
 
 function safe(a: CrewApplicant) {
-  return { ...a, contact: a.contact ? "on file" : "" };
+  return { ...a, contact: a.contact ? "on file" : "", guardianContact: a.guardianContact ? "on file" : "" };
 }

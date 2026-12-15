@@ -29,6 +29,7 @@ export const POST = wrap(async (req) => {
     .filter((e) => teamIds.has(e.teamId) && Number.isFinite(Number(e.raw)))
     .map((e) => ({ teamId: e.teamId, raw: Number(e.raw) }));
   if (clean.length === 0) return bad("Enter at least one team's result");
+  if (new Set(clean.map((e) => e.teamId)).size !== clean.length) return bad("Each team can have only one result");
   if (challenge.scoringMode === "points" && clean.some((e) => e.raw < 0 || e.raw > 100)) return bad("Scores must be 0 to 100");
   if (challenge.scoringMode === "time" && clean.some((e) => e.raw <= 0)) return bad("Times must be above zero");
   if (challenge.scoringMode === "rank" && clean.some((e) => e.raw < 1 || e.raw > 7)) return bad("Places must be 1 to 7");
