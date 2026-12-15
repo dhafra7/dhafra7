@@ -7,7 +7,7 @@ import Arrow from "./Arrow";
 
 const primary = [
   ["/season", "Season"],
-  ["/table", "Standings"],
+  ["/table", "Leaderboard"],
   ["/register", "Team selection"],
   ["/crew", "Youth crew"],
   ["/visit", "Visit"],

@@ -158,7 +158,8 @@
 
   .judge-page .judge-bar {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: auto 1fr;
+    align-items: stretch;
     gap: 10px;
   }
 

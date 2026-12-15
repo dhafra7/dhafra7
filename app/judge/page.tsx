@@ -75,7 +75,7 @@ export default function JudgePage() {
     });
     setMsg(
       finalise
-        ? "Published. The standings have updated."
+        ? "Published. The leaderboard has updated."
         : "Saved. These results do not count yet. Press Publish when you are sure.",
     );
   }
@@ -198,7 +198,7 @@ export default function JudgePage() {
               Save provisional
             </button>
             <button type="button" className="btn" disabled={busy} onClick={() => save(true)}>
-              Publish to standings
+              Publish to leaderboard
             </button>
           </div>
 
@@ -207,7 +207,7 @@ export default function JudgePage() {
               Made a mistake? Change the number and publish again.
             </small>
             <a className="go" href="/table" target="_blank" rel="noreferrer">
-              Open the standings in a new tab <Arrow diagonal />
+              Open the leaderboard in a new tab <Arrow diagonal />
             </a>
           </div>
         </section>

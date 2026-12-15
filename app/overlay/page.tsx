@@ -24,7 +24,7 @@ export default function OverlayPage() {
           <header className="ov-head">
             <div className="ov-id">
               <Link href="/" className="ov-home" aria-label="Dhafra7 home"><Wordmark className="ov-wordmark" size={36} /></Link>
-              <h1 className="ov-title">Standings</h1>
+              <h1 className="ov-title">Leaderboard</h1>
             </div>
           </header>
         </div>
@@ -47,7 +47,7 @@ export default function OverlayPage() {
         <header className="ov-head">
           <div className="ov-id">
             <Link href="/" className="ov-home" aria-label="Dhafra7 home"><Wordmark className="ov-wordmark" size={36} /></Link>
-            <h1 className="ov-title">Standings</h1>
+            <h1 className="ov-title">Leaderboard</h1>
             <span className="ov-round">
               <span className="ov-round-prefix">Al Dhafra Championship · </span>
               {state.round?.name ?? "Season 2026–27"}
@@ -72,7 +72,7 @@ export default function OverlayPage() {
           </div>
         </header>
 
-        <section className="ov-board" aria-label="Broadcast standings">
+        <section className="ov-board" aria-label="Broadcast leaderboard">
           <Standings standings={state.standings} challenges={state.challenges} compact codes />
         </section>
 

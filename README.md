@@ -14,7 +14,7 @@ The championship is the product. This repository is the backbone that lets an or
 | --- | --- | --- | --- |
 | Team application | Any UAE resident aged 18 or older | Applies to be on their emirate's team, in English or Arabic. One record per phone or email; shows applications per emirate as counts only. | `/join` |
 | Apply to compete | Any resident, 18+ | Applies individually for their emirate (strengths, fitness, availability, why them), gets a reference and checks their status. | `/join`, `/join/status` |
-| Team selection | The organiser | Shortlists applicants for a trial, selects 3 to 5 per emirate, picks a captain and announces the squad, which then appears in the standings. | `/organiser`, `/register` |
+| Team selection | The organiser | Shortlists applicants for a trial, selects 3 to 5 per emirate, picks a captain and announces the squad, which then appears on the leaderboard. | `/organiser`, `/register` |
 | Judge scoring | A local master or marshal | Signs in with a PIN, sees only their challenge, types one number per team (time, score or place), saves provisional or publishes. Ranks and points are computed server-side. | `/judge` |
 | Live season table | Everyone | Updates every 3 seconds. Per-challenge points, total, tie-breaks on first places. Provisional results show but do not count. | `/table` |
 | Big-screen overlay | Festival screen or stream | Dark, large-type table for a laptop on a big screen or an OBS browser source. | `/overlay` |
@@ -69,7 +69,7 @@ app/                 Next.js pages (App Router) and API routes
   organiser/         Season book
   feedback/          Tester feedback form
   api/               JSON endpoints (state, join, teams, judge, scores, crew/*, feedback, organiser)
-components/          Standings table, simulation banner, polling hook
+components/          Leaderboard table, simulation banner, polling hook
 lib/
   types.ts           Data model
   scoring.ts         Ranking and points rules

@@ -18,7 +18,7 @@ export function hasFinalResults(standings: Standing[]) {
 export default function Standings({ standings, challenges, compact = false, codes = false }: Props) {
   const ranked = hasFinalResults(standings);
   return (
-    <table className={compact ? "board compact" : "board"} aria-label="Season standings">
+    <table className={compact ? "board compact" : "board"} aria-label="Season leaderboard">
       <thead>
         <tr>
           <th scope="col" className="pos">Pos</th>

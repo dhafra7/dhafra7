@@ -17,7 +17,7 @@ export default function TablePage() {
       <main className="table-page">
         <header className="page-header">
           <p className="eyebrow">Season 2026–27 · Live</p>
-          <h1>Standings</h1>
+          <h1>Leaderboard</h1>
         </header>
         <p className="error" role="alert">{error}</p>
       </main>
@@ -29,9 +29,9 @@ export default function TablePage() {
       <main className="table-page">
         <header className="page-header">
           <p className="eyebrow">Season 2026–27 · Live</p>
-          <h1>Standings</h1>
+          <h1>Leaderboard</h1>
         </header>
-        <p className="table-loading">Loading live standings…</p>
+        <p className="table-loading">Loading the live leaderboard…</p>
       </main>
     );
   }
@@ -51,7 +51,7 @@ export default function TablePage() {
           Season 2026–27{state.round ? ` · ${state.round.name}` : ""}
         </p>
         <div className="table-head-row">
-          <h1>Standings</h1>
+          <h1>Leaderboard</h1>
           <div className="table-live-meta">
             <span className="table-live-dot">Updates every 3 seconds</span>
             <span>Last update {updatedTime} UAE time</span>
@@ -61,7 +61,7 @@ export default function TablePage() {
 
       <SimBanner />
 
-      <section className="table-board-sheet" aria-label="Season standings table">
+      <section className="table-board-sheet" aria-label="Season leaderboard">
         <div className="table-wrap">
           <Standings standings={state.standings} challenges={state.challenges} />
         </div>
