@@ -10,11 +10,15 @@ function NextSteps({ t, invite }: { t: Translate; invite: Invite }) {
   if (invite === 'none') return null
   return (
     <div class="done__cta">
-      <p class="done__cta-lead">{t(invite === 'follow' ? 'doneFollowLead' : 'doneCtaLead')}</p>
-      <a class="button button--primary button--large" href={JOIN_URL}>
-        {t('doneCtaButton')}
-        <ArrowForward />
-      </a>
+      {JOIN_URL && (
+        <>
+          <p class="done__cta-lead">{t(invite === 'follow' ? 'doneFollowLead' : 'doneCtaLead')}</p>
+          <a class="button button--primary button--large" href={JOIN_URL}>
+            {t('doneCtaButton')}
+            <ArrowForward />
+          </a>
+        </>
+      )}
       {/* On phones, the system share sheet with just the link; elsewhere, copies the link and says so for a moment. */}
       <button
         type="button"

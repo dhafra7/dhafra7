@@ -206,7 +206,8 @@ for (const branch of BRANCHES) {
     await walk(page, steps, steps.length)
     await expect(doneHeading(page)).toBeVisible()
     // The sign-up link says only where the visit came from. Under-16s are not invited.
-    if (branch.invite) await expect(page.locator('.done a')).toHaveAttribute('href', JOIN_URL)
+    if (branch.invite && JOIN_URL) await expect(page.locator('.done a')).toHaveAttribute('href', JOIN_URL)
+    else if (branch.invite) await expect(page.locator('.done .link-button')).toHaveCount(1)
     else await expect(page.locator('.done a, .done .link-button')).toHaveCount(0)
 
     const rows: Record<string, unknown>[] = local ? local.script.table('Responses') : await (await fetch(`${EXEC_ORIGIN}/rows`)).json()

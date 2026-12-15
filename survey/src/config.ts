@@ -7,8 +7,8 @@ export const SUBMIT_URL = 'https://script.google.com/macros/s/AKfycbxrOjph1Cy1KD
 /** True shows only a closing note and sends nothing. The dev server and tests override it with VITE_SURVEY_CLOSED. */
 export const SURVEY_CLOSED = false
 
-/** The sign-up page the end screen links to. It carries no answers or ids. */
-export const JOIN_URL = 'https://dhafra7.com/join?from=survey'
+/** The sign-up page the end screen links to. It carries no answers or ids. Empty hides the invitation. */
+export const JOIN_URL = ''
 
 /** The address the share button shares or copies. */
 export const SURVEY_URL = 'https://dhafra7.com/survey/'
