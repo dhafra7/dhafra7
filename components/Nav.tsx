@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSelectedLayoutSegment } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import Arrow from "./Arrow";
 
@@ -24,7 +24,8 @@ const extra = [
 
 export default function SiteHeader({ children }: { children: React.ReactNode }) {
   const path = usePathname();
-  const home = path === "/";
+  // On Vercel the homepage can be regenerated with the pathname "/index", so go by the route segment.
+  const home = useSelectedLayoutSegment() === null;
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
