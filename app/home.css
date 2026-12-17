@@ -13,7 +13,28 @@
               linear-gradient(90deg, #2a0f06cb, #2a0f0699 28%, transparent 54%),
               linear-gradient(0deg, #200b04ee, transparent 46%);
 }
-.home-hero .solar { width: 62%; left: 59%; top: 40%; opacity: .36; }
+.home-hero .solar {
+  width: 62%;
+  left: 59%;
+  top: 40%;
+  opacity: .76;
+  stroke-width: 1.2px;
+  /* Soften the lines beneath the attendance figure and its caption. */
+  --attendance-x: calc(50% + min(45vw, 624px) - 27.29vw - 116px);
+  mask-image:
+    radial-gradient(circle, #000c 18%, black 27%),
+    radial-gradient(ellipse 230px 170px at var(--attendance-x) calc(50% + 10dvh + clamp(100px, 10vw, 160px)), #0003 61%, black);
+  mask-composite: intersect;
+}
+.home-hero .solar path:first-child { opacity: .84; stroke-width: 1.7px; }
+@media (max-width: 760px) {
+  .home-hero .solar {
+    opacity: .62;
+    mask-image:
+      radial-gradient(circle, #000c 18%, black 27%),
+      linear-gradient(black 36%, #0008 45%, #0005 70%);
+  }
+}
 .home-cover {
   display: flex;
   align-items: flex-end;
