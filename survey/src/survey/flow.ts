@@ -19,6 +19,12 @@ const first = (r: Responses, id: string) => r.answers[id]?.choices[0]
 const isUnder16 = (r: Responses) => first(r, 'q2') === UNDER_16
 const isFromAbroad = (r: Responses) => first(r, 'q1') === 'outside-uae'
 const livesInAlDhafra = (r: Responses) => first(r, 'q1') === 'al-dhafra'
+const isYouth = (r: Responses) => first(r, 'q2') === '16-20' || first(r, 'q2') === '21-30'
+
+/** Al Dhafra residents aged 16 to 30, who can join the youth crew on the site. */
+export const fitsYouthCrew = (r: Responses) => livesInAlDhafra(r) && isYouth(r)
+/** The 16 to 20 band, which holds people on both sides of 18, the age to compete. */
+export const mayBeUnder18 = (r: Responses) => first(r, 'q2') === '16-20'
 
 /**
  * Who answers which set. Under-16s and people abroad are known from the first screen. Everyone
@@ -32,7 +38,7 @@ export function trackFor(r: Responses): Track | undefined {
   if (!sells) return undefined
   if (sells !== 'no') return 'seller'
   if (!livesInAlDhafra(r)) return 'visitor'
-  return first(r, 'q2') === '16-20' || first(r, 'q2') === '21-30' ? 'local-youth' : 'local-adult'
+  return isYouth(r) ? 'local-youth' : 'local-adult'
 }
 
 /** Barriers for someone who travels there: none if they already go often, and a first trip is its own question. */
@@ -73,7 +79,8 @@ export function pathFor(r: Responses): string[] {
   if (asksSelling) path.push('q3')
   const track = trackFor(r)
   if (!track) return path
-  return [...path, ...setFor(track, r), 'q10']
+  const spend = track === 'under16' ? [] : ['q9_spend']
+  return [...path, ...setFor(track, r), ...spend, 'q10']
 }
 
 /** The longest any path can still turn out, for a progress line that never runs past its end. */
@@ -84,7 +91,7 @@ export function plannedLength(r: Responses): number {
   for (const where of ['al-dhafra', 'dubai'])
     for (const age of ['21-30', '46-plus'])
       for (const sells of ['decides', 'no']) {
-        const guess = { ...r, answers: { ...r.answers, ...answer('q1', where), ...answer('q2', age), ...answer('q3', sells) } }
+        const guess = { ...r, answers: { ...r.answers, ...answer('q1', where), ...answer('q2', age), ...answer('q2_gender', 'male'), ...answer('q3', sells) } }
         longest = Math.max(longest, pathFor(guess).length)
       }
   return longest

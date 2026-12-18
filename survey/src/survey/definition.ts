@@ -55,15 +55,15 @@ interface FinalQuestion extends Answerable {
   kind: 'final'
 }
 
-/** Two quick single picks on one screen. Each keeps its own id and column. */
+/** A few quick single picks on one screen. Each keeps its own id and column. */
 export interface PairScreen {
   kind: 'pair'
   id: string
   title: Text
-  parts: [SingleQuestion, SingleQuestion]
+  parts: SingleQuestion[]
 }
 
-export type IdeaIcon = 'dune' | 'night' | 'food'
+export type IdeaIcon = 'well' | 'arish' | 'firepit'
 
 interface IdeaChallenge {
   icon: IdeaIcon
@@ -106,7 +106,7 @@ export const OTHER_ID = 'other'
  * Answered on every path. The sheet flags a response missing one. The last question is on
  * every path too, but its text is optional and travels apart.
  */
-export const ALWAYS_ASKED = ['q1', 'q2']
+export const ALWAYS_ASKED = ['q1', 'q2', 'q2_gender']
 /** The youngest age band, which gets a short path kept apart from the headline numbers. */
 export const UNDER_16 = 'under-16'
 
@@ -132,7 +132,7 @@ const TRIP_COUNTS = [
 
 /** In the order they appear. Questions that stand in for each other sit side by side. */
 export const screens: Screen[] = [
-  // ---- Everyone: where and age, together ----
+  // ---- Everyone: where, age and gender, together ----
   {
     kind: 'pair',
     id: 'about',
@@ -172,6 +172,14 @@ export const screens: Screen[] = [
           opt('31-45', '31–45', '31-45'),
           opt('46-plus', '46+', '46 فأكثر'),
         ],
+      },
+      {
+        id: 'q2_gender',
+        kind: 'single',
+        column: 'Q2B Gender',
+        title: { en: 'Gender', ar: 'الجنس' },
+        segmented: true,
+        options: [opt('male', 'Male', 'ذكر'), opt('female', 'Female', 'أنثى')],
       },
     ],
   },
@@ -349,29 +357,29 @@ export const screens: Screen[] = [
     roundLabel: { en: 'Round 1 at Liwa Festival', ar: 'الجولة 1 في مهرجان ليوا' },
     round: [
       {
-        icon: 'dune',
-        title: { en: 'Relay race up the Tal Moreeb dune', ar: 'سباق تتابع على كثيب تل مرعب' },
-        judge: { en: 'Fastest team wins', ar: 'الفريق الأسرع يفوز' },
+        icon: 'well',
+        title: { en: 'The Well Run: carry water up a dune', ar: 'تحدي البئر: حمل الماء إلى أعلى الكثيب' },
+        judge: { en: 'First team to fill its tank wins', ar: 'يفوز أول فريق يملأ خزّانه' },
       },
       {
-        icon: 'night',
-        title: { en: 'Finding the way at night by the stars', ar: 'الاهتداء بالنجوم ليلاً' },
-        judge: { en: 'Judged by a Bedouin navigator', ar: 'يحكّمها دليل بدوي' },
+        icon: 'arish',
+        title: { en: 'Raise the Arish: a palm-frond house', ar: 'بناء العريش من سعف النخيل' },
+        judge: { en: 'Fastest wins, checked by a master', ar: 'يفوز الأسرع بعد فحص معلّم السعف' },
       },
       {
-        icon: 'food',
-        title: { en: 'Local food contest', ar: 'مسابقة الأكل المحلي' },
-        judge: { en: 'Local families taste and vote', ar: 'عائلات من المنطقة تتذوّق وتصوّت' },
+        icon: 'firepit',
+        title: { en: 'Firepit Machboos over an open fire', ar: 'مكبوس يُطبخ على نار الحطب' },
+        judge: { en: 'Best dish wins, tasted blind by Liwa cooks', ar: 'يفوز أفضل طبق، يتذوّقه طهاة ليوا دون معرفة صاحبه' },
       },
     ],
     season: [
       {
         title: { en: 'Rounds 2 to 6', ar: 'الجولات 2 إلى 6' },
-        detail: { en: 'Madinat Zayed, Mirfa, Liwa and Dalma', ar: 'مدينة زايد، المرفأ، ليوا، دلما' },
+        detail: { en: 'Al Mugheirah, Liwa, Madinat Zayed, Dalma and Sila', ar: 'المغيرة، ليوا، مدينة زايد، دلما، السلع' },
       },
       {
-        title: { en: 'Final at Liwa', ar: 'النهائي في ليوا' },
-        detail: { en: 'The team with the most points wins', ar: 'يفوز الفريق صاحب أعلى النقاط' },
+        title: { en: 'Final at Al Dhafra Festival', ar: 'النهائي في مهرجان الظفرة' },
+        detail: { en: 'Madinat Zayed. Most points wins', ar: 'مدينة زايد. يفوز صاحب أعلى النقاط' },
       },
     ],
     scale: {
@@ -425,8 +433,8 @@ export const screens: Screen[] = [
       ar: 'هل ستقبل هذه النوبة إذا عُرضت عليك؟',
     },
     hint: {
-      en: 'A paid crew shift at a round in your town: 6 hours on a Saturday, helping guests or the camera team, about AED 40 an hour, with a certificate.',
-      ar: 'نوبة عمل مدفوعة في جولة بمدينتك: 6 ساعات يوم السبت، لمساعدة الزوار أو فريق التصوير، بأجر يقارب 40 درهماً في الساعة، مع شهادة.',
+      en: 'A paid crew shift at one of the rounds: up to 5 hours on a Friday or Saturday, helping guests, marshals or the camera team. AED 40 an hour, after a short course.',
+      ar: 'نوبة عمل مدفوعة الأجر في إحدى الجولات: حتى 5 ساعات يوم الجمعة أو السبت، لمساعدة الزوار أو المشرفين الميدانيين أو فريق التصوير. 40 درهماً في الساعة، بعد دورة قصيرة.',
     },
     options: [opt('yes', 'Yes', 'نعم'), opt('maybe', 'Maybe', 'ربما'), opt('no', 'No', 'لا')],
   },
@@ -539,6 +547,24 @@ export const screens: Screen[] = [
       ar: 'إضافة إلى الرحلات التي كانت أسرتك ستقوم بها على أي حال.',
     },
     options: TRIP_COUNTS,
+  },
+
+  // ---- Everyone aged 16 and over: what a visit to a round would be worth to local stalls ----
+  {
+    id: 'q9_spend',
+    kind: 'single',
+    column: 'Q9C Spend at food and cafe stalls (AED)',
+    title: {
+      en: 'If you came to watch a round, how much would you spend at the local food and cafe stalls?',
+      ar: 'لو حضرت لمشاهدة جولة، كم ستنفق في أكشاك الطعام والمقاهي المحلية؟',
+    },
+    options: [
+      opt('0', 'AED 0', '0 درهم'),
+      opt('1-50', 'AED 1–50', 'من 1 إلى 50 درهماً'),
+      opt('51-100', 'AED 51–100', 'من 51 إلى 100 درهم'),
+      opt('101-200', 'AED 101–200', 'من 101 إلى 200 درهم'),
+      opt('over-200', 'More than AED 200', 'أكثر من 200 درهم'),
+    ],
   },
 
   // ---- Everyone ----

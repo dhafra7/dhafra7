@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks'
 import { OTHER_ID, screenById, screens, type Lang } from './survey/definition'
-import { emptyResponses, firstIncomplete, nextStep, pathFor, plannedLength, repairResponses, trackFor, type Answer, type Responses } from './survey/flow'
+import { emptyResponses, firstIncomplete, fitsYouthCrew, mayBeUnder18, nextStep, pathFor, plannedLength, repairResponses, trackFor, type Answer, type Responses } from './survey/flow'
 import { buildPayload, sameContent } from './survey/payload'
 import * as storage from './lib/storage'
 import { isPreview, send, type SendFailure, type SendResult } from './lib/submit'
@@ -54,11 +54,15 @@ function loadDraft(): Draft | undefined {
 /** Every step this respondent can stand on, in order, from the cover to where their answers lead. */
 const trailFor = (r: Responses): Step[] => ['cover', ...pathFor(r)]
 
-/** What the end screen offers: nothing for under-16s, only the share link for people abroad, a team application for the rest. */
-export type Invite = 'none' | 'share' | 'join'
+/**
+ * What the end screen offers: nothing for under-16s, only the share link for people abroad, and a
+ * team application for the rest. Teams take 18 and over, so the 16 to 20 band is asked to check
+ * its age first ('join-18'). Al Dhafra residents aged 16 to 30 also get the youth crew.
+ */
+export type Invite = 'none' | 'share' | 'join' | 'join-18'
 const inviteFor = (r: Responses): Invite => {
   const track = trackFor(r)
-  return track === 'under16' ? 'none' : track === 'abroad' ? 'share' : 'join'
+  return track === 'under16' ? 'none' : track === 'abroad' ? 'share' : mayBeUnder18(r) ? 'join-18' : 'join'
 }
 
 const rank = (step: Step) =>
@@ -283,7 +287,7 @@ export function useSurvey() {
       } else if (result.ok) {
         storage.remove(DRAFT_KEY)
         // A preview saved nothing, so it must not mark this device as having answered.
-        if (!isPreview) storage.write(SENT_KEY, { at: Date.now(), invite: inviteFor(current) })
+        if (!isPreview) storage.write(SENT_KEY, { at: Date.now(), invite: inviteFor(current), crew: fitsYouthCrew(current) })
         moveTo('done', 'replace')
       } else if (!unwatched) {
         setSendError(result.reason)
@@ -327,6 +331,7 @@ export function useSurvey() {
     alreadySent,
     // After a reload the answers are gone, so the choice saved with the sent marker stands in.
     invite: alreadySent ? (storage.read<{ invite?: Invite }>(SENT_KEY)?.invite ?? 'join') : inviteFor(responses),
+    crew: alreadySent ? Boolean(storage.read<{ crew?: boolean }>(SENT_KEY)?.crew) : fitsYouthCrew(responses),
     sending,
     sendError,
     sentBack,

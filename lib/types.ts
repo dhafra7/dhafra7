@@ -158,6 +158,7 @@ export interface CrewApplicant {
   why?: string;
   guardianName?: string;
   guardianContact?: string;
+  from?: string; // the ?from= of the link they came by, or ""
   appliedAt: string;
 }
 

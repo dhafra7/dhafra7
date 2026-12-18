@@ -472,7 +472,7 @@
 .tile[data-quiet]:not([data-chosen]) { background: transparent; color: var(--muted); }
 
 /* Age: one row of equal parts. */
-.segments { display: grid; grid-template-columns: repeat(5, 1fr); border: 1px solid var(--line); border-radius: var(--r-option); background: var(--surface); }
+.segments { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 1px solid var(--line); border-radius: var(--r-option); background: var(--surface); }
 .segment {
   position: relative;
   display: grid;

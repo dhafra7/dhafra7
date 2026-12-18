@@ -51,28 +51,38 @@ export const ChevronDown = () => (
   </svg>
 )
 
-/** Two dune ridges with the sun clear of them. */
-export const Dune = () => (
+/** A well with a crossbeam, rope and bucket, for The Well Run. */
+export const Well = () => (
   <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="18" cy="5" r="2" />
-    <path d="M1.5 17c2.5-3.2 5-4.8 7.5-4.8 2 0 3.6 1 5.2 2.6" />
-    <path d="M7 20.5c3.2-4.3 6.3-6.3 9.4-6.3 2.3 0 4.2 1.2 6.1 3" />
+    <path d="M3.5 3.5h17" />
+    <path d="M5.6 3.5v8.8" />
+    <path d="M18.4 3.5v8.8" />
+    <path d="M12 3.5v3.5" />
+    <path d="M10 7h4l-.5 2.5h-3z" />
+    <ellipse cx="12" cy="13" rx="7" ry="1.8" />
+    <path d="M5 13v5.7c0 1.3 3.1 2.3 7 2.3s7-1 7-2.3V13" />
   </svg>
 )
 
-/** A crescent moon and a star, for finding the way at night. */
-export const Night = () => (
+/** A palm-rib house with crossed ridge poles, for building an arish. */
+export const Arish = () => (
   <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M15.5 19.5a8 8 0 0 1-6.9-12.2A8 8 0 1 0 19.6 17a8 8 0 0 1-4.1 2.5z" transform="translate(-2 -1)" />
-    <path d="M18.5 3.5l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7z" />
+    <path d="M3.5 11 13 3" />
+    <path d="M20.5 11 11 3" />
+    <path d="M5 9.8V20.5h14V9.8" />
+    <path d="M9 7v13.5" />
+    <path d="M12 4.5v16" />
+    <path d="M15 7v13.5" />
   </svg>
 )
 
-/** A bowl with steam, for the local food contest. */
-export const Food = () => (
+/** A steaming pot over an open fire, for Firepit Machboos. */
+export const Firepit = () => (
   <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M3 12.5h18a9 9 0 0 1-18 0z" />
-    <path d="M8 21h8" />
-    <path d="M9 9c-1-1.2 1-2 0-3.5M12 9c-1-1.2 1-2 0-3.5M15 9c-1-1.2 1-2 0-3.5" />
+    <path d="M3.5 7h17" />
+    <path d="M5.5 7v2c0 2.8 2.2 5 5 5h3c2.8 0 5-2.2 5-5V7" />
+    <path d="M9.5 2.5c0 1 .8 1.2.8 2M13.7 2.5c0 1 .8 1.2.8 2" />
+    <path d="M6.5 21.5c0-1.6 1-2.4 1.5-3.6.8.9 1.3 1.6 1.5 2.4.3-1.5 1.5-2.7 2.5-4.3 1 1.6 2.2 2.8 2.5 4.3.2-.8.7-1.5 1.5-2.4.5 1.2 1.5 2 1.5 3.6" />
+    <path d="M4 21.5h16" />
   </svg>
 )

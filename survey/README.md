@@ -14,18 +14,22 @@ npm run build      # generates apps-script/Code.gs, type-checks, builds into dis
 ```
 
 - **Questions:** the screens are in `src/survey/definition.ts` and the branching in
-  `src/survey/flow.ts`. The first screen asks where they live and their age. Under-16s get a short
-  path of their own, kept apart from the headline numbers, and people abroad a short visitor path.
-  Everyone else is asked whether they sell in Al Dhafra: sellers get the seller set, the rest the
-  visitor set if they live outside Al Dhafra, or a local set by age if they live there. Each set
-  asks about today, then shows the idea with one rating everyone gives. "Nothing" and "not
-  interested" stay last and can't be ticked with anything else. No path is longer than 10 screens.
+  `src/survey/flow.ts`. The first screen asks where they live, their age and their gender. Under-16s
+  get a short path of their own, kept apart from the headline numbers, and people abroad a short
+  visitor path. Everyone else is asked whether they sell in Al Dhafra: sellers get the seller set,
+  the rest the visitor set if they live outside Al Dhafra, or a local set by age if they live there.
+  Each set asks about today, then shows the idea with one rating everyone gives. Everyone 16 and over
+  is then asked what they would spend at local food and cafe stalls if they came to watch a round.
+  "Nothing" and "not interested" stay last and can't be ticked with anything else. No path is longer
+  than 11 screens.
 - **Changing questions:** the site sends option ids and the sheet stores each option's English
   label. Don't reuse an id for a different meaning, and remember that changing an English label
   splits that option's counts in the Summary. Then upload the new `Code.gs` (see below).
 - **Anonymous:** the survey asks for no name, email or phone number. The sign-up link on the end
-  screen (`JOIN_URL` in `src/config.ts`) carries only `?from=survey`. The share button shares or
-  copies `SURVEY_URL`. Under-16s see neither.
+  screen (`JOIN_URL` in `src/config.ts`) carries only `?from=survey`. Teams take 18 and over, so the
+  16 to 20 age band sees it under "18 or older?". Al Dhafra residents aged 16 to 30 also get the youth
+  crew link (`CREW_URL`). The share button shares or copies `SURVEY_URL`. Under-16s see none of
+  these.
 - **Interface text:** `src/i18n.ts`. `?lang=ar` and `?lang=en` open a specific language.
 - **Google Sheets:** setup and update steps are in [apps-script/README.md](apps-script/README.md).
 - **Preview mode:** with `SUBMIT_URL` in `src/config.ts` empty, the site looks finished but saves

@@ -6,7 +6,7 @@ import { scrollMotion, watchDock } from '../lib/viewport'
 import { curly, toRemove, translator, type StringKey } from '../i18n'
 import type { Survey } from '../useSurvey'
 import { ANSWER_MESSAGE_ID, Choices, LimitNote, otherAtLimit, rowsFor, type Intent } from './Choices'
-import { Arrow, ArrowForward, ChevronDown, Dune, Food, Night, Spark } from './Icons'
+import { Arish, Arrow, ArrowForward, ChevronDown, Firepit, Spark, Well } from './Icons'
 import { Reveal, REVEAL_MS } from './Reveal'
 
 const ADVANCE_DELAY_MS = 280
@@ -157,7 +157,7 @@ export function QuestionStep({ survey, position }: { survey: Survey; position: s
     [question, scale, survey.setChoice, scheduleAdvance],
   )
 
-  /** One of a pair. Moves on by itself once both have an answer, as a single question does. */
+  /** One pick of several on a screen. Moves on by itself once all have an answer, as a single question does. */
   const pickPart = useCallback(
     (partId: string, id: string, intent: Intent) => {
       if (question.kind !== 'pair') return
@@ -329,7 +329,7 @@ export function QuestionStep({ survey, position }: { survey: Survey; position: s
 
   const issueNow = problemWith(question, responses)
   const count = responses.answers[question.id]?.choices.length ?? 0
-  const requiredCopy: StringKey = question.kind === 'multi' ? 'errRequiredMulti' : question.kind === 'pair' ? 'errRequiredBoth' : 'errRequired'
+  const requiredCopy: StringKey = question.kind === 'multi' ? 'errRequiredMulti' : question.kind === 'pair' ? 'errRequiredAll' : 'errRequired'
   const answerMessage =
     issueNow === 'too-many' && question.kind === 'multi'
       ? t('overLimit', { n: count, over: toRemove(lang, count - question.max) })
@@ -480,7 +480,7 @@ export function QuestionStep({ survey, position }: { survey: Survey; position: s
       </div>
 
       <div class="dock">
-        {/* Other is always last, the age sits under the places, and the rating under the idea, so each can hide below the bar. */}
+        {/* Other is always last, age and gender sit under the places, and the rating under the idea, so each can hide below the bar. */}
         {(question.kind === 'single' || question.kind === 'multi' || question.kind === 'pair' || question.kind === 'info') && <MoreBelow />}
         {question.kind === 'scale' && (
           <ScaleBody
@@ -826,7 +826,7 @@ function PairBody({
   )
 }
 
-const ideaIcons = { dune: Dune, night: Night, food: Food }
+const ideaIcons = { well: Well, arish: Arish, firepit: Firepit }
 const IdeaIconFor = ({ icon }: { icon: IdeaIcon }) => {
   const Icon = ideaIcons[icon]
   return <Icon />

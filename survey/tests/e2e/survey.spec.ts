@@ -2,7 +2,7 @@ import { expect, test, type Page, type Route } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 import { loadScript } from '../fake-apps-script'
 import { OTHER_ID, OTHER_LABEL, UNDER_16, questionById, questions, screenById } from '../../src/survey/definition'
-import { JOIN_URL } from '../../src/config'
+import { CREW_URL, JOIN_URL } from '../../src/config'
 
 const EXEC_ORIGIN = `http://127.0.0.1:${Number(process.env.E2E_PORT_BASE ?? 4599) + 1}`
 const ENDPOINT = `${EXEC_ORIGIN}/exec`
@@ -26,7 +26,7 @@ async function backend(page: Page, behaviour: (route: Route, body: string) => Pr
   return { script, bodies }
 }
 
-/** A screen's answer: both picks of a pair, option ids, a 1 to 5 score (also under the idea), or the closing note. */
+/** A screen's answer: each pick on the first screen, option ids, a 1 to 5 score (also under the idea), or the closing note. */
 type Reply = Record<string, string> | string[] | number | { notes: string }
 type Walk = [id: string, reply: Reply, other?: string][]
 
@@ -94,7 +94,7 @@ function expectedRow(steps: Walk) {
 }
 
 /** One walk per track. The visitor walk goes through a real redirect, as Apps Script answers. */
-const BRANCHES: { name: string; lang: string; track: string; steps: Walk; viaRedirect?: boolean; invite: 'join' | 'share' | 'none' }[] = [
+const BRANCHES: { name: string; lang: string; track: string; steps: Walk; viaRedirect?: boolean; invite: 'join' | 'share' | 'none'; crew?: boolean }[] = [
   {
     name: 'a visitor from Dubai, leaving Other empty',
     lang: 'en',
@@ -102,7 +102,7 @@ const BRANCHES: { name: string; lang: string; track: string; steps: Walk; viaRed
     viaRedirect: true,
     invite: 'join',
     steps: [
-      ['about', { q1: 'dubai', q2: '21-30' }],
+      ['about', { q1: 'dubai', q2: '21-30', q2_gender: 'female' }],
       ['q3', ['no']],
       ['q4_trips', ['once-festival']],
       ['q5_again', ['distance', OTHER_ID]],
@@ -110,6 +110,7 @@ const BRANCHES: { name: string; lang: string; track: string; steps: Walk; viaRed
       ['q6_challenges', ['camel', 'stars']],
       ['q8_team', ['yes']],
       ['q9_trips', ['2']],
+      ['q9_spend', ['51-100']],
       ['q10', { notes: '' }],
     ],
   },
@@ -118,8 +119,9 @@ const BRANCHES: { name: string; lang: string; track: string; steps: Walk; viaRed
     lang: 'ar',
     track: 'Local youth',
     invite: 'join',
+    crew: true,
     steps: [
-      ['about', { q1: 'al-dhafra', q2: '16-20' }],
+      ['about', { q1: 'al-dhafra', q2: '16-20', q2_gender: 'male' }],
       ['q3', ['no']],
       ['q4_local', ['attended', 'worked']],
       ['q5_paid', ['yes']],
@@ -128,6 +130,7 @@ const BRANCHES: { name: string; lang: string; track: string; steps: Walk; viaRed
       ['q7_crew', ['maybe']],
       ['q7_conditions', ['clear-pay', OTHER_ID], 'نقل من البيت'],
       ['q8_team', ['maybe']],
+      ['q9_spend', ['1-50']],
       ['q10', { notes: '' }],
     ],
   },
@@ -137,13 +140,14 @@ const BRANCHES: { name: string; lang: string; track: string; steps: Walk; viaRed
     track: 'Local adult',
     invite: 'join',
     steps: [
-      ['about', { q1: 'al-dhafra', q2: '46-plus' }],
+      ['about', { q1: 'al-dhafra', q2: '46-plus', q2_gender: 'female' }],
       ['q3', ['no']],
       ['q4_local', ['none']],
       ['idea', 2],
       ['q6_challenges', ['camel', 'stars']],
       ['q7_roles', ['judge-teach', 'host']],
       ['q8_team', ['watch']],
+      ['q9_spend', ['over-200']],
       ['q10', { notes: '' }],
     ],
   },
@@ -153,7 +157,7 @@ const BRANCHES: { name: string; lang: string; track: string; steps: Walk; viaRed
     track: 'Seller',
     invite: 'join',
     steps: [
-      ['about', { q1: 'sharjah', q2: '31-45' }],
+      ['about', { q1: 'sharjah', q2: '31-45', q2_gender: 'male' }],
       ['q3', ['decides']],
       ['q4_sold', ['stall']],
       ['q5_repeat', ['few']],
@@ -161,6 +165,7 @@ const BRANCHES: { name: string; lang: string; track: string; steps: Walk; viaRed
       ['idea', 5],
       ['q6_challenges', ['camel', 'stars']],
       ['q7_stall', 4],
+      ['q9_spend', ['101-200']],
       ['q10', { notes: '' }],
     ],
   },
@@ -170,12 +175,13 @@ const BRANCHES: { name: string; lang: string; track: string; steps: Walk; viaRed
     track: 'From abroad',
     invite: 'share',
     steps: [
-      ['about', { q1: 'outside-uae', q2: '31-45' }],
+      ['about', { q1: 'outside-uae', q2: '31-45', q2_gender: 'female' }],
       ['q4_trips', ['none']],
       ['q5_first', ['weather']],
       ['idea', 3],
       ['q6_challenges', ['camel', 'stars']],
       ['q9_trips', ['0']],
+      ['q9_spend', ['0']],
       ['q10', { notes: '' }],
     ],
   },
@@ -185,7 +191,7 @@ const BRANCHES: { name: string; lang: string; track: string; steps: Walk; viaRed
     track: 'Under 16',
     invite: 'none',
     steps: [
-      ['about', { q1: 'dubai', q2: UNDER_16 }],
+      ['about', { q1: 'dubai', q2: UNDER_16, q2_gender: 'male' }],
       ['q4_trips', ['two-three']],
       ['idea', 5],
       ['q6_challenges', ['camel', 'stars']],
@@ -206,8 +212,12 @@ for (const branch of BRANCHES) {
     await walk(page, steps, steps.length)
     await expect(doneHeading(page)).toBeVisible()
     // The application link says only where the visit came from. Under-16s get nothing, people abroad only the share link.
-    if (branch.invite === 'join' && JOIN_URL) await expect(page.locator('.done a')).toHaveAttribute('href', JOIN_URL)
-    else if (branch.invite === 'none') await expect(page.locator('.done a, .done .link-button')).toHaveCount(0)
+    // Al Dhafra residents aged 16 to 30 also get the youth crew.
+    if (branch.invite === 'join' && JOIN_URL) {
+      await expect(page.locator(`.done a[href="${JOIN_URL}"]`)).toHaveCount(1)
+      await expect(page.locator('.done a')).toHaveCount(branch.crew && CREW_URL ? 2 : 1)
+      if (branch.crew && CREW_URL) await expect(page.locator(`.done a[href="${CREW_URL}"]`)).toHaveCount(1)
+    } else if (branch.invite === 'none') await expect(page.locator('.done a, .done .link-button')).toHaveCount(0)
     else await expect(page.locator('.done a')).toHaveCount(0)
     if (branch.invite !== 'none') await expect(page.locator('.done .link-button')).toHaveCount(1)
 
@@ -295,6 +305,8 @@ test.describe('chromium only', () => {
     for (const _ of [1, 2]) await key('ArrowRight')
     await key('Tab')
     for (const _ of [1, 2, 3, 4]) await key('ArrowRight')
+    await key('Tab')
+    await key('ArrowRight')
     await key('Enter')
     await expect(onScreen(page, 'q3')).toBeVisible()
     await key('3')
@@ -312,6 +324,8 @@ test.describe('chromium only', () => {
     await key('2')
     await expect(onScreen(page, 'q9_trips')).toBeVisible()
     await key('1')
+    await expect(onScreen(page, 'q9_spend')).toBeVisible()
+    await key('2')
     await expect(page.locator('textarea')).toBeVisible()
     await page.keyboard.press('Tab')
     await page.keyboard.type('From the keyboard')
@@ -322,6 +336,8 @@ test.describe('chromium only', () => {
       Track: 'Visitor',
       [questionById.q1.column]: 'Dubai',
       [questionById.q2.column]: '46+',
+      [questionById.q2_gender.column]: 'Female',
+      [questionById.q9_spend.column]: 'AED 1–50',
       [questionById.q10.column]: 'From the keyboard',
     })
   })
@@ -349,10 +365,10 @@ test.describe('chromium only', () => {
     await row(page, OTHER_ID).click()
     await scan()
     await submit(page).click()
-    await walk(page, steps.slice(8, 9))
+    await walk(page, steps.slice(8, 10))
     await expect(page.locator('textarea')).toBeVisible()
     await scan()
-    await walk(page, steps.slice(9))
+    await walk(page, steps.slice(10))
     await expect(doneHeading(page)).toBeVisible()
     await scan()
   })

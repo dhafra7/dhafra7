@@ -10,5 +10,8 @@ export const SURVEY_CLOSED = false
 /** The sign-up page the end screen links to. It carries no answers or ids. Empty hides the invitation. */
 export const JOIN_URL = 'https://dhafra7.com/join?from=survey'
 
+/** The youth crew sign-up, offered to Al Dhafra residents aged 16 to 30. Empty hides it. */
+export const CREW_URL = 'https://dhafra7.com/crew?from=survey'
+
 /** The address the share button shares or copies. */
 export const SURVEY_URL = 'https://dhafra7.com/survey/'

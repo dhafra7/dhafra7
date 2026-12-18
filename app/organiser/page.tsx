@@ -172,7 +172,7 @@ export default function OrganiserPage() {
         </div>
         <p className="org-section-lead">
           Shortlist people for a trial, then select {SQUAD_MIN} to {SQUAD_MAX} per emirate and make one of them captain.
-          Announcing the squad puts it on the leaderboard. {book.applications.filter((a) => a.from === "survey").length} applications came from the survey.
+          Announcing the squad puts it on the leaderboard. {count(book.applications.filter((a) => a.from === "survey").length, "team application")} and {count(book.applicants.filter((a) => a.from === "survey").length, "crew application")} came from the survey.
         </p>
 
         <div className="org-squads">
@@ -679,3 +679,5 @@ export default function OrganiserPage() {
     </main>
   );
 }
+
+const count = (n: number, noun: string) => `${n} ${noun}${n === 1 ? "" : "s"}`;

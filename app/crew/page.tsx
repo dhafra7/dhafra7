@@ -21,8 +21,12 @@ export default function CrewApplyPage() {
   const [done, setDone] = useState<CrewApplicant | null>(null);
   const [existing, setExisting] = useState("");
   const [codeIn, setCodeIn] = useState("");
+  const [from, setFrom] = useState("");
   const confirmation = useRef<HTMLHeadingElement>(null);
-  useEffect(() => setExisting(getCode()), []);
+  useEffect(() => {
+    setExisting(getCode());
+    setFrom(new URLSearchParams(location.search).get("from") ?? "");
+  }, []);
   useEffect(() => { if (done) confirmation.current?.focus(); }, [done]);
 
   async function submit(ev: React.FormEvent) {
@@ -30,7 +34,7 @@ export default function CrewApplyPage() {
     if (languages.length === 0) return setError("Pick at least one language you speak");
     setBusy(true); setError(null);
     try {
-      const { ok, data } = await postJson<{ applicant: CrewApplicant }>("/api/crew/apply", { ...f, age: Number(f.age), rolesWanted: roles, languages, experience, days, guardianConsent });
+      const { ok, data } = await postJson<{ applicant: CrewApplicant }>("/api/crew/apply", { ...f, age: Number(f.age), rolesWanted: roles, languages, experience, days, guardianConsent, from });
       if (!ok) return setError(data.error ?? "Could not apply");
       setCode(data.applicant.id);
       setDone(data.applicant);

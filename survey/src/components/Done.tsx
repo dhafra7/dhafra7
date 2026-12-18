@@ -1,18 +1,30 @@
 import { useState } from 'preact/hooks'
 import type { Survey, Invite } from '../useSurvey'
-import { JOIN_URL, SURVEY_URL } from '../config'
+import { CREW_URL, JOIN_URL, SURVEY_URL } from '../config'
 import { translator, type Translate } from '../i18n'
 import { ArrowForward, Tick } from './Icons'
 
-/** A team application and a share-link button after the survey. Under-16s get neither, and people abroad get only the share link. */
-function NextSteps({ t, invite }: { t: Translate; invite: Invite }) {
+/**
+ * A team application and a share-link button after the survey, and the youth crew for Al Dhafra
+ * residents aged 16 to 30. Under-16s get none of them, and people abroad get only the share link.
+ */
+function NextSteps({ t, invite, crew }: { t: Translate; invite: Invite; crew: boolean }) {
   const [copied, setCopied] = useState(false)
   if (invite === 'none') return null
   return (
     <div class="done__cta">
-      {JOIN_URL && invite === 'join' && (
+      {CREW_URL && crew && (
         <>
-          <p class="done__cta-lead">{t('doneCtaLead')}</p>
+          <p class="done__cta-lead">{t('doneCrewLead')}</p>
+          <a class="button button--primary button--large" href={CREW_URL}>
+            {t('doneCrewButton')}
+            <ArrowForward />
+          </a>
+        </>
+      )}
+      {JOIN_URL && (invite === 'join' || invite === 'join-18') && (
+        <>
+          <p class="done__cta-lead">{t(invite === 'join-18' ? 'doneCtaLeadAdults' : 'doneCtaLead')}</p>
           <a class="button button--primary button--large" href={JOIN_URL}>
             {t('doneCtaButton')}
             <ArrowForward />
@@ -50,7 +62,7 @@ export function Done({ survey }: { survey: Survey }) {
           {t('doneAgainTitle')}
         </h1>
         <p class="done__body">{t('doneAgainBody')}</p>
-        <NextSteps t={t} invite={survey.invite} />
+        <NextSteps t={t} invite={survey.invite} crew={survey.crew} />
         <button type="button" class="link-button" onClick={survey.reset}>
           {t('answerAgain')}
         </button>
@@ -64,7 +76,7 @@ export function Done({ survey }: { survey: Survey }) {
         {t('doneTitle')}
       </h1>
       <p class="done__body">{t('doneBody')}</p>
-      <NextSteps t={t} invite={survey.invite} />
+      <NextSteps t={t} invite={survey.invite} crew={survey.crew} />
     </section>
   )
 }

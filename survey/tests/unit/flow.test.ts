@@ -15,25 +15,28 @@ import { seededShuffle } from '../../src/lib/shuffle'
 
 const meta = { appVersion: '1', responseId: 'abcdefgh', language: 'ar', durationSeconds: 90, trap: '' } as const
 
+/** Gender sits on the first screen with age, so whoever gives an age gives it too. */
 const answered = (entries: Record<string, string[]>, extra: Partial<Responses> = {}): Responses => ({
   ...emptyResponses(),
   ...extra,
-  answers: Object.fromEntries(Object.entries(entries).map(([id, choices]) => [id, { choices, other: '' }])),
+  answers: Object.fromEntries(
+    Object.entries(entries.q2 ? { q2_gender: ['female'], ...entries } : entries).map(([id, choices]) => [id, { choices, other: '' }]),
+  ),
 })
 
 describe('branching', () => {
   it.each([
-    ['visitor', { q1: ['dubai'], q2: ['21-30'], q3: ['no'] }, ['q3', 'q4_trips', 'q5_again', 'idea', 'q6_challenges', 'q8_team', 'q9_trips']],
-    ['local youth', { q1: ['al-dhafra'], q2: ['16-20'], q3: ['no'] }, ['q3', 'q4_local', 'q5_paid', 'idea', 'q6_challenges', 'q7_crew', 'q7_conditions', 'q8_team']],
-    ['local adult', { q1: ['al-dhafra'], q2: ['46-plus'], q3: ['no'] }, ['q3', 'q4_local', 'idea', 'q6_challenges', 'q7_roles', 'q8_team']],
-    ['seller outside Al Dhafra', { q1: ['sharjah'], q2: ['21-30'], q3: ['helps'] }, ['q3', 'q4_sold', 'q5_repeat', 'q5_find', 'idea', 'q6_challenges', 'q7_stall']],
-    ['abroad', { q1: ['outside-uae'], q2: ['31-45'] }, ['q4_trips', 'q5_again', 'idea', 'q6_challenges', 'q9_trips']],
+    ['visitor', { q1: ['dubai'], q2: ['21-30'], q3: ['no'] }, ['q3', 'q4_trips', 'q5_again', 'idea', 'q6_challenges', 'q8_team', 'q9_trips', 'q9_spend']],
+    ['local youth', { q1: ['al-dhafra'], q2: ['16-20'], q3: ['no'] }, ['q3', 'q4_local', 'q5_paid', 'idea', 'q6_challenges', 'q7_crew', 'q7_conditions', 'q8_team', 'q9_spend']],
+    ['local adult', { q1: ['al-dhafra'], q2: ['46-plus'], q3: ['no'] }, ['q3', 'q4_local', 'idea', 'q6_challenges', 'q7_roles', 'q8_team', 'q9_spend']],
+    ['seller outside Al Dhafra', { q1: ['sharjah'], q2: ['21-30'], q3: ['helps'] }, ['q3', 'q4_sold', 'q5_repeat', 'q5_find', 'idea', 'q6_challenges', 'q7_stall', 'q9_spend']],
+    ['abroad', { q1: ['outside-uae'], q2: ['31-45'] }, ['q4_trips', 'q5_again', 'idea', 'q6_challenges', 'q9_trips', 'q9_spend']],
     ['under 16', { q1: ['dubai'], q2: [UNDER_16] }, ['q4_trips', 'idea', 'q6_challenges', 'q9_family']],
     ['under 16 in Al Dhafra', { q1: ['al-dhafra'], q2: [UNDER_16] }, ['q4_local', 'idea', 'q6_challenges']],
-  ])('%s gets their own set, with the idea after today\'s questions, in 10 screens or fewer', (_name, picks, own) => {
+  ])('%s gets their own set, with the idea after today\'s questions, in 11 screens or fewer', (_name, picks, own) => {
     const r = answered(picks as Record<string, string[]>)
     expect(pathFor(r)).toEqual(['about', ...own, 'q10'])
-    expect(pathFor(r).length).toBeLessThanOrEqual(10)
+    expect(pathFor(r).length).toBeLessThanOrEqual(11)
     expect(plannedLength(r)).toBe(pathFor(r).length)
     const asked = questionsOnPath(r).map((q) => q.id)
     for (const id of ALWAYS_ASKED) expect(asked).toContain(id)
@@ -68,6 +71,9 @@ describe('branching', () => {
   it('needs both picks on the first screen before going on', () => {
     expect(problemWith(screenById.about, answered({ q1: ['dubai'] }))).toBe('required')
     expect(pathFor(answered({ q1: ['dubai'] }))).toEqual(['about'])
+    const noGender = answered({ q1: ['dubai'], q2: ['16-20'] })
+    delete noGender.answers.q2_gender
+    expect(problemWith(screenById.about, noGender)).toBe('required')
     expect(nextStep(answered({ q1: ['dubai'], q2: ['16-20'] }), 'about')).toBe('q3')
   })
 
@@ -110,7 +116,7 @@ describe('payload', () => {
       q8_team: ['yes'],
     })
     const payload = buildPayload(r, meta)
-    expect(Object.keys(payload.answers)).toEqual(['q1', 'q2', 'q3', 'q4_sold', 'q5_repeat', 'q5_find', 'q6', 'q7_stall'])
+    expect(Object.keys(payload.answers)).toEqual(['q1', 'q2', 'q2_gender', 'q3', 'q4_sold', 'q5_repeat', 'q5_find', 'q6', 'q7_stall'])
     expect(Object.keys(payload)).not.toContain('email')
   })
 

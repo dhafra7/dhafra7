@@ -88,12 +88,14 @@ const response = {
   answers: {
     q1: { choices: ['dubai'], other: '' },
     q2: { choices: ['46-plus'], other: '' },
+    q2_gender: { choices: ['male'], other: '' },
     q3: { choices: ['no'], other: '' },
     q4_trips: { choices: ['once-festival'], other: '' },
     q5_again: { choices: ['distance'], other: '' },
     q6: { choices: ['3'], other: '' },
     q8_team: { choices: ['maybe'], other: '' },
     q9_trips: { choices: ['1'], other: '' },
+    q9_spend: { choices: ['1-50'], other: '' },
   },
   notes: '3/5',
 }

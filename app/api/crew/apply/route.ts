@@ -22,6 +22,7 @@ interface Body {
   occupationOther: string;
   experienceOther: string;
   languagesOther: string;
+  from: string;
 }
 
 /** An email, or a phone number with at least 9 digits. */
@@ -58,6 +59,7 @@ export const POST = wrap(async (req) => {
     .map((l) => String(l).trim().slice(0, 40)).filter(Boolean).slice(0, 16)
     .flatMap((l) => (l === "Other" ? String(b.languagesOther ?? "").split(",").map((x) => x.trim().slice(0, 40)).filter(Boolean) : [l]));
   if (languages.length === 0) return bad("Pick at least one language you speak");
+  const from = String(b.from ?? "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 40);
 
   const store = getStore();
   let id = newId("CREW");
@@ -76,6 +78,7 @@ export const POST = wrap(async (req) => {
     why,
     guardianName: minor ? b.guardianName.trim() : "",
     guardianContact: minor ? b.guardianContact.trim() : "",
+    from,
     lessons: {},
     status: "applied",
     quizScore: null,
