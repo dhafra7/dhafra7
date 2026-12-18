@@ -48,6 +48,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <Link href="/season">Season calendar</Link>
                 <Link href="/table">Leaderboard</Link>
                 <Link href="/visit">Plan your visit</Link>
+                <Link href="/experience">Experience the Championship</Link>
+                <Link href="/fan">Free fan pass</Link>
                 <Link href="/about">About and FAQ</Link>
               </div>
               <div>
@@ -60,6 +62,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <div>
                 <h2 className="label">Round tools</h2>
                 <Link href="/judge">Judges</Link>
+                <Link href="/cafe">Partner cafes</Link>
                 <Link href="/organiser">Organiser</Link>
                 <Link href="/overlay">Broadcast view</Link>
                 <Link href="/feedback">Tester feedback</Link>

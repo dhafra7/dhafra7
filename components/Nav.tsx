@@ -11,12 +11,15 @@ const primary = [
   ["/register", "Team selection"],
   ["/crew", "Youth crew"],
   ["/visit", "Visit"],
+  ["/experience", "Play"],
   ["/about", "About"],
 ];
 
 const extra = [
   ["/join/status", "Check application"],
   ["/contact", "Contact"],
+  ["/fan", "Fan pass"],
+  ["/cafe", "Partner cafes"],
   ["/judge", "Judges"],
   ["/organiser", "Organiser"],
   ["/feedback", "Tester feedback"],

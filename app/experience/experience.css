@@ -1,0 +1,66 @@
+/* Experience the Championship */
+.experience-page .xp-banner { margin-top: 0; }
+.experience-page .xp-steps { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 20px 0 24px; padding: 0; }
+.experience-page .xp-steps li { display: flex; align-items: center; gap: 8px; padding: 8px 14px 8px 8px; background: white; border: 1px solid var(--line); font-size: 14px; font-weight: 600; color: var(--body); }
+.experience-page .xp-steps li[data-state="now"] { border-color: var(--sun); color: var(--night); box-shadow: inset 0 -3px 0 var(--sun); }
+.experience-page .xp-steps li[data-state="done"] { color: var(--night); }
+.experience-page .xp-num { display: inline-grid; place-items: center; width: 26px; height: 26px; background: var(--paper); font: 400 15px/1 var(--display); }
+.experience-page [data-state="now"] .xp-num, .experience-page [data-state="done"] .xp-num { background: var(--sun); color: white; }
+.experience-page .xp-sheet { max-width: 1040px; }
+.experience-page .xp-sheet h2 { font-size: clamp(24px, 2.4vw, 32px); }
+.experience-page .xp-teams { margin-top: 18px; }
+.experience-page .xp-name { max-width: 360px; margin-top: 22px; }
+.experience-page .xp-play-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 14px; }
+.experience-page .xp-play-head .em-icon { color: var(--sun); }
+
+/* Game */
+.experience-page .game-hud { display: flex; flex-wrap: wrap; gap: 8px 26px; align-items: flex-end; padding: 12px 16px; background: var(--night); color: white; }
+.experience-page .game-hud small { display: block; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #f0d7c9; }
+.experience-page .game-hud strong { font: 400 28px/1.1 var(--display); letter-spacing: .02em; font-variant-numeric: tabular-nums; }
+.experience-page .game-slosh { flex: 1; min-width: 160px; }
+.experience-page .game-slosh-bar { display: block; height: 14px; margin-top: 6px; background: linear-gradient(90deg, #ffffff22 72%, #ff814a44 72%); }
+.experience-page .game-slosh-bar span { display: block; height: 100%; background: #4aa3c8; transition: width .08s linear; }
+.experience-page .game-slosh-bar span[data-hot] { background: #ff6a3d; }
+.experience-page .game-canvas { display: block; width: 100%; height: auto; aspect-ratio: 960 / 420; touch-action: none; user-select: none; cursor: pointer; }
+.experience-page .game-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 14px; }
+.experience-page .game-btn { min-width: 200px; min-height: 64px; font-size: 20px; touch-action: none; user-select: none; }
+.experience-page .game-tip { flex: 1; min-width: 240px; font-size: 15px; color: var(--body); }
+
+/* Results */
+.experience-page .xp-results { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: var(--gutter); align-items: start; }
+.experience-page .xp-big { font: 400 clamp(56px, 7vw, 84px)/1 var(--display); color: var(--sun); margin: 10px 0 12px; }
+.experience-page .xp-place { font-size: 19px; color: var(--night); }
+.experience-page .xp-small { font-size: 14px; margin-top: 10px; }
+.experience-page .xp-board { padding: clamp(18px, 2vw, 26px); background: white; border: 1px solid var(--line); }
+.experience-page .xp-board h2 { font-size: 24px; margin-bottom: 12px; }
+.experience-page .xp-board tbody tr { animation: xp-in .35s ease-out; }
+@keyframes xp-in { from { opacity: 0; transform: translateY(-8px); } }
+.experience-page .xp-cup-title { margin-top: 26px; font-size: 18px; }
+.experience-page .xp-cup { list-style: none; margin: 10px 0 0; padding: 0; columns: 2 220px; column-gap: 24px; }
+.experience-page .xp-cup li { display: grid; grid-template-columns: 24px 1fr auto 64px; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--line); break-inside: avoid; font-size: 15px; }
+.experience-page .xp-cup li[data-mine] { font-weight: 700; color: var(--night); }
+
+/* Treat */
+.experience-page .xp-treat { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+.experience-page .xp-treat h2 { font-size: 28px; margin-bottom: 8px; }
+.experience-page .xp-offers { list-style: none; margin: 18px 0; padding: 0; border-top: 2px solid var(--night); }
+.experience-page .xp-offers li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.experience-page .xp-offers span { display: block; margin-top: 2px; }
+
+/* Next episode */
+.experience-page .xp-next { padding: clamp(28px, 4vw, 52px); border-top: 8px solid var(--sun); }
+.experience-page .xp-next h2 { color: white; font-size: clamp(30px, 4vw, 48px); margin: 10px 0 4px; }
+.experience-page .xp-next-place { font-size: 20px; color: #ffd7b7; margin-bottom: 14px; }
+.experience-page .xp-next p { max-width: 60ch; }
+.experience-page .xp-next .xp-small { color: #f0d7c9; }
+.experience-page .xp-next-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 24px; }
+.experience-page .xp-next .link-btn { color: #ffb48f; }
+
+@media (max-width: 860px) {
+  .experience-page .xp-results, .experience-page .xp-treat { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .experience-page .game-btn { width: 100%; }
+  .experience-page .game-hud { gap: 6px 18px; }
+  .experience-page .game-hud strong { font-size: 22px; }
+}
