@@ -18,7 +18,7 @@ Round 1 is a simulation built on real places and public data. This page lists wh
 - The seven teams and their names until a tester claims one.
 - The three judges, their names and PINs.
 - Every score and every time.
-- The six crew shifts, their times, capacities, pay rate (AED 40 an hour) and check-in codes.
+- The six crew shifts, their times, capacities, pay rate (AED 60 an hour, the rate in our pilot budget) and check-in codes.
 - Dhafra7 Souq stall list.
 - Round dates 18 to 19 December 2026 inside the festival window.
 - The three partner cafes on the fan pass, until each cafe approves its listing. Every cafe visit is recorded as a test unless the cafe marks it real.

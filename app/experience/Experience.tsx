@@ -8,6 +8,7 @@ import Standings from "@/components/Standings";
 import { postJson } from "@/components/live";
 import "@/components/fanpass.css";
 import { SEASON } from "@/lib/content";
+import { LOCAL_PAY, LOCAL_PAY_TOTAL, SHIFT_PAY_AED, SHIFT_HOURS, CREW_RATE_AED } from "@/lib/impact";
 import { OWN_TEAM_BONUS, PICK_POINTS, SIM_EPISODES, type SimEvent } from "@/lib/simseason";
 import { EMIRATES, type Challenge, type ChallengeResult, type Emirate, type Standing } from "@/lib/types";
 import type { FanPass } from "@/lib/fanpass";
@@ -231,6 +232,7 @@ export default function Experience() {
 
             {step === 6 && (
               <>
+                <LocalGain passId={pass.id} />
                 <section className="xp-treat" aria-labelledby="treat-title">
                   <FanPassCard pass={pass} />
                   <div>
@@ -330,5 +332,43 @@ function Offers({ cafes, title }: { cafes: Cafe[]; title: string }) {
         ))}
       </ul>
     </div>
+  );
+}
+
+// The point of the season: who in Al Dhafra is paid when two episodes run. Pilot budget figures, not payments made.
+function LocalGain({ passId }: { passId: string }) {
+  const fmt = (n: number) => n.toLocaleString("en-US");
+  return (
+    <section className="xp-gain" aria-labelledby="gain-title">
+      <p className="eyebrow">Who in Al Dhafra gains</p>
+      <h2 id="gain-title">What these two episodes leave behind</h2>
+      <p className="xp-gain-total">
+        <strong>AED {fmt(LOCAL_PAY_TOTAL * 2)}</strong>
+        <span>planned pay for local people over two episodes. That is AED {fmt(LOCAL_PAY_TOTAL)} each.</span>
+      </p>
+      <div className="xp-gain-grid">
+        <article className="card">
+          <h3>A young person on the crew</h3>
+          <p>Takes the course. Books a shift. The shift lead gives a check-in code on the day.</p>
+          <p className="xp-gain-num">AED {SHIFT_PAY_AED} <small>for one {SHIFT_HOURS}-hour shift, at AED {CREW_RATE_AED} an hour</small></p>
+          <Link className="go" href="/crew">Try the crew path <Arrow /></Link>
+        </article>
+        <article className="card">
+          <h3>A partner cafe</h3>
+          <p>You show your pass. Staff scan it and give their own offer. The visit is counted.</p>
+          <p className="xp-gain-num">Your pass <small dir="ltr">{passId}</small></p>
+          <Link className="go" href={`/cafe?code=${passId}`}>Check it as the cafe (PIN 4401) <Arrow /></Link>
+        </article>
+        <article className="card">
+          <h3>Local masters and suppliers</h3>
+          <p>Masters judge each challenge. Palm fronds, firepits and cooking supplies are bought locally.</p>
+          <p className="xp-gain-num">AED {fmt(LOCAL_PAY[2].aed + LOCAL_PAY[3].aed)} <small>each episode</small></p>
+        </article>
+      </div>
+      <p className="muted xp-small">
+        Figures from our pilot budget. Nothing has been paid yet: no real episode has run.
+        Cafe visits are counted only when staff scan a pass, and tests are kept apart.
+      </p>
+    </section>
   );
 }

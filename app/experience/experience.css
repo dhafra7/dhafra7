@@ -150,3 +150,18 @@
   .experience-page .live-lane { grid-template-columns: 20px 96px minmax(0, 1fr) 62px; gap: 6px; }
   .experience-page .live-foot { padding: 14px; }
 }
+
+/* Who in Al Dhafra gains: the end of the season */
+.experience-page .xp-gain { margin-block: 40px; padding: clamp(24px, 4vw, 44px); background: white; border: 1px solid var(--line); border-top: 8px solid var(--sun); }
+.experience-page .xp-gain h2 { font-size: clamp(28px, 3.4vw, 40px); margin: 8px 0 16px; }
+.experience-page .xp-gain-total { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin-bottom: 22px; }
+.experience-page .xp-gain-total strong { font-family: var(--display); font-weight: 400; font-size: clamp(40px, 6vw, 64px); color: var(--rust); line-height: 1; }
+.experience-page .xp-gain-total span { color: var(--body); font-size: 17px; max-width: 40ch; }
+.experience-page .xp-gain-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
+.experience-page .xp-gain-grid .card { margin: 0; display: flex; flex-direction: column; gap: 10px; background: var(--fog); }
+.experience-page .xp-gain-grid h3 { font-size: 19px; }
+.experience-page .xp-gain-grid p { color: var(--body); font-size: 15px; line-height: 1.55; }
+.experience-page .xp-gain-num { font-size: 26px !important; font-weight: 700; color: var(--night) !important; }
+.experience-page .xp-gain-num small { display: block; font-size: 13px; font-weight: 400; color: var(--body); }
+.experience-page .xp-gain-grid .go { margin-top: auto; align-self: flex-start; }
+@media (max-width: 900px) { .experience-page .xp-gain-grid { grid-template-columns: 1fr; } }

@@ -39,7 +39,7 @@ export default function ShiftsPage() {
       <header className="page-header">
         <p className="eyebrow">Youth crew</p>
         <h1>Round 1 shifts</h1>
-        <p className="lead">Liwa, 18 to 19 December (test round). Pay: AED 40 an hour.</p>
+        <p className="lead">Liwa, 18 to 19 December (test round). Pay: AED 60 an hour (proposed rate).</p>
         {!code && <p className="notice"><strong><a href="/crew">Apply first</a> to book.</strong></p>}
       </header>
       {error && <p className="error" role="alert">{error}</p>}

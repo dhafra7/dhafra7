@@ -4,6 +4,7 @@
 // (approximate centre of the Tal Moreeb festival ground). Team names, judges,
 // shifts and results are placeholders. Nothing here has been staged for real.
 
+import { CREW_RATE_AED } from "./impact";
 import type { Challenge, Judge, Round, Shift, Team } from "./types";
 import { EMIRATES } from "./types";
 
@@ -122,7 +123,7 @@ export function seedShifts(): Shift[] {
     endsAt: `${day}T${to}:00+04:00`,
     location,
     capacity,
-    hourlyRateAed: 40,
+    hourlyRateAed: CREW_RATE_AED,
     checkinCode: code,
   });
   return [

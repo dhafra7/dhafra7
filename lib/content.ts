@@ -16,7 +16,18 @@ export const SRC = {
   liwaVisitors: "https://www.wam.ae/en/article/bywhjcw-liwa-international-festival-2026-welcomes-over",
   liwaGuide: "https://platinumlist.net/guide/liwa-oasis-travel-guide/",
   stays: "https://www.bayut.com/mybayut/hotels-liwa-desert",
+  liwaVisitorsMO: "https://www.mediaoffice.abudhabi/en/arts-culture/liwa-international-festival-2026-liwa-2026-highlights-al-dhafra-region-as-leading-winter-tourism-destination-in-abu-dhabi/",
+  hotelGuests: "https://www.mediaoffice.abudhabi/en/tourism/abu-dhabis-culture-and-tourism-sectors-delivered-strong-growth-in-2025-with-26m-visitors/",
+  visaEid: "https://economymiddleeast.com/news/uae-residents-favor-local-luxury-as-domestic-trips-surge-with-dubai-capturing-70-percent-of-spending-visa",
+  brief: "https://tatweerhackathon.com/hackathon",
 };
+
+// The problem, in three sourced numbers. Checked 18 to 19 Dec 2026.
+export const PROBLEM = [
+  { n: "700,000+", text: "visits to Liwa International Festival in 23 days (Dec 2025 to Jan 2026).", src: "Abu Dhabi Media Office", href: SRC.liwaVisitorsMO },
+  { n: "147,900", text: "guests in Al Dhafra's hotels in the whole of 2025.", src: "Abu Dhabi Media Office", href: SRC.hotelGuests },
+  { n: "70%", text: "of UAE residents' local trip spending went to Dubai over Eid Al Adha 2025 (5 to 8 June).", src: "Visa, via Economy Middle East", href: SRC.visaEid },
+];
 
 export type SeasonStop = {
   round: string;

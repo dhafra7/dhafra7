@@ -364,3 +364,13 @@
 .home-pays h3 { font-size: 18px; margin-bottom: 8px; }
 .home-pays ul { margin: 0; padding-left: 18px; color: var(--body); font-size: 16px; line-height: 1.6; }
 .home-gains > div.home-pays { display: block; margin-top: 0; }
+
+/* The problem, with sourced numbers */
+.home-problem .home-problem-lead { font-size: 20px; line-height: 1.5; max-width: 52ch; margin: 14px 0 26px; color: var(--ink); }
+.home-problem .home-problem-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.home-problem article { background: white; border: 1px solid var(--line); border-top: 6px solid var(--sun); padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+.home-problem article strong { font-family: var(--display); font-weight: 400; font-size: 52px; line-height: 1; color: var(--night); }
+.home-problem article p { color: var(--body); line-height: 1.5; }
+.home-problem article .go { margin-top: auto; align-self: flex-start; }
+.home-problem .home-problem-quote { margin-top: 22px; max-width: 75ch; color: var(--body); font-size: 15px; line-height: 1.6; }
+@media (max-width: 900px) { .home-problem .home-problem-facts { grid-template-columns: 1fr; } }

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Arrow from "@/components/Arrow";
 import LiwaBackdrop from "@/components/LiwaBackdrop";
-import { SEASON, SRC, WHO_PAYS } from "@/lib/content";
+import { PROBLEM, SEASON, SRC, WHO_PAYS } from "@/lib/content";
 import "./home.css";
 
 export const revalidate = 60;
@@ -69,6 +69,27 @@ export default function Home() {
       </section>
 
       <div className="wrap">
+        <section className="home-problem section" aria-labelledby="problem">
+          <h2 id="problem">The problem</h2>
+          <p className="home-problem-lead">
+            Huge crowds come to Al Dhafra&apos;s festivals. Then they go home.
+            The region&apos;s hotels see only a small share of them.
+          </p>
+          <div className="home-problem-facts">
+            {PROBLEM.map((f) => (
+              <article key={f.n}>
+                <strong>{f.n}</strong>
+                <p>{f.text}</p>
+                <a className="go" href={f.href} target="_blank" rel="noreferrer">{f.src} <Arrow diagonal /></a>
+              </article>
+            ))}
+          </div>
+          <p className="home-problem-quote">
+            The Tatweer brief says it plainly: &ldquo;Most of the value of those visits leaves when the visitors do.&rdquo;
+            Visits and hotel stays measure different things. No public source gives spending per festival visitor. A pilot must measure it.
+          </p>
+        </section>
+
         <section className="home-steps section" aria-labelledby="how">
           <h2 id="how">How it works</h2>
           <ol>

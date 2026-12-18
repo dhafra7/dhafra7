@@ -58,7 +58,7 @@ function memStore(): Store {
 const SYNCED: Record<string, string[]> = {
   challenge: ["title", "type", "description", "judgeRole", "unit"],
   judge: ["name", "role"],
-  shift: ["title", "location", "startsAt", "endsAt"],
+  shift: ["title", "location", "startsAt", "endsAt", "hourlyRateAed"],
 };
 async function syncSeedText(client: SupabaseClient) {
   const seeds = seedRecords().filter((r) => SYNCED[r.kind]);
