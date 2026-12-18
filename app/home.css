@@ -170,7 +170,6 @@
 .home-round .posters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
 .home-round .still { position: relative; background: var(--night); aspect-ratio: 1.48; }
 .home-round .still img { object-fit: cover; }
-.home-round .poster > .still .credit { position: absolute; right: 6px; bottom: 4px; font-size: 10px; line-height: 1.2; color: #ffffffcc; text-shadow: 0 1px 2px #00000099; }
 .home-round .still span {
   position: absolute;
   bottom: 0;
@@ -217,7 +216,9 @@
   padding: 10px 18px 9px 12px;
   clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
 }
-.challenge-dialog .still .credit { position: absolute; right: 10px; bottom: 8px; font-size: 11px; color: #ffffffd9; text-shadow: 0 1px 2px #00000080; }
+.challenge-dialog .still .credit { position: absolute; right: 0; bottom: 0; margin: 0; padding: 2px 6px; font-size: 10px; line-height: 1.4; color: #ffffffb3; background: #2a0f0640; }
+.challenge-dialog .still .credit a { color: inherit; text-decoration-color: #ffffff59; text-underline-offset: 2px; }
+.challenge-dialog .still .credit a:hover { color: white; text-decoration-color: currentColor; }
 .challenge-dialog .body { padding: 24px 28px 28px; }
 .home-round .challenge-dialog .label { display: block; margin-top: 0; color: var(--rust); font-size: 11px; letter-spacing: .075em; margin-bottom: 8px; }
 .home-round .challenge-dialog h3 { font-size: 26px; line-height: 1.15; min-height: 0; margin: 0 0 12px; }
@@ -317,7 +318,6 @@
   .home-round .still span { font-size: 17px; padding: 8px 14px 8px 8px; }
   .home-round .story .label { margin-top: 0; font-size: 10px; }
   .home-round .poster { padding-bottom: 16px; }
-  .home-round .poster > .still .credit { max-width: calc(100% - 46px); text-align: right; color: #fff; }
   .home-round .badge { margin-top: 8px; font-size: 12px; }
   .challenge-dialog .body { padding: 20px; }
   .home-round .challenge-dialog h3 { font-size: 22px; }
@@ -343,7 +343,6 @@
   .home-fixture h2 { font-size: 19px; }
   .home-fixture p, .home-fixture .venue a { font-size: 12px; }
   .home .section-head h2 { font-size: 27px; }
-  .home-round .poster > .still .credit { right: 3px; max-width: calc(100% - 41px); font-size: 9px; }
 }
 
 /* Story home: how it works, who gains */

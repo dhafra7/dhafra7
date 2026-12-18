@@ -5,7 +5,8 @@ import Arrow from "@/components/Arrow";
 import { STATUS_LABEL } from "@/components/status";
 import type { Challenge } from "@/lib/types";
 
-type Props = { challenge: Challenge; credit?: string };
+export type PhotoCredit = { author: string; source: string; licence: string; licenceUrl: string };
+type Props = { challenge: Challenge; credit?: PhotoCredit };
 
 // A challenge card. The title button covers the whole card and opens the full description in a modal.
 export default function ChallengeCard({ challenge: c, credit }: Props) {
@@ -15,7 +16,6 @@ export default function ChallengeCard({ challenge: c, credit }: Props) {
       <div className="still">
         <Image src={`/photos/${c.id}.jpg`} alt="" fill unoptimized />
         <span>C{c.order}</span>
-        {credit && <small className="credit">{credit}</small>}
       </div>
       <div className="story">
         <span className="label">{c.type}</span>
@@ -36,7 +36,12 @@ export default function ChallengeCard({ challenge: c, credit }: Props) {
         <div className="still">
           <Image src={`/photos/${c.id}.jpg`} alt="" fill unoptimized />
           <span>C{c.order}</span>
-          {credit && <small className="credit">{credit}</small>}
+          {credit && (
+            <small className="credit">
+              Photo: <a href={credit.source} target="_blank" rel="noreferrer">{credit.author}</a>,{" "}
+              <a href={credit.licenceUrl} target="_blank" rel="noreferrer">{credit.licence}</a>
+            </small>
+          )}
         </div>
         <div className="body">
           <span className="label">{c.type}</span>
@@ -48,7 +53,7 @@ export default function ChallengeCard({ challenge: c, credit }: Props) {
           })}
           <small>Judges: {c.judgeRole}</small>
           <form method="dialog">
-            <button className="btn">Close</button>
+            <button className="btn" autoFocus>Close</button>
           </form>
         </div>
       </dialog>
