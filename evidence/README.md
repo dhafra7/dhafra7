@@ -12,7 +12,7 @@ Everything a judge needs to check our claims, in one place.
 | [testing/test-results](testing/test-results) | Automated scoring tests and the tester results table | Scoring tests done; tester table to fill |
 | [testing/anonymised-tester-feedback](testing/anonymised-tester-feedback) | What outside testers said | Milestone 3 testers linked; more to add |
 | [testing/improvements-made](testing/improvements-made) | What we changed after testing | Started |
-| [pilot/simulated-episode](pilot/simulated-episode) | The "Experience the Championship" simulation and its recording | Built; recording to add |
+| [pilot/simulated-episode](pilot/simulated-episode) | The two-episode "Experience the Championship" simulation and its recording | Built; recording to add |
 | [pilot/scoring-records](pilot/scoring-records) | Score sheets from the judge screen | To fill |
 | [pilot/fan-pass-test-records](pilot/fan-pass-test-records) | Cafe tests of the fan pass, and any real uses | To fill |
 | [sustainability/supplier-quotations](sustainability/supplier-quotations) | Written quotes from suppliers | To fill |

@@ -89,7 +89,7 @@ export default function CafeDesk() {
         </header>
         <form className="sheet pin-form" onSubmit={login}>
           <p className="notice">
-            Test PINs: <strong>4401</strong>, <strong>4402</strong> and <strong>4403</strong>, one for each test cafe.
+            Test PINs: <strong>4401</strong> to <strong>4405</strong>, one for each test listing (4404 and 4405 are on Dalma).
           </p>
           <label className="field" htmlFor="cafe-pin">
             Cafe PIN

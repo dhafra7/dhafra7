@@ -1,9 +1,9 @@
 # Scoring, fan-pass and game test results
 
-Automated run: 18 Dec 2026, 06:04 UAE time. Script: `scripts/scoring-tests.py`. Browser checks: run in headless Chrome.
+Automated run: 18 Dec 2026, 06:22 UAE time. Script: `scripts/scoring-tests.py`. Browser checks: run in headless Chrome.
 Server: local production build (`npm run build && npm start`), memory storage, the same code as the site.
 
-**Result: 62 of 62 checks passed.**
+**Result: 68 of 68 checks passed.**
 
 | # | Test case | Check | Result |
 |---|---|---|---|
@@ -64,6 +64,12 @@ Server: local production build (`npm run build && npm start`), memory storage, t
 | G1 | Game: only real passes and real times | An impossible game time is rejected | PASS |
 | G2 | Game: scored by the same engine | A run is ranked against 6 simulated teams | PASS |
 | G2 | Game: scored by the same engine | Game points follow the 7 to 1 rule | PASS |
+| G4 | Game: two episodes, one season table | Episode 2 needs an Episode 1 run first | PASS |
+| G4 | Game: two episodes, one season table | Someone else's Episode 1 cannot be used | PASS |
+| G4 | Game: two episodes, one season table | An impossible oyster count is rejected | PASS |
+| G4 | Game: two episodes, one season table | Episode 2 is scored (most oysters wins: 40 gives 1st, 7 points) | PASS |
+| G4 | Game: two episodes, one season table | Season table adds both episodes for every team | PASS |
+| G4 | Game: two episodes, one season table | Season table shows two challenges per team | PASS |
 | G3 | Game: kept apart from official results | Game runs never change the official leaderboard | PASS |
 | G3 | Game: kept apart from official results | Fans' cup counts real plays by emirate | PASS |
 | 2 | All seven teams appear | Leaderboard page shows 7 team rows | PASS |

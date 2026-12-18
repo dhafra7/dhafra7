@@ -43,14 +43,17 @@ export function seedCafes(): Cafe[] {
     { id: "cafe1", name: "Partner cafe 1 (placeholder)", town: "Liwa (Mezaira'a)", offer: "Your emirate flag and first name on your iced coffee foam.", pin: process.env.CAFE_PIN_1 || "4401", placeholder: true },
     { id: "cafe2", name: "Partner cafe 2 (placeholder)", town: "Madinat Zayed", offer: "Free date with any coffee.", pin: process.env.CAFE_PIN_2 || "4402", placeholder: true },
     { id: "cafe3", name: "Partner cafe 3 (placeholder)", town: "Ruwais", offer: "10% off one drink.", pin: process.env.CAFE_PIN_3 || "4403", placeholder: true },
+    { id: "cafe4", name: "Dalma partner 1 (placeholder)", town: "Dalma Island", offer: "Free karak with any breakfast.", pin: process.env.CAFE_PIN_4 || "4404", placeholder: true },
+    { id: "cafe5", name: "Dalma partner 2 (placeholder)", town: "Dalma Island", offer: "Fan price on a fresh fish lunch.", pin: process.env.CAFE_PIN_5 || "4405", placeholder: true },
   ];
 }
 
-/** Cafes, adding the placeholder ones the first time (an older database has none yet). */
+/** Cafes, adding any placeholder cafe the database does not have yet. Edited cafes are never overwritten. */
 export async function listCafes(store: Store = getStore()): Promise<Cafe[]> {
   let cafes = await store.list<Cafe>("cafe");
-  if (cafes.length === 0) {
-    for (const c of seedCafes()) await store.put("cafe", c);
+  const missing = seedCafes().filter((s) => !cafes.some((c) => c.id === s.id));
+  if (missing.length) {
+    for (const c of missing) await store.put("cafe", c);
     cafes = await store.list<Cafe>("cafe");
   }
   return cafes.sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }));

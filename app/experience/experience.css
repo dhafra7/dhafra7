@@ -64,3 +64,24 @@
   .experience-page .game-hud { gap: 6px 18px; }
   .experience-page .game-hud strong { font-size: 22px; }
 }
+
+/* Two-episode season */
+.experience-page .xp-ep { font-size: 13px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; color: var(--rust); margin-bottom: 4px; }
+.experience-page .xp-travel { display: flex; justify-content: space-between; gap: 16px; padding: 18px 20px; margin-bottom: 22px; background: var(--fog); border-inline-start: 4px solid var(--sun); }
+.experience-page .xp-travel .em-icon { color: var(--sun); flex: none; }
+.experience-page .xp-travel-line { font: 400 clamp(26px, 3vw, 36px)/1.15 var(--display); color: var(--night); margin: 2px 0 6px; }
+.experience-page .xp-travel-line span { color: var(--sun); padding-inline: 8px; }
+.experience-page .xp-offers-block { margin-top: 20px; }
+.experience-page .xp-offers-block h3 { font-size: 16px; margin-bottom: 4px; }
+.experience-page .xp-score .xp-offers { margin: 8px 0 0; }
+.experience-page .xp-score .xp-offers li { padding: 9px 0; font-size: 15px; }
+.experience-page .xp-treat .link-btn { display: inline-flex; align-items: center; margin-top: 10px; }
+.experience-page .xp-treat + .xp-next { margin-top: 40px; }
+.experience-page .xp-season { list-style: none; margin: 22px 0 10px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 8px; }
+.experience-page .xp-season li { padding: 12px 14px; border: 1px solid #ffffff30; display: grid; gap: 2px; }
+.experience-page .xp-season li small { color: #f0d7c9; font-size: 12px; }
+.experience-page .xp-season li strong { color: white; font-size: 16px; }
+.experience-page .xp-season li span { color: #f0d7c9; font-size: 13px; }
+.experience-page .xp-season li[data-played] { border-color: var(--sun); background: #d9531e2e; }
+.experience-page .game-breath-bar { background: #ffffff22; }
+.experience-page .xp-big small { font-size: .4em; color: var(--night); letter-spacing: .02em; }

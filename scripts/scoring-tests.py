@@ -206,6 +206,22 @@ st_g = j.get("play", {}).get("standings", [])
 me = [x for x in st_g if x["emirate"] == "Ajman"]
 check(E, "G2", "A run is ranked against 6 simulated teams", s == 201 and len(st_g) == 7 and me and me[0]["position"] == 1 and me[0]["points"] == 7, f"{me}")
 check(E, "G2", "Game points follow the 7 to 1 rule", sorted(x["points"] for x in st_g) == [1, 2, 3, 4, 5, 6, 7] or len(set(x["points"] for x in st_g)) < 7)
+ep1 = j.get("play", {})
+s, j = call("/api/experience", {"passCode": code, "episode": 2, "oysters": 18})
+check(E, "G4", "Episode 2 needs an Episode 1 run first", s == 409)
+s_other, j_other = call("/api/fan", {"emirate": "Dubai"})
+s, j = call("/api/experience", {"passCode": j_other["pass"]["id"], "episode": 2, "oysters": 18, "prevPlayId": ep1.get("id")})
+check(E, "G4", "Someone else's Episode 1 cannot be used", s == 409)
+s, j = call("/api/experience", {"passCode": code, "episode": 2, "oysters": 99, "prevPlayId": ep1.get("id")})
+check(E, "G4", "An impossible oyster count is rejected", s == 400)
+s, j = call("/api/experience", {"passCode": code, "episode": 2, "oysters": 40, "prevPlayId": ep1.get("id")})
+p2 = j.get("play", {})
+e1 = {e["teamId"]: e["points"] for e in ep1.get("entries", [])}
+e2 = {e["teamId"]: e["points"] for e in p2.get("entries", [])}
+season = {x["teamId"]: x["points"] for x in p2.get("standings", [])}
+check(E, "G4", "Episode 2 is scored (most oysters wins: 40 gives 1st, 7 points)", s == 201 and e2.get("t4") == 7, f"{e2}")
+check(E, "G4", "Season table adds both episodes for every team", len(season) == 7 and all(season[t] == e1[t] + e2[t] for t in season), f"{season}")
+check(E, "G4", "Season table shows two challenges per team", all(len(x["perChallenge"]) == 2 for x in p2.get("standings", [])))
 check(E, "G3", "Game runs never change the official leaderboard", pts(state()) == official)
 s, j = call("/api/experience")
 check(E, "G3", "Fans' cup counts real plays by emirate", s == 200 and any(c["emirate"] == "Ajman" and c["plays"] >= 1 for c in j["cup"]))
@@ -241,7 +257,7 @@ print(f"\n{passed}/{len(rows)} checks passed")
 if OUT:
     uae = datetime.now(timezone(timedelta(hours=4))).strftime("%d %b %Y, %H:%M")
     names = {1: "Points: 1st gets 7, 7th gets 1", 2: "All seven teams appear", 3: "Leaderboard updates when a judge publishes", 4: "Results stay after a refresh", 5: "Points add up across challenges", 6: "Invalid scores are rejected", 7: "No double points from a repeat submission", 8: "Ties are handled the same way every time", 9: "The public cannot change results",
-             "F1": "Fan makes a pass", "F2": "Cafe checks a code", "F3": "Cafe records a use", "F4": "Organiser sees the uses", "G1": "Game: only real passes and real times", "G2": "Game: scored by the same engine", "G3": "Game: kept apart from official results"}
+             "F1": "Fan makes a pass", "F2": "Cafe checks a code", "F3": "Cafe records a use", "F4": "Organiser sees the uses", "G1": "Game: only real passes and real times", "G2": "Game: scored by the same engine", "G3": "Game: kept apart from official results", "G4": "Game: two episodes, one season table"}
     lines = [
         "# Scoring, fan-pass and game test results",
         "",

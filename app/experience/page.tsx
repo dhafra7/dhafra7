@@ -4,7 +4,7 @@ import "./experience.css";
 
 export const metadata: Metadata = {
   title: "Experience the Championship",
-  description: "Pick an emirate, play The Well Run, watch the leaderboard, and get a cafe offer. A simulated episode.",
+  description: "Pick an emirate, play at Liwa and Dalma, watch your points carry over, and get a fan pass. A simulated season.",
 };
 
 export default function ExperiencePage() {
