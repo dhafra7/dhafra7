@@ -1,9 +1,9 @@
-# Scoring, fan-pass and game test results
+# Scoring, fan pass and prediction test results
 
-Automated run: 18 Dec 2026, 06:22 UAE time. Script: `scripts/scoring-tests.py`. Browser checks: run in headless Chrome.
+Automated run: 18 Dec 2026, 06:59 UAE time. Script: `scripts/scoring-tests.py`. Browser checks: run in headless Chrome.
 Server: local production build (`npm run build && npm start`), memory storage, the same code as the site.
 
-**Result: 68 of 68 checks passed.**
+**Result: 70 of 70 checks passed.**
 
 | # | Test case | Check | Result |
 |---|---|---|---|
@@ -60,18 +60,20 @@ Server: local production build (`npm run build && npm start`), memory storage, t
 | F4 | Organiser sees the uses | Organiser sees uses per cafe, tests kept apart | PASS |
 | F4 | Organiser sees the uses | Fan pass uses never change team points | PASS |
 | F4 | Organiser sees the uses | Fan pass records survive a simulation reset | PASS |
-| G1 | Game: only real passes and real times | A game run needs a real fan pass | PASS |
-| G1 | Game: only real passes and real times | An impossible game time is rejected | PASS |
-| G2 | Game: scored by the same engine | A run is ranked against 6 simulated teams | PASS |
-| G2 | Game: scored by the same engine | Game points follow the 7 to 1 rule | PASS |
-| G4 | Game: two episodes, one season table | Episode 2 needs an Episode 1 run first | PASS |
-| G4 | Game: two episodes, one season table | Someone else's Episode 1 cannot be used | PASS |
-| G4 | Game: two episodes, one season table | An impossible oyster count is rejected | PASS |
-| G4 | Game: two episodes, one season table | Episode 2 is scored (most oysters wins: 40 gives 1st, 7 points) | PASS |
-| G4 | Game: two episodes, one season table | Season table adds both episodes for every team | PASS |
-| G4 | Game: two episodes, one season table | Season table shows two challenges per team | PASS |
-| G3 | Game: kept apart from official results | Game runs never change the official leaderboard | PASS |
-| G3 | Game: kept apart from official results | Fans' cup counts real plays by emirate | PASS |
+| P1 | Predict: picks are checked | Predicting needs a real fan pass | PASS |
+| P1 | Predict: picks are checked | All three picks are needed before an episode | PASS |
+| P1 | Predict: picks are checked | A pick must be a real emirate | PASS |
+| P2 | Predict: episode scored by the same engine | Episode 1 is scored: 3 challenges, 7 teams each | PASS |
+| P2 | Predict: episode scored by the same engine | Each challenge gives points by the 7 to 1 rule | PASS |
+| P2 | Predict: episode scored by the same engine | Prediction points match the picks (3 per right winner, +1 for own team) | PASS |
+| P2 | Predict: episode scored by the same engine | Season table after Episode 1 matches the challenge points | PASS |
+| P3 | Predict: two episodes, one season table | Episode 2 needs Episode 1 first | PASS |
+| P3 | Predict: two episodes, one season table | Someone else's Episode 1 cannot be used | PASS |
+| P3 | Predict: two episodes, one season table | Season table adds both episodes for every team | PASS |
+| P3 | Predict: two episodes, one season table | Season table shows six challenges per team | PASS |
+| P3 | Predict: two episodes, one season table | Prediction points carry over the season | PASS |
+| P4 | Predict: fans league, kept apart from official results | Fans' league adds real prediction points by emirate | PASS |
+| P4 | Predict: fans league, kept apart from official results | Predictions never change the official leaderboard | PASS |
 | 2 | All seven teams appear | Leaderboard page shows 7 team rows | PASS |
 | 3 | Leaderboard updates when a judge publishes | Open leaderboard page updates by itself within 3 seconds | PASS |
 | 4 | Results stay after a refresh | After a page reload the published points are still shown | PASS |

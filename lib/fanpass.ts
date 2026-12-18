@@ -40,9 +40,9 @@ export interface Redemption {
 // Placeholder cafes until the team sends the real, approved listings.
 export function seedCafes(): Cafe[] {
   return [
-    { id: "cafe1", name: "Partner cafe 1 (placeholder)", town: "Liwa (Mezaira'a)", offer: "Your emirate flag and first name on your iced coffee foam.", pin: process.env.CAFE_PIN_1 || "4401", placeholder: true },
-    { id: "cafe2", name: "Partner cafe 2 (placeholder)", town: "Madinat Zayed", offer: "Free date with any coffee.", pin: process.env.CAFE_PIN_2 || "4402", placeholder: true },
-    { id: "cafe3", name: "Partner cafe 3 (placeholder)", town: "Ruwais", offer: "10% off one drink.", pin: process.env.CAFE_PIN_3 || "4403", placeholder: true },
+    { id: "cafe1", name: "911 Cafe", town: "Town to be confirmed", offer: "Offer to be confirmed by the cafe.", pin: process.env.CAFE_PIN_1 || "4401", placeholder: true },
+    { id: "cafe2", name: "Trove Sweets", town: "Town to be confirmed", offer: "Offer to be confirmed by the cafe.", pin: process.env.CAFE_PIN_2 || "4402", placeholder: true },
+    { id: "cafe3", name: "Maison Aliza", town: "Town to be confirmed", offer: "Offer to be confirmed by the cafe.", pin: process.env.CAFE_PIN_3 || "4403", placeholder: true },
     { id: "cafe4", name: "Dalma partner 1 (placeholder)", town: "Dalma Island", offer: "Free karak with any breakfast.", pin: process.env.CAFE_PIN_4 || "4404", placeholder: true },
     { id: "cafe5", name: "Dalma partner 2 (placeholder)", town: "Dalma Island", offer: "Fan price on a fresh fish lunch.", pin: process.env.CAFE_PIN_5 || "4405", placeholder: true },
   ];

@@ -194,37 +194,58 @@ s, _ = call("/api/organiser", {"pin": ORG, "action": "reset"})
 s, j = call("/api/organiser", {"pin": ORG, "action": "view"})
 check(F, "F4", "Fan pass records survive a simulation reset", len(j.get("fan", {}).get("redemptions", [])) >= 2)
 
-# Experience the Championship (game)
-E = "Game"
+# Experience the Championship: predict, then watch (simulated season)
+E = "Predict"
 official = pts(state())
-s, j = call("/api/experience", {"passCode": "D7-ZZZZZZ", "seconds": 40})
-check(E, "G1", "A game run needs a real fan pass", s == 404)
-s, j = call("/api/experience", {"passCode": code, "seconds": 3})
-check(E, "G1", "An impossible game time is rejected", s == 400)
-s, j = call("/api/experience", {"passCode": code, "seconds": 20.4, "drops": 1})
-st_g = j.get("play", {}).get("standings", [])
-me = [x for x in st_g if x["emirate"] == "Ajman"]
-check(E, "G2", "A run is ranked against 6 simulated teams", s == 201 and len(st_g) == 7 and me and me[0]["position"] == 1 and me[0]["points"] == 7, f"{me}")
-check(E, "G2", "Game points follow the 7 to 1 rule", sorted(x["points"] for x in st_g) == [1, 2, 3, 4, 5, 6, 7] or len(set(x["points"] for x in st_g)) < 7)
-ep1 = j.get("play", {})
-s, j = call("/api/experience", {"passCode": code, "episode": 2, "oysters": 18})
-check(E, "G4", "Episode 2 needs an Episode 1 run first", s == 409)
-s_other, j_other = call("/api/fan", {"emirate": "Dubai"})
-s, j = call("/api/experience", {"passCode": j_other["pass"]["id"], "episode": 2, "oysters": 18, "prevPlayId": ep1.get("id")})
-check(E, "G4", "Someone else's Episode 1 cannot be used", s == 409)
-s, j = call("/api/experience", {"passCode": code, "episode": 2, "oysters": 99, "prevPlayId": ep1.get("id")})
-check(E, "G4", "An impossible oyster count is rejected", s == 400)
-s, j = call("/api/experience", {"passCode": code, "episode": 2, "oysters": 40, "prevPlayId": ep1.get("id")})
-p2 = j.get("play", {})
-e1 = {e["teamId"]: e["points"] for e in ep1.get("entries", [])}
-e2 = {e["teamId"]: e["points"] for e in p2.get("entries", [])}
-season = {x["teamId"]: x["points"] for x in p2.get("standings", [])}
-check(E, "G4", "Episode 2 is scored (most oysters wins: 40 gives 1st, 7 points)", s == 201 and e2.get("t4") == 7, f"{e2}")
-check(E, "G4", "Season table adds both episodes for every team", len(season) == 7 and all(season[t] == e1[t] + e2[t] for t in season), f"{season}")
-check(E, "G4", "Season table shows two challenges per team", all(len(x["perChallenge"]) == 2 for x in p2.get("standings", [])))
-check(E, "G3", "Game runs never change the official leaderboard", pts(state()) == official)
+L1 = {"l1": "Ajman", "l2": "Dubai", "l3": "Ajman"}
+D1 = {"d1": "Ajman", "d2": "Sharjah", "d3": "Fujairah"}
+s, j = call("/api/experience", {"passCode": "D7-ZZZZZZ", "episode": 1, "picks": L1})
+check(E, "P1", "Predicting needs a real fan pass", s == 404)
+s, j = call("/api/experience", {"passCode": code, "episode": 1, "picks": {"l1": "Ajman"}})
+check(E, "P1", "All three picks are needed before an episode", s == 400)
+s, j = call("/api/experience", {"passCode": code, "episode": 1, "picks": {**L1, "l2": "Narnia"}})
+check(E, "P1", "A pick must be a real emirate", s == 400)
+s, j = call("/api/experience", {"passCode": code, "episode": 1, "picks": L1})
+p1 = j.get("prediction", {})
+teams1 = j.get("teams", [])
+st1 = p1.get("standings", [])
+check(E, "P2", "Episode 1 is scored: 3 challenges, 7 teams each", s == 201 and len(p1.get("results", [])) == 3 and all(len(r["entries"]) == 7 for r in p1["results"]))
+check(E, "P2", "Each challenge gives points by the 7 to 1 rule", all(sorted(e["points"] for e in r["entries"]) == [1, 2, 3, 4, 5, 6, 7] or len({e["raw"] for e in r["entries"]}) < 7 for r in p1.get("results", [])))
+
+
+def pick_points(pred, emirate, teams):
+    tid = {t["emirate"]: t["id"] for t in teams}
+    total = 0
+    for r in pred["results"]:
+        winners = [e["teamId"] for e in r["entries"] if e["rank"] == 1]
+        pk = pred["picks"][r["challengeId"]]
+        if tid[pk] in winners:
+            total += 3 + (1 if pk == emirate else 0)
+    return total
+
+
+check(E, "P2", "Prediction points match the picks (3 per right winner, +1 for own team)", p1.get("pickPoints") == pick_points(p1, "Ajman", teams1), f"{p1.get('pickPoints')}")
+check(E, "P2", "Season table after Episode 1 matches the challenge points", all(x["points"] == sum(e["points"] for r in p1["results"] for e in r["entries"] if e["teamId"] == x["teamId"]) for x in st1))
+s, j = call("/api/experience", {"passCode": code, "episode": 2, "picks": D1})
+check(E, "P3", "Episode 2 needs Episode 1 first", s == 409)
+s_o, j_o = call("/api/fan", {"emirate": "Dubai"})
+s, j = call("/api/experience", {"passCode": j_o["pass"]["id"], "episode": 2, "picks": D1, "prevId": p1.get("id")})
+check(E, "P3", "Someone else's Episode 1 cannot be used", s == 409)
+s, j = call("/api/experience", {"passCode": code, "episode": 2, "picks": D1, "prevId": p1.get("id")})
+p2 = j.get("prediction", {})
+season = {x["teamId"]: x for x in p2.get("standings", [])}
+e1 = {x["teamId"]: x["points"] for x in st1}
+e2 = {}
+for r in p2.get("results", []):
+    for e in r["entries"]:
+        e2[e["teamId"]] = e2.get(e["teamId"], 0) + e["points"]
+check(E, "P3", "Season table adds both episodes for every team", s == 201 and len(season) == 7 and all(season[t]["points"] == e1[t] + e2[t] for t in season))
+check(E, "P3", "Season table shows six challenges per team", len(season) == 7 and all(len(x["perChallenge"]) == 6 for x in season.values()))
+check(E, "P3", "Prediction points carry over the season", p2.get("seasonPickPoints") == p1.get("pickPoints", 0) + p2.get("pickPoints", -1))
 s, j = call("/api/experience")
-check(E, "G3", "Fans' cup counts real plays by emirate", s == 200 and any(c["emirate"] == "Ajman" and c["plays"] >= 1 for c in j["cup"]))
+lg = {x["emirate"]: x for x in j.get("league", [])}
+check(E, "P4", "Fans' league adds real prediction points by emirate", s == 200 and lg.get("Ajman", {}).get("points", -1) >= p1.get("pickPoints", 0) + p2.get("pickPoints", 0) and lg["Ajman"]["fans"] >= 1)
+check(E, "P4", "Predictions never change the official leaderboard", pts(state()) == official)
 
 # Browser: the leaderboard page itself
 browser_note = "skipped (Playwright not installed)"
@@ -257,9 +278,9 @@ print(f"\n{passed}/{len(rows)} checks passed")
 if OUT:
     uae = datetime.now(timezone(timedelta(hours=4))).strftime("%d %b %Y, %H:%M")
     names = {1: "Points: 1st gets 7, 7th gets 1", 2: "All seven teams appear", 3: "Leaderboard updates when a judge publishes", 4: "Results stay after a refresh", 5: "Points add up across challenges", 6: "Invalid scores are rejected", 7: "No double points from a repeat submission", 8: "Ties are handled the same way every time", 9: "The public cannot change results",
-             "F1": "Fan makes a pass", "F2": "Cafe checks a code", "F3": "Cafe records a use", "F4": "Organiser sees the uses", "G1": "Game: only real passes and real times", "G2": "Game: scored by the same engine", "G3": "Game: kept apart from official results", "G4": "Game: two episodes, one season table"}
+             "F1": "Fan makes a pass", "F2": "Cafe checks a code", "F3": "Cafe records a use", "F4": "Organiser sees the uses", "P1": "Predict: picks are checked", "P2": "Predict: episode scored by the same engine", "P3": "Predict: two episodes, one season table", "P4": "Predict: fans league, kept apart from official results"}
     lines = [
-        "# Scoring, fan-pass and game test results",
+        "# Scoring, fan pass and prediction test results",
         "",
         f"Automated run: {uae} UAE time. Script: `scripts/scoring-tests.py`. Browser checks: {browser_note}.",
         f"Server: local production build (`npm run build && npm start`), memory storage, the same code as the site.",

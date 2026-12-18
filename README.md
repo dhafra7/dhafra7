@@ -14,7 +14,7 @@
 
 Other judge PINs: `2222` (Raise the Arish) and `3333` (Firepit Machboos).
 
-Or play a two-episode simulated season at [/experience](https://dhafra7.com/experience): pick a team, play The Well Run at Liwa and Pearl Dive at Dalma, watch points carry into one season table and get a fan pass. Then check the pass as a cafe at [/cafe](https://dhafra7.com/cafe) with PIN `4401`.
+Or follow a two-episode simulated season at [/experience](https://dhafra7.com/experience): pick a team, predict the winners, and watch Liwa and Dalma live. Points carry into one season table, and you get a fan pass. Then check the pass as a cafe at [/cafe](https://dhafra7.com/cafe) with PIN `4401`.
 
 ## What works today
 
@@ -26,7 +26,7 @@ Or play a two-episode simulated season at [/experience](https://dhafra7.com/expe
 | Everyone | Follows the live leaderboard; a festival screen shows the broadcast view | [/table](https://dhafra7.com/table), [/overlay](https://dhafra7.com/overlay) |
 | Young people from Al Dhafra, 16 to 30 | Sign up for the crew, take a short course, book a paid shift and check in on the day | [/crew](https://dhafra7.com/crew), [/crew/learn](https://dhafra7.com/crew/learn), [/crew/shifts](https://dhafra7.com/crew/shifts), [/crew/me](https://dhafra7.com/crew/me) |
 | Visitors | See the season's festivals and plan the trip by train or car | [/season](https://dhafra7.com/season), [/visit](https://dhafra7.com/visit) |
-| Fans | Pick an emirate, play a two-episode simulated season, and get a free fan pass with a QR code | [/experience](https://dhafra7.com/experience), [/fan](https://dhafra7.com/fan) |
+| Fans | Pick an emirate, predict winners, watch a simulated season live, and get a free fan pass with a QR code | [/experience](https://dhafra7.com/experience), [/fan](https://dhafra7.com/fan) |
 | Partner cafes | Check a fan pass, give their own offer, and record the visit (test or real, bill total, first visit yes / no / unknown) | [/cafe](https://dhafra7.com/cafe) |
 | The organiser | Sees fan pass uses per cafe, real and test kept apart, and edits each cafe's approved offer | [/organiser](https://dhafra7.com/organiser) |
 
@@ -34,7 +34,7 @@ Or play a two-episode simulated season at [/experience](https://dhafra7.com/expe
 
 **Start here: [evidence/](evidence).** One folder for partnerships, testing, the simulated episode and sustainability.
 
-- **Automated tests:** 9 scoring cases plus the fan pass and game, all passing: [evidence/testing/test-results/scoring-tests.md](evidence/testing/test-results/scoring-tests.md). The first run found two bugs, now fixed: [improvements made](evidence/testing/improvements-made/README.md).
+- **Automated tests:** 9 scoring cases plus the fan pass and predictions, all passing: [evidence/testing/test-results/scoring-tests.md](evidence/testing/test-results/scoring-tests.md). The first run found two bugs, now fixed: [improvements made](evidence/testing/improvements-made/README.md).
 - **Testers:** two external testers used the live site on their own phones: one applied to a team, one signed up for the youth crew. Results: [docs/TESTER_FEEDBACK.md](docs/TESTER_FEEDBACK.md), raw export in [docs/evidence](docs/evidence). Screen recordings of both runs: [docs/evidence/tester-videos.md](docs/evidence/tester-videos.md).
 - **Outreach:** messages to a Liwa date business and the Al Dhafra Youth Council, in [docs/evidence/outreach-evidence](docs/evidence/outreach-evidence).
 - **Survey:** a bilingual survey for residents, Al Dhafra youth and vendors, at [dhafra7.com/survey](https://dhafra7.com/survey/). Its code is in [survey/](survey).
@@ -77,7 +77,7 @@ app/                 Pages and API routes (Next.js App Router)
   table/ overlay/    Leaderboard and broadcast view
   crew/              Crew sign-up, course, shifts, check-in
   organiser/         Organiser season book
-  experience/        Simulated two-episode season: Liwa (Well Run) and Dalma (Pearl Dive), one season table
+  experience/        Simulated two-episode season: predict, then watch Liwa and Dalma live; one season table
   fan/ cafe/         Fan pass and the partner cafe screen
   feedback/          Tester feedback form
   api/               JSON endpoints

@@ -16,7 +16,7 @@ export interface Store {
   reset(): Promise<void>; // wipe and reseed the simulation; team applications are real, so they stay
 }
 
-const KEPT_ON_RESET = ["application", "join-doc", "message", "cafe", "fanpass", "redemption", "experience"]; // real applications, documents, cafe listings, fan-pass records and game plays survive a reset
+const KEPT_ON_RESET = ["application", "join-doc", "message", "cafe", "fanpass", "redemption", "experience", "prediction"]; // real applications, documents, cafe listings, fan-pass records and fan predictions survive a reset
 
 // ---------- memory backend ----------
 type MemMap = Map<string, { kind: string; data: unknown }>;

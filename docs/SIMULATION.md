@@ -22,7 +22,7 @@ Round 1 is a simulation built on real places and public data. This page lists wh
 - Dhafra7 Souq stall list.
 - Round dates 18 to 19 December 2026 inside the festival window.
 - The three partner cafes on the fan pass, until each cafe approves its listing. Every cafe visit is recorded as a test unless the cafe marks it real.
-- The six rival teams in "Experience the Championship" (/experience), and the two Dalma partners. Players' own game scores are real; game runs never touch the official leaderboard.
+- All seven teams' results in "Experience the Championship" (/experience), and the two Dalma partners. Fans' predictions are real and are stored. Simulated results never touch the official leaderboard.
 
 ## Not yet real
 

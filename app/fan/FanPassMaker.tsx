@@ -115,7 +115,7 @@ export default function FanPassMaker() {
         </div>
         {cafes.some((c) => c.placeholder) && (
           <p className="notice fan-offers-note">
-            Test listings. Real cafe names appear once each cafe approves its listing.
+            Offers marked "to be confirmed" are waiting for the cafe's approval. Dalma listings are test examples.
           </p>
         )}
         <div className="grid">

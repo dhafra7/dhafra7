@@ -2,98 +2,136 @@ import { randomInt } from "crypto";
 import { bad, ok, readJson, wrap } from "@/lib/api";
 import { getStore, newId } from "@/lib/store";
 import { computeStandings, rankEntries } from "@/lib/scoring";
-import { EMIRATES, type Challenge, type ChallengeResult, type Emirate, type ResultEntry, type Team } from "@/lib/types";
+import { EMIRATES, type Challenge, type ChallengeResult, type Emirate, type Team } from "@/lib/types";
 import { normaliseCode, type FanPass } from "@/lib/fanpass";
+import { OWN_TEAM_BONUS, PICK_POINTS, SIM_EPISODES, type SimEvent } from "@/lib/simseason";
 
 export const dynamic = "force-dynamic";
 
-// "Experience the Championship": a two-episode simulated season.
-// Episode 1 at Liwa: the visitor plays The Well Run (time, lower wins).
-// Episode 2 at Dalma Island: the visitor plays Pearl Dive (oysters, higher wins).
-// Six rival teams are simulated. Each episode is ranked by the same scoring code the
-// judges use (rankEntries), and the season table adds both episodes (computeStandings).
-// Plays are stored apart from official results, so visitors never change the real leaderboard.
+// "Predict, then watch live": a two-episode simulated season.
+// 1. The fan locks a winner pick for each challenge of an episode.
+// 2. Only then does the server decide the simulated results, ranked by the same scoring
+//    code the judges use (rankEntries), with the season table from computeStandings.
+// 3. The browser replays the episode as a live broadcast.
+// Records are kept apart from official results, so visitors never change the real leaderboard.
 
-interface Play {
+interface Prediction {
   id: string;
   passCode: string;
   emirate: Emirate;
   episode: 1 | 2;
-  score: number; // episode 1: seconds; episode 2: oysters
-  misses: number; // dropped cans or blackouts
-  prevPlayId?: string;
-  entries: ResultEntry[]; // this episode
+  prevId?: string;
+  picks: Record<string, Emirate>;
+  results: ChallengeResult[]; // this episode
+  events: SimEvent[];
   standings: ReturnType<typeof computeStandings>; // season so far
-  playedAt: string;
+  pickPoints: number; // this episode
+  seasonPickPoints: number;
+  createdAt: string;
 }
 
-const EPISODES: Challenge[] = [
-  { id: "ep1", roundId: "practice", order: 1, title: "Episode 1, Liwa: The Well Run", type: "Physical", description: "", judgeRole: "Scoring engine", scoringMode: "time", unit: "seconds to fill the tank", status: "final" },
-  { id: "ep2", roundId: "practice", order: 2, title: "Episode 2, Dalma Island: Pearl Dive", type: "Heritage skill", description: "", judgeRole: "Scoring engine", scoringMode: "points", unit: "oysters landed", status: "final" },
-];
-
-const tenth = (n: number) => Math.round(n * 10) / 10;
+const KIND = "prediction";
 
 function teamsFor(emirate: Emirate): Team[] {
   return EMIRATES.map((e, i) => ({
-    id: `t${i + 1}`, emirate: e, name: e === emirate ? `Team ${e} (you)` : `Team ${e} (simulated)`,
+    id: `t${i + 1}`, emirate: e, name: e === emirate ? `Team ${e} (your team)` : `Team ${e} (simulated)`,
     captainName: "", captainContact: "", members: [], placeholder: true, registeredAt: "",
   }));
 }
 
-function cup(plays: Play[], episode: 1 | 2) {
-  const lowerWins = episode === 1;
-  return EMIRATES.map((emirate) => {
-    const mine = plays.filter((p) => p.emirate === emirate && (p.episode ?? 1) === episode);
-    const scores = mine.map((p) => p.score ?? (p as unknown as { seconds: number }).seconds);
-    const best = scores.length ? (lowerWins ? Math.min(...scores) : Math.max(...scores)) : null;
-    return { emirate, plays: mine.length, best };
-  }).sort((a, z) => (a.best === null ? 1 : 0) - (z.best === null ? 1 : 0) || (lowerWins ? (a.best ?? 0) - (z.best ?? 0) : (z.best ?? 0) - (a.best ?? 0)) || z.plays - a.plays);
+function asChallenges(): Challenge[] {
+  return SIM_EPISODES.flatMap((ep) => ep.challenges).map((c, i) => ({
+    id: c.id, roundId: `sim${i < 3 ? 1 : 2}`, order: i + 1, title: c.title, type: "Physical", description: c.how,
+    judgeRole: "Simulated", scoringMode: c.mode, unit: c.unit, status: "final",
+  }));
 }
 
-export const GET = wrap(async () => {
-  const plays = await getStore().list<Play>("experience");
-  return ok({ cup: cup(plays, 1), cup2: cup(plays, 2), totalPlays: plays.length });
-});
+/** Fans' league: real prediction points by emirate, from everyone who played. */
+async function league() {
+  const all = await getStore().list<Prediction>(KIND);
+  const rows = EMIRATES.map((emirate) => {
+    const mine = all.filter((p) => p.emirate === emirate);
+    return { emirate, fans: new Set(mine.map((p) => p.passCode)).size, points: mine.reduce((t, p) => t + p.pickPoints, 0) };
+  });
+  return { league: rows.sort((a, z) => z.points - a.points || z.fans - a.fans), totalFans: new Set(all.map((p) => p.passCode)).size };
+}
+
+export const GET = wrap(async () => ok(await league()));
 
 export const POST = wrap(async (req) => {
-  const b = await readJson<{ passCode: string; episode?: number; seconds?: number; oysters?: number; drops?: number; blackouts?: number; prevPlayId?: string }>(req);
+  const b = await readJson<{ passCode: string; episode?: number; picks?: Record<string, string>; prevId?: string }>(req);
   if (!b) return bad("Invalid JSON");
   const store = getStore();
   const pass = await store.get<FanPass>("fanpass", normaliseCode(b.passCode ?? ""));
   if (!pass) return bad("Make a fan pass first", 404);
-  const teams = teamsFor(pass.emirate);
-  const youId = teams.find((t) => t.emirate === pass.emirate)!.id;
   const episode = Number(b.episode ?? 1) === 2 ? 2 : 1;
-  const playedAt = new Date().toISOString();
+  const ep = SIM_EPISODES[episode - 1];
 
-  let play: Play;
-  if (episode === 1) {
-    const seconds = tenth(Number(b.seconds));
-    if (!Number.isFinite(seconds) || seconds < 10 || seconds > 200) return bad("Game time must be 10 to 200 seconds");
-    // Rivals: a spread of times around a good run, so a strong player can win and a slow one will not.
-    const raw = teams.map((t) => ({ teamId: t.id, raw: t.id === youId ? seconds : tenth(32 + randomInt(0, 260) / 10) }));
-    const entries = rankEntries("time", raw);
-    const results: ChallengeResult[] = [{ id: "ep1", challengeId: "ep1", entries, enteredBy: "Game", enteredAt: playedAt }];
-    play = { id: newId("P") + randomInt(10, 99), passCode: pass.id, emirate: pass.emirate, episode: 1, score: seconds, misses: clampMisses(b.drops), entries, standings: computeStandings(teams, EPISODES.slice(0, 1), results), playedAt };
-  } else {
-    const prev = b.prevPlayId ? await store.get<Play>("experience", b.prevPlayId) : null;
-    if (!prev || prev.passCode !== pass.id || (prev.episode ?? 1) !== 1) return bad("Play Episode 1 first", 409);
-    const oysters = Math.floor(Number(b.oysters));
-    if (!Number.isFinite(oysters) || oysters < 0 || oysters > 60) return bad("Oysters must be 0 to 60");
-    const raw = teams.map((t) => ({ teamId: t.id, raw: t.id === youId ? oysters : 10 + randomInt(0, 15) }));
-    const entries = rankEntries("points", raw);
-    const results: ChallengeResult[] = [
-      { id: "ep1", challengeId: "ep1", entries: prev.entries, enteredBy: "Game", enteredAt: prev.playedAt },
-      { id: "ep2", challengeId: "ep2", entries, enteredBy: "Game", enteredAt: playedAt },
-    ];
-    play = { id: newId("P") + randomInt(10, 99), passCode: pass.id, emirate: pass.emirate, episode: 2, score: oysters, misses: clampMisses(b.blackouts), prevPlayId: prev.id, entries, standings: computeStandings(teams, EPISODES, results), playedAt };
+  const picks: Record<string, Emirate> = {};
+  for (const c of ep.challenges) {
+    const p = b.picks?.[c.id];
+    if (!p || !EMIRATES.includes(p as Emirate)) return bad(`Pick a winner for ${c.title}`);
+    picks[c.id] = p as Emirate;
   }
-  await store.put("experience", play);
-  const plays = await store.list<Play>("experience");
-  return ok({ play, challenges: EPISODES.slice(0, episode), cup: cup(plays, episode), totalPlays: plays.length }, 201);
-});
 
-function clampMisses(v: unknown) {
-  return Math.max(0, Math.min(20, Math.floor(Number(v) || 0)));
-}
+  let prev: Prediction | null = null;
+  if (episode === 2) {
+    prev = b.prevId ? await store.get<Prediction>(KIND, b.prevId) : null;
+    if (!prev || prev.passCode !== pass.id || prev.episode !== 1) return bad("Finish Episode 1 first", 409);
+  }
+
+  const teams = teamsFor(pass.emirate);
+  const byEmirate = new Map(teams.map((t) => [t.emirate, t.id]));
+  const now = new Date().toISOString();
+  const results: ChallengeResult[] = [];
+  const events: SimEvent[] = [];
+
+  // Results are decided here, after the picks are locked.
+  for (const c of ep.challenges) {
+    const raw = teams.map((t) => {
+      if (c.mode === "time") return { teamId: t.id, raw: randomInt(c.lo, c.hi + 1) };
+      return { teamId: t.id, raw: randomInt(c.lo, c.hi + 1) };
+    });
+    if (c.kind === "race") {
+      // One or two penalties, already inside the final times.
+      const n = randomInt(1, 3);
+      for (let i = 0; i < n; i++) {
+        const r = raw[randomInt(0, raw.length)];
+        const add = c.id === "l1" ? 10 : c.id === "l2" ? 30 : 15;
+        r.raw += add;
+        const text = c.id === "l1" ? `drops a can. ${add} seconds added.` : c.id === "l2" ? `fails a knot check in the wind test. ${add} seconds added.` : `false start. ${add} seconds added.`;
+        events.push({ challengeId: c.id, teamId: r.teamId, at: Math.round(r.raw * (0.35 + randomInt(0, 40) / 100)), text });
+      }
+    }
+    results.push({ id: c.id, challengeId: c.id, entries: rankEntries(c.mode, raw), enteredBy: "Simulation", enteredAt: now });
+  }
+
+  let pickPoints = 0;
+  for (const r of results) {
+    const winners = r.entries.filter((e) => e.rank === 1).map((e) => e.teamId);
+    const pickedId = byEmirate.get(picks[r.challengeId])!;
+    if (winners.includes(pickedId)) {
+      pickPoints += PICK_POINTS;
+      if (picks[r.challengeId] === pass.emirate) pickPoints += OWN_TEAM_BONUS;
+    }
+  }
+
+  const allResults = [...(prev?.results ?? []), ...results];
+  const challenges = asChallenges().filter((c) => allResults.some((r) => r.challengeId === c.id));
+  const rec: Prediction = {
+    id: newId("S") + randomInt(10, 99),
+    passCode: pass.id,
+    emirate: pass.emirate,
+    episode,
+    prevId: prev?.id,
+    picks,
+    results,
+    events,
+    standings: computeStandings(teams, challenges, allResults),
+    pickPoints,
+    seasonPickPoints: (prev?.seasonPickPoints ?? 0) + pickPoints,
+    createdAt: now,
+  };
+  await store.put(KIND, rec);
+  return ok({ prediction: rec, teams: teams.map(({ id, emirate, name }) => ({ id, emirate, name })), challenges, ...(await league()) }, 201);
+});
