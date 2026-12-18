@@ -15,7 +15,7 @@ Everything a judge needs to check our claims, in one place.
 | [sustainability/pilot-budget](sustainability/pilot-budget) | Pilot cost, AED 94,160, line by line. Money committed: AED 0. | ⚠️ Estimates, no quotes yet |
 | [sustainability/smallest-test](sustainability/smallest-test) | The smallest real test we could run: one challenge, one venue, one operator | ⚠️ Template, waiting for quotes |
 | [sustainability/funding-and-operating-plan](sustainability/funding-and-operating-plan) | Who runs it, who pays, plan B | ⚠️ Plan written. Nobody has agreed yet. |
-| [partnerships/redacted-cafe-confirmations](partnerships/redacted-cafe-confirmations) | Written yes from each cafe | ❌ Three cafes agreed in conversation. No written yes yet. |
+| [partnerships/redacted-cafe-confirmations](partnerships/redacted-cafe-confirmations) | Written yes from each cafe | ⚠️ Three cafes agreed in writing on social media. Screenshots being added. |
 | [partnerships/approved-offers](partnerships/approved-offers) | The offer each cafe approved | ❌ Not yet |
 | [partnerships/partner-feedback](partnerships/partner-feedback) | What partners said, in their words | ❌ Not yet |
 | [pilot/fan-pass-test-records](pilot/fan-pass-test-records) | Cafe staff testing the fan pass | ❌ Not yet |

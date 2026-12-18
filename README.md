@@ -24,7 +24,7 @@ The Track 2 brief scores **Proof 30, Novelty 25, Impact on Al Dhafra 25, Sustain
 | Who in Al Dhafra gains | Impact 25 / Feasibility and impact 15 | AED 43,300 of each AED 94,160 pilot episode goes to local young people, judges and suppliers. | [Who gains](#who-in-al-dhafra-gains) | ⚠️ Planned. Nothing paid yet. |
 | What is new | Novelty 25 / 15 | Seven emirate teams, one season, across Al Dhafra's own festivals. We credit what came first. | [What already exists](#what-already-exists-and-how-we-differ) | ✅ |
 | It can last | Sustainability 20 / Feasibility 15 | Pilot first, then a season. Plan B if money does not come. A priced smallest test. | [Cost and who pays](#cost-and-who-pays) | ⚠️ No funding or host agreed yet |
-| A local partner | Bonus 10 | Messages to a Liwa date business and the Al Dhafra Youth Council. Three cafes agreed in conversation. | [Partnerships](#partnerships) | ❌ No written agreement in this repo yet |
+| A local partner | Bonus 10 | Three cafes agreed in writing on social media. Messages to a Liwa date business and the Al Dhafra Youth Council. | [Partnerships](#partnerships) | ⚠️ Written yes received. Screenshots being added. |
 
 ## Try it in three minutes
 
@@ -145,7 +145,7 @@ We wrote these on 19 Dec 2026, before any pilot. The targets are our own choice.
 | --- | --- | --- | --- |
 | A Liwa date business | We sent a message about a pilot | [Screenshots](docs/evidence/outreach-evidence) | Asked |
 | Al Dhafra Youth Council | We sent a message about youth crew | [Screenshots](docs/evidence/outreach-evidence) | Asked |
-| 911 Cafe, Trove Sweets, Maison Aliza | Agreed in conversation to offer a fan pass treat (team report, 18 Dec) | Written confirmation not yet in this repo | ⚠️ Verbal only. Offers and towns to be confirmed. |
+| 911 Cafe, Trove Sweets, Maison Aliza | Agreed in writing, on social media, to offer a fan pass treat (18 Dec) | Screenshots, contacts hidden, being added to [evidence/partnerships](evidence/partnerships/redacted-cafe-confirmations) | ⚠️ Agreed. Offers and towns to be confirmed. |
 
 A friendly reply is not a partnership. We add a partner as confirmed only with a written yes in [evidence/partnerships](evidence/partnerships).
 

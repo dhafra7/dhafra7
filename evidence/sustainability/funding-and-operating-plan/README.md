@@ -1,6 +1,6 @@
 # Funding and operating plan
 
-Status words: "target" (not contacted), "asked", "replied", or "agreed in writing". On 19 Dec 2026 nobody below has agreed in writing.
+Status words: "target" (not contacted), "asked", "replied", or "agreed in writing". On 19 Dec 2026 only the three cafes have agreed in writing.
 
 ## Who runs it
 
@@ -9,7 +9,7 @@ Status words: "target" (not contacted), "asked", "replied", or "agreed in writin
 | Host festival | The festival where a pilot episode runs, for example Liwa International Festival | Target |
 | Operator (runs the episodes) | The host, or a licensed events company. In Abu Dhabi an event licence goes through a licensed company or the venue owner. | Target |
 | Youth crew partner | Al Dhafra Youth Council | Asked ([outreach](../../../docs/evidence/outreach-evidence)) |
-| Cafe and business partners | 911 Cafe, Trove Sweets, Maison Aliza | Agreed in conversation. No written yes yet. |
+| Cafe and business partners | 911 Cafe, Trove Sweets, Maison Aliza | Agreed in writing on social media. Screenshots being added. |
 | Platform (this website) | Dhafra7 team | Built |
 
 ## Who pays
@@ -19,7 +19,7 @@ Status words: "target" (not contacted), "asked", "replied", or "agreed in writin
 | Emirates Council for Balanced Development (runs Emirates Villages Run Series and Games) | Pilot cost, about 94,160 | Target | |
 | Abu Dhabi Heritage Authority (runs Al Dhafra Grand Kingfish Championship) | Judges and heritage challenges | Target | |
 | Host festival, in kind | Shade, seats, space | Target | |
-| Partner cafes | Their own fan offers | Agreed in conversation | |
+| Partner cafes | Their own fan offers | Agreed in writing (social media) | |
 | **Money committed** | **0** | | |
 
 ## Plan B if funding does not arrive
