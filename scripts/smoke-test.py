@@ -56,7 +56,7 @@ s,j=call("/api/crew/shifts",{"code":code,"shiftId":"s1"}); check(s==201, "shift 
 s,j=call("/api/crew/shifts"); check([x for x in j["shifts"] if x["id"]=="s1"][0]["booked"]==1 and "checkinCode" not in j["shifts"][0], "shift list shows booking, hides check-in code")
 s,j=call("/api/crew/checkin",{"code":code,"shiftId":"s1","checkinCode":"WRONG"}); check(s==401, "wrong check-in code rejected")
 s,j=call("/api/crew/checkin",{"code":code,"shiftId":"s1","checkinCode":"gate18"}); check(s==200 and j["entry"]["checkedInAt"], "check-in works (case-insensitive)")
-s,j=call(f"/api/crew/me?code={code}"); check(j["applicant"]["status"]=="checked-in" and j["totals"]["payAed"]==160 and j["totals"]["hoursWorked"]==4, "pay record: 4 h x AED 40 = 160")
+s,j=call(f"/api/crew/me?code={code}"); check(j["applicant"]["status"]=="checked-in" and j["totals"]["payAed"]==240 and j["totals"]["hoursWorked"]==4, "pay record: 4 h x AED 60 = 240")
 s,j=call("/api/feedback",{"testerRole":"student","script":"C","completed":"yes","minutes":6,"confusing":"nothing","wouldUse":"yes","missing":"","quote":"nice","quoteOk":True,"ease":4,"excitement":5,"wouldTravel":"maybe","dhafraLink":"neither"}); check(s==201 and j["feedback"]["ease"]==4 and j["feedback"]["wouldTravel"]=="maybe" and j["feedback"]["quoteOk"], "feedback saved with ratings")
 # team applications and selection (ids are unique per run because applications survive a reset)
 import random
