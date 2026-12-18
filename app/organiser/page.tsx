@@ -22,10 +22,12 @@ import {
   type Shift,
   type Team,
 } from "@/lib/types";
+import type { Cafe, Redemption } from "@/lib/fanpass";
 import "./organiser.css";
 
 interface Book {
   storage: string;
+  fan: { cafes: Cafe[]; passCount: number; passesByEmirate: Record<string, number>; redemptions: Redemption[] };
   teams: Team[];
   challenges: Challenge[];
   results: ChallengeResult[];
@@ -57,7 +59,7 @@ export default function OrganiserPage() {
     window.open(URL.createObjectURL(new Blob([bytes], { type: data.type })), "_blank", "noopener");
   }
 
-  async function act(action: string, extra: Record<string, string> = {}) {
+  async function act(action: string, extra: Record<string, unknown> = {}) {
     setError(null);
     setBusy(true);
     const { ok, data } = await postJson<Book>("/api/organiser", { pin, action, ...extra });
@@ -160,6 +162,7 @@ export default function OrganiserPage() {
         <a href="#org-judges">Judges <span>{book.challenges.length}</span></a>
         <a href="#org-crew">Youth crew <span>{book.applicants.length}</span></a>
         <a href="#org-roster">Roster <span>{book.shifts.length}</span></a>
+        <a href="#org-fan">Fan pass <span>{book.fan.redemptions.length}</span></a>
         <a href="#org-messages">Messages <span>{book.messages.length}</span></a>
         <a href="#org-feedback">Feedback <span>{book.feedback.length}</span></a>
       </nav>
@@ -608,6 +611,110 @@ export default function OrganiserPage() {
             );
           })}
         </div>
+      </section>
+
+      <section className="section org-section" id="org-fan">
+        <div className="section-head">
+          <h2>Fan pass</h2>
+        </div>
+        <p className="org-section-lead">
+          {book.fan.passCount} passes made. Uses are counted per cafe. Tests are kept apart from real sales. The fan pass never changes team scores.
+        </p>
+        <div className="org-table-sheet table-wrap">
+          <table className="org-table stack-table" aria-label="Fan pass uses by cafe">
+            <thead>
+              <tr>
+                <th scope="col">Cafe</th>
+                <th scope="col" className="num">Real uses</th>
+                <th scope="col" className="num">Real spend (AED)</th>
+                <th scope="col">First visit (real)</th>
+                <th scope="col" className="num">Test uses</th>
+              </tr>
+            </thead>
+            <tbody>
+              {book.fan.cafes.map((c) => {
+                const mine = book.fan.redemptions.filter((r) => r.cafeId === c.id);
+                const real = mine.filter((r) => !r.test);
+                const spend = real.reduce((t, r) => t + (r.valueAed ?? 0), 0);
+                const count = (v: string) => real.filter((r) => r.firstTime === v).length;
+                return (
+                  <tr key={c.id}>
+                    <td data-label="Cafe">
+                      <strong>{c.name}</strong>
+                      {c.placeholder && <> <span className="badge scheduled">Not approved</span></>}
+                      <br /><small>{c.town} · PIN {c.pin}</small>
+                    </td>
+                    <td data-label="Real uses" className="num">{real.length}</td>
+                    <td data-label="Real spend (AED)" className="num">{spend.toFixed(2)}</td>
+                    <td data-label="First visit (real)"><small>Yes {count("yes")} · No {count("no")} · Unknown {count("unknown")}</small></td>
+                    <td data-label="Test uses" className="num">{mine.length - real.length}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+
+        <h3 className="org-subhead">Cafe listings and offers</h3>
+        <div className="org-feed">
+          {book.fan.cafes.map((c) => (
+            <form
+              key={c.id}
+              className="org-feed-card org-cafe-form"
+              onSubmit={(ev) => {
+                ev.preventDefault();
+                const f = new FormData(ev.currentTarget);
+                act("set-cafe", {
+                  cafeId: c.id,
+                  name: String(f.get("name") ?? ""),
+                  town: String(f.get("town") ?? ""),
+                  offer: String(f.get("offer") ?? ""),
+                  placeholder: f.get("approved") ? false : true,
+                });
+              }}
+            >
+              <label className="field">Cafe name<input name="name" defaultValue={c.name} required maxLength={60} /></label>
+              <label className="field">Town<input name="town" defaultValue={c.town} maxLength={60} /></label>
+              <label className="field wide">Offer<input name="offer" defaultValue={c.offer} required maxLength={160} /></label>
+              <label className="check wide"><input type="checkbox" name="approved" defaultChecked={!c.placeholder} /> The cafe approved this listing in writing</label>
+              <div className="wide"><button type="submit" className="btn small" disabled={busy}>Save {c.id}</button></div>
+            </form>
+          ))}
+        </div>
+
+        <h3 className="org-subhead">Latest uses</h3>
+        {book.fan.redemptions.length === 0 ? (
+          <p className="muted">No uses yet.</p>
+        ) : (
+          <div className="org-table-sheet table-wrap">
+            <table className="org-table stack-table" aria-label="Latest fan pass uses">
+              <thead>
+                <tr>
+                  <th scope="col">When (UAE)</th>
+                  <th scope="col">Cafe</th>
+                  <th scope="col">Team</th>
+                  <th scope="col">Pass</th>
+                  <th scope="col" className="num">Bill (AED)</th>
+                  <th scope="col">First visit</th>
+                  <th scope="col">Type</th>
+                </tr>
+              </thead>
+              <tbody>
+                {book.fan.redemptions.slice(0, 50).map((r) => (
+                  <tr key={r.id}>
+                    <td data-label="When">{new Date(r.redeemedAt).toLocaleString("en-GB", { timeZone: "Asia/Dubai" })}</td>
+                    <td data-label="Cafe">{r.cafeName}</td>
+                    <td data-label="Team">{r.emirate}</td>
+                    <td data-label="Pass"><code>{r.passCode}</code></td>
+                    <td data-label="Bill" className="num">{r.valueAed ?? "–"}</td>
+                    <td data-label="First visit">{r.firstTime}</td>
+                    <td data-label="Type"><span className={`badge ${r.test ? "scheduled" : "final"}`}>{r.test ? "Test" : "Real"}</span></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
       </section>
 
       <section className="section org-section" id="org-messages">

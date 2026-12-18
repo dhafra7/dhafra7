@@ -1,0 +1,15 @@
+/* Partner cafe desk */
+.cafe-page .cafe-desk { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: var(--gutter); align-items: start; }
+.cafe-page .cafe-code-input { max-width: 320px; font: 700 22px/1.2 ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; }
+.cafe-page .cafe-pass { margin-top: 24px; padding-top: 20px; border-top: 2px solid var(--night); }
+.cafe-page .cafe-pass-head { display: flex; align-items: center; gap: 14px; }
+.cafe-page .cafe-pass-head strong { display: block; font-size: 20px; color: var(--night); }
+.cafe-page .cafe-pass-head span, .cafe-page .cafe-pass-head code { display: block; font-size: 14px; }
+.cafe-page .cafe-pass form .field { margin-top: 18px; }
+.cafe-page .cafe-pass .prompt { margin-top: 20px; }
+.cafe-page .cafe-recent-title { font-size: 22px; margin-bottom: 14px; }
+.cafe-page .cafe-recent { list-style: none; margin: 0; padding: 0; }
+.cafe-page .cafe-recent li { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+.cafe-page .cafe-recent li > span:nth-child(2) { flex: 1; min-width: 0; }
+.cafe-page .cafe-recent small { display: block; }
+@media (max-width: 860px) { .cafe-page .cafe-desk { grid-template-columns: 1fr; } }

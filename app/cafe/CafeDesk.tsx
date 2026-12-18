@@ -1,0 +1,200 @@
+"use client";
+import { useEffect, useState } from "react";
+import { TeamMascot } from "@/components/EmirateIcon";
+import { postJson } from "@/components/live";
+import type { FanPass, Redemption } from "@/lib/fanpass";
+
+interface Cafe { id: string; name: string; town: string; offer: string; placeholder: boolean }
+
+const FIRST_TIME = [
+  ["yes", "Yes, first visit"],
+  ["no", "No, been before"],
+  ["unknown", "Don't know"],
+] as const;
+
+const when = (iso: string) => new Date(iso).toLocaleString("en-GB", { timeZone: "Asia/Dubai", dateStyle: "medium", timeStyle: "short" });
+
+// Partner cafe screen: PIN in, scan or type the fan's code, give the offer, record the use.
+export default function CafeDesk() {
+  const [pin, setPin] = useState("");
+  const [cafe, setCafe] = useState<Cafe | null>(null);
+  const [history, setHistory] = useState<Redemption[]>([]);
+  const [code, setCode] = useState("");
+  const [checked, setChecked] = useState<{ pass: FanPass; usedHere: Redemption | null } | null>(null);
+  const [value, setValue] = useState("");
+  const [firstTime, setFirstTime] = useState("");
+  const [test, setTest] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [msg, setMsg] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    const c = new URLSearchParams(window.location.search).get("code");
+    if (c) setCode(c);
+  }, []);
+
+  async function call<T>(body: Record<string, unknown>) {
+    setBusy(true);
+    setError(null);
+    setMsg(null);
+    const res = await postJson<T>("/api/cafe", { pin, ...body });
+    setBusy(false);
+    if (!res.ok) setError(res.data.error ?? "Something went wrong");
+    return res;
+  }
+
+  async function login(ev: React.FormEvent) {
+    ev.preventDefault();
+    const { ok, data } = await call<{ cafe: Cafe; redemptions: Redemption[] }>({ action: "login" });
+    if (!ok) return;
+    setCafe(data.cafe);
+    setHistory(data.redemptions);
+  }
+
+  async function check(ev: React.FormEvent) {
+    ev.preventDefault();
+    setChecked(null);
+    const { ok, data } = await call<{ pass: FanPass; usedHere: Redemption | null }>({ action: "check", code });
+    if (ok) {
+      setChecked(data);
+      setValue("");
+      setFirstTime("");
+    }
+  }
+
+  async function redeem(ev: React.FormEvent) {
+    ev.preventDefault();
+    if (!checked) return;
+    if (!firstTime) return setError("Is this the customer's first visit? Choose an answer.");
+    const { ok, data } = await call<{ redemption: Redemption; redemptions: Redemption[] }>({
+      action: "redeem",
+      code: checked.pass.id,
+      valueAed: value,
+      firstTime,
+      test,
+    });
+    if (!ok) return;
+    setHistory(data.redemptions);
+    setChecked({ ...checked, usedHere: data.redemption });
+    setMsg(data.redemption.test ? "Saved as a test. Thank you." : "Saved. Thank you for welcoming a fan.");
+  }
+
+  if (!cafe) {
+    return (
+      <>
+        <header className="page-header">
+          <p className="eyebrow">For partner cafes</p>
+          <h1>Cafe sign-in</h1>
+          <p className="lead">Check a fan pass. Give your offer. Record the visit.</p>
+        </header>
+        <form className="sheet pin-form" onSubmit={login}>
+          <p className="notice">
+            Test PINs: <strong>4401</strong>, <strong>4402</strong> and <strong>4403</strong>, one for each test cafe.
+          </p>
+          <label className="field" htmlFor="cafe-pin">
+            Cafe PIN
+            <input id="cafe-pin" className="pin-input" inputMode="numeric" autoComplete="one-time-code" value={pin}
+              onChange={(e) => setPin(e.target.value)} aria-invalid={error ? "true" : undefined} autoFocus />
+          </label>
+          {error && <p className="error" role="alert">{error}</p>}
+          <div className="send">
+            <button type="submit" className="btn" disabled={busy}>{busy ? "Checking…" : "Sign in"}</button>
+          </div>
+        </form>
+      </>
+    );
+  }
+
+  const used = checked?.usedHere;
+  return (
+    <>
+      <header className="page-header">
+        <p className="eyebrow">Partner cafe · {cafe.town}</p>
+        <h1>{cafe.name}</h1>
+        <p className="lead"><strong>Your offer:</strong> {cafe.offer}</p>
+      </header>
+
+      <div className="cafe-desk">
+        <section className="sheet" aria-label="Check a fan pass">
+          <form onSubmit={check}>
+            <label className="field" htmlFor="pass-code">
+              Fan pass code
+              <input id="pass-code" className="cafe-code-input" value={code} placeholder="D7-XXXXXX" autoCapitalize="characters"
+                onChange={(e) => { setCode(e.target.value); setChecked(null); }} />
+              <small>Scan the fan&apos;s QR with your phone camera, or type the code.</small>
+            </label>
+            <div className="send">
+              <button type="submit" className="btn" disabled={busy || !code.trim()}>{busy && !checked ? "Checking…" : "Check code"}</button>
+            </div>
+          </form>
+
+          {error && <p className="error" role="alert">{error}</p>}
+
+          {checked && (
+            <div className="cafe-pass">
+              <div className="cafe-pass-head">
+                <TeamMascot emirate={checked.pass.emirate} size={40} />
+                <div>
+                  <strong>Team {checked.pass.emirate} fan</strong>
+                  {checked.pass.fanName && <span>Name: {checked.pass.fanName}</span>}
+                  <code>{checked.pass.id}</code>
+                </div>
+              </div>
+              {used ? (
+                <p className="success" role="status">
+                  {msg ?? "Already used here."} Recorded {when(used.redeemedAt)}{used.test ? " as a test" : ""}.
+                </p>
+              ) : (
+                <form onSubmit={redeem}>
+                  <p className="success">Valid pass. Not used here yet. Give the offer.</p>
+                  <label className="field" htmlFor="bill">
+                    Bill total in AED (optional)
+                    <input id="bill" inputMode="decimal" value={value} onChange={(e) => setValue(e.target.value)} placeholder="e.g. 28" />
+                    <small>This helps show how much fans spend locally.</small>
+                  </label>
+                  <p className="prompt" id="first-label">Is this the customer&apos;s first visit?</p>
+                  <div className="chips" role="radiogroup" aria-labelledby="first-label">
+                    {FIRST_TIME.map(([v, label]) => (
+                      <label className="chip" key={v}>
+                        <input type="radio" name="first" value={v} checked={firstTime === v} onChange={() => setFirstTime(v)} />
+                        <span className="box" aria-hidden="true" />
+                        {label}
+                      </label>
+                    ))}
+                  </div>
+                  <label className="check">
+                    <input type="checkbox" checked={test} onChange={(e) => setTest(e.target.checked)} />
+                    <span>This is a test, not a real sale. Untick only for a real customer.</span>
+                  </label>
+                  <div className="send">
+                    <button type="submit" className="btn" disabled={busy}>{busy ? "Saving…" : "Record the visit"}</button>
+                  </div>
+                </form>
+              )}
+            </div>
+          )}
+        </section>
+
+        <section className="sheet" aria-labelledby="recent-title">
+          <h2 id="recent-title" className="cafe-recent-title">Recent visits ({history.length})</h2>
+          {history.length === 0 ? (
+            <p className="muted">No visits recorded yet.</p>
+          ) : (
+            <ul className="cafe-recent">
+              {history.map((r) => (
+                <li key={r.id}>
+                  <TeamMascot emirate={r.emirate} size={24} />
+                  <span>
+                    <strong>{r.emirate}</strong> <code>{r.passCode}</code>
+                    <small>{when(r.redeemedAt)}{r.valueAed != null ? ` · AED ${r.valueAed}` : ""} · first visit: {r.firstTime}</small>
+                  </span>
+                  <span className={`badge ${r.test ? "scheduled" : "final"}`}>{r.test ? "Test" : "Real"}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      </div>
+    </>
+  );
+}

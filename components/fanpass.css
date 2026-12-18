@@ -1,0 +1,52 @@
+/* Fan pass card, used on /fan and /experience */
+.fan-pass {
+  position: relative;
+  overflow: hidden;
+  color: white;
+  background: var(--night);
+  padding: 26px 26px 24px;
+  border-top: 8px solid var(--sun);
+}
+.fan-pass::after {
+  content: "7";
+  position: absolute;
+  right: -10px;
+  top: -40px;
+  font: 400 220px/1 var(--display);
+  color: #ffffff0d;
+  pointer-events: none;
+}
+.fan-pass-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.fan-pass-label { font-size: 12px; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; color: #ffb48f; }
+.fan-pass-ar { font-family: "Noto Kufi Arabic", sans-serif; color: #f0d7c9; }
+.fan-pass-team { display: flex; align-items: center; gap: 16px; margin-top: 22px; }
+.fan-pass-icon { color: #ff814a; flex: none; }
+.fan-pass-team small { display: block; color: #f0d7c9; font-size: 13px; }
+.fan-pass-team strong { display: block; font-size: 28px; font-weight: 800; letter-spacing: -.03em; line-height: 1.15; }
+.fan-pass-team span { display: block; margin-top: 2px; color: #ffd7b7; font-weight: 600; }
+.fan-pass-code { display: flex; align-items: center; gap: 20px; margin-top: 26px; padding-top: 22px; border-top: 1px dashed #ffffff40; }
+.fan-qr { flex: none; width: 128px; height: 128px; padding: 8px; background: white; }
+.fan-qr svg { display: block; width: 100%; height: 100%; }
+.fan-pass-code small { display: block; color: #f0d7c9; font-size: 13px; }
+.fan-pass-code code { display: block; margin-top: 4px; font: 700 24px/1.2 ui-monospace, monospace; letter-spacing: .06em; color: white; }
+
+/* Emirate team picker */
+.fan-teams { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)); gap: 8px; }
+.fan-team {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 62px;
+  padding: 10px 14px;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  background: white;
+  font-size: 15px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.fan-team:hover { border-color: var(--rust); background: var(--fog); }
+.fan-team input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.fan-team:has(:checked) { border-color: var(--sun); background: #fff2e6; box-shadow: inset 0 0 0 1px var(--sun); }
+.fan-team:has(:focus-visible) { outline: 3px solid var(--focus); outline-offset: 3px; }

@@ -1,5 +1,6 @@
 import { bad, ok, readJson, wrap } from "@/lib/api";
 import { getStore } from "@/lib/store";
+import { listCafes, type Cafe, type FanPass, type Redemption } from "@/lib/fanpass";
 import { SELECTION_STATUSES, SQUAD_MAX, SQUAD_MIN, type Application, type Challenge, type ChallengeResult, type CrewApplicant, type Emirate, type ContactMessage, type Feedback, type JoinDoc, type Judge, type RosterEntry, type SelectionStatus, type Shift, type Team } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -8,9 +9,10 @@ const PIN = () => process.env.ORGANISER_PIN || "7777";
 
 // Organiser's season book. POST {pin, action}
 //   action: "view" | "reset" | "release-team" | "reopen-challenge"
+//         | "set-cafe" {cafeId, name, town, offer, placeholder}
 //         | "doc" {docId} | "set-status" {applicationId, status} | "set-captain" {applicationId} | "announce-squad" {emirate, teamName}
 export const POST = wrap(async (req) => {
-  const b = await readJson<{ pin: string; action: string; teamId?: string; challengeId?: string; applicationId?: string; status?: SelectionStatus; emirate?: Emirate; teamName?: string; docId?: string }>(req);
+  const b = await readJson<{ pin: string; action: string; teamId?: string; challengeId?: string; applicationId?: string; status?: SelectionStatus; emirate?: Emirate; teamName?: string; docId?: string; cafeId?: string; name?: string; town?: string; offer?: string; placeholder?: boolean }>(req);
   if (!b || String(b.pin ?? "").trim() !== PIN()) return bad("Organiser PIN not recognised", 401);
   const store = getStore();
 
@@ -59,11 +61,26 @@ export const POST = wrap(async (req) => {
       members: others.map((x) => x.name), squad: [captain.id, ...others.map((x) => x.id)],
     });
   }
+  if (b.action === "set-cafe") {
+    const cafe = b.cafeId ? (await listCafes(store)).find((c) => c.id === b.cafeId) : undefined;
+    if (!cafe) return bad("Cafe not found", 404);
+    const name = String(b.name ?? "").trim().slice(0, 60);
+    const offer = String(b.offer ?? "").trim().slice(0, 160);
+    if (!name || !offer) return bad("A cafe needs a name and an offer");
+    await store.put<Cafe>("cafe", { ...cafe, name, offer, town: String(b.town ?? "").trim().slice(0, 60), placeholder: b.placeholder !== false });
+  }
   if (b.action === "reopen-challenge" && b.challengeId) {
     const c = await store.get<Challenge>("challenge", b.challengeId);
     if (c) await store.put("challenge", { ...c, status: "live" });
   }
 
+  const [cafes, fanPasses, redemptions] = await Promise.all([
+    listCafes(store),
+    store.list<FanPass>("fanpass"),
+    store.list<Redemption>("redemption"),
+  ]);
+  redemptions.sort((a, z) => z.redeemedAt.localeCompare(a.redeemedAt));
+  const fan = { cafes, passCount: fanPasses.length, passesByEmirate: Object.fromEntries(fanPasses.reduce((m, p) => m.set(p.emirate, (m.get(p.emirate) ?? 0) + 1), new Map<string, number>())), redemptions };
   const [teams, challenges, results, judges, applicants, shifts, roster, feedback, applications, messages] = await Promise.all([
     store.list<Team>("team"),
     store.list<Challenge>("challenge"),
@@ -83,5 +100,5 @@ export const POST = wrap(async (req) => {
   feedback.sort((a, b) => b.submittedAt.localeCompare(a.submittedAt));
   applications.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
   messages.sort((a, b) => b.sentAt.localeCompare(a.sentAt));
-  return ok({ storage: store.mode, teams, challenges, results, judges, applicants, shifts, roster, feedback, applications, messages });
+  return ok({ storage: store.mode, fan, teams, challenges, results, judges, applicants, shifts, roster, feedback, applications, messages });
 });

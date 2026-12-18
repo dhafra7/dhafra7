@@ -1,0 +1,76 @@
+// Fan pass: a free pass a visitor makes for the emirate team they support.
+// Partner cafes give their own small offer to pass holders and record each use.
+// Redemptions are the measure of visitor spend at local businesses.
+// The fan pass never touches team scores: it lives in its own record kinds.
+
+import { randomInt } from "crypto";
+import type { Emirate } from "./types";
+import { getStore, type Store } from "./store";
+
+export interface Cafe {
+  id: string;
+  name: string;
+  town: string;
+  offer: string;
+  pin: string; // staff PIN used on /cafe; never sent to the public
+  placeholder: boolean; // true until the cafe has approved its listing in writing
+}
+
+export interface FanPass {
+  id: string; // the pass code, e.g. D7-K4P9QX
+  emirate: Emirate;
+  fanName: string; // optional first name, used for the offer (e.g. name on the coffee foam)
+  createdAt: string;
+}
+
+export type FirstTime = "yes" | "no" | "unknown";
+
+export interface Redemption {
+  id: string; // `${cafeId}:${passCode}`, so a pass can be used once per cafe
+  passCode: string;
+  cafeId: string;
+  cafeName: string;
+  emirate: Emirate;
+  valueAed: number | null; // bill total if the cafe chose to give it
+  firstTime: FirstTime;
+  test: boolean; // a demo or rehearsal, not a real sale
+  redeemedAt: string;
+}
+
+// Placeholder cafes until the team sends the real, approved listings.
+export function seedCafes(): Cafe[] {
+  return [
+    { id: "cafe1", name: "Partner cafe 1 (placeholder)", town: "Liwa (Mezaira'a)", offer: "Your emirate flag and first name on your iced coffee foam.", pin: process.env.CAFE_PIN_1 || "4401", placeholder: true },
+    { id: "cafe2", name: "Partner cafe 2 (placeholder)", town: "Madinat Zayed", offer: "Free date with any coffee.", pin: process.env.CAFE_PIN_2 || "4402", placeholder: true },
+    { id: "cafe3", name: "Partner cafe 3 (placeholder)", town: "Ruwais", offer: "10% off one drink.", pin: process.env.CAFE_PIN_3 || "4403", placeholder: true },
+  ];
+}
+
+/** Cafes, adding the placeholder ones the first time (an older database has none yet). */
+export async function listCafes(store: Store = getStore()): Promise<Cafe[]> {
+  let cafes = await store.list<Cafe>("cafe");
+  if (cafes.length === 0) {
+    for (const c of seedCafes()) await store.put("cafe", c);
+    cafes = await store.list<Cafe>("cafe");
+  }
+  return cafes.sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }));
+}
+
+export const publicCafe = ({ id, name, town, offer, placeholder }: Cafe) => ({ id, name, town, offer, placeholder });
+
+const ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // no 0/O or 1/I mix-ups when read aloud
+export function newPassCode(): string {
+  let s = "";
+  for (let i = 0; i < 6; i++) s += ALPHABET[randomInt(ALPHABET.length)];
+  return `D7-${s}`;
+}
+
+/** Accepts "d7 k4p9qx", "K4P9QX" or a full pass link, and returns "D7-K4P9QX". */
+export function normaliseCode(input: string): string {
+  let s = String(input ?? "").trim();
+  const m = s.match(/[?&]code=([^&#]+)/);
+  if (m) s = decodeURIComponent(m[1]);
+  s = s.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (s.startsWith("D7")) s = s.slice(2);
+  return `D7-${s}`;
+}
