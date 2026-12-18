@@ -56,7 +56,7 @@ export default function JudgePage() {
     setMsg(null);
     const entries = Object.entries(values)
       .filter(([, v]) => v.trim() !== "")
-      .map(([teamId, v]) => ({ teamId, raw: Number(v) }));
+      .map(([teamId, v]) => ({ teamId, raw: v.trim() }));
     const { ok, data } = await postJson<{ status: string; result: ChallengeResult }>("/api/scores", {
       pin,
       challengeId: challenge.id,

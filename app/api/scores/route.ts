@@ -25,9 +25,13 @@ export const POST = wrap(async (req) => {
   const teams = await store.list<Team>("team");
   const teamIds = new Set(teams.map((t) => t.id));
 
-  const clean = (b.entries ?? [])
-    .filter((e) => teamIds.has(e.teamId) && Number.isFinite(Number(e.raw)))
-    .map((e) => ({ teamId: e.teamId, raw: Number(e.raw) }));
+  // Reject a bad entry instead of dropping it, so a judge never thinks a typo was saved.
+  const entries = Array.isArray(b.entries) ? b.entries : [];
+  if (entries.some((e) => !teamIds.has(e?.teamId))) return bad("A result names a team that is not in this round");
+  const isNumber = (v: unknown) => (typeof v === "number" || (typeof v === "string" && v.trim() !== "")) && Number.isFinite(Number(v));
+  const wrong = entries.find((e) => !isNumber(e.raw));
+  if (wrong) return bad(`${teams.find((t) => t.id === wrong.teamId)?.emirate ?? "A team"}: the result must be a number`);
+  const clean = entries.map((e) => ({ teamId: e.teamId, raw: Number(e.raw) }));
   if (clean.length === 0) return bad("Enter at least one team's result");
   if (new Set(clean.map((e) => e.teamId)).size !== clean.length) return bad("Each team can have only one result");
   if (challenge.scoringMode === "points" && clean.some((e) => e.raw < 0 || e.raw > 100)) return bad("Scores must be 0 to 100");
