@@ -81,7 +81,11 @@ s,j=call("/api/join",{**base,"docLink":"https://www.strava.com/athletes/1","docs
 s,j=call("/api/organiser",{"pin":"7777","action":"view"}); mine=[a for a in j["applications"] if a["id"]==first][0]
 check(len(mine["docs"])==1 and mine["docLink"].startswith("https://") and "data" not in mine["docs"][0], "organiser sees the document list without file data")
 s,j=call("/api/organiser",{"pin":"7777","action":"doc","docId":mine["docs"][0]["id"]}); check(s==200 and j["data"]==pdf, "organiser can open the document")
-s,j=call("/api/organiser",{"pin":"0000","action":"doc","docId":mine["docs"][0]["id"]}); check(s==401, "documents need the organiser PIN")
+s,j=call("/api/organiser",{"pin":"0001","action":"doc","docId":mine["docs"][0]["id"]}); check(s==401, "documents need the organiser PIN")
+s,j=call("/api/organiser",{"pin":"0000","action":"doc","docId":mine["docs"][0]["id"]}); check(s==403, "the look-only demo PIN cannot open documents")
+s,j=call("/api/organiser",{"pin":"0000","action":"reset"}); check(s==403, "the look-only demo PIN cannot reset")
+s,j=call("/api/organiser",{"pin":"0000","action":"view"}); demo=[a for a in j["applications"] if a["id"]==first][0]
+check(s==200 and j.get("demo") and "•••" in (demo["whatsapp"] or demo["email"]) and demo["docLink"]=="(hidden)", "the demo PIN sees the book with contacts hidden")
 s,j=call(f"/api/join/status?id={first}&contact=050{run}1"); check(s==200 and j["status"]=="applied", "applicant can check status")
 s,j=call(f"/api/join/status?id={first}&contact=0500000000"); check(s==404, "status hidden without the right contact")
 ids=[first]

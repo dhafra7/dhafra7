@@ -27,6 +27,7 @@ import "./organiser.css";
 
 interface Book {
   storage: string;
+  demo?: boolean;
   fan: { cafes: Cafe[]; passCount: number; passesByEmirate: Record<string, number>; redemptions: Redemption[] };
   teams: Team[];
   challenges: Challenge[];
@@ -104,7 +105,7 @@ export default function OrganiserPage() {
               {busy ? "Opening…" : "Open season book"}
             </button>
           </div>
-          <small className="org-signin-hint">Demo PIN for the simulation: 7777.</small>
+          <small className="org-signin-hint">Judges and testers: use PIN 0000. It shows the book with names and contacts hidden, and cannot change anything.</small>
         </form>
       </main>
     );
@@ -124,6 +125,7 @@ export default function OrganiserPage() {
       <header className="page-header">
         <p className="eyebrow">Organiser</p>
         <h1>Season book</h1>
+        {book.demo && <p className="notice">Demo view. Names and contacts are hidden. Buttons that change data are switched off for this PIN.</p>}
       </header>
 
       <div className="org-toolbar" role="toolbar" aria-label="Season book controls">
@@ -136,6 +138,7 @@ export default function OrganiserPage() {
           </button>
           <span className="org-storage">Storage: {book.storage}</span>
         </div>
+{!book.demo && (
         <div className="org-toolbar-danger">
           <button
             type="button"
@@ -154,6 +157,7 @@ export default function OrganiserPage() {
             Reset simulation
           </button>
         </div>
+        )}
       </div>
 
       <nav className="org-index" aria-label="Season book sections">

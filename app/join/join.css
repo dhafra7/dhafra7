@@ -207,3 +207,9 @@
 @media (max-width: 700px) {
   .join-status .fields > .field { grid-column: 1 / -1; }
 }
+
+/* Selection steps on the status page (tester 1 asked how selection works and when they hear back) */
+.join-selection { margin-top: 24px; }
+.join-selection h2 { font-size: 20px; }
+.join-selection li[aria-current="step"] { font-weight: 600; }
+.join-here { color: var(--rust); font-weight: 600; }

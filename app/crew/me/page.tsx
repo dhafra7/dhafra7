@@ -91,6 +91,7 @@ export default function MePage() {
                     <input value={codes[r.shiftId] ?? ""} onChange={(e) => setCodes({ ...codes, [r.shiftId]: e.target.value })} />
                   </label>
                   <button className="btn">Check in</button>
+                  <small className="crew-checkin-hint">Your shift lead gives you this code on the day. Find the lead at {r.shift.location} when your shift starts.</small>
                 </form>
               )}
             </li>

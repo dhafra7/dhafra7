@@ -6,6 +6,11 @@ import { SELECTION_STATUSES, SQUAD_MAX, SQUAD_MIN, type Application, type Challe
 export const dynamic = "force-dynamic";
 
 const PIN = () => process.env.ORGANISER_PIN || "7777";
+// A look-only PIN for judges and testers. It sees the season book with names and contacts hidden, and cannot change anything.
+const DEMO_PIN = () => process.env.ORGANISER_DEMO_PIN || "0000";
+
+const hide = (v?: string) => (v ? v.slice(0, 2) + "•••" + v.slice(-2) : v);
+const initials = (v?: string) => (v ? v.trim().split(/\s+/).map((w) => w[0] + ".").join(" ") : v);
 
 // Organiser's season book. POST {pin, action}
 //   action: "view" | "reset" | "release-team" | "reopen-challenge"
@@ -13,7 +18,10 @@ const PIN = () => process.env.ORGANISER_PIN || "7777";
 //         | "doc" {docId} | "set-status" {applicationId, status} | "set-captain" {applicationId} | "announce-squad" {emirate, teamName}
 export const POST = wrap(async (req) => {
   const b = await readJson<{ pin: string; action: string; teamId?: string; challengeId?: string; applicationId?: string; status?: SelectionStatus; emirate?: Emirate; teamName?: string; docId?: string; cafeId?: string; name?: string; town?: string; offer?: string; placeholder?: boolean }>(req);
-  if (!b || String(b.pin ?? "").trim() !== PIN()) return bad("Organiser PIN not recognised", 401);
+  const pin = String(b?.pin ?? "").trim();
+  const demo = pin === DEMO_PIN() && pin !== PIN();
+  if (!b || (pin !== PIN() && !demo)) return bad("Organiser PIN not recognised", 401);
+  if (demo && b.action !== "view") return bad("This demo PIN can only look. It cannot change anything.", 403);
   const store = getStore();
 
   // One supporting document, returned on its own so the season book stays light.
@@ -100,5 +108,14 @@ export const POST = wrap(async (req) => {
   feedback.sort((a, b) => b.submittedAt.localeCompare(a.submittedAt));
   applications.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
   messages.sort((a, b) => b.sentAt.localeCompare(a.sentAt));
+  if (demo) {
+    return ok({
+      storage: store.mode, demo: true, fan, challenges, results, judges, shifts, roster, feedback,
+      teams: teams.map((t) => ({ ...t, captainName: t.placeholder ? t.captainName : initials(t.captainName), captainContact: hide(t.captainContact), members: t.members.map((m) => initials(m) ?? m) })),
+      applicants: applicants.map((a) => ({ ...a, name: initials(a.name) ?? "", contact: hide(a.contact) ?? "", guardianName: initials(a.guardianName), guardianContact: hide(a.guardianContact), why: "(hidden in the demo view)" })),
+      applications: applications.map((a) => ({ ...a, name: initials(a.name) ?? "", whatsapp: hide(a.whatsapp) ?? "", email: hide(a.email) ?? "", docLink: a.docLink ? "(hidden)" : a.docLink, about: a.about ? "(hidden in the demo view)" : a.about })),
+      messages: messages.map((m) => ({ ...m, name: initials(m.name) ?? "", contact: hide(m.contact) ?? "", message: "(hidden in the demo view)" })),
+    });
+  }
   return ok({ storage: store.mode, fan, teams, challenges, results, judges, applicants, shifts, roster, feedback, applications, messages });
 });

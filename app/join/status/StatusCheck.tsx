@@ -7,6 +7,8 @@ import "../join.css";
 import { EMIRATE_ARABIC, type Emirate, type SelectionStatus } from "@/lib/types";
 
 type Lang = "en" | "ar";
+const STEP: Record<SelectionStatus, number> = { applied: 0, shortlisted: 1, selected: 3, reserve: 2, "not-selected": 2 };
+
 type Result = { id: string; emirate: Emirate; status: SelectionStatus; captain: boolean; squadAnnounced: boolean; teamName: string | null };
 
 const TEXT = {
@@ -22,6 +24,10 @@ const TEXT = {
       "not-selected": "Thank you for applying. You were not picked this season. Please apply again next season.",
     } as Record<SelectionStatus, string>,
     captain: "You are the team captain.", announced: (n: string) => `Squad announced: ${n}.`, apply: "Apply to compete",
+    stepsTitle: "How selection works",
+    steps: ["We read every application.", "We invite a shortlist to a short trial.", "We pick up to 5 people per emirate, one of them captain.", "We announce the team."],
+    you: "You are here",
+    when: "When you hear back: we set the reply date when a host festival confirms Round 1. We post it on this page. No date is set yet.",
   },
   ar: {
     eyebrow: "اختيار الفرق", title: "تحقّق من حالة طلبك", ref: "رقم طلبك", contact: "رقم الواتساب أو البريد الذي قدّمت به",
@@ -35,6 +41,10 @@ const TEXT = {
       "not-selected": "شكراً لتقديمك. لم يتم اختيارك هذا الموسم، ويسعدنا أن تقدّم في الموسم القادم.",
     } as Record<SelectionStatus, string>,
     captain: "أنت قائد الفريق.", announced: (n: string) => `تم إعلان الفريق: ${n}.`, apply: "قدّم للمنافسة",
+    stepsTitle: "كيف يتم الاختيار",
+    steps: ["نراجع كل الطلبات الخاصة بإمارتك.", "ندعو أصحاب القائمة الأولية إلى تجربة قصيرة.", "نختار ما يصل إلى خمسة أشخاص لكل إمارة، أحدهم قائد، مع احتياط.", "نعلن الفريق."],
+    you: "أنت هنا",
+    when: "موعد الرد: نحدده عندما يؤكد مهرجان مستضيف الجولة الأولى، وننشره في هذه الصفحة. لم يُحدَّد موعد بعد.",
   },
 };
 
@@ -101,6 +111,18 @@ export default function StatusCheck() {
           </section>
         )}
       </div>
+      <section className="card join-selection">
+        <h2>{t.stepsTitle}</h2>
+        <ol className="join-steps">
+          {t.steps.map((s, i) => (
+            <li key={s} aria-current={r && STEP[r.status] === i ? "step" : undefined}>
+              {s}
+              {r && STEP[r.status] === i && <b className="join-here"> · {t.you}</b>}
+            </li>
+          ))}
+        </ol>
+        <p className="muted">{t.when}</p>
+      </section>
       <p className="join-status-apply"><a className="go" href={`/join?lang=${lang}`}>{t.apply} <Arrow /></a></p>
     </main>
   );

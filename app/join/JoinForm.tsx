@@ -71,6 +71,7 @@ const TEXT = {
     ref: "Your reference",
     next: "What happens next",
     steps: ["We read every application.", "We invite a shortlist to a short trial.", "We pick up to 5 people per emirate, one of them captain.", "We announce the team."],
+    when: "When you hear back: we set the reply date when a host festival confirms Round 1. Check your status page for it.",
     status: "Check your status",
     applyingFor: "Applying for",
     copy: "Copy",
@@ -147,6 +148,7 @@ const TEXT = {
     doneBody: (e: string) => `وصلنا طلبك للانضمام إلى فريق ${e}. سنتواصل معك بخصوص اختيار الفرق.`,
     ref: "رقم طلبك",
     next: "الخطوات التالية",
+    when: "موعد الرد: نحدده عندما يؤكد مهرجان مستضيف الجولة الأولى. تابع صفحة حالة طلبك.",
     steps: ["نراجع كل الطلبات الخاصة بإمارتك.", "ندعو أصحاب القائمة الأولية إلى تجربة قصيرة.", "نختار ما يصل إلى خمسة أشخاص لكل إمارة، أحدهم قائد، مع احتياط.", "نعلن الفريق ويظهر في لوحة الصدارة."],
     status: "تحقّق من حالة طلبك",
     applyingFor: "تقدّم لفريق",
@@ -312,6 +314,7 @@ export default function JoinForm() {
             )}
             <h2>{t.next}</h2>
             <ol className="join-steps">{t.steps.map((s) => <li key={s}>{s}</li>)}</ol>
+            <p className="muted">{t.when}</p>
             <p className="muted">{t.doneAgain}</p>
             <div className="actions">
               <a className="btn" href={`/join/status?id=${ref}&lang=${lang}`}>{t.status} <Arrow /></a>
@@ -470,6 +473,7 @@ export default function JoinForm() {
           <section className="card join-next" aria-labelledby="next-title">
             <h2 id="next-title">{t.next}</h2>
             <ol className="join-steps">{t.steps.map((s) => <li key={s}>{s}</li>)}</ol>
+            <p className="muted">{t.when}</p>
             <a className="go" href={`/join/status?lang=${lang}`}>{t.status} <Arrow /></a>
           </section>
         </aside>

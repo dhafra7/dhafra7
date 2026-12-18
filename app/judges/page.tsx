@@ -1,0 +1,197 @@
+import type { Metadata } from "next";
+import QRCode from "qrcode";
+import { getStore } from "@/lib/store";
+import type { FanPass, Redemption } from "@/lib/fanpass";
+import type { Application, CrewApplicant } from "@/lib/types";
+import { DECK_URL, REPO_URL, VIDEO_URL } from "@/lib/links";
+import "./judges.css";
+
+export const metadata: Metadata = { title: "For the judges" };
+export const dynamic = "force-dynamic";
+
+const SITE = "https://dhafra7.com";
+
+type Role = { who: string; task: string; links: [string, string][]; key: string };
+
+const ROLES: Role[] = [
+  { who: "Local judge", task: "Score one challenge on a phone, then publish.", links: [["/judge", "Judge screen"]], key: "1111 Well Run · 2222 Raise the Arish · 3333 Firepit Machboos" },
+  { who: "Spectator", task: "Watch the leaderboard and the festival screen update.", links: [["/table", "Leaderboard"], ["/overlay", "Broadcast view"]], key: "No PIN" },
+  { who: "Fan", task: "Pick a team. Predict winners. Watch two simulated episodes. Get a fan pass.", links: [["/experience", "Experience"]], key: "No PIN" },
+  { who: "Partner cafe", task: "Check a fan pass. Record the visit as a test.", links: [["/cafe", "Cafe screen"]], key: "4401" },
+  { who: "Young person from Al Dhafra", task: "Apply to the crew. Pass the course. Book a shift. Check in.", links: [["/crew", "Youth crew"]], key: "Check-in code GATE18 (gate shift)" },
+  { who: "Resident who wants to compete", task: "Apply to your emirate's team. Check your status.", links: [["/join", "Apply"], ["/join/status", "Status"]], key: "No PIN" },
+  { who: "Organiser", task: "See applications, squads, crew shifts and fan pass counts.", links: [["/organiser", "Season book"]], key: "0000 (look only, contacts hidden)" },
+  { who: "Visitor", task: "See the season's festivals. Plan the trip by train or car.", links: [["/season", "Season"], ["/visit", "Plan a visit"]], key: "No PIN" },
+];
+
+async function counts() {
+  try {
+    const s = getStore();
+    const [passes, visits, apps, crew, preds] = await Promise.all([
+      s.list<FanPass>("fanpass"),
+      s.list<Redemption>("redemption"),
+      s.list<Application>("application"),
+      s.list<CrewApplicant>("applicant"),
+      s.list<unknown>("prediction"),
+    ]);
+    const real = visits.filter((v) => !v.test).length;
+    return [
+      { n: apps.length, label: "team applications" },
+      { n: crew.length, label: "youth crew sign-ups" },
+      { n: passes.length, label: "fan passes made" },
+      { n: preds.length, label: "fan predictions" },
+      { n: real, label: "real cafe visits" },
+      { n: visits.length - real, label: "test cafe visits" },
+    ];
+  } catch {
+    return null;
+  }
+}
+
+export default async function JudgesPage() {
+  const [qr, live] = await Promise.all([
+    QRCode.toString(`${SITE}/judge`, { type: "svg", margin: 0, color: { dark: "#2a0f06", light: "#ffffff" } }),
+    counts(),
+  ]);
+  const extra: [string, string][] = [
+    ...(VIDEO_URL ? ([[VIDEO_URL, "Demo video"]] as [string, string][]) : []),
+    ...(DECK_URL ? ([[DECK_URL, "Pitch deck"]] as [string, string][]) : []),
+    [REPO_URL, "Code and README"],
+    [`${REPO_URL}/tree/main/evidence`, "Evidence folder"],
+    [`${REPO_URL}/blob/main/docs/TESTER_FEEDBACK.md`, "Tester feedback and fixes"],
+    [`${REPO_URL}/blob/main/docs/SIMULATION.md`, "What is simulated"],
+  ];
+
+  return (
+    <main className="judges-page">
+      <header className="page-header">
+        <p className="eyebrow">For the judges</p>
+        <h1>Test Dhafra7 in five minutes</h1>
+        <p className="lead">
+          Every link opens in a new tab. Teams, scores and shifts are test data. The festivals, dates and train times are real.
+        </p>
+        {extra.length > 0 && (
+          <p className="judges-extra">
+            {extra.map(([href, label]) => (
+              <a key={href} className="btn small secondary" href={href} target="_blank" rel="noopener">{label}</a>
+            ))}
+          </p>
+        )}
+      </header>
+
+      <section className="section judges-main">
+        <div className="section-head">
+          <div>
+            <p className="eyebrow">The main test</p>
+            <h2>A judge&apos;s phone changes the big screen</h2>
+          </div>
+        </div>
+        <div className="judges-main-grid">
+          <ol className="judges-steps">
+            <li>Open the <a href="/table" target="_blank" rel="noopener">leaderboard</a> on this screen.</li>
+            <li>Open the <a href="/overlay" target="_blank" rel="noopener">broadcast view</a> beside it.</li>
+            <li>Scan the code with your phone. It opens the judge screen.</li>
+            <li>Sign in with PIN <code>1111</code>. This is The Well Run.</li>
+            <li>Type a time for each team. Press Publish.</li>
+            <li>Watch both screens. They update in a few seconds.</li>
+          </ol>
+          <figure className="judges-qr card">
+            <div dangerouslySetInnerHTML={{ __html: qr }} />
+            <figcaption>
+              <b>dhafra7.com/judge</b>
+              <span>PIN 1111</span>
+            </figcaption>
+          </figure>
+        </div>
+        <p className="muted judges-note">
+          The server ranks the teams and gives 7 points to first, down to 1 for last. Ties share points.
+          Publish again to correct a result.
+        </p>
+      </section>
+
+      <section className="section">
+        <div className="section-head">
+          <div>
+            <p className="eyebrow">Every role</p>
+            <h2>Try each person in the system</h2>
+          </div>
+        </div>
+        <div className="table-wrap">
+          <table className="judges-roles">
+            <thead>
+              <tr><th>Who</th><th>What to do</th><th>Open</th><th>PIN or code</th></tr>
+            </thead>
+            <tbody>
+              {ROLES.map((r) => (
+                <tr key={r.who}>
+                  <th scope="row">{r.who}</th>
+                  <td>{r.task}</td>
+                  <td>
+                    {r.links.map(([href, label]) => (
+                      <a key={href} className="go" href={href} target="_blank" rel="noopener">{label}</a>
+                    ))}
+                  </td>
+                  <td><code>{r.key}</code></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {live && (
+        <section className="section">
+          <div className="section-head split">
+            <div>
+              <p className="eyebrow">Live numbers</p>
+              <h2>What the site has recorded</h2>
+            </div>
+            <p>Counted now from the database. They include our own tests. Cafe visits are marked real or test by cafe staff.</p>
+          </div>
+          <div className="judges-counts">
+            {live.map((c) => (
+              <div key={c.label} className="card"><b>{c.n}</b><span>{c.label}</span></div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section className="section">
+        <div className="section-head">
+          <div>
+            <p className="eyebrow">Honest status</p>
+            <h2>What is real today</h2>
+          </div>
+        </div>
+        <div className="judges-status">
+          <div className="card">
+            <h3>Real</h3>
+            <ul>
+              <li>The festivals, their dates and places.</li>
+              <li>The train times to Liwa.</li>
+              <li>All the software on this site.</li>
+              <li>Two outside testers, on 15 December.</li>
+            </ul>
+          </div>
+          <div className="card">
+            <h3>Simulated</h3>
+            <ul>
+              <li>The seven teams and their scores.</li>
+              <li>The judges, shifts and pay.</li>
+              <li>The results in Experience.</li>
+              <li>Cafe offers marked &quot;to be confirmed&quot;.</li>
+            </ul>
+          </div>
+          <div className="card">
+            <h3>Not yet</h3>
+            <ul>
+              <li>No festival has agreed to host a round.</li>
+              <li>No signed partner letter yet.</li>
+              <li>No real round has run.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}

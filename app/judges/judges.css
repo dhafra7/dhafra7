@@ -1,0 +1,29 @@
+/* For the judges: one page that opens every screen */
+.judges-page .judges-extra { display: flex; flex-wrap: wrap; gap: 10px; }
+.judges-page .judges-main-grid { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 32px; align-items: start; }
+.judges-page .judges-steps { margin: 0; padding-inline-start: 22px; display: grid; gap: 12px; font-size: 18px; line-height: 1.5; }
+.judges-page .judges-steps a { color: var(--rust); text-decoration: underline; }
+.judges-page .judges-qr { margin: 0; display: grid; gap: 14px; justify-items: center; text-align: center; }
+.judges-page .judges-qr svg { width: 200px; height: 200px; display: block; }
+.judges-page .judges-qr figcaption { display: grid; gap: 4px; font-size: 15px; }
+.judges-page .judges-qr figcaption span { color: var(--body); }
+.judges-page .judges-note { margin-top: 20px; max-width: 70ch; }
+.judges-page .judges-roles th[scope="row"] { white-space: nowrap; }
+.judges-page .judges-roles td:nth-child(3) { white-space: nowrap; }
+.judges-page .judges-roles td:nth-child(3) .go { margin-inline-end: 14px; }
+.judges-page .judges-roles tbody tr + tr { border-top: 1px solid var(--line); }
+.judges-page .judges-roles code { white-space: normal; font-size: 14px; }
+.judges-page .judges-counts { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.judges-page .judges-counts .card { display: grid; gap: 6px; padding: 18px; margin: 0; }
+.judges-page .judges-counts b { font-family: var(--display); font-size: 40px; font-weight: 400; color: var(--night); line-height: 1; }
+.judges-page .judges-counts span { color: var(--body); font-size: 14px; }
+.judges-page .judges-status { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+.judges-page .judges-status .card { margin: 0; }
+.judges-page .judges-status h3 { font-size: 19px; margin-bottom: 10px; }
+.judges-page .judges-status ul { margin: 0; padding-inline-start: 18px; display: grid; gap: 6px; color: var(--body); }
+@media (max-width: 900px) {
+  .judges-page .judges-main-grid { grid-template-columns: 1fr; }
+  .judges-page .judges-counts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .judges-page .judges-status { grid-template-columns: 1fr; }
+  .judges-page .judges-roles th[scope="row"], .judges-page .judges-roles td:nth-child(3) { white-space: normal; }
+}
