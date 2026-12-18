@@ -41,3 +41,12 @@ Testers gave a role, not a name.
 2. Both said they would travel to Al Dhafra for it. One has family in the region.
 3. The crew offer worked as a pitch: experience, pay, and helping others.
 4. Two gaps to fix: show the selection steps and reply date to applicants, and explain where the check-in code comes from.
+
+## What we changed because of each tester
+
+| Tester said | What we changed | Where to see it | Commit | Re-tested? |
+| --- | --- | --- | --- | --- |
+| Tester 1: "More information about how participants are selected and when they will receive a response" | The status page now shows the four selection steps and marks the applicant's step. It says when they hear back: the reply date is set once a host festival confirms Round 1, and is posted on that page. No date is set yet, so we say so. The thank-you screen says the same. | [/join/status](https://dhafra7.com/join/status), [/join](https://dhafra7.com/join) | [35a5950](https://github.com/dhafra7/dhafra7/commit/35a5950) | Not yet |
+| Tester 2: "I wasn't sure where to find the shift lead code" | Under the check-in box: "Your shift lead gives you this code on the day. Find the lead at [shift location] when your shift starts." | [/crew/me](https://dhafra7.com/crew/me) | [35a5950](https://github.com/dhafra7/dhafra7/commit/35a5950) | Not yet |
+
+Raw answers are unchanged in the export above.

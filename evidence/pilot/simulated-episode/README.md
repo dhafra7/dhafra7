@@ -14,4 +14,4 @@ What this shows: the championship is a season that links festivals. Team points,
 
 The team results are simulated and clearly labelled. They are generated on the server only after the fan's picks are saved. Fans' predictions are real records. Nothing here can change the official leaderboard (tests P1 to P4 in [scoring-tests.md](../../testing/test-results/scoring-tests.md)).
 
-**To add:** a screen recording of one full run, and the number of fans and predictions from the fans' league on the submission day.
+It ends on who in Al Dhafra gains: planned crew pay, the fan's own pass to check as a cafe, and local spending. The live number of fan passes and predictions is on [dhafra7.com/judges](https://dhafra7.com/judges).

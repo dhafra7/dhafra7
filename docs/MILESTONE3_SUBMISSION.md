@@ -37,7 +37,7 @@ Raw feedback exports: `docs/evidence/`.
 ## Link that shows it working
 
 [Video link, two to three minutes: 30 seconds on the idea, 90 seconds of a judge publishing and the table and overlay changing, then the crew flow, 30 seconds of what testers said.]
-Live demo: `https://dhafra7.com` (judge PIN 1111, organiser PIN 7777).
+Live demo: `https://dhafra7.com` (judge PIN 1111; every screen and PIN on https://dhafra7.com/judges).
 
 ## Evidence of who gains (optional but strong)
 
