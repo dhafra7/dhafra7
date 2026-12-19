@@ -4,6 +4,8 @@
 
 You are a local master from Al Dhafra, invited by the organiser to judge one challenge at Round 1. Judges never compete: they are picked by the organiser for what they know (race timing, palm-frond building, cooking). Round 1 is a simulation: the festival is real, the teams and scores are not. We record your role (for example "sports coach"), never your name.
 
+Please screen-record your session (your phone's or laptop's built-in screen recorder is fine) and send the recording to the person who invited you. Where you can, avoid showing or typing personal details on screen.
+
 ## Part 1: score the challenge (4 minutes)
 
 1. Open the link. Scroll to the bottom of the page and tap **Judges**. Enter PIN `1111`. You are now the head marshal for Challenge 1, The Well Run: each team hauls water from a well and carries it up a dune, and the clock stops when its tank reaches 150 litres.

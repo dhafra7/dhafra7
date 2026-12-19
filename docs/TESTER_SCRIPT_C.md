@@ -4,6 +4,8 @@
 
 You are playing a young person from Al Dhafra (16 to 30) who wants a paid shift at Round 1 of a championship held inside the Liwa Festival. The round is a simulation: the festival is real, the shifts are placeholders. Please do everything yourself, and tell us honestly where you hesitated. We record your role (for example "secondary school teacher"), never your name.
 
+Please screen-record your session (your phone's built-in screen recorder is fine) and send the recording to the person who invited you. Where you can, avoid showing or typing personal details on screen; when the form asks for a phone or an email, an email is fine.
+
 ## Part 1: apply (2 minutes)
 
 1. Open the link. Tap **Youth crew**.

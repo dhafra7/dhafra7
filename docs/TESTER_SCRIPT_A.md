@@ -4,6 +4,8 @@
 
 You are an ordinary resident of one of the seven emirates who wants a place on their emirate's team. Round 1 is a simulation: the festival and place are real, the teams and scores are not. Please do everything yourself, and tell us honestly where you hesitated. We record your role (for example "university student"), never your name.
 
+Please screen-record your session (your phone's built-in screen recorder is fine) and send the recording to the person who invited you. Where you can, avoid showing or typing personal details on screen; when the form asks for a phone or an email, an email is fine.
+
 ## Part 1: read and decide (1 minute)
 
 1. Open the link. Read the home page for 30 seconds. Say out loud (or note) what you think this is.

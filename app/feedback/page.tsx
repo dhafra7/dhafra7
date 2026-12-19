@@ -43,13 +43,14 @@ export default function FeedbackPage() {
         <label className="field">Your role <span className="opt">(e.g. university student, teacher, parent, Al Dhafra resident)</span>
           <input value={f.testerRole} onChange={set("testerRole")} required />
         </label>
-        <label className="field">Which script did you follow? <span className="opt">(read {["A", "B", "C"].map((x, i) => (
-            <span key={x}>{i ? (i === 2 ? " or " : ", ") : ""}<a href={`${SCRIPTS}${x}.md`} target="_blank" rel="noreferrer" aria-label={`Tester script ${x}, opens in a new tab`}>{x}</a></span>
+        <label className="field">Which script did you follow? <span className="opt">(read {["A", "B", "C", "D"].map((x, i, all) => (
+            <span key={x}>{i ? (i === all.length - 1 ? " or " : ", ") : ""}<a href={`${SCRIPTS}${x}.md`} target="_blank" rel="noreferrer" aria-label={`Tester script ${x}, opens in a new tab`}>{x}</a></span>
           ))})</span>
           <select value={f.script} onChange={set("script")}>
             <option value="A">A: applicant (apply to compete)</option>
             <option value="B">B: judge (score a challenge)</option>
             <option value="C">C: youth crew (application and course)</option>
+            <option value="D">D: fan (predict and watch)</option>
             <option value="other">Other</option>
           </select>
         </label>
