@@ -132,6 +132,7 @@ No event links these festivals into **one season**, with **seven emirate teams**
 
 Only partners who confirmed in writing that they will work with us are listed here.
 
+<div align="center">
 <table>
   <tr>
     <td align="center" valign="top" width="200">
@@ -151,6 +152,7 @@ Only partners who confirmed in writing that they will work with us are listed he
     </td>
   </tr>
 </table>
+</div>
 
 - **Three local cafes confirmed in writing.** On 18 Dec 2026, 911 Cafe, Trove Sweets and Maison Aliza each confirmed on Instagram or WhatsApp that they will take part. 911 Cafe agreed to join the souq with its coffee cart. Trove Sweets chose the Liwa Dates Festival and Madinat Zayed rounds. Maison Aliza said it would be "delighted to participate and collaborate". Each cafe will set its own fan pass offer. All three are listed on the live fan pass, each with its own login to the cafe screen ([screenshots and exact words](evidence/partnerships/redacted-cafe-confirmations)).
 
