@@ -60,7 +60,14 @@ export async function listCafes(store: Store = getStore()): Promise<Cafe[]> {
   return cafes.sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }));
 }
 
-export const publicCafe = ({ id, name, town, offer, placeholder }: Cafe) => ({ id, name, town, offer, placeholder });
+/** What fans see. Seeded test listings say "(test example)" rather than the internal word "placeholder". */
+export const publicCafe = ({ id, name, town, offer, placeholder }: Cafe) => ({
+  id,
+  name: name.replace(/\s*\(placeholder\)\s*$/i, " (test example)"),
+  town,
+  offer,
+  placeholder,
+});
 
 const ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // no 0/O or 1/I mix-ups when read aloud
 export function newPassCode(): string {
