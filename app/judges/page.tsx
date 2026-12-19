@@ -99,27 +99,41 @@ export default async function JudgesPage() {
         <div className="section-head">
           <div>
             <p className="eyebrow">Start here</p>
-            <h2 id="gain">How Al Dhafra gains, in 5 minutes</h2>
+            <h2 id="gain">How Al Dhafra gains, in 4 minutes</h2>
           </div>
         </div>
         <div className="judges-actions">
-          <div className="card">
+          <article className="judges-test">
             <p className="judges-time">1 minute</p>
             <h3>Get a fan pass. Then use it at a cafe.</h3>
-            <p>Make a free pass on your phone. Open the cafe screen with PIN <code>4401</code> and record a visit. Then pick Round 2 and check the same pass: it shows a returning fan.</p>
-            <p className="muted">Shows: how local cafes gain visitors, and how returning fans are counted.</p>
-            <p><a className="go" href="/fan" target="_blank" rel="noopener">Fan pass <Arrow diagonal /></a> <a className="go" href="/cafe" target="_blank" rel="noopener">Cafe screen <Arrow diagonal /></a></p>
-          </div>
-          <div className="card">
+            <ol className="judges-steps">
+              <li>Make a free pass on your phone.</li>
+              <li>Open the cafe screen with PIN <code>4401</code> and record a visit.</li>
+              <li>Pick Round 2 and check the same pass. It shows a returning fan.</li>
+            </ol>
+            <p className="judges-shows"><b>Shows</b> how local cafes gain visitors, and how returning fans are counted.</p>
+            <p className="judges-test-go">
+              <a className="btn" href="/fan" target="_blank" rel="noopener">Fan pass <Arrow diagonal /></a>
+              <a className="btn secondary" href="/cafe" target="_blank" rel="noopener">Cafe screen <Arrow diagonal /></a>
+            </p>
+          </article>
+          <article className="judges-test">
             <p className="judges-time">3 minutes</p>
             <h3>Follow a team through two sample rounds</h3>
-            <p>Pick an emirate. Predict the winners. Watch Liwa and Dalma. See who in Al Dhafra gains.</p>
-            <p className="muted">Shows: why a fan would come back to the next festival.</p>
-            <p><a className="go" href="/experience" target="_blank" rel="noopener">3-minute demo <Arrow diagonal /></a></p>
-          </div>
+            <ol className="judges-steps">
+              <li>Pick an emirate.</li>
+              <li>Predict the winners.</li>
+              <li>Watch Liwa and Dalma. See who in Al Dhafra gains.</li>
+            </ol>
+            <p className="judges-shows"><b>Shows</b> why a fan would come back to the next festival.</p>
+            <p className="judges-test-go">
+              <a className="btn" href="/experience" target="_blank" rel="noopener">3-minute demo <Arrow diagonal /></a>
+            </p>
+          </article>
         </div>
-        <p className="judges-readme-line">
-          Who gains, proof and costs: <a className="go" href={REPO_URL} target="_blank" rel="noopener">see the README <Arrow diagonal /></a>
+        <p className="judges-rest">
+          <span><b>Then read</b> Who gains, proof and costs</span>
+          <a className="btn small secondary" href={REPO_URL} target="_blank" rel="noopener">See the README <Arrow diagonal /></a>
         </p>
       </section>
 

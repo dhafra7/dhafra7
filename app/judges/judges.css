@@ -94,18 +94,25 @@
 }
 
 .judges-page .judges-soon { opacity: 0.6; cursor: default; }
-.judges-page .judges-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); }
-.judges-page .judges-actions .card { margin: 0; }
-.judges-page .judges-actions h3 { font-size: 20px; margin: 4px 0 10px; }
-.judges-page .judges-time { font-weight: 700; color: var(--rust); text-transform: uppercase; letter-spacing: 0.08em; font-size: 13px; margin: 0; }
-.judges-page .judges-pay { list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 6px; font-size: 14px; }
-.judges-page .judges-pay li { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
-.judges-page .judges-pay b { white-space: nowrap; }
-.judges-page .judges-pay-total { font-weight: 700; }
-.judges-page .judges-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); margin-top: var(--gutter); }
-.judges-page .judges-facts .card { margin: 0; display: grid; gap: 6px; }
-.judges-page .judges-facts b { font-size: 24px; }
+
+/* Start here: two timed tests side by side, then where to read the rest */
+.judges-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); }
+.judges-test { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(20px, 2vw, 24px); background: white; border: 1px solid var(--line); }
+.judges-time { padding: 7px 20px 7px 12px; clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 0 100%); background: var(--rust); color: white; font: 400 19px/1.2 var(--display); letter-spacing: .03em; text-transform: uppercase; }
+.judges-test h3 { margin-top: 14px; font-size: clamp(21px, 1.8vw, 24px); }
+.judges-test .judges-steps { margin-top: 14px; gap: 6px; font-size: 16px; }
+.judges-shows { margin-top: 14px; padding-bottom: 16px; color: var(--body); font-size: 14.5px; line-height: 1.5; }
+:is(.judges-shows, .judges-rest) b { font: 740 12px/1.4 var(--sans); letter-spacing: .1em; text-transform: uppercase; }
+.judges-shows b { margin-inline-end: 6px; color: var(--night); }
+.judges-test-go { display: flex; flex-wrap: wrap; gap: 10px; align-self: stretch; margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); }
+.judges-rest { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; margin-top: var(--gutter); padding: 12px 12px 12px 20px; background: white; border: 1px solid var(--line); border-inline-start: 3px solid var(--sun); color: var(--night); font-size: 17px; font-weight: 650; }
+.judges-rest b { margin-inline-end: 14px; color: var(--body); }
 @media (max-width: 900px) {
-  .judges-page .judges-actions, .judges-page .judges-facts { grid-template-columns: 1fr; }
+  .judges-actions { grid-template-columns: 1fr; }
 }
-.judges-page .judges-readme-line { margin-top: var(--gutter); font-size: 1.05em; }
+@media (max-width: 700px) {
+  .judges-test-go .btn { flex: 1 1 0; gap: 8px; padding-inline: 12px; font-size: 14px; }
+  .judges-rest { padding: 14px 16px 16px; }
+  .judges-rest b { display: block; margin: 0 0 2px; }
+  .judges-rest .btn { width: 100%; }
+}
