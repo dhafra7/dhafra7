@@ -4,7 +4,7 @@ import { duneSeven } from "./Logo";
 export default function LiwaBackdrop() {
   return (
     <div className="sky" aria-hidden="true">
-      <Image src="/photos/hero.jpg" alt="" fill priority unoptimized />
+      <Image src="/photos/hero.jpg" alt="" fill priority unoptimized className="hero-dune" />
       <svg className="solar" viewBox="-200 -200 400 400" fill="none" stroke="currentColor">
         {[1.3, 1.62, 2, 2.46, 3.02, 3.7, 4.54].map((scale, i) => (
           <path

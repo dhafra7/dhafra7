@@ -3,6 +3,60 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 
 const REDUCE = "(prefers-reduced-motion: reduce)";
 
+// Animated integer. Renders the target on the server; animates from 0 (or the
+// previous value when it updates live) once visible, unless reduced motion.
+export function CountUp({ value, prefix = "", suffix = "", duration = 900, immediate = false }: {
+  value: number;
+  prefix?: string;
+  suffix?: string;
+  duration?: number;
+  immediate?: boolean;
+}) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [shown, setShown] = useState(value);
+  const prev = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (window.matchMedia(REDUCE).matches) {
+      setShown(value);
+      prev.current = value;
+      return;
+    }
+    const from = prev.current ?? 0;
+    let raf = 0;
+    const run = () => {
+      const t0 = performance.now();
+      const tick = (now: number) => {
+        const p = Math.min(1, (now - t0) / duration);
+        const eased = 1 - Math.pow(1 - p, 3);
+        setShown(Math.round(from + (value - from) * eased));
+        if (p < 1) raf = requestAnimationFrame(tick);
+        else prev.current = value;
+      };
+      raf = requestAnimationFrame(tick);
+    };
+    if (immediate) {
+      run();
+      return () => cancelAnimationFrame(raf);
+    }
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        run();
+        io.disconnect();
+      }
+    }, { threshold: 0.4 });
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(raf);
+    };
+  }, [value, duration, immediate]);
+
+  return <span ref={ref}>{prefix}{shown.toLocaleString("en-US")}{suffix}</span>;
+}
+
 // FLIP list reordering: rows glide to their new positions instead of snapping.
 // Also reports index deltas (positive = climbed) that clear after 3.2 seconds.
 export function useFlipList<T extends string>(ids: T[]) {
