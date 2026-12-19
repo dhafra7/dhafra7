@@ -4,7 +4,7 @@ import Arrow from "@/components/Arrow";
 import LiwaBackdrop from "@/components/LiwaBackdrop";
 import SimBanner from "@/components/SimBanner";
 import { postJson } from "@/components/live";
-import { getCode, setCode } from "@/components/crewCode";
+import { setCode, useCrewCode } from "@/components/crewCode";
 import { latinDigits } from "@/lib/text";
 import { AL_DHAFRA_TOWNS, CREW_DAYS, CREW_EXPERIENCE, CREW_LANGUAGES, CREW_OCCUPATIONS, CREW_ROLES, type CrewApplicant, type CrewRole } from "@/lib/types";
 
@@ -21,12 +21,11 @@ export default function CrewApplyPage() {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState<CrewApplicant | null>(null);
-  const [existing, setExisting] = useState("");
+  const existing = useCrewCode();
   const [codeIn, setCodeIn] = useState("");
   const [from, setFrom] = useState("");
   const confirmation = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
-    setExisting(getCode());
     setFrom(new URLSearchParams(location.search).get("from") ?? "");
   }, []);
   useEffect(() => { if (done) confirmation.current?.focus(); }, [done]);
@@ -100,10 +99,11 @@ export default function CrewApplyPage() {
       </section>
       <div className="wrap crew-apply">
         <SimBanner />
-        {existing && (
-          <div className="card crew-saved">
+        {existing !== "" && (
+          <div className={existing === null ? "card crew-saved crew-in" : "card crew-saved"}>
             <span className="label">On this device</span>
-            <p>You already have a crew code on this device: <strong dir="ltr">{existing}</strong>.</p>
+            {/* Until the saved code is read, a hidden stand-in of the same length keeps the line breaks. */}
+            <p>You already have a crew code on this device: <strong dir="ltr" data-pending={existing === null || undefined}>{existing ?? "CREW-0000"}</strong>.</p>
             <a className="go" href="/crew/me">Go to my crew page <Arrow /></a>
           </div>
         )}

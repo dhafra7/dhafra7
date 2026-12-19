@@ -60,6 +60,7 @@ export default function Experience() {
     setBusy(false);
     if (!ok) return setError(data.error ?? "Could not make your fan pass");
     localStorage.setItem("dhafra7-fan-pass", data.pass.id);
+    document.documentElement.dataset.fan = "";
     setPass(data.pass);
     setCafes(data.cafes);
     setPicks({});

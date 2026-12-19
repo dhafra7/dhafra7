@@ -1,3 +1,7 @@
+/* Stand-ins for Anton while it loads, scaled to its width and line metrics so headings stay put when it arrives. */
+@font-face { font-family: "Anton Fallback"; src: local("Impact"); size-adjust: 94.35%; ascent-override: 124.68%; descent-override: 34.88%; line-gap-override: 0%; }
+@font-face { font-family: "Anton Fallback Narrow"; src: local("Arial"), local("Roboto"); size-adjust: 70.55%; ascent-override: 166.74%; descent-override: 46.65%; line-gap-override: 0%; }
+
 :root {
   --paper: #f6f1ea;
   --white: #fff;
@@ -26,8 +30,8 @@
   --negative: #a3261a;
   --negative-bg: #fcebe9;
 
-  --sans: "Inter Variable", system-ui, sans-serif;
-  --display: "Anton", Impact, sans-serif;
+  --sans: var(--font-inter-ext), var(--font-inter), system-ui, sans-serif;
+  --display: var(--font-anton), "Anton Fallback", "Anton Fallback Narrow", sans-serif;
   --ar: "Noto Kufi Arabic", Tahoma, sans-serif;
   --pad: clamp(20px, 5vw, 88px);
   --gutter: 24px;

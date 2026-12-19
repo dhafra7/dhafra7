@@ -18,7 +18,7 @@ const readAsBase64 = (file: File) =>
     r.readAsDataURL(file);
   });
 
-type Lang = "en" | "ar";
+export type Lang = "en" | "ar";
 type Counts = { counts: Record<Emirate, number>; total: number; id?: string };
 
 const TEXT = {
@@ -184,8 +184,8 @@ const TEXT = {
 
 const emirateName = (e: Emirate, lang: Lang) => (lang === "ar" ? EMIRATE_ARABIC[e] : e);
 
-export default function JoinForm() {
-  const [lang, setLang] = useState<Lang>("en");
+export default function JoinForm({ initialLang }: { initialLang: Lang }) {
+  const [lang, setLang] = useState<Lang>(initialLang);
   const [from, setFrom] = useState("");
   const [f, setF] = useState({ emirate: "" as Emirate | "", name: "", age: "", town: "", whatsapp: "", email: "", challenge: "", fitness: "", availability: "", about: "", gender: "", strengthOther: "", docLink: "", website: "" });
   const [docs, setDocs] = useState<Doc[]>([]);

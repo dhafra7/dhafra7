@@ -58,6 +58,11 @@
 .crew-next :is(strong, a) { color: var(--ink); }
 .crew-next a { color: var(--rust); font-weight: 600; }
 
+/* Until a crew page has read the saved code, it holds both versions and the mark on <html> picks one. */
+html[data-crew] .crew-out, html:not([data-crew]) .crew-in { display: none; }
+html[data-crew] [data-pending] { visibility: hidden; }
+html[data-crew] main.crew:not(.full-bleed) { min-height: calc(100svh - 100px); }
+
 /* Shared crew page parts */
 .crew-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; color: var(--body); }
 .crew-meta b { color: var(--night); font-weight: 700; letter-spacing: .02em; }

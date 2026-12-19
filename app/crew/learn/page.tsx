@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import Arrow from "@/components/Arrow";
 import { postJson } from "@/components/live";
-import { getCode } from "@/components/crewCode";
+import { useCrewCode } from "@/components/crewCode";
 import { CORE_LESSONS, LESSONS, type Lesson } from "@/lib/module";
 import type { CrewApplicant } from "@/lib/types";
 
@@ -11,8 +11,10 @@ type Result = { score: number; total: number; passMark: number; passed: boolean;
 
 // The crew course: pick a lesson, read its cards, take its mini test.
 export default function LearnPage() {
-  const [code, setCodeState] = useState("");
+  const code = useCrewCode();
   const [me, setMe] = useState<CrewApplicant | null>(null);
+  // A member's progress changes the list, so it stays hidden until their details load.
+  const [known, setKnown] = useState(false);
   const [progress, setProgress] = useState<Progress>({});
   const [lesson, setLesson] = useState<Lesson | null>(null);
   const [card, setCard] = useState(0);
@@ -31,10 +33,8 @@ export default function LearnPage() {
   }, [result]);
 
   useEffect(() => {
-    const c = getCode();
-    setCodeState(c);
-    if (!c) return;
-    fetch(`/api/crew/me?code=${encodeURIComponent(c)}`, { cache: "no-store" })
+    if (!code) return;
+    fetch(`/api/crew/me?code=${encodeURIComponent(code)}`, { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
         if (!d) return;
@@ -46,8 +46,9 @@ export default function LearnPage() {
           window.history.replaceState(null, "", "/crew/learn");
         }
       })
-      .catch(() => {});
-  }, []);
+      .catch(() => {})
+      .finally(() => setKnown(true));
+  }, [code]);
 
   function open(l: Lesson) {
     setLesson(l); setCard(0); setResult(null); setError(null);
@@ -68,11 +69,21 @@ export default function LearnPage() {
     setProgress(data.lessons);
   }
 
+  const notice = <>No crew code is saved on this device yet. <a href="/crew">Apply first</a>, or enter your code there.</>;
+  if (code === null) {
+    return (
+      <main className="crew">
+        <header className="page-header"><p className="eyebrow">Youth crew, course</p><h1>Crew course</h1></header>
+        <p className="notice crew-out">{notice}</p>
+        <p className="muted crew-in" role="status">Loading…</p>
+      </main>
+    );
+  }
   if (!code) {
     return (
       <main className="crew">
         <header className="page-header"><p className="eyebrow">Youth crew, course</p><h1>Crew course</h1></header>
-        <p className="notice">No crew code is saved on this device yet. <a href="/crew">Apply first</a>, or enter your code there.</p>
+        <p className="notice">{notice}</p>
       </main>
     );
   }
@@ -103,17 +114,17 @@ export default function LearnPage() {
           <p className="lead">Pass the 4 main lessons. Then pass the lesson for the job you want.</p>
           <p className="crew-meta">Crew code <b dir="ltr">{code}</b></p>
         </header>
-        <div className="course-progress">
+        <div className="course-progress" data-pending={!known || undefined}>
           <div className="course-bar" style={{ "--steps": CORE_LESSONS.length } as React.CSSProperties} aria-hidden="true">
             {CORE_LESSONS.map((l) => <span key={l.id} className={progress[l.id]?.passed ? "on" : undefined} />)}
           </div>
           <p><b>{coreDone} of {CORE_LESSONS.length}</b> core lessons passed{certified && me?.certificateCode ? <>, certificate <b dir="ltr">{me.certificateCode}</b></> : null}</p>
         </div>
-        <section className="course-section">
+        <section className="course-section" data-pending={!known || undefined}>
           <h2>Core lessons</h2>
           <ul className="lesson-list">{CORE_LESSONS.map(row)}</ul>
         </section>
-        <section className="course-section">
+        <section className="course-section" data-pending={!known || undefined}>
           <h2>Role lessons</h2>
           <p className="muted">Pass this before you book a shift in that job.</p>
           <ul className="lesson-list">{roleLessons.map(row)}</ul>

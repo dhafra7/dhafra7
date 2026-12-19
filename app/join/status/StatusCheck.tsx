@@ -48,9 +48,9 @@ const TEXT = {
   },
 };
 
-export default function StatusCheck() {
-  const [lang, setLang] = useState<Lang>("en");
-  const [id, setId] = useState("");
+export default function StatusCheck({ initialLang, initialId }: { initialLang: Lang; initialId: string }) {
+  const [lang, setLang] = useState<Lang>(initialLang);
+  const [id, setId] = useState(initialId);
   const [contact, setContact] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");

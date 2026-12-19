@@ -556,6 +556,12 @@ main.overlay {
 }
 @keyframes ov-updated-in { from { opacity: 0; transform: scale(.7) translateY(-6px); } }
 
+/* On phones the pill has no room beside the badge. It sits at the end of the title's line, so the board below stays put. */
+@media (max-width: 480px) {
+  .overlay .ov-title { flex: 1 0 auto; }
+  .overlay .ov-updated { order: 3; }
+}
+
 /* Telemetry rows: a team tint over a dark base, plus the glowing left rail.
    The row paints both layers itself, so it moves and highlights as one unit. */
 .overlay .ov-live-board tbody tr {

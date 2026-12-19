@@ -1,8 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import Link from "next/link";
-import "@fontsource-variable/inter";
-import "@fontsource/anton/latin-400.css";
 import "@fontsource/montserrat/600.css";
 import "@fontsource/montserrat/700.css";
 import "@fontsource/montserrat/800.css";
@@ -12,6 +10,7 @@ import "@fontsource/noto-kufi-arabic/600.css";
 import Arrow from "@/components/Arrow";
 import { Wordmark } from "@/components/Logo";
 import SiteHeader from "@/components/Nav";
+import { anton, inter, interExt } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -30,10 +29,15 @@ function Brand() {
   );
 }
 
+// Runs before the first paint: marks a device that holds a crew code or a fan pass, so their pages never draw
+// the signed-out version first. Same storage keys as components/crewCode.ts and app/fan/FanPassMaker.tsx.
+const RETURNING = `try{var d=document.documentElement;if(localStorage.getItem("seven.crewCode"))d.dataset.crew="";if(localStorage.getItem("dhafra7-fan-pass")||/[?&]code=/.test(location.search))d.dataset.fan=""}catch(e){}`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${inter.variable} ${interExt.variable} ${anton.variable}`} suppressHydrationWarning>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: RETURNING }} />
         <a className="skip" href="#content">Skip to content</a>
         <SiteHeader><Brand /></SiteHeader>
         <div id="content" tabIndex={-1}>{children}</div>

@@ -1,28 +1,13 @@
-import { bad, ok, readJson, wrap } from "@/lib/api";
+import { bad, isTestRound, ok, readJson, shiftList, wrap } from "@/lib/api";
 import { getStore } from "@/lib/store";
 import { text } from "@/lib/text";
 import { courseBlocksBooking } from "@/lib/module";
-import { endsAfterMinorLimit, MINOR_LATEST_END, type CrewApplicant, type Round, type RosterEntry, type Shift } from "@/lib/types";
+import { endsAfterMinorLimit, MINOR_LATEST_END, type CrewApplicant, type RosterEntry, type Shift } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
-// A test round lets crew book before finishing the course.
-const isTestRound = async () => (await getStore().list<Round>("round")).some((r) => r.isSimulation);
-
 // GET: open shifts with places left. POST {code, shiftId}: book a place.
-export const GET = wrap(async () => {
-  const store = getStore();
-  const [shifts, roster, testRound] = await Promise.all([store.list<Shift>("shift"), store.list<RosterEntry>("roster"), isTestRound()]);
-  shifts.sort((a, b) => a.startsAt.localeCompare(b.startsAt));
-  return ok({
-    testRound,
-    shifts: shifts.map((s) => ({
-      ...s,
-      checkinCode: undefined,
-      booked: roster.filter((r) => r.shiftId === s.id).length,
-    })),
-  });
-});
+export const GET = wrap(async () => ok(await shiftList()));
 
 export const POST = wrap(async (req) => {
   const b = await readJson<{ code: unknown; shiftId: unknown; cancel?: boolean }>(req);

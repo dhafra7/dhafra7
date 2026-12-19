@@ -30,8 +30,8 @@ async function fetchWithin(url: string, init: RequestInit, ms: number) {
  * Polls /api/state every `ms` milliseconds while the tab is visible, and right away when it comes back into view
  * or back online. Without a connection the last state stays on screen with an error to show.
  */
-export function useLiveState(ms = 3000) {
-  const [state, setState] = useState<PublicState | null>(null);
+export function useLiveState(ms = 3000, initial: PublicState | null = null) {
+  const [state, setState] = useState<PublicState | null>(initial);
   const [error, setError] = useState<string | null>(null);
   useEffect(() => {
     let alive = true;

@@ -17,3 +17,7 @@
   .fan-page .fan-result,
   .fan-page .fan-offer { animation: panel-in 220ms var(--ease-out) both; }
 }
+
+/* A returning fan's pass replaces the form once it loads; until then the mark on <html> hides the form and keeps the page a full screen tall. */
+html[data-fan] .fan-page [data-pending] { visibility: hidden; }
+html[data-fan] main.fan-page { min-height: 100svh; }

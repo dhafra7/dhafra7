@@ -21,6 +21,7 @@ export default function FanPassMaker() {
   const [usedAt, setUsedAt] = useState<string[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [loaded, setLoaded] = useState(false);
 
   // Reopen a pass from the link (?code=) or from this phone's last pass.
   useEffect(() => {
@@ -36,12 +37,14 @@ export default function FanPassMaker() {
           fetch("/api/fan").then((r) => r.json()).then((x) => setCafes(x.cafes ?? []));
         }
       })
-      .catch(() => setError("Could not load the partner cafes. Please refresh."));
+      .catch(() => setError("Could not load the partner cafes. Please refresh."))
+      .finally(() => setLoaded(true));
   }, []);
 
   useEffect(() => {
     if (!pass) return;
     localStorage.setItem(SAVED, pass.id);
+    document.documentElement.dataset.fan = "";
   }, [pass]);
 
   async function make(ev: React.FormEvent) {
@@ -59,6 +62,7 @@ export default function FanPassMaker() {
 
   function startOver() {
     localStorage.removeItem(SAVED);
+    delete document.documentElement.dataset.fan;
     setPass(null);
     window.history.replaceState(null, "", "/fan");
   }
@@ -80,7 +84,7 @@ export default function FanPassMaker() {
           </div>
         </section>
       ) : (
-        <form className="sheet fan-form" onSubmit={make}>
+        <form className="sheet fan-form" data-pending={loaded ? undefined : ""} onSubmit={make}>
           <fieldset>
             <legend><span className="step">1</span> Pick your team</legend>
             <div className="fan-teams" role="radiogroup" aria-label="Emirate team">
@@ -110,7 +114,7 @@ export default function FanPassMaker() {
         </form>
       )}
 
-      <section className="section fan-offers" aria-labelledby="offers-title">
+      <section className="section fan-offers" data-pending={loaded ? undefined : ""} aria-labelledby="offers-title">
         <div className="section-head">
           <h2 id="offers-title">Partner cafes</h2>
         </div>

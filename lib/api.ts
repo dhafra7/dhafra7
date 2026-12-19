@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getStore } from "./store";
 import { computeStandings } from "./scoring";
-import type { Challenge, ChallengeResult, Round, Team } from "./types";
+import type { Challenge, ChallengeResult, RosterEntry, Round, Shift, Team } from "./types";
 
 export const ok = (data: unknown, status = 200) => NextResponse.json(data, { status });
 export const bad = (message: string, status = 400) => NextResponse.json({ error: message }, { status });
@@ -36,6 +36,24 @@ export async function publicState() {
     results,
     standings,
     generatedAt: new Date().toISOString(),
+  };
+}
+
+// A test round lets crew book before finishing the course.
+export const isTestRound = async () => (await getStore().list<Round>("round")).some((r) => r.isSimulation);
+
+/** The shift list as the crew pages show it: places taken per shift, check-in codes left out. */
+export async function shiftList() {
+  const store = getStore();
+  const [shifts, roster, testRound] = await Promise.all([store.list<Shift>("shift"), store.list<RosterEntry>("roster"), isTestRound()]);
+  shifts.sort((a, b) => a.startsAt.localeCompare(b.startsAt));
+  return {
+    testRound,
+    shifts: shifts.map((s) => ({
+      ...s,
+      checkinCode: undefined,
+      booked: roster.filter((r) => r.shiftId === s.id).length,
+    })),
   };
 }
 

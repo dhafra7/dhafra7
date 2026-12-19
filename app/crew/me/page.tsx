@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import Arrow from "@/components/Arrow";
 import { postJson } from "@/components/live";
-import { clearCode, getCode } from "@/components/crewCode";
+import { clearCode, useCrewCode } from "@/components/crewCode";
 import type { CrewApplicant, RosterEntry, Shift } from "@/lib/types";
 
 interface Me {
@@ -13,7 +13,7 @@ interface Me {
 const fmt = (iso: string) => new Date(iso).toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Dubai" });
 
 export default function MePage() {
-  const [code, setCodeState] = useState("");
+  const code = useCrewCode();
   const [me, setMe] = useState<Me | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [codes, setCodes] = useState<Record<string, string>>({});
@@ -29,10 +29,10 @@ export default function MePage() {
     if (!r.ok) return setError(j.error);
     setMe(j);
   }
-  useEffect(() => { const c = getCode(); setCodeState(c); load(c); }, []);
+  useEffect(() => { if (code) load(code); }, [code]);
 
   async function checkin(shiftId: string) {
-    if (sending.current) return;
+    if (sending.current || !code) return;
     sending.current = true;
     setBusy(true); setError(null); setMsg(null);
     const { ok, data } = await postJson<{ alreadyCheckedIn?: boolean }>("/api/crew/checkin", { code, shiftId, checkinCode: codes[shiftId] ?? "" });
@@ -46,7 +46,9 @@ export default function MePage() {
   const header = (title: string) => (
     <header className="page-header"><p className="eyebrow">Youth crew</p><h1>{title}</h1></header>
   );
-  if (!code) return <main className="crew">{header("My crew page")}<p className="notice">No crew code is saved on this device yet. <a href="/crew">Apply, or enter your code</a>.</p></main>;
+  const notice = <>No crew code is saved on this device yet. <a href="/crew">Apply, or enter your code</a>.</>;
+  if (code === null) return <main className="crew">{header("My crew page")}<p className="notice crew-out">{notice}</p><p className="muted crew-in" role="status">Loading…</p></main>;
+  if (!code) return <main className="crew">{header("My crew page")}<p className="notice">{notice}</p></main>;
   if (error && !me) return <main className="crew">{header("My crew page")}<p className="error">{error}</p><p><a className="go" href="/crew">Enter a different code <Arrow /></a></p></main>;
   if (!me) return <main className="crew">{header("My crew page")}<p className="muted" role="status">Loading…</p></main>;
   const a = me.applicant;
