@@ -71,7 +71,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </div>
             </nav>
             <div className="footnote">
-              <span>Tatweer Hackathon · Community track &nbsp; / &nbsp; Round 1 is a test round.</span>
+              <span>Tatweer Hackathon, Community track &nbsp; / &nbsp; Round 1 is a test round.</span>
               <Link className="go" href="/contact">Contact us <Arrow /></Link>
             </div>
           </div>

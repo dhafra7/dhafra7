@@ -1,7 +1,8 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import Arrow from "@/components/Arrow";
 import LiwaBackdrop from "@/components/LiwaBackdrop";
-import { PROBLEM, SEASON, SRC, WHO_PAYS } from "@/lib/content";
+import { PROBLEM, SEASON, WHO_PAYS } from "@/lib/content";
 import "./home.css";
 
 export const revalidate = 60;
@@ -35,29 +36,25 @@ export default function Home() {
         <LiwaBackdrop />
         <div className="wrap home-cover">
           <div className="home-intro">
-            <div className="eyebrow">Proposed season 2026–27 <span lang="ar" dir="rtl">بطولة الظفرة</span></div>
-            <h1>Al Dhafra<br />Championship</h1>
-            <p>
+            <div className="eyebrow hero-in">Proposed season 2026–27 <span lang="ar" dir="rtl">بطولة الظفرة</span></div>
+            <h1>
+              <span className="hero-line"><span>Al Dhafra</span></span>
+              <span className="hero-line"><span>Championship</span></span>
+            </h1>
+            <p className="hero-in" style={{ "--d": "260ms" } as CSSProperties}>
               Al Dhafra <strong>already holds big festivals</strong>. We add one championship inside them, all year.
               Each emirate sends a team of residents. Fans travel to cheer. Local people earn from every visit.
             </p>
-            <div className="actions">
+            <div className="actions hero-in" style={{ "--d": "340ms" } as CSSProperties}>
               <Link className="btn light" href="/join">Apply to compete <Arrow /></Link>
               <Link className="go" href="/season">See the season <Arrow /></Link>
               <Link className="btn" href="/judges">For judges: test it in 5 minutes <Arrow /></Link>
             </div>
           </div>
-          <aside className="home-attendance">
-            <strong>700,000+</strong>
-            <div>
-              <p>visits to the last Liwa International Festival.</p>
-              <a className="go" href={SRC.liwaVisitors} target="_blank" rel="noreferrer">Emirates News Agency <Arrow diagonal /></a>
-            </div>
-          </aside>
         </div>
         <ul className="wrap home-festivals" aria-label="Season festivals">
           {SEASON.map((stop, i) => (
-            <li key={stop.round}>
+            <li key={stop.round} className="hero-in" style={{ "--d": `${440 + i * 45}ms` } as CSSProperties}>
               <a href={stop.source} target="_blank" rel="noreferrer">
                 <span aria-hidden="true">0{i + 1}</span>
                 {stop.festival}

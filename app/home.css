@@ -19,12 +19,7 @@
   top: 40%;
   opacity: .76;
   stroke-width: 1.2px;
-  /* Soften the lines beneath the attendance figure and its caption. */
-  --attendance-x: calc(50% + min(45vw, 624px) - 27.29vw - 116px);
-  mask-image:
-    radial-gradient(circle, #000c 18%, black 27%),
-    radial-gradient(ellipse 230px 170px at var(--attendance-x) calc(50% + 10dvh + clamp(100px, 10vw, 160px)), #0003 61%, black);
-  mask-composite: intersect;
+  mask-image: radial-gradient(circle, #000c 18%, black 27%);
 }
 .home-hero .solar path:first-child { opacity: .84; stroke-width: 1.7px; }
 @media (max-width: 760px) {
@@ -59,10 +54,6 @@
 .home-intro p { max-width: 53ch; font-size: clamp(16px, 1.3vw, 20px); color: var(--fog); text-wrap: pretty; }
 .home-hero .actions { gap: 32px; margin-top: 32px; }
 .home-hero .actions :is(.btn, .go) { min-height: 52px; font-size: 16px; }
-.home-attendance { width: 232px; flex: none; }
-.home-attendance strong { font: 400 clamp(46px, 4.5vw, 65px)/1 var(--display); color: var(--soft); }
-.home-attendance p { margin-top: 10px; font-size: 15px; }
-.home-attendance .go { min-height: 44px; margin-bottom: -12px; font-size: 13px; gap: 6px; }
 .home-festivals {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
@@ -93,7 +84,6 @@
   .home-festivals span { display: none; }
   .home-festivals li:last-child { display: block; color: var(--soft); }
   .home-festivals li:last-child svg { transform: rotate(90deg); }
-  .home-attendance { width: 190px; }
 }
 @media (max-width: 760px) {
   .home-hero { padding-top: 68px; }
@@ -111,10 +101,6 @@
   .home-intro p { line-height: 1.45; }
   .home-hero .actions { margin-top: 22px; gap: 20px; }
   .home-hero .actions :is(.btn, .go) { min-height: 48px; }
-  .home-attendance { width: auto; display: flex; align-items: center; gap: 16px; border-top: 1px solid #fff4; padding-top: 18px; }
-  .home-attendance strong { font-size: clamp(32px, 10vw, 46px); }
-  .home-attendance p { font-size: 13px; margin: 0; line-height: 1.4; }
-  .home-attendance .go { font-size: 12px; margin-block: -4px -12px; }
   .home-festivals { grid-template-columns: repeat(2, 1fr); padding-bottom: max(12px, env(safe-area-inset-bottom)); }
   .home-festivals a { font-size: 12px; min-height: 44px; }
   .home-festivals svg { width: 14px; height: 14px; }
@@ -122,7 +108,6 @@
 @media (max-width: 375px), (max-height: 790px) {
   .home-cover { padding-block: 32px 16px; gap: 16px; }
   .home-hero .actions { margin-top: 16px; }
-  .home-attendance { padding-top: 12px; }
 }
 @media (max-width: 375px) {
   .home-hero .eyebrow { font-size: 10px; gap: 6px; letter-spacing: .04em; }
@@ -139,7 +124,6 @@
   .home-cover { padding-block: 14px 8px; gap: 12px; }
   .home-hero h1 { margin: 8px 0 12px; font-size: min(14vw, 9dvh); }
   .home-hero .actions { margin-top: 12px; }
-  .home-attendance { padding-top: 8px; }
 }
 
 .home-fixture .venue a:hover { text-decoration: underline; }
@@ -374,3 +358,61 @@
 .home-problem article .go { margin-top: auto; align-self: flex-start; }
 .home-problem .home-problem-quote { margin-top: 22px; max-width: 75ch; color: var(--body); font-size: 15px; line-height: 1.6; }
 @media (max-width: 900px) { .home-problem .home-problem-facts { grid-template-columns: 1fr; } }
+
+/* Hero: a warm glow on the horizon behind the dunes */
+.home-hero { isolation: isolate; }
+.home-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(50% 45% at 72% 38%, rgba(232, 86, 30, .28), transparent 70%);
+  pointer-events: none;
+}
+
+/* Hero entrance: the rings trace in and then breathe, the headline rises from behind a mask,
+   and the rest follows in a stagger set by --d */
+.hero-line { display: block; overflow: hidden; }
+.hero-line > span { display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  .home-hero .solar path {
+    stroke-dasharray: 1400;
+    stroke-dashoffset: 1400;
+    animation: solar-trace 1.3s var(--ease-out) forwards, solar-breathe 9s ease-in-out infinite;
+  }
+  .home-hero .solar path:nth-child(1) { animation-delay: 0ms, 1.6s; }
+  .home-hero .solar path:nth-child(2) { animation-delay: 90ms, 2s; }
+  .home-hero .solar path:nth-child(3) { animation-delay: 180ms, 2.4s; }
+  .home-hero .solar path:nth-child(4) { animation-delay: 270ms, 2.8s; }
+  .home-hero .solar path:nth-child(5) { animation-delay: 360ms, 3.2s; }
+  .home-hero .solar path:nth-child(6) { animation-delay: 450ms, 3.6s; }
+  .home-hero .solar path:nth-child(7) { animation-delay: 540ms, 4s; }
+  .hero-line > span { transform: translateY(105%); animation: hero-line-in 720ms var(--ease-out) forwards; }
+  .hero-line:nth-of-type(1) > span { animation-delay: 80ms; }
+  .hero-line:nth-of-type(2) > span { animation-delay: 170ms; }
+  .hero-in { opacity: 0; transform: translateY(18px); animation: hero-in 620ms var(--ease-out) forwards; animation-delay: var(--d, 0ms); }
+}
+@keyframes solar-trace { to { stroke-dashoffset: 0; } }
+@keyframes solar-breathe { 50% { opacity: .3; } }
+@keyframes hero-line-in { to { transform: translateY(0); } }
+@keyframes hero-in { to { opacity: 1; transform: none; } }
+
+/* Closing band: a layered warm gradient with a faint 7 behind the two invitations */
+.home-invitations {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(70% 90% at 15% 110%, rgba(232, 86, 30, .22), transparent 60%),
+    linear-gradient(160deg, #240e07, #3b160a 55%, #2c0f05);
+}
+.home-invitations::before {
+  content: "7";
+  position: absolute;
+  z-index: -1;
+  right: -2%;
+  bottom: -34%;
+  font: 400 560px/1 var(--display);
+  color: rgba(255, 193, 153, .05);
+  pointer-events: none;
+}
