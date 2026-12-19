@@ -129,6 +129,54 @@
   max-width: 52ch;
 }
 
+/* Once a result is final, "Save draft" fades out and the publish label swaps. */
+.judge-page .judge-publish {
+  display: inline-grid;
+  place-items: center;
+}
+
+.judge-page .judge-publish-label {
+  grid-area: 1 / 1;
+}
+
+.judge-page .judge-bar:not(.is-final) .judge-publish-label:last-child,
+.judge-page .judge-bar.is-final .judge-publish-label:first-child,
+.judge-page .judge-bar.is-final .judge-draft {
+  opacity: 0;
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .judge-page .judge-bar {
+    --ease: cubic-bezier(.2, 0, 0, 1);
+    transition: grid-template-columns 280ms var(--ease), column-gap 280ms var(--ease);
+  }
+
+  .judge-page .judge-bar.is-final {
+    transition-delay: 40ms;
+  }
+
+  .judge-page .judge-draft {
+    transition: opacity 180ms ease-out 100ms, padding-inline 280ms var(--ease), border-width 280ms var(--ease), visibility 0s;
+  }
+
+  .judge-page .judge-publish-label {
+    transition: opacity 180ms ease-out 110ms, translate 240ms var(--ease) 110ms, visibility 0s;
+  }
+
+  .judge-page .judge-bar.is-final .judge-draft {
+    transition: opacity 100ms linear, padding-inline 280ms var(--ease) 40ms, border-width 280ms var(--ease) 40ms, visibility 0s 320ms;
+  }
+
+  .judge-page .judge-bar:not(.is-final) .judge-publish-label:last-child,
+  .judge-page .judge-bar.is-final .judge-publish-label:first-child {
+    transition: opacity 110ms ease-in, translate 110ms ease-in, visibility 0s 110ms;
+  }
+
+  .judge-page .judge-bar.is-final .judge-publish-label:first-child { translate: 0 -6px; }
+  .judge-page .judge-bar:not(.is-final) .judge-publish-label:last-child { translate: 0 6px; }
+}
+
 @media (max-width: 700px) {
   .judge-page .judge-sheet {
     margin-inline: calc(-1 * var(--pad));
@@ -158,9 +206,24 @@
 
   .judge-page .judge-bar {
     display: grid;
-    grid-template-columns: auto 1fr;
+    grid-template-columns: 6rem minmax(0, 1fr);
     align-items: stretch;
     gap: 10px;
+  }
+
+  .judge-page .judge-bar.is-final {
+    grid-template-columns: 0rem minmax(0, 1fr);
+    column-gap: 0;
+  }
+
+  .judge-page .judge-bar .judge-draft {
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  .judge-page .judge-bar.is-final .judge-draft {
+    padding-inline: 0;
+    border-width: 0;
   }
 
   .judge-page .judge-foot { margin-top: 0; }
@@ -169,6 +232,4 @@
     padding-inline: 10px;
     font-size: 14px;
   }
-
-  .judge-page .judge-bar .btn:only-child { grid-column: 1 / -1; }
 }

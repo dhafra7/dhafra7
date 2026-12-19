@@ -242,21 +242,25 @@ export default function JudgePage() {
           {error && <p className="error" role="alert">{error}</p>}
           {msg && <p className="success" role="status">{msg}</p>}
 
-          <div className="send sticky judge-bar" role="group" aria-label="Save or publish scores">
-            {challenge.status === "final" ? (
-              <button type="button" className="btn" disabled={busy} onClick={() => save(true)}>
-                Publish changes
-              </button>
-            ) : (
-              <>
-                <button type="button" className="btn secondary" disabled={busy} onClick={() => save(false)}>
-                  Save draft
-                </button>
-                <button type="button" className="btn" disabled={busy} onClick={() => save(true)}>
-                  Publish to leaderboard
-                </button>
-              </>
-            )}
+          {/* Both buttons stay mounted so publishing can animate the bar from two buttons to one. */}
+          <div
+            className={`send sticky judge-bar${challenge.status === "final" ? " is-final" : ""}`}
+            role="group"
+            aria-label="Save or publish scores"
+          >
+            <button
+              type="button"
+              className="btn secondary judge-draft"
+              disabled={busy}
+              inert={challenge.status === "final"}
+              onClick={() => save(false)}
+            >
+              Save draft
+            </button>
+            <button type="button" className="btn judge-publish" disabled={busy} onClick={() => save(true)}>
+              <span className="judge-publish-label">Publish to leaderboard</span>
+              <span className="judge-publish-label">Publish changes</span>
+            </button>
           </div>
 
           <div className="judge-foot">
