@@ -8,6 +8,7 @@ import Arrow from "./Arrow";
 const primary = [
   ["/season", "Season"],
   ["/table", "Leaderboard"],
+  ["/crew", "Youth crew"],
   ["/visit", "Visit"],
   ["/about", "About"],
   ["/judges", "For judges"],
@@ -17,7 +18,6 @@ const extra = [
   ["/fan", "Fan pass"],
   ["/experience", "3-minute demo"],
   ["/register", "Team selection"],
-  ["/crew", "Youth crew"],
   ["/join/status", "Check application"],
   ["/cafe", "Partner cafes"],
   ["/judge", "Judge screen"],
