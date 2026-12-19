@@ -61,7 +61,7 @@ export default function LiveBroadcast({ episode, results, events, teams, myEmira
         <div>
           <p className="eyebrow">
             <span className="live-dot" data-on={!finished ? "true" : undefined}>{finished ? "Result" : "Live"}</span>
-            Episode {episode.number} · {episode.place} · Challenge {idx + 1} of 3
+            {episode.place} round · Challenge {idx + 1} of 3
           </p>
           <h2>{ch.title}</h2>
           <p className="live-how">{ch.how}</p>
@@ -113,7 +113,7 @@ export default function LiveBroadcast({ episode, results, events, teams, myEmira
               {finished && (result.entries.find((e) => teamOf.get(e.teamId)?.emirate === pick)?.rank === 1 ? " Correct!" : " Not this time.")}
             </p>
           </div>
-          <p className="eyebrow live-table-head">Episode points</p>
+          <p className="eyebrow live-table-head">Round points</p>
           <ol className="live-table">
             {table.map((x) => (
               <li key={x.id} data-mine={x.emirate === myEmirate ? "true" : undefined}>
@@ -139,7 +139,7 @@ export default function LiveBroadcast({ episode, results, events, teams, myEmira
             <button type="button" className="btn" onClick={() => { setIdx(idx + 1); setT(0); setPaused(false); }}>Next challenge</button>
           )}
           {finished && idx === episode.challenges.length - 1 && (
-            <button type="button" className="btn" onClick={onDone}>Episode results</button>
+            <button type="button" className="btn" onClick={onDone}>Round results</button>
           )}
         </div>
       </div>

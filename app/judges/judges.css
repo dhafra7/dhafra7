@@ -27,3 +27,5 @@
   .judges-page .judges-status { grid-template-columns: 1fr; }
   .judges-page .judges-roles th[scope="row"], .judges-page .judges-roles td:nth-child(3) { white-space: normal; }
 }
+
+.judges-roles-title { margin: 1.5rem 0 0.5rem; font-size: 1.05rem; }

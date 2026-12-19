@@ -11,14 +11,14 @@ export const dynamic = "force-dynamic";
 
 const SITE = "https://dhafra7.com";
 
-type Role = { who: string; task: string; links: [string, string][]; key: string };
+type Role = { who: string; task: string; links: [string, string][]; key: string; core?: boolean };
 
 const ROLES: Role[] = [
-  { who: "Local judge", task: "Score one challenge on a phone, then publish it to the leaderboard.", links: [["/judge", "Judge screen"]], key: "1111 Well Run, 2222 Raise the Arish, 3333 Firepit Machboos" },
+  { who: "Local judge", task: "Score one challenge on a phone, then publish it to the leaderboard.", links: [["/judge", "Judge screen"]], key: "1111 Well Run, 2222 Raise the Arish, 3333 Firepit Machboos", core: true },
   { who: "Spectator", task: "Watch the leaderboard and the festival screen update.", links: [["/table", "Leaderboard"], ["/overlay", "Broadcast view"]], key: "No PIN" },
-  { who: "Fan", task: "Pick a team. Predict winners. Watch two simulated episodes. Get a fan pass.", links: [["/experience", "Experience"]], key: "No PIN" },
+  { who: "Fan", task: "Pick a team. Predict winners. Watch two simulated rounds. Get a fan pass.", links: [["/experience", "Experience"]], key: "No PIN", core: true },
   { who: "Partner cafe", task: "Check a fan pass. Record the visit as a test.", links: [["/cafe", "Cafe screen"]], key: "4401" },
-  { who: "Young person from Al Dhafra", task: "Apply to the crew. Pass the course. Book a shift. Check in.", links: [["/crew", "Youth crew"]], key: "Check-in code GATE18 (gate shift)" },
+  { who: "Young person from Al Dhafra", task: "Apply to the crew. Pass the course. Book a shift. Check in.", links: [["/crew", "Youth crew"]], key: "Check-in code GATE18 (gate shift)", core: true },
   { who: "Resident who wants to compete", task: "Apply to your emirate's team. Check your status.", links: [["/join", "Apply"], ["/join/status", "Status"]], key: "No PIN" },
   { who: "Organiser", task: "See applications, squads, crew shifts and fan pass counts.", links: [["/organiser", "Season book"]], key: "0000 (look only, contacts hidden)" },
   { who: "Visitor", task: "See the season's festivals. Plan the trip by train or car.", links: [["/season", "Season"], ["/visit", "Plan a visit"]], key: "No PIN" },
@@ -116,27 +116,8 @@ export default async function JudgesPage() {
             <h2>Try each person in the system</h2>
           </div>
         </div>
-        <div className="table-wrap">
-          <table className="judges-roles">
-            <thead>
-              <tr><th>Who</th><th>What to do</th><th>Open</th><th>PIN or code</th></tr>
-            </thead>
-            <tbody>
-              {ROLES.map((r) => (
-                <tr key={r.who}>
-                  <th scope="row">{r.who}</th>
-                  <td>{r.task}</td>
-                  <td>
-                    {r.links.map(([href, label]) => (
-                      <a key={href} className="go" href={href} target="_blank" rel="noopener">{label}</a>
-                    ))}
-                  </td>
-                  <td><code>{r.key}</code></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <RoleTable title="Start with these 3" roles={ROLES.filter((r) => r.core)} />
+        <RoleTable title="More roles, if you have time" roles={ROLES.filter((r) => !r.core)} />
       </section>
 
       {live && (
@@ -146,10 +127,10 @@ export default async function JudgesPage() {
               <p className="eyebrow">Live numbers</p>
               <h2>What the site has recorded</h2>
             </div>
-            <p>Counted now from the database. They include our own tests. Cafe visits are marked real or test by cafe staff.</p>
+            <p>Counted now from the database. They include our own tests.</p>
           </div>
           <div className="judges-counts">
-            {live.map((c) => (
+            {live.filter((c) => c.n > 0).map((c) => (
               <div key={c.label} className="card"><b>{c.n}</b><span>{c.label}</span></div>
             ))}
           </div>
@@ -171,6 +152,8 @@ export default async function JudgesPage() {
               <li>The train times to Liwa.</li>
               <li>All the software on this site.</li>
               <li>Two outside testers, on 15 December.</li>
+              <li>Three local cafes agreed in writing to take part.</li>
+              <li>A written tent quote for Liwa: AED 23,100.</li>
             </ul>
           </div>
           <div className="card">
@@ -186,12 +169,41 @@ export default async function JudgesPage() {
             <h3>Not yet</h3>
             <ul>
               <li>No festival has agreed to host a round.</li>
-              <li>No signed partner letter yet.</li>
+              <li>No signed contract with a partner yet.</li>
               <li>No real round has run.</li>
             </ul>
           </div>
         </div>
       </section>
     </main>
+  );
+}
+
+function RoleTable({ title, roles }: { title: string; roles: Role[] }) {
+  return (
+    <>
+      <h3 className="judges-roles-title">{title}</h3>
+      <div className="table-wrap">
+        <table className="judges-roles">
+          <thead>
+            <tr><th>Who</th><th>What to do</th><th>Open</th><th>PIN or code</th></tr>
+          </thead>
+          <tbody>
+            {roles.map((r) => (
+              <tr key={r.who}>
+                <th scope="row">{r.who}</th>
+                <td>{r.task}</td>
+                <td>
+                  {r.links.map(([href, label]) => (
+                    <a key={href} className="go" href={href} target="_blank" rel="noopener">{label}</a>
+                  ))}
+                </td>
+                <td><code>{r.key}</code></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
   );
 }

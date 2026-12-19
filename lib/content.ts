@@ -43,12 +43,12 @@ export type SeasonStop = {
 // windows are expected from the last edition and the round dates are provisional.
 export const SEASON: SeasonStop[] = [
   { round: "Round 1", month: "Dec 2026", when: "Fri 18 – Sat 19 Dec 2026", festival: "Liwa International Festival", place: "Tal Moreeb, Liwa", festivalWindow: "Festival runs 11 Dec 2026 – 2 Jan 2027 (confirmed)", status: "now", note: "The Well Run, Raise the Arish, Firepit Machboos.", source: SRC.liwaFestival },
-  { round: "Round 2", month: "Feb 2027", when: "Fri 19 – Sat 20 Feb 2027", festival: "Al Dhafra Maritime Festival", place: "Al Mugheirah coast", festivalWindow: "Festival expected in February 2027 (last edition 6 – 15 Feb 2026)", status: "planned", note: "Challenges about boats and the sea.", source: SRC.maritime },
-  { round: "Round 3", month: "Jul 2027", when: "Fri 16 – Sat 17 Jul 2027", festival: "Liwa Dates Festival", place: "Liwa", festivalWindow: "Festival expected mid to late July 2027 (last edition 14 – 23 Jul 2026)", status: "planned", note: "Challenges in the evening, when it is cooler.", source: SRC.liwaDates },
-  { round: "Round 4", month: "Oct 2027", when: "Fri 22 – Sat 23 Oct 2027", festival: "Al Dhafra Dates Festival", place: "Madinat Zayed", festivalWindow: "Festival expected mid to late October 2027 (last edition 16 – 25 Oct 2026)", status: "planned", note: "Challenges about date farming.", source: SRC.dhafraDates },
-  { round: "Round 5", month: "Nov 2027", when: "Fri 5 – Sat 6 Nov 2027", festival: "Historic Dalma Race Festival", place: "Dalma Island", festivalWindow: "Festival expected late October to mid November 2027 (last edition 30 Oct – 15 Nov 2026)", status: "planned", note: "Challenges about the sea and island life.", source: SRC.dalma },
-  { round: "Round 6", month: "Dec 2027", when: "Fri 3 – Sat 4 Dec 2027", festival: "Al Sila Marine Festival", place: "Sila waterfront", festivalWindow: "Festival expected in early December 2027 (last edition 2 – 7 Dec 2026)", status: "planned", note: "Challenges about the sea, on the west coast.", source: SRC.sila },
-  { round: "Final", month: "Dec 2027", when: "Fri 17 – Sat 18 Dec 2027", festival: "Al Dhafra Festival", place: "Madinat Zayed", festivalWindow: "Festival finale expected mid December 2027 (last finale 12 – 19 Dec 2026)", status: "final", note: "The last round of the season, next to the big camel show.", source: SRC.dhafraFestival },
+  { round: "Round 2", month: "Feb 2027", when: "Fri 19 – Sat 20 Feb 2027", festival: "Al Dhafra Maritime Festival", place: "Al Mugheirah coast", festivalWindow: "Expected February 2027. Last year: 6 – 15 Feb 2026.", status: "planned", note: "Challenges about boats and the sea.", source: SRC.maritime },
+  { round: "Round 3", month: "Jul 2027", when: "Fri 16 – Sat 17 Jul 2027", festival: "Liwa Dates Festival", place: "Liwa", festivalWindow: "Expected July 2027. Last year: 14 – 23 Jul 2026.", status: "planned", note: "Challenges in the evening, when it is cooler.", source: SRC.liwaDates },
+  { round: "Round 4", month: "Oct 2027", when: "Fri 22 – Sat 23 Oct 2027", festival: "Al Dhafra Dates Festival", place: "Madinat Zayed", festivalWindow: "Expected October 2027. Last year: 16 – 25 Oct 2026.", status: "planned", note: "Challenges about date farming.", source: SRC.dhafraDates },
+  { round: "Round 5", month: "Nov 2027", when: "Fri 5 – Sat 6 Nov 2027", festival: "Historic Dalma Race Festival", place: "Dalma Island", festivalWindow: "Expected October to November 2027. Last year: 30 Oct – 15 Nov 2026.", status: "planned", note: "Challenges about the sea and island life.", source: SRC.dalma },
+  { round: "Round 6", month: "Dec 2027", when: "Fri 3 – Sat 4 Dec 2027", festival: "Al Sila Marine Festival", place: "Sila waterfront", festivalWindow: "Expected December 2027. Last year: 2 – 7 Dec 2026.", status: "planned", note: "Challenges about the sea, on the west coast.", source: SRC.sila },
+  { round: "Final", month: "Dec 2027", when: "Fri 17 – Sat 18 Dec 2027", festival: "Al Dhafra Festival", place: "Madinat Zayed", festivalWindow: "Expected December 2027. Last year: 12 – 19 Dec 2026.", status: "final", note: "The last round of the season, next to the big camel show.", source: SRC.dhafraFestival },
 ];
 
 export const TRAINS = {
@@ -91,8 +91,8 @@ export const STAYS = [
 
 export const BENEFITS = [
   { who: "Local vendors", gain: "A stall at every round, with no commission. People from the host town get stalls first." },
-  { who: "Local masters", gain: "Local marshals, craft masters and cooks teach and judge the challenges, and get paid. Round 1 also buys palms, mats and food from Liwa farms and families." },
-  { who: "Young people", gain: "Paid work at every round for ages 16 to 30, after taking a short course. Their hours are saved for their CV." },
+  { who: "Local masters", gain: "Local marshals, craft masters and cooks teach and judge. They get paid. Each round buys palms, mats and food from local farms and families." },
+  { who: "Young people", gain: "Paid work at every round, for ages 16 to 30. First, a short course. Their hours count for their CV." },
   { who: "Host festivals and towns", gain: "Fans from all seven emirates come, stay, eat and shop. Each round is in a different town." },
 ];
 

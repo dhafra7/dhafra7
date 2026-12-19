@@ -83,14 +83,14 @@ export default function Experience() {
   return (
     <>
       <header className="page-header xp-head">
-        <p className="eyebrow">Simulated season · 2 episodes</p>
+        <p className="eyebrow">Simulated season · 2 rounds</p>
         <h1>Experience the Championship</h1>
-        <p className="lead">Pick an emirate, predict the winners and watch two short episodes, Liwa then Dalma. The whole thing takes <b>about 3 minutes</b>.</p>
+        <p className="lead">Pick an emirate. Predict the winners. Watch two short rounds: Liwa, then Dalma. It takes <b>about 3 minutes</b>.</p>
       </header>
 
       <p className="banner xp-banner">
         <span className="tag">Simulation</span>
-        <span>The episodes are simulated replays. Rival results are not real. Nothing here changes the official leaderboard.</span>
+        <span>The rounds are simulated replays. Rival results are not real. Nothing here changes the official leaderboard.</span>
       </p>
 
       <Route step={step} emirate={pass?.emirate ?? null} />
@@ -167,9 +167,9 @@ export default function Experience() {
           <>
             <section className="xp-results" aria-labelledby="board-title">
               <div className="sheet xp-score">
-                <p className="eyebrow">Episode {ep.number} · {ep.place}</p>
+                <p className="eyebrow">{ep.place} round</p>
                 <p className="xp-big">{p.prediction.pickPoints} <small>pts</small></p>
-                <p className="xp-big-label">Your prediction points this episode</p>
+                <p className="xp-big-label">Your prediction points this round</p>
                 <ul className="xp-picks">
                   {ep.challenges.map((c) => {
                     const r = p.prediction.results.find((x) => x.challengeId === c.id)!;
@@ -201,7 +201,7 @@ export default function Experience() {
                 )}
               </div>
               <div className="table-board-sheet xp-board">
-                <h2 id="board-title">{step === 3 ? "Season table after Liwa" : "Season table after 2 episodes"}</h2>
+                <h2 id="board-title">{step === 3 ? "Season table after Liwa" : "Season table after 2 rounds"}</h2>
                 <div className="table-wrap">
                   <Standings standings={p.prediction.standings} challenges={p.challenges} />
                 </div>
@@ -230,7 +230,7 @@ export default function Experience() {
                   <FanPassCard pass={pass} />
                   <div>
                     <h2 id="treat-title">One pass, all season</h2>
-                    <p>Show your pass at partners along the season. Staff scan the code and give their offer. In a real season, the top fan of each episode wins a partner treat.</p>
+                    <p>Show your pass at partners along the season. Staff scan the code and give their offer. In a real season, the top fan of each round wins a partner treat.</p>
                     <Offers cafes={cafes} title="All partner offers" />
                     {cafes.some((c) => c.placeholder) && <p className="notice">Offers marked "to be confirmed" are waiting for the cafe's approval. Dalma listings are test examples.</p>}
                     <Link className="link-btn" href={`/fan?code=${pass.id}`}>Open my full pass</Link>
@@ -277,7 +277,7 @@ function Route({ step, emirate }: { step: number; emirate: Emirate | null }) {
     const state = played ? "done" : step >= first ? "now" : undefined;
     return (
       <li data-state={state} aria-current={state === "now" ? "step" : undefined}>
-        <span className="xp-k">Episode {n}</span>
+        <span className="xp-k">Round</span>
         <b>{name}</b>
         {state === "done" ? (
           <span className="xp-who"><Tick />Played</span>
@@ -323,9 +323,9 @@ function Predict({ episode, picks, setPick, myEmirate, busy, error, onLock, befo
     <div className="xp-predict">
       <div>
         {before}
-        <p className="xp-ep">Episode {ep.number} · {ep.festival}, {ep.place}</p>
+        <p className="xp-ep">{ep.festival}, {ep.place}</p>
         <h2 className="xp-predict-title">Predict the winners</h2>
-        <p className="muted">Pick a winner for each challenge. Picks lock before the episode starts.</p>
+        <p className="muted">Pick a winner for each challenge. Picks lock before the round starts.</p>
         {ep.challenges.map((c, i) => (
           <fieldset className="sheet xp-pick" key={c.id}>
             <legend className="sr-only">{c.title}</legend>
@@ -351,7 +351,7 @@ function Predict({ episode, picks, setPick, myEmirate, busy, error, onLock, befo
           <li>Points add up all season</li>
         </ul>
         <p className="eyebrow">Prize</p>
-        <p>In a real season, the top fan of each episode wins a partner cafe treat.</p>
+        <p>In a real season, the top fan of each round wins a partner cafe treat.</p>
         <p className="eyebrow">Fans&apos; league</p>
         <p className="xp-rules-muted">Every emirate&apos;s fans add up too. Which emirate has the smartest fans?</p>
         {error && <p className="error" role="alert">{error}</p>}
@@ -386,10 +386,10 @@ function LocalGain({ passId }: { passId: string }) {
   return (
     <section className="xp-gain" aria-labelledby="gain-title">
       <p className="eyebrow">Who in Al Dhafra gains</p>
-      <h2 id="gain-title">What these two episodes leave behind</h2>
+      <h2 id="gain-title">What these two rounds leave behind</h2>
       <p className="xp-gain-total">
         <strong>AED {fmt(LOCAL_PAY_TOTAL * 2)}</strong>
-        <span>planned pay for local people over two episodes. That is AED {fmt(LOCAL_PAY_TOTAL)} each.</span>
+        <span>planned pay for local people over two rounds. That is AED {fmt(LOCAL_PAY_TOTAL)} each.</span>
       </p>
       <div className="xp-gain-grid">
         <article className="card">
@@ -407,11 +407,11 @@ function LocalGain({ passId }: { passId: string }) {
         <article className="card">
           <h3>Local masters and suppliers</h3>
           <p>Masters judge each challenge. Palm fronds, firepits and cooking supplies are bought locally.</p>
-          <p className="xp-gain-num">AED {fmt(LOCAL_PAY[2].aed + LOCAL_PAY[3].aed)} <small>each episode</small></p>
+          <p className="xp-gain-num">AED {fmt(LOCAL_PAY[2].aed + LOCAL_PAY[3].aed)} <small>each round</small></p>
         </article>
       </div>
       <p className="muted xp-small">
-        Figures from our pilot budget. Nothing has been paid yet: no real episode has run.
+        Figures from our pilot budget. Nothing has been paid yet: no real round has run.
         Cafe visits are counted only when staff scan a pass, and tests are kept apart.
       </p>
     </section>

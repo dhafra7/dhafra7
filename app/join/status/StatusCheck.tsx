@@ -27,7 +27,7 @@ const TEXT = {
     stepsTitle: "How selection works",
     steps: ["We read every application.", "We invite a shortlist to a short trial.", "We pick up to 5 people per emirate, one of them captain.", "We announce the team."],
     you: "You are here",
-    when: "When you hear back: we set the reply date when a host festival confirms Round 1. We post it on this page. No date is set yet.",
+    when: "When you hear back: first, a host festival must confirm Round 1. Then we set the reply date. We post it on this page. No date is set yet.",
   },
   ar: {
     eyebrow: "اختيار الفرق", title: "تحقّق من حالة طلبك", ref: "رقم طلبك", contact: "رقم الواتساب أو البريد الذي قدّمت به",

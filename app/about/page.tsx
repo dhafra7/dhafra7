@@ -13,8 +13,8 @@ export default function AboutPage() {
         <p className="eyebrow">About Dhafra7</p>
         <h1>Why Dhafra7 exists</h1>
         <p className="lead">
-          Many people visit Al Dhafra for its festivals, then go home. Dhafra7 gives them a reason to come back all year:
-          a team from their own emirate to cheer for. Local people judge and run every round, and get paid for it.
+          Many people visit Al Dhafra for its festivals, then go home. Dhafra7 gives them a reason to come back.
+          Their own emirate has a team to cheer for, all year. Local people judge and run every round. They get paid for it.
         </p>
       </header>
 

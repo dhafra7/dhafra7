@@ -208,7 +208,7 @@ export interface Feedback {
 }
 
 export const JOIN_CHALLENGES = [
-  { id: "dune-relay", en: "The Well Run: haul water and carry it up the dune", ar: "تحدي البئر: سحب الماء وحمله إلى أعلى الكثيب" },
+  { id: "dune-relay", en: "The Well Run: pull water from a well and carry it up the dune", ar: "تحدي البئر: سحب الماء وحمله إلى أعلى الكثيب" },
   { id: "stars", en: "Raise the Arish: build a palm-frond house", ar: "بناء العريش من سعف النخيل" },
   { id: "food", en: "Local food contest", ar: "مسابقة الأكل المحلي" },
   { id: "camel", en: "Camel presentation", ar: "عرض الإبل" },

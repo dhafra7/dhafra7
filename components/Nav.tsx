@@ -8,21 +8,21 @@ import Arrow from "./Arrow";
 const primary = [
   ["/season", "Season"],
   ["/table", "Leaderboard"],
-  ["/register", "Team selection"],
-  ["/crew", "Youth crew"],
   ["/visit", "Visit"],
-  ["/experience", "Play"],
   ["/about", "About"],
+  ["/judges", "For judges"],
 ];
 
 const extra = [
+  ["/experience", "Try the fan pass"],
+  ["/register", "Team selection"],
+  ["/crew", "Youth crew"],
   ["/join/status", "Check application"],
-  ["/contact", "Contact"],
-  ["/fan", "Fan pass"],
   ["/cafe", "Partner cafes"],
-  ["/judge", "Judges"],
+  ["/judge", "Judge screen"],
   ["/organiser", "Organiser"],
   ["/feedback", "Tester feedback"],
+  ["/contact", "Contact"],
 ];
 
 export default function SiteHeader({ children }: { children: React.ReactNode }) {

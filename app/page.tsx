@@ -38,18 +38,19 @@ export default function Home() {
             <div className="eyebrow">Proposed season 2026–27 <span lang="ar" dir="rtl">بطولة الظفرة</span></div>
             <h1>Al Dhafra<br />Championship</h1>
             <p>
-              Al Dhafra <strong>already holds big festivals</strong>. We add a year-long championship inside them:
-              each of the 7 emirates sends up to five residents, fans travel to cheer, and local people earn from every visit.
+              Al Dhafra <strong>already holds big festivals</strong>. We add one championship inside them, all year.
+              Each emirate sends a team of residents. Fans travel to cheer. Local people earn from every visit.
             </p>
             <div className="actions">
               <Link className="btn light" href="/join">Apply to compete <Arrow /></Link>
               <Link className="go" href="/season">See the season <Arrow /></Link>
+              <Link className="go" href="/judges">For judges: test it in 5 minutes <Arrow /></Link>
             </div>
           </div>
           <aside className="home-attendance">
             <strong>700,000+</strong>
             <div>
-              <p>people visited the last Liwa International Festival.</p>
+              <p>visits to the last Liwa International Festival.</p>
               <a className="go" href={SRC.liwaVisitors} target="_blank" rel="noreferrer">Emirates News Agency <Arrow diagonal /></a>
             </div>
           </aside>
@@ -86,7 +87,7 @@ export default function Home() {
           </div>
           <p className="home-problem-quote">
             The Tatweer brief says it plainly: &ldquo;Most of the value of those visits leaves when the visitors do.&rdquo;
-            Visits and hotel stays measure different things. No public source gives spending per festival visitor. A pilot must measure it.
+            Visits and hotel stays are counted differently. No one has measured spending per visitor yet. Our pilot will.
           </p>
         </section>
 

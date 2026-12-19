@@ -4,7 +4,7 @@ import "./experience.css";
 
 export const metadata: Metadata = {
   title: "Experience the Championship",
-  description: "Back an emirate, predict the winners, and watch two simulated episodes live, from Liwa to Dalma.",
+  description: "Back an emirate, predict the winners, and watch two simulated rounds live, from Liwa to Dalma.",
 };
 
 export default function ExperiencePage() {

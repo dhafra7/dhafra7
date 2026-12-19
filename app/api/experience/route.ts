@@ -84,7 +84,7 @@ export const POST = wrap(async (req) => {
   if (episode === 2) {
     const prevId = text(b.prevId, 40);
     prev = prevId ? await store.get<Prediction>(KIND, prevId) : null;
-    if (!prev || prev.passCode !== pass.id || prev.episode !== 1) return bad("Finish Episode 1 first", 409);
+    if (!prev || prev.passCode !== pass.id || prev.episode !== 1) return bad("Finish the Liwa round first", 409);
   }
 
   const teams = teamsFor(pass.emirate);
