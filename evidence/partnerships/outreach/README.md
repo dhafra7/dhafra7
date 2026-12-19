@@ -14,7 +14,7 @@ in the Dhafra7 Championship.
 | --- | --- | --- | --- |
 | 911 Cafe, Trove Sweets, Maison Aliza | Instagram, WhatsApp | 18 Dec 2026 | **Agreed in principle**, in writing ([screenshots](../../partnerships/redacted-cafe-confirmations)) |
 | Alladdin Event Rentals | WhatsApp | 19 Dec 2026 | **Written quote**: tent, chairs and tables delivered to Liwa, AED 23,100 ([quote](../../sustainability/supplier-quotations)) |
-| Federal Youth Authority | Email | Before 19 Dec 2026 | Replied. Referred us to the Al Dhafra Youth Council. |
+| Federal Youth Authority | Email | 14 Dec 2026 | Replied. Referred us to the head of the Al Dhafra Youth Council (IMG_9493.png, IMG_9494.png). |
 | Abu Dhabi Heritage Authority | Email | 19 Dec 2026 | Awaiting reply |
 | Emirates Villages | Email | 19 Dec 2026 | Awaiting reply |
 | Abu Dhabi Sports Council | Email | 19 Dec 2026 | Awaiting reply |
