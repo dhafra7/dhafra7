@@ -5,22 +5,13 @@
 
 **Seven teams of UAE residents, one per emirate, compete in challenges staged inside the festivals Al Dhafra already holds.** One season table carries the points from one festival town to the next, so a fan who backs their emirate's team in Liwa has a reason to come back for the next round. Local experts set and judge each challenge, and young people from Al Dhafra work the rounds as paid crew.
 
-Tatweer Hackathon 2026, Track 2 (Community).
-
 <p align="center">
+  <sub>Tatweer Hackathon 2026, Track 2 (Community).</sub>
+  <br><br>
   <a href="https://dhafra7.com/judges"><b>Every screen and its PIN: dhafra7.com/judges</b></a>
   <br>
-  <a href="https://dhafra7.com">Live site</a>
-  &nbsp;&nbsp;|&nbsp;&nbsp;
-  <a href="JUDGES.md"><b>JUDGES.md</b>: all proof in one file</a>
-  &nbsp;&nbsp;|&nbsp;&nbsp;
-  <a href="evidence/README.md">Evidence</a>
-  &nbsp;&nbsp;|&nbsp;&nbsp;
-  <a href="docs/SIMULATION.md">What is simulated</a>
+  <a href="https://dhafra7.com">Live&nbsp;site</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="JUDGES.md"><b>JUDGES.md</b>:&nbsp;all&nbsp;proof&nbsp;in&nbsp;one&nbsp;file</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="evidence/README.md">Evidence</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="docs/SIMULATION.md">What&nbsp;is&nbsp;simulated</a>
 </p>
-
-> [!NOTE]
-> **Where it stands.** Every role works on the live site today: teams apply, judges score, fans follow and cafes check passes. Two outside testers have used it, and three local cafes have said yes in writing to take part. The championship itself is a proposal, ready to pilot: the season on the site is simulated, and the next step is a host festival.
 
 <p align="center">
   <img src="docs/readme/judge-to-broadcast.gif" width="100%" alt="A judge publishes the Firepit Machboos scores on a phone, and the leaderboard and festival big screen update.">
@@ -28,20 +19,23 @@ Tatweer Hackathon 2026, Track 2 (Community).
   <sub>One tap publishes the result to the leaderboard and broadcast. Simulated round in Liwa.</sub>
 </p>
 
+> [!NOTE]
+> **Where it stands.** Every role works on the live site today: teams apply, judges score, fans follow and cafes check passes. Two outside testers have used it, and three local cafes have said yes in writing to take part. The championship itself is a proposal, ready to pilot: the season on the site is simulated, and the next step is a host festival.
+
 <p align="center">
-  <a href="#try-it-in-five-minutes">Try it</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#the-problem">Problem</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#who-in-al-dhafra-gains">Who gains</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#tested-by-real-people">Testers</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#partners-and-outreach">Partners</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#what-already-exists-and-how-we-differ">Precedents</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#a-first-pilot-cost-and-who-pays">Pilot</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#how-scoring-works">Scoring</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#technical-overview">Technical overview</a>
+  <a href="#try-it-in-five-minutes">Try it</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#the-problem">Problem</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#who-in-al-dhafra-gains">Who&nbsp;gains</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#tested-by-real-people">Testers</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#partners-and-outreach">Partners</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#what-already-exists-and-how-we-differ">Precedents</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#a-first-pilot-cost-and-who-pays">Pilot</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#how-scoring-works">Scoring</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#technical-overview">Technical&nbsp;overview</a>
 </p>
 
 ## At a glance
 
 | Question | Answer | Check |
 | --- | --- | --- |
-| Does it work? | **A judge's result reaches the leaderboard and festival big screen in seconds.** Applications work in English and Arabic, crew take the course and book shifts, and automated tests of scoring, ties, invalid input, PINs, the fan pass and each role's main flow all pass. | [/judges](https://dhafra7.com/judges), [test results](evidence/testing/test-results/scoring-tests.md) |
-| Who in Al Dhafra gains? | **AED 43,300 of the AED 94,160 pilot (46%)** is estimated local spending, if suppliers are local: young crew, local judges and local suppliers. Cafes and host festivals gain returning visitors. | [Who gains](#who-in-al-dhafra-gains) |
-| Have real people used it? | **Two outside testers**, each on their own phone: both finished in about 10 minutes, rated it 4 of 5 and said they would travel to Al Dhafra for it. We fixed the one gap each raised. | [Tested by real people](#tested-by-real-people) |
-| Is it new? | **No event we found** runs the same seven emirate teams through one points season across Al Dhafra's festivals. It builds on seven regional precedents, compared below. | [What already exists](#what-already-exists-and-how-we-differ) |
-| Could it run? | **AED 94,160 to 119,570** for one pilot round, costed line by line. Confirmed funding today: AED 0. A smaller fallback and an operating plan are ready. | [Pilot](#a-first-pilot-cost-and-who-pays) |
-| Who has said yes? | **Three local cafes** confirmed in writing that they will take part: 911 Cafe, Trove Sweets and Maison Aliza ([screenshots](evidence/partnerships/redacted-cafe-confirmations)). | [Partners](#partners-and-outreach) |
+| **Does it work?** | **A judge's result reaches the leaderboard and festival big screen in seconds.** Applications work in English and Arabic, crew take the course and book shifts, and automated tests of scoring, ties, invalid input, PINs, the fan pass and each role's main flow all pass. | [/judges](https://dhafra7.com/judges), [test results](evidence/testing/test-results/scoring-tests.md) |
+| **Who in Al Dhafra gains?** | **AED 43,300 of the AED 94,160 pilot (46%)** is estimated local spending, if suppliers are local: young crew, local judges and local suppliers. Cafes and host festivals gain returning visitors. | [Who gains](#who-in-al-dhafra-gains) |
+| **Have real people used it?** | **Two outside testers**, each on their own phone: both finished in about 10 minutes, rated it 4 of 5 and said they would travel to Al Dhafra for it. We fixed the one gap each raised. | [Tested by real people](#tested-by-real-people) |
+| **Is it new?** | **No event we found** runs the same seven emirate teams through one points season across Al Dhafra's festivals. It builds on seven regional precedents, compared below. | [What already exists](#what-already-exists-and-how-we-differ) |
+| **Could it run?** | **AED 94,160 to 119,570** for one pilot round, costed line by line. Confirmed funding today: AED 0. A smaller fallback and an operating plan are ready. | [Pilot](#a-first-pilot-cost-and-who-pays) |
+| **Who has said yes?** | **Three local cafes** confirmed in writing that they will take part: 911 Cafe, Trove Sweets and Maison Aliza ([screenshots](evidence/partnerships/redacted-cafe-confirmations)). | [Partners](#partners-and-outreach) |
 
 ## Try it in five minutes
 
@@ -63,6 +57,10 @@ Tatweer Hackathon 2026, Track 2 (Community).
 | **Organiser**: the season book, read only, contacts hidden | [/organiser](https://dhafra7.com/organiser) | `0000` |
 
 Round 1 is a shared test round: what you publish appears for everyone, and you may see an earlier visitor's scores.
+
+<p align="center">
+  <img src="docs/readme/role-screens.jpg" width="100%" alt="Four phone screens: a Team Sharjah fan pass with its QR code, a partner cafe confirming the pass is valid, the youth crew sign-up and the team application.">
+</p>
 
 ## The problem
 
@@ -134,11 +132,25 @@ All records are listed in the [evidence index](evidence/README.md).
 
 Only partners who confirmed in writing that they will work with us are listed here.
 
-<p>
-  <img src="public/partners/911-cafe.png" width="56" alt="911 Cafe logo">&nbsp;&nbsp;
-  <img src="public/partners/trove-sweets.png" width="56" alt="Trove Sweets logo">&nbsp;&nbsp;
-  <img src="public/partners/maison-aliza.png" width="56" alt="Maison Aliza logo">
-</p>
+<table>
+  <tr>
+    <td align="center" valign="top" width="200">
+      <img src="docs/readme/partners/911-cafe.png" width="64" height="64" alt="911 Cafe logo"><br>
+      <b>911 Cafe</b><br>
+      <sub>Confirmed partner</sub>
+    </td>
+    <td align="center" valign="top" width="200">
+      <img src="docs/readme/partners/trove-sweets.png" width="64" height="64" alt="Trove Sweets logo"><br>
+      <b>Trove Sweets</b><br>
+      <sub>Confirmed partner</sub>
+    </td>
+    <td align="center" valign="top" width="200">
+      <img src="docs/readme/partners/maison-aliza.png" width="64" height="64" alt="Maison Aliza logo"><br>
+      <b>Maison Aliza</b><br>
+      <sub>Confirmed partner</sub>
+    </td>
+  </tr>
+</table>
 
 - **Three local cafes confirmed in writing.** On 18 Dec 2026, 911 Cafe, Trove Sweets and Maison Aliza each confirmed on Instagram or WhatsApp that they will take part. 911 Cafe agreed to join the souq with its coffee cart. Trove Sweets chose the Liwa Dates Festival and Madinat Zayed rounds. Maison Aliza said it would be "delighted to participate and collaborate". Each cafe will set its own fan pass offer. All three are listed on the live fan pass, each with its own login to the cafe screen ([screenshots and exact words](evidence/partnerships/redacted-cafe-confirmations)).
 
@@ -169,7 +181,7 @@ No event we found combines the same seven emirate teams across several existing 
 - **Season.** Seven stops, once the pilot works.
 
 | Pilot line | AED | Basis |
-| --- | --- | --- |
+| --- | ---: | --- |
 | Youth crew wages | 12,000 | Proposed rate. Needs a staffing quote. |
 | Youth crew course | 6,000 | Assumption |
 | Local master judges | 6,000 | Assumption |
@@ -186,7 +198,7 @@ The plan assumes the host festival lends shade and seats. The total leaves out a
 **Funding scenarios for the pilot**
 
 | Scenario | AED |
-| --- | --- |
+| --- | ---: |
 | The host festival lends shade and seats for free | **94,160** |
 | We rent them: Alladdin's written quote for Liwa added (tent, 50 chairs, 2 tables) | **117,260** |
 | We rent them, with 10% contingency on the quote too | **119,570** |
