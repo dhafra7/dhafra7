@@ -40,7 +40,7 @@ export function seedChallenges(): Challenge[] {
         "What they do: One player pulls water from a well with a rope and bucket. Two players carry it in cans up a sand dune. They pour it into a big clear tank.\nHow to win: The first team to fill the tank to 150 litres wins. Spilled water is lost. Dropping a can costs 10 seconds.\nWhy it's fun to watch: You can see every tank fill up, side by side. This is how Liwa got its water long ago.",
       judgeRole: "Head marshal, with a youth crew helper at each tank",
       scoringMode: "time",
-      unit: "seconds to fill 150 L (if time runs out: 900, plus 5 for each litre missing)",
+      unit: "time to fill 150 L (if time runs out: 15:00, plus 5 sec for each litre missing)",
       status: "scheduled",
     },
     {
