@@ -338,7 +338,7 @@ function Predict({ episode, picks, setPick, myEmirate, busy, error, onLock, befo
         {before}
         <p className="xp-ep">{t(ep.festival)}{t.lang === "ar" ? "، " : ", "}{t(ep.place)}</p>
         <h2 className="xp-predict-title">{t("Predict the winners")}</h2>
-        <p className="muted">{t("Pick a winner for each challenge. Picks lock before the round starts.")}</p>
+        <p className="muted">{t("Guess the winner of each challenge before the round starts. A right guess earns you {n} prediction points, your score as a fan, separate from the teams' points.", { n: PICK_POINTS })}</p>
         {ep.challenges.map((c, i) => (
           <fieldset className="sheet xp-pick" key={c.id}>
             <legend className="sr-only">{t(c.title)}</legend>

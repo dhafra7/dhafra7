@@ -10,10 +10,10 @@ Please screen-record your session (your phone's or laptop's built-in screen reco
 
 1. Open [dhafra7.com/judge](https://dhafra7.com/judge). You can also open the menu, or scroll to the bottom of any page, and tap **Judge screen**. Under **Test round**, tap **The Well Run**, or type PIN `1111` and tap **Sign in**. You are now the head marshal for Challenge 1, The Well Run: each team hauls water from a well and carries it up a dune, and the clock stops when its tank reaches 150 litres.
 2. Type a time in minutes and seconds for each of the seven teams (any numbers, for example between 10 and 15 minutes). Give two teams the same time on purpose.
-3. Tap **Save draft**. Tap **Open the leaderboard in a new tab**. The points should still be 0 (a draft scores nothing).
-4. Go back and tap **Publish to leaderboard**. Within three seconds the leaderboard should show points: 7 for the fastest, 1 for the slowest. The two tied teams should share the same points.
+3. Tap **Save draft** (bottom left of the score list, next to **Publish to leaderboard**). Then tap **Open the leaderboard in a new tab**, just below. The points should still be 0 (a draft scores nothing). If the badge next to the challenge name says **Final**, another tester has already published it: there is no **Save draft** and the button reads **Publish changes**. Skip this step and use **Publish changes** in step 4.
+4. Go back and tap **Publish to leaderboard** (or **Publish changes**). Within three seconds the leaderboard should show points: 7 for the fastest, 1 for the slowest. The two tied teams should share the same points.
 5. Change one team's time and publish again. Did the leaderboard change?
-6. Scroll to the bottom of any page and open **Broadcast view** (the big-screen leaderboard). Look at it for a moment.
+6. Open **Festival big screen**, the leaderboard for a big screen at the festival. It is below the table on the **Leaderboard** page, next to **How scoring works**, and at the bottom of every page, under **Round tools**. Look at it for a moment.
 
 ## Part 2: tell us (2 minutes)
 

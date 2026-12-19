@@ -102,7 +102,7 @@ export const roles: Record<string, string> = {
   "Fan pass ready": "بطاقة المشجع جاهزة",
   "Season complete.": "اكتمل الموسم.",
   "Predict the winners": "توقّع الفائزين",
-  "Pick a winner for each challenge. Picks lock before the round starts.": "اختر فائزاً في كل تحدٍّ، وتُثبَّت التوقعات قبل بدء الجولة.",
+  "Guess the winner of each challenge before the round starts. A right guess earns you {n} prediction points, your score as a fan, separate from the teams' points.": "توقّع الفائز في كل تحدٍّ قبل بدء الجولة. كل توقع صحيح يمنحك {n:point}، وهي نقاطك كمشجع ولا تُحسب للفرق.",
   "Challenge {n}: {how}": "التحدي {n}: {how}",
   "Winner of {challenge}": "الفائز في {challenge}",
   "How you score": "كيف تكسب النقاط",
