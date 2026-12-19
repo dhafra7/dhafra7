@@ -94,7 +94,7 @@
 }
 
 .judges-page .judges-soon { opacity: 0.6; cursor: default; }
-.judges-page .judges-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+.judges-page .judges-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); }
 .judges-page .judges-actions .card { margin: 0; }
 .judges-page .judges-actions h3 { font-size: 20px; margin: 4px 0 10px; }
 .judges-page .judges-time { font-weight: 700; color: var(--rust); text-transform: uppercase; letter-spacing: 0.08em; font-size: 13px; margin: 0; }
@@ -108,9 +108,4 @@
 @media (max-width: 900px) {
   .judges-page .judges-actions, .judges-page .judges-facts { grid-template-columns: 1fr; }
 }
-
-.judges-page .judges-pin { font-weight: 600; }
-.judges-page .judges-pin code { margin-left: 6px; }
-.judges-page .judges-qr-small { width: 96px; height: 96px; margin: 6px 0 10px; }
-.judges-page .judges-qr-small svg { width: 100%; height: 100%; }
 .judges-page .judges-readme-line { margin-top: var(--gutter); font-size: 1.05em; }

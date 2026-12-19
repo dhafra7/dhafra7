@@ -8,7 +8,7 @@ export const SRC = {
   dhafraDates: "https://www.mediaoffice.abudhabi/en/arts-culture/under-the-patronage-of-hamdan-bin-zayed-5th-al-dhafra-dates-festival-to-take-place-in-al-dhafra-region/",
   dalma: "https://www.mediaoffice.abudhabi/en/arts-culture/under-the-patronage-of-hamdan-bin-zayed-9th-historic-dalma-race-festival-to-take-place-in-abu-dhabi/",
   sila: "https://www.mediaoffice.abudhabi/en/arts-culture/under-the-patronage-of-hamdan-bin-zayed-6th-al-sila-marine-festival-to-take-place-in-al-dhafra-region/",
-  maritime: "https://www.admsc.ae/calendar?category=&upcoming=1&venue=&year=2026",
+  maritime: "https://www.mediaoffice.abudhabi/en/arts-culture/under-the-patronage-of-hamdan-bin-zayed-16th-al-dhafra-maritime-festival-to-take-place/",
   dhafraFestival: "https://www.mediaoffice.abudhabi/en/arts-culture/under-patronage-of-uae-president-20th-al-dhafra-festival-to-begin-october-27/",
   railOpening: "https://gulfnews.com/uae/abu-dhabi/etihad-rail-opens-liwa-and-madinat-zayed-stations-train-timings-fares-and-first-journey-1.500765996",
   railFestival: "https://www.khaleejtimes.com/uae/transport/etihad-rail-8-daily-train-trips-liwa-festival-abu-dhabi",
@@ -43,7 +43,7 @@ export type SeasonStop = {
 // windows are expected from the last edition and the round dates are provisional.
 export const SEASON: SeasonStop[] = [
   { round: "Round 1", month: "Dec 2026", when: "Fri 18 – Sat 19 Dec 2026", festival: "Liwa International Festival", place: "Tal Moreeb, Liwa", festivalWindow: "Festival runs 11 Dec 2026 – 2 Jan 2027 (confirmed)", status: "now", note: "The Well Run, Raise the Arish, Firepit Machboos.", source: SRC.liwaFestival },
-  { round: "Round 2", month: "Feb 2027", when: "Fri 19 – Sat 20 Feb 2027", festival: "Al Dhafra Maritime Festival", place: "Al Mugheirah coast", festivalWindow: "Expected February 2027. Last year: 6 – 15 Feb 2026.", status: "planned", note: "Challenges about boats and the sea.", source: SRC.maritime },
+  { round: "Round 2", month: "Feb 2027", when: "Fri 19 – Sat 20 Feb 2027", festival: "Al Dhafra Maritime Festival", place: "Al Mugheirah coast", festivalWindow: "Expected February 2027. Last confirmed edition: 14 – 23 Feb 2025.", status: "planned", note: "Challenges about boats and the sea.", source: SRC.maritime },
   { round: "Round 3", month: "Jul 2027", when: "Fri 16 – Sat 17 Jul 2027", festival: "Liwa Dates Festival", place: "Liwa", festivalWindow: "Expected July 2027. Last year: 14 – 23 Jul 2026.", status: "planned", note: "Challenges in the evening, when it is cooler.", source: SRC.liwaDates },
   { round: "Round 4", month: "Oct 2027", when: "Fri 22 – Sat 23 Oct 2027", festival: "Al Dhafra Dates Festival", place: "Madinat Zayed", festivalWindow: "Expected October 2027. Last year: 16 – 25 Oct 2026.", status: "planned", note: "Challenges about date farming.", source: SRC.dhafraDates },
   { round: "Round 5", month: "Nov 2027", when: "Fri 5 – Sat 6 Nov 2027", festival: "Historic Dalma Race Festival", place: "Dalma Island", festivalWindow: "Expected October to November 2027. Last year: 30 Oct – 15 Nov 2026.", status: "planned", note: "Challenges about the sea and island life.", source: SRC.dalma },
