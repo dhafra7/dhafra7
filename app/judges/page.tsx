@@ -179,7 +179,7 @@ export default async function JudgesPage() {
               <li>The seven teams and their scores.</li>
               <li>The judges, shifts and pay.</li>
               <li>The results in Experience.</li>
-              <li>Cafe offers marked &quot;to be confirmed&quot;.</li>
+              <li>The two Dalma cafe listings and their offers.</li>
             </ul>
           </div>
           <div className="card">

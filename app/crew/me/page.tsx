@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Arrow from "@/components/Arrow";
 import { postJson } from "@/components/live";
 import { clearCode, getCode } from "@/components/crewCode";
@@ -7,7 +7,7 @@ import type { CrewApplicant, RosterEntry, Shift } from "@/lib/types";
 
 interface Me {
   applicant: CrewApplicant;
-  roster: (RosterEntry & { shift: Shift; hours: number; payAed: number })[];
+  roster: (RosterEntry & { shift: Shift; hours: number; payAed: number; testCode?: string })[];
   totals: { hoursWorked: number; payAed: number };
 }
 const fmt = (iso: string) => new Date(iso).toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Dubai" });
@@ -18,6 +18,9 @@ export default function MePage() {
   const [error, setError] = useState<string | null>(null);
   const [codes, setCodes] = useState<Record<string, string>>({});
   const [msg, setMsg] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [shownTestCodes, setShownTestCodes] = useState<Record<string, boolean>>({});
+  const sending = useRef(false); // a second tap while a check-in is on its way is ignored
 
   async function load(c: string) {
     if (!c) return;
@@ -29,8 +32,12 @@ export default function MePage() {
   useEffect(() => { const c = getCode(); setCodeState(c); load(c); }, []);
 
   async function checkin(shiftId: string) {
-    setError(null); setMsg(null);
+    if (sending.current) return;
+    sending.current = true;
+    setBusy(true); setError(null); setMsg(null);
     const { ok, data } = await postJson<{ alreadyCheckedIn?: boolean }>("/api/crew/checkin", { code, shiftId, checkinCode: codes[shiftId] ?? "" });
+    sending.current = false;
+    setBusy(false);
     if (!ok) return setError(data.error ?? "Could not check in");
     setMsg(data.alreadyCheckedIn ? "You were already checked in." : "Checked in. Have a good shift.");
     load(code);
@@ -90,8 +97,13 @@ export default function MePage() {
                   <label className="field">Shift lead&apos;s code
                     <input value={codes[r.shiftId] ?? ""} onChange={(e) => setCodes({ ...codes, [r.shiftId]: e.target.value })} />
                   </label>
-                  <button className="btn">Check in</button>
+                  <button className="btn" disabled={busy}>Check in</button>
                   <small className="crew-checkin-hint">Your shift lead gives you this code on the day. Find the lead at {r.shift.location} when your shift starts.</small>
+                  {r.testCode && (shownTestCodes[r.shiftId] ? (
+                    <small className="crew-checkin-hint" role="status">Test round code: <b dir="ltr">{r.testCode}</b></small>
+                  ) : (
+                    <button type="button" className="btn small secondary" onClick={() => setShownTestCodes({ ...shownTestCodes, [r.shiftId]: true })}>Test round: show the check-in code</button>
+                  ))}
                 </form>
               )}
             </li>
@@ -104,7 +116,6 @@ export default function MePage() {
         <a className="go" href="/crew/shifts">More shifts <Arrow /></a>
         <a className="link-btn" href="/crew" onClick={() => clearCode()}>Sign out on this device</a>
       </div>
-      <p className="crew-note">Testing? Use the check-in code in your tester script.</p>
     </main>
   );
 }

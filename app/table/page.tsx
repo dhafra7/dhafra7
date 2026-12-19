@@ -175,7 +175,7 @@ function Podium({ standings }: { standings: Standing[] }) {
 
 function ChallengeItem({ challenge: c, result, emirateOf }: { challenge: Challenge; result?: ChallengeResult; emirateOf: (id: string) => string }) {
   const final = c.status === "final" && result;
-  let caption = c.status === "live" ? "Provisional results, not counted yet" : "Scheduled";
+  let caption = c.status === "live" ? "Being scored now" : "Scheduled";
   if (final) {
     const top = result.entries.filter((e) => e.rank === 1);
     const who = top.map((e) => emirateOf(e.teamId)).join(" and ");

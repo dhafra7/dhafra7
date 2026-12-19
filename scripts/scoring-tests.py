@@ -75,7 +75,7 @@ check(S, 1, "Places 1 to 7 give 7, 6, 5, 4, 3, 2, 1 points", [ent[t]["points"] f
 st = state()
 check(S, 3, "Leaderboard shows the new points right after publishing", pts(st) == {t: p for t, p in zip(teams, [7, 6, 5, 4, 3, 2, 1])}, f"{pts(st)}")
 s, j = publish("c2", [{"teamId": teams[0], "raw": 300}], finalise=False)
-check(S, 3, "A provisional save is not counted yet", s == 200 and pts(state())[teams[0]] == 7)
+check(S, 3, "A draft is not counted yet", s == 200 and pts(state())[teams[0]] == 7)
 
 # 4. Persists on refresh
 a, b2 = state(), (time.sleep(1), state())[1]

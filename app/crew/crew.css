@@ -68,7 +68,6 @@
 .crew-row-title h3 { font-size: 19px; }
 .crew-facts { display: flex; flex-wrap: wrap; gap: 2px 16px; margin-top: 6px; color: var(--body); font-size: 15px; }
 .crew-after { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; margin-top: 28px; }
-.crew-note { margin-top: 20px; color: var(--body); font-size: 14px; }
 main.crew > :is(.success, .error) { max-width: 760px; }
 
 /* Course */
@@ -188,6 +187,6 @@ main.crew > :is(.success, .error) { max-width: 760px; }
 }
 .quiz-questions { margin-top: 24px; }
 
-/* Where the check-in code comes from (tester 2 could not find it) */
+/* Where the check-in code comes from */
 .crew-checkin-hint { flex-basis: 100%; color: var(--body); font-size: 14px; }
 .shift-minor { margin: 8px 0 0; font-size: 14px; font-weight: 600; color: var(--negative); }

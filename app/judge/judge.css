@@ -169,4 +169,6 @@
     padding-inline: 10px;
     font-size: 14px;
   }
+
+  .judge-page .judge-bar .btn:only-child { grid-column: 1 / -1; }
 }

@@ -9,7 +9,7 @@ interface Body {
   pin: string;
   challengeId: string;
   entries: { teamId: string; raw: number }[];
-  finalise: boolean; // true = publish to the season table; false = save as live/provisional
+  finalise: boolean; // true = publish to the season table; false = save as a draft (status "live"), not counted
 }
 
 export const POST = wrap(async (req) => {

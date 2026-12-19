@@ -8,7 +8,7 @@ You are a local master from Al Dhafra, invited by the organiser to judge one cha
 
 1. Open the link. Scroll to the bottom of the page and tap **Judges**. Enter PIN `1111`. You are now the head marshal for Challenge 1, The Well Run: each team hauls water from a well and carries it up a dune, and the clock stops when its tank reaches 150 litres.
 2. Type a time in seconds for each of the seven teams (any numbers, for example 600 to 900, which is 10 to 15 minutes). Give two teams the same time on purpose.
-3. Tap **Save provisional**. Tap **Open the leaderboard in a new tab**. The points should still be 0 (provisional results score nothing).
+3. Tap **Save draft**. Tap **Open the leaderboard in a new tab**. The points should still be 0 (a draft scores nothing).
 4. Go back and tap **Publish to leaderboard**. Within three seconds the leaderboard should show points: 7 for the fastest, 1 for the slowest. The two tied teams should share the same points.
 5. Change one team's time and publish again. Did the leaderboard change?
 6. Scroll to the bottom of any page and open **Broadcast view** (the big-screen leaderboard). Look at it for a moment.

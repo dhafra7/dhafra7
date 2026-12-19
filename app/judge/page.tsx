@@ -19,7 +19,7 @@ const KEEP = "dhafra7-judge";
 interface Kept { pin: string; challengeId?: string; values?: Record<string, string> }
 
 // Judge's phone screen: PIN in, pick a challenge, type one number per team,
-// save provisional or publish. Designed for one thumb and bright sunlight.
+// save a draft or publish. Designed for one thumb and bright sunlight.
 export default function JudgePage() {
   const [pin, setPin] = useState("");
   const [session, setSession] = useState<Session | null>(null);
@@ -115,7 +115,7 @@ export default function JudgePage() {
     setMsg(
       finalise
         ? "Published. The leaderboard has updated."
-        : "Saved. These results do not count yet. Press Publish when you are sure.",
+        : "Draft saved. Nobody else sees it yet. Press Publish when you are sure.",
     );
   }
 
@@ -209,7 +209,7 @@ export default function JudgePage() {
               <span className="step">C{challenge.order}</span>
               <h2>{challenge.title}</h2>
             </div>
-            <span className={`badge ${challenge.status}`}>{STATUS_LABEL[challenge.status]}</span>
+            <span className={`badge ${challenge.status}`}>{challenge.status === "live" ? "Draft" : STATUS_LABEL[challenge.status]}</span>
           </div>
 
           <div className="notice judge-hint">
@@ -243,12 +243,20 @@ export default function JudgePage() {
           {msg && <p className="success" role="status">{msg}</p>}
 
           <div className="send sticky judge-bar" role="group" aria-label="Save or publish scores">
-            <button type="button" className="btn secondary" disabled={busy} onClick={() => save(false)}>
-              Save provisional
-            </button>
-            <button type="button" className="btn" disabled={busy} onClick={() => save(true)}>
-              Publish to leaderboard
-            </button>
+            {challenge.status === "final" ? (
+              <button type="button" className="btn" disabled={busy} onClick={() => save(true)}>
+                Publish changes
+              </button>
+            ) : (
+              <>
+                <button type="button" className="btn secondary" disabled={busy} onClick={() => save(false)}>
+                  Save draft
+                </button>
+                <button type="button" className="btn" disabled={busy} onClick={() => save(true)}>
+                  Publish to leaderboard
+                </button>
+              </>
+            )}
           </div>
 
           <div className="judge-foot">

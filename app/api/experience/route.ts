@@ -46,9 +46,14 @@ function asChallenges(): Challenge[] {
   }));
 }
 
-/** Fans' league: real prediction points by emirate, from everyone who played. */
+/** Fans' league: real prediction points by emirate, from everyone who played. Only a pass's first play of each episode counts, so replays add nothing. */
 async function league() {
-  const all = await getStore().list<Prediction>(KIND);
+  const first = new Map<string, Prediction>();
+  for (const p of (await getStore().list<Prediction>(KIND)).sort((a, z) => a.createdAt.localeCompare(z.createdAt))) {
+    const key = `${p.passCode}:${p.episode}`;
+    if (!first.has(key)) first.set(key, p);
+  }
+  const all = [...first.values()];
   const rows = EMIRATES.map((emirate) => {
     const mine = all.filter((p) => p.emirate === emirate);
     return { emirate, fans: new Set(mine.map((p) => p.passCode)).size, points: mine.reduce((t, p) => t + p.pickPoints, 0) };
@@ -88,10 +93,7 @@ export const POST = wrap(async (req) => {
 
   // Results are decided here, after the picks are locked.
   for (const c of ep.challenges) {
-    const raw = teams.map((t) => {
-      if (c.mode === "time") return { teamId: t.id, raw: randomInt(c.lo, c.hi + 1) };
-      return { teamId: t.id, raw: randomInt(c.lo, c.hi + 1) };
-    });
+    const raw = teams.map((t) => ({ teamId: t.id, raw: randomInt(c.lo, c.hi + 1) }));
     if (c.kind === "race") {
       // One or two penalties, already inside the final times.
       const n = randomInt(1, 3);

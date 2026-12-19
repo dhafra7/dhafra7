@@ -85,7 +85,7 @@ export default function Experience() {
       <header className="page-header xp-head">
         <p className="eyebrow">Simulated season · 2 episodes</p>
         <h1>Experience the Championship</h1>
-        <p className="lead">Back an emirate. Predict the winners. Watch it live. Your points carry from Liwa to Dalma.</p>
+        <p className="lead">Pick an emirate, predict the winners and watch two short episodes, Liwa then Dalma. The whole thing takes <b>about 3 minutes</b>.</p>
       </header>
 
       <p className="banner xp-banner">
@@ -310,7 +310,6 @@ function Route({ step, emirate }: { step: number; emirate: Emirate | null }) {
         {episode(1, "Liwa")}
         {episode(2, <>Dalma<span className="xp-wide"> Island</span></>)}
       </ol>
-      {step === 0 && <p className="xp-route-note"><b>About 3 minutes.</b> <span>You can stop after Liwa.</span></p>}
       {step === 6 && <p className="xp-route-note"><b>Season complete.</b></p>}
     </nav>
   );

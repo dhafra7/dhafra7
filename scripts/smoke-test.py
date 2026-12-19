@@ -22,8 +22,8 @@ s,j=call("/api/judge",{"pin":"0000"}); check(s==401, "wrong judge pin rejected")
 s,j=call("/api/judge",{"pin":"1111"}); check(s==200 and [c["id"] for c in j["challenges"]]==["c1"], "timing marshal sees only C1")
 teams=[t["id"] for t in j["teams"]]
 s,j=call("/api/scores",{"pin":"1111","challengeId":"c2","entries":[],"finalise":False}); check(s==403, "judge cannot score another challenge")
-s,j=call("/api/scores",{"pin":"1111","challengeId":"c1","entries":[{"teamId":teams[0],"raw":150.2},{"teamId":teams[1],"raw":140.0}],"finalise":False}); check(s==200 and j["status"]=="live", "provisional save with 2 teams")
-s,j=call("/api/state"); check(all(x["points"]==0 for x in j["standings"]), "provisional results do not count on table")
+s,j=call("/api/scores",{"pin":"1111","challengeId":"c1","entries":[{"teamId":teams[0],"raw":150.2},{"teamId":teams[1],"raw":140.0}],"finalise":False}); check(s==200 and j["status"]=="live", "draft save with 2 teams")
+s,j=call("/api/state"); check(all(x["points"]==0 for x in j["standings"]), "draft results do not count on table")
 s,j=call("/api/scores",{"pin":"1111","challengeId":"c1","entries":[{"teamId":teams[0],"raw":150.2},{"teamId":teams[1],"raw":140.0}],"finalise":True}); check(s==400, "publish blocked until all 7 teams have a result")
 times=[150.2,140.0,161.5,140.0,170.0,155.3,180.1]
 s,j=call("/api/scores",{"pin":"1111","challengeId":"c1","entries":[{"teamId":t,"raw":v} for t,v in zip(teams[:6]+teams[:1],times)],"finalise":True}); check(s==400, "publish blocked when one team is entered twice")
