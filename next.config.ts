@@ -8,6 +8,12 @@ const nextConfig: NextConfig = {
   // The survey loads its files relative to /survey/, so that trailing slash must survive.
   // middleware.ts adds it to a bare /survey.
   skipTrailingSlashRedirect: true,
+  experimental: {
+    staleTimes: {
+      dynamic: 30,
+      static: 180,
+    },
+  },
   async rewrites() {
     return [
       { source: "/survey/", destination: `${SURVEY_ORIGIN}/survey/index.html` },

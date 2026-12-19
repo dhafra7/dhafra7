@@ -1,21 +1,10 @@
 "use client";
-import { usePathname, useRouter } from "next/navigation";
-import { LANG_COOKIE, type Lang } from "@/lib/i18n";
-import { useLang } from "./LangProvider";
+import type { Lang } from "@/lib/i18n";
+import { useLang, useSetLang } from "./LangProvider";
 
-/** Saves the language, puts it in the address so the page can be shared in it, and re-renders the page. */
+/** Saves the language, puts it in the address so the page can be shared in it, and updates the UI in place. */
 export function useSwitchLang() {
-  const router = useRouter();
-  const path = usePathname();
-  return (lang: Lang) => {
-    document.cookie = `${LANG_COOKIE}=${lang}; path=/; max-age=31536000; samesite=lax`;
-    const q = new URLSearchParams(location.search);
-    if (lang === "ar") q.set("lang", "ar");
-    else q.delete("lang");
-    const search = q.toString();
-    router.replace(`${path}${search ? `?${search}` : ""}${location.hash}`, { scroll: false });
-    router.refresh();
-  };
+  return useSetLang();
 }
 
 // English / العربية, in the header and on the bilingual application pages.

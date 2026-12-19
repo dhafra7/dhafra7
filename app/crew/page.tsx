@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import Arrow from "@/components/Arrow";
 import LiwaBackdrop from "@/components/LiwaBackdrop";
@@ -77,11 +78,11 @@ export default function CrewApplyPage() {
           <section className="sheet">
             <h2>{t("What to do next")}</h2>
             <ol className="crew-next">
-              <li>{rich(t("<0>Do the crew course</0>: 4 short lessons, each with a quick test."), [(s) => <a href="/crew/learn">{s}</a>])}</li>
-              <li>{rich(t("Pass the lesson for your role, then <0>book a shift</0>."), [(s) => <a href="/crew/shifts">{s}</a>])}</li>
-              <li>{rich(t("On the day, check in on <0>your crew page</0> with the code your leader gives you."), [(s) => <a href="/crew/me">{s}</a>])}</li>
+              <li>{rich(t("<0>Do the crew course</0>: 4 short lessons, each with a quick test."), [(s) => <Link href="/crew/learn">{s}</Link>])}</li>
+              <li>{rich(t("Pass the lesson for your role, then <0>book a shift</0>."), [(s) => <Link href="/crew/shifts">{s}</Link>])}</li>
+              <li>{rich(t("On the day, check in on <0>your crew page</0> with the code your leader gives you."), [(s) => <Link href="/crew/me">{s}</Link>])}</li>
             </ol>
-            <a className="btn" href="/crew/learn">{t("Start the course")} <Arrow /></a>
+            <Link className="btn" href="/crew/learn">{t("Start the course")} <Arrow /></Link>
           </section>
         </div>
       </main>
@@ -107,7 +108,7 @@ export default function CrewApplyPage() {
             <span className="label">{t("On this device")}</span>
             {/* Until the saved code is read, a hidden stand-in of the same length keeps the line breaks. */}
             <p>{rich(t("You already have a crew code on this device: <0>{code}</0>.", { code: existing ?? "CREW-0000" }), [(x) => <strong dir="ltr" data-pending={existing === null || undefined}>{x}</strong>])}</p>
-            <a className="go" href="/crew/me">{t("Go to my crew page")} <Arrow /></a>
+            <Link className="go" href="/crew/me">{t("Go to my crew page")} <Arrow /></Link>
           </div>
         )}
         <form className="sheet crew-form" onSubmit={submit}>

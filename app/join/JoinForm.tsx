@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import Arrow from "@/components/Arrow";
 import { EmirateLandmark } from "@/components/EmirateIcon";
@@ -327,8 +328,8 @@ export default function JoinForm() {
             <p className="muted">{t.when}</p>
             <p className="muted">{t.doneAgain}</p>
             <div className="actions">
-              <a className="btn" href={`/join/status?id=${ref}&lang=${lang}`}>{t.status} <Arrow /></a>
-              <a className="btn secondary" href="/about">{t.home}</a>
+              <Link className="btn" href={`/join/status?id=${ref}&lang=${lang}`}>{t.status} <Arrow /></Link>
+              <Link className="btn secondary" href="/about">{t.home}</Link>
             </div>
           </div>
           <aside className="join-side">{tally}</aside>
@@ -484,7 +485,7 @@ export default function JoinForm() {
             <h2 id="next-title">{t.next}</h2>
             <ol className="join-steps">{t.steps.map((s) => <li key={s}>{s}</li>)}</ol>
             <p className="muted">{t.when}</p>
-            <a className="go" href={`/join/status?lang=${lang}`}>{t.status} <Arrow /></a>
+            <Link className="go" href={`/join/status?lang=${lang}`}>{t.status} <Arrow /></Link>
           </section>
         </aside>
       </div>

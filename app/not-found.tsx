@@ -1,7 +1,8 @@
-import { getT } from "@/lib/i18n/server";
+"use client";
+import { useT } from "@/components/LangProvider";
 
-export default async function NotFound() {
-  const t = await getT();
+export default function NotFound() {
+  const t = useT();
   return (
     <main>
       <header className="page-header">

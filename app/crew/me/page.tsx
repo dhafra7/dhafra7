@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import Arrow from "@/components/Arrow";
 import { useT } from "@/components/LangProvider";
@@ -50,10 +51,10 @@ export default function MePage() {
   const header = (title: string) => (
     <header className="page-header"><p className="eyebrow">{t("Youth crew")}</p><h1>{t(title)}</h1></header>
   );
-  const notice = <>{rich(t("No crew code is saved on this device yet. <0>Apply, or enter your code</0>."), [(x) => <a href="/crew">{x}</a>])}</>;
+  const notice = <>{rich(t("No crew code is saved on this device yet. <0>Apply, or enter your code</0>."), [(x) => <Link href="/crew">{x}</Link>])}</>;
   if (code === null) return <main className="crew">{header("My crew page")}<p className="notice crew-out">{notice}</p><p className="muted crew-in" role="status">{t("Loading…")}</p></main>;
   if (!code) return <main className="crew">{header("My crew page")}<p className="notice">{notice}</p></main>;
-  if (error && !me) return <main className="crew">{header("My crew page")}<p className="error">{t(error)}</p><p><a className="go" href="/crew">{t("Enter a different code")} <Arrow /></a></p></main>;
+  if (error && !me) return <main className="crew">{header("My crew page")}<p className="error">{t(error)}</p><p><Link className="go" href="/crew">{t("Enter a different code")} <Arrow /></Link></p></main>;
   if (!me) return <main className="crew">{header("My crew page")}<p className="muted" role="status">{t("Loading…")}</p></main>;
   const a = me.applicant;
   return (
@@ -70,12 +71,12 @@ export default function MePage() {
             <>
               <p>{t("Certified")}</p>
               <p className="crew-cert" dir="ltr">{a.certificateCode}</p>
-              <a className="go" href="/crew/learn">{t("Role lessons")} <Arrow /></a>
+              <Link className="go" href="/crew/learn">{t("Role lessons")} <Arrow /></Link>
             </>
           ) : (
             <>
               <p>{t("Not yet certified ({n} of 4 core lessons passed).", { n: a.quizScore ?? 0 })}</p>
-              <a className="go" href="/crew/learn">{t("Continue the crew course")} <Arrow /></a>
+              <Link className="go" href="/crew/learn">{t("Continue the crew course")} <Arrow /></Link>
             </>
           )}
         </section>
@@ -89,7 +90,7 @@ export default function MePage() {
         </section>
       </div>
       <h2 className="crew-section-title">{t("My shifts")}</h2>
-      {me.roster.length === 0 && <p>{t("No shifts yet.")} <a className="go" href="/crew/shifts">{t("Pick one")} <Arrow /></a></p>}
+      {me.roster.length === 0 && <p>{t("No shifts yet.")} <Link className="go" href="/crew/shifts">{t("Pick one")} <Arrow /></Link></p>}
       {me.roster.length > 0 && (
         <ul className="crew-list">
           {me.roster.map((r) => (
@@ -119,8 +120,8 @@ export default function MePage() {
       {error && <p className="error" role="alert">{t(error)}</p>}
       {msg && <p className="success" role="status">{t(msg)}</p>}
       <div className="crew-after">
-        <a className="go" href="/crew/shifts">{t("More shifts")} <Arrow /></a>
-        <a className="link-btn" href="/crew" onClick={() => clearCode()}>{t("Sign out on this device")}</a>
+        <Link className="go" href="/crew/shifts">{t("More shifts")} <Arrow /></Link>
+        <Link className="link-btn" href="/crew" onClick={() => clearCode()}>{t("Sign out on this device")}</Link>
       </div>
     </main>
   );

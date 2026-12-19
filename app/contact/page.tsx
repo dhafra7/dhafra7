@@ -38,7 +38,7 @@ export default function ContactPage() {
         <section className="sheet contact-sheet contact-done">
           <h2 ref={confirmation} tabIndex={-1}>{t("Message sent")}</h2>
           <p className="success">{rich(t("Thank you, {name}. We will reply to <0>{contact}</0>.", { name: f.name.split(" ")[0], contact: f.contact }), [(s) => <bdi dir="ltr">{s}</bdi>])}</p>
-          <p><a className="btn secondary" href="/">{t("Back to Dhafra7")}</a></p>
+          <p><Link className="btn secondary" href="/">{t("Back to Dhafra7")}</Link></p>
         </section>
       ) : (
         <form className="sheet contact-sheet" onSubmit={submit}>

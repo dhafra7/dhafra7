@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import Arrow from "@/components/Arrow";
 import { useT } from "@/components/LangProvider";
@@ -29,12 +30,14 @@ export default function Shifts({ initial }: { initial: { shifts: ShiftRow[]; tes
 
   async function load(c: string) {
     try {
-      const r = await fetch("/api/crew/shifts", { cache: "no-store" });
+      const [r, m] = await Promise.all([
+        fetch("/api/crew/shifts", { cache: "no-store" }),
+        c ? fetch(`/api/crew/me?code=${encodeURIComponent(c)}`, { cache: "no-store" }) : Promise.resolve(null),
+      ]);
       const list = await r.json();
       setShifts(list.shifts);
       setTestRound(list.testRound);
-      if (!c) return;
-      const m = await fetch(`/api/crew/me?code=${encodeURIComponent(c)}`, { cache: "no-store" });
+      if (!m) return;
       if (m.ok) {
         const j = await m.json();
         setMine((j.roster as { shiftId: string }[]).map((x) => x.shiftId));
@@ -80,14 +83,14 @@ export default function Shifts({ initial }: { initial: { shifts: ShiftRow[]; tes
         <p className="eyebrow">{t("Youth crew")}</p>
         <h1>{t("Round 1 shifts")}</h1>
         <p className="lead">{t("Liwa, 18 to 19 December (test round). Pay: AED 60 an hour (proposed rate).")}</p>
-        {!code && <p className={code === null ? "notice crew-out" : "notice"}><strong>{rich(t("<0>Apply first</0> to book."), [(x) => <a href="/crew">{x}</a>])}</strong></p>}
+        {!code && <p className={code === null ? "notice crew-out" : "notice"}><strong>{rich(t("<0>Apply first</0> to book."), [(x) => <Link href="/crew">{x}</Link>])}</strong></p>}
         {applicant && (
           <div className="shift-course">
             <p>{rich(t("<0>{n} of {total}</0> core lessons passed", { n: coreDone, total: CORE_LESSONS.length }), [(x) => <b>{x}</b>])}</p>
             {nextLesson ? (
-              <a className="go" href={`/crew/learn?lesson=${nextLesson.id}`}>
+              <Link className="go" href={`/crew/learn?lesson=${nextLesson.id}`}>
                 {nextCore ? (coreDone === 0 ? t("Start {title}", { title: t(nextCore.title) }) : t("Continue course")) : t("Pass the {role} lesson", { role: nextRole?.role ? t(nextRole.role) : "" })} <Arrow />
-              </a>
+              </Link>
             ) : (
               <span>{t("Course complete for your chosen roles.")}</span>
             )}
@@ -98,7 +101,7 @@ export default function Shifts({ initial }: { initial: { shifts: ShiftRow[]; tes
         )}
       </header>
       {error && <p className="error" role="alert">{t(error)}</p>}
-      {msg && <p className="success" role="status">{t(msg)} <a href="/crew/me"><strong>{t("Open my crew page")}</strong></a></p>}
+      {msg && <p className="success" role="status">{t(msg)} <Link href="/crew/me"><strong>{t("Open my crew page")}</strong></Link></p>}
       {groups.map((g) => (
         <section key={g.title ?? "all"} className="shift-group" data-pending={pending || undefined}>
           {g.title && <h2 className="crew-section-title">{t(g.title)}</h2>}
@@ -132,7 +135,7 @@ export default function Shifts({ initial }: { initial: { shifts: ShiftRow[]; tes
                     {have ? (
                       <button className="btn small secondary" disabled={busy} onClick={() => book(s.id, true)}>{t("Cancel")}</button>
                     ) : applicant && needed && !testRound && !tooLate && left > 0 ? (
-                      <a className="btn small secondary" href={"/crew/learn?lesson=" + needed.id}>{needed.role ? t("{role} lesson", { role: t(needed.role) }) : coreDone === 0 ? t("Start course") : t("Continue course")} <Arrow /></a>
+                      <Link className="btn small secondary" href={"/crew/learn?lesson=" + needed.id}>{needed.role ? t("{role} lesson", { role: t(needed.role) }) : coreDone === 0 ? t("Start course") : t("Continue course")} <Arrow /></Link>
                     ) : (
                       <button className="btn small" disabled={busy || !applicant || left <= 0 || tooLate} onClick={() => book(s.id)}>{t(left > 0 ? "Book" : "Full")}</button>
                     )}
@@ -143,7 +146,7 @@ export default function Shifts({ initial }: { initial: { shifts: ShiftRow[]; tes
           </ul>
         </section>
       ))}
-      <p className="crew-after"><a className="go" href="/crew/me">{t("My crew page")} <Arrow /></a></p>
+      <p className="crew-after"><Link className="go" href="/crew/me">{t("My crew page")} <Arrow /></Link></p>
     </main>
   );
 }

@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import Arrow from "@/components/Arrow";
 import { EmirateLandmark } from "@/components/EmirateIcon";
@@ -122,7 +123,7 @@ export default function StatusCheck({ initialId = "" }: { initialId?: string }) 
         </ol>
         <p className="muted">{t.when}</p>
       </section>
-      <p className="join-status-apply"><a className="go" href={`/join?lang=${lang}`}>{t.apply} <Arrow /></a></p>
+      <p className="join-status-apply"><Link className="go" href={`/join?lang=${lang}`}>{t.apply} <Arrow /></Link></p>
     </main>
   );
 }

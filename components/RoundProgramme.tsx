@@ -1,7 +1,8 @@
+"use client";
 import Arrow from "@/components/Arrow";
 import ChallengeCard, { type PhotoCredit } from "@/components/ChallengeCard";
+import { useT } from "@/components/LangProvider";
 import { locale } from "@/lib/i18n";
-import { getT } from "@/lib/i18n/server";
 import type { Challenge, Round } from "@/lib/types";
 
 // Photo credits, shown in each challenge's details. Photos under the Pexels License need none.
@@ -21,8 +22,8 @@ const PHOTO_CREDIT: Record<string, PhotoCredit> = {
 };
 
 // The current round: date strip and its three challenges. Shown on the season page.
-export default async function RoundProgramme({ round, challenges }: { round: Round; challenges: Challenge[] }) {
-  const t = await getT();
+export default function RoundProgramme({ round, challenges }: { round: Round; challenges: Challenge[] }) {
+  const t = useT();
   const start = new Date(round.startsOn);
   const end = new Date(round.endsOn);
   const month = end.toLocaleDateString(locale(t.lang), { month: t.lang === "ar" ? "long" : "short", year: "numeric", timeZone: "UTC" });

@@ -1,7 +1,8 @@
+"use client";
 import Arrow from "@/components/Arrow";
+import { useT } from "@/components/LangProvider";
 import { SEASON } from "@/lib/content";
 import type { T } from "@/lib/i18n";
-import { getT } from "@/lib/i18n/server";
 
 function parseWeekend(when: string, t: T) {
   const m = when.match(/(\w+)\s+(\d+)\s*–\s*(\w+)\s+(\d+)\s+(\w+)\s+(\d{4})/);
@@ -14,8 +15,8 @@ function parseWeekend(when: string, t: T) {
 }
 
 // Seven dated rounds with competition weekend separated from host festival window.
-export default async function SeasonTimeline({ compact = false }: { compact?: boolean }) {
-  const t = await getT();
+export default function SeasonTimeline({ compact = false }: { compact?: boolean }) {
+  const t = useT();
   return (
     <ol className={`season-calendar${compact ? " is-compact" : ""}`}>
       {SEASON.map((s) => {

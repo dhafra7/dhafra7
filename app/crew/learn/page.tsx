@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import Arrow from "@/components/Arrow";
 import { useT } from "@/components/LangProvider";
@@ -73,7 +74,7 @@ export default function LearnPage() {
     setProgress(data.lessons);
   }
 
-  const notice = <>{rich(t("No crew code is saved on this device yet. <0>Apply first</0>, or enter your code there."), [(x) => <a href="/crew">{x}</a>])}</>;
+  const notice = <>{rich(t("No crew code is saved on this device yet. <0>Apply first</0>, or enter your code there."), [(x) => <Link href="/crew">{x}</Link>])}</>;
   if (code === null) {
     return (
       <main className="crew">
@@ -133,7 +134,7 @@ export default function LearnPage() {
           <p className="muted">{t("Pass this before you book a shift in that job.")}</p>
           <ul className="lesson-list">{roleLessons.map(row)}</ul>
         </section>
-        {certified && <p className="course-shift"><a className="btn" href="/crew/shifts">{t("Pick a shift")} <Arrow /></a></p>}
+        {certified && <p className="course-shift"><Link className="btn" href="/crew/shifts">{t("Pick a shift")} <Arrow /></Link></p>}
       </main>
     );
   }
@@ -168,10 +169,10 @@ export default function LearnPage() {
             <button className="btn" onClick={() => open(next)}>{t("Next lesson")} <Arrow /></button>
           )}
           {result.passed && !lesson.role && !next && (
-            <a className="btn" href="/crew/shifts">{t("Pick a shift")} <Arrow /></a>
+            <Link className="btn" href="/crew/shifts">{t("Pick a shift")} <Arrow /></Link>
           )}
           {result.passed && lesson.role && result.corePassed === result.coreTotal && result.lessons[lesson.id]?.passed && (
-            <a className="btn" href="/crew/shifts">{t("Pick a shift")} <Arrow /></a>
+            <Link className="btn" href="/crew/shifts">{t("Pick a shift")} <Arrow /></Link>
           )}
           <button className="btn secondary" onClick={() => setLesson(null)}>{t("Back to the course")}</button>
         </div>

@@ -26,13 +26,19 @@ async function fetchWithin(url: string, init: RequestInit, ms: number) {
   }
 }
 
+// Last snapshot received in this browser session so navigating between live views paints immediately while refreshing.
+let latestState: PublicState | null = null;
+
 /**
  * Polls /api/state every `ms` milliseconds while the tab is visible, and right away when it comes back into view
  * or back online. Without a connection the last state stays on screen with an error to show.
  */
 export function useLiveState(ms = 3000, initial: PublicState | null = null) {
-  const [state, setState] = useState<PublicState | null>(initial);
+  const [state, setState] = useState<PublicState | null>(() => initial ?? latestState);
   const [error, setError] = useState<string | null>(null);
+  useEffect(() => {
+    if (initial) latestState = initial;
+  }, [initial]);
   useEffect(() => {
     let alive = true;
     let loading = false;
@@ -44,7 +50,7 @@ export function useLiveState(ms = 3000, initial: PublicState | null = null) {
         const j = await r.json();
         if (!alive) return;
         if (!r.ok) setError(j.error ?? "Could not load the latest scores.");
-        else { setState(j); setError(null); }
+        else { latestState = j; setState(j); setError(null); }
       } catch {
         if (alive) setError(OFFLINE_LIVE);
       } finally {

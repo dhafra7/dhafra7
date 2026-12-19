@@ -72,6 +72,13 @@ export default function FanPassMaker() {
 
   return (
     <>
+      <header className="page-header">
+        <p className="eyebrow">{t("Free fan pass")}</p>
+        <h1>{t("Back your emirate")}</h1>
+        <p className="lead">
+          {t("Pick a team. Get a free pass. Show it at a partner cafe in Al Dhafra.")}
+        </p>
+      </header>
       {pass ? (
         <section className="fan-result" aria-label={t("Your fan pass")}>
           <FanPassCard pass={pass} />

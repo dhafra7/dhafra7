@@ -73,6 +73,8 @@ export default function SiteHeader({ children }: { children: React.ReactNode }) 
 function Nav({ path }: { path: string }) {
   const menu = useRef<HTMLDetailsElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [menuPrefetch, setMenuPrefetch] = useState(false);
+  const [prefetchJudges, setPrefetchJudges] = useState(false);
   const [enhanced, setEnhanced] = useState(false);
   const openRef = useRef(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -112,6 +114,7 @@ function Nav({ path }: { path: string }) {
     const drawer = menu.current;
     if (!drawer) return;
     clearPending();
+    setMenuPrefetch(true);
     drawer.open = true;
     openRef.current = true;
     if (window.matchMedia(REDUCE).matches) {
@@ -154,19 +157,33 @@ function Nav({ path }: { path: string }) {
     else openMenu();
   }
 
-  function navLink([href, title]: string[]) {
+  function navLink([href, title]: string[], fullPrefetch: boolean) {
     const current = path === href ? "page" : path.startsWith(href + "/") ? "location" : undefined;
-    return <Link key={href} href={href} aria-current={current}>{t(title)}</Link>;
+    const isJudges = href === "/judges";
+    const prefetch = isJudges ? (prefetchJudges ? true : false) : href !== "/table" && fullPrefetch;
+    return (
+      <Link
+        key={href}
+        href={href}
+        prefetch={prefetch}
+        aria-current={current}
+        onMouseEnter={isJudges ? () => setPrefetchJudges(true) : undefined}
+        onFocus={isJudges ? () => setPrefetchJudges(true) : undefined}
+        onTouchStart={isJudges ? () => setPrefetchJudges(true) : undefined}
+      >
+        {t(title)}
+      </Link>
+    );
   }
 
   return (
     <>
-      <nav className="desktop-nav" aria-label={t("Main")}>{primary.map(navLink)}</nav>
+      <nav className="desktop-nav" aria-label={t("Main")}>{primary.map((item) => navLink(item, true))}</nav>
       <LanguageSwitch className="mast-lang" />
       {path === "/join" ? (
-        <Link href="/join/status" className="btn">{t("Check status")} <Arrow /></Link>
+        <Link href="/join/status" prefetch={true} className="btn">{t("Check status")} <Arrow /></Link>
       ) : (
-        <Link href="/join" className="btn" aria-label={t("Apply to compete")}>
+        <Link href="/join" prefetch={true} className="btn" aria-label={t("Apply to compete")}>
           {t.lang === "ar"
             ? <span>قدّم<span className="apply-suffix"> للمنافسة</span></span>
             : <span>Apply<span className="apply-suffix"> to compete</span></span>} <Arrow />
@@ -194,10 +211,10 @@ function Nav({ path }: { path: string }) {
           {groups.map(([title, links], i) => (
             <div key={title} className="menu-group" role="group" aria-labelledby={`menu-group-${i}`}>
               <p className="label" id={`menu-group-${i}`}>{t(title)}</p>
-              {links.map(navLink)}
+              {links.map((item) => navLink(item, menuPrefetch && primary.some(([href]) => href === item[0])))}
             </div>
           ))}
-          {navLink(["/contact", "Contact"])}
+          {navLink(["/contact", "Contact"], false)}
           <LanguageSwitch />
         </nav>
       </details>

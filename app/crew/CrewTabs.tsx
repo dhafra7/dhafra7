@@ -19,7 +19,7 @@ export default function CrewTabs() {
         <span className="label">{t("Youth crew")}</span>
         <div className="crew-tab-list">
           {TABS.map(([href, title]) => (
-            <Link key={href} href={href} aria-current={path === href ? "page" : undefined}>{t.ctx("tab", title)}</Link>
+            <Link key={href} href={href} prefetch={true} aria-current={path === href ? "page" : undefined}>{t.ctx("tab", title)}</Link>
           ))}
         </div>
       </div>
