@@ -6,7 +6,7 @@ The records behind the claims in the [README](../README.md), as of 19 Dec 2026. 
 
 | Record | What it shows |
 | --- | --- |
-| [Tester feedback](testing/anonymised-tester-feedback) | Two outside testers on 15 Dec 2026, each on their own phone: form answers, [findings](../docs/TESTER_FEEDBACK.md) and [screen recordings](../docs/evidence/tester-videos.md) |
+| [Tester feedback](testing/anonymised-tester-feedback) | Two outside testers on 15 Dec 2026, each on their own phone: form answers, [findings](../docs/TESTER_FEEDBACK.md) and [screen recordings](testing/tester-videos.md) |
 | [Improvements made](testing/improvements-made) | Each problem a test found, what we changed, and the commit |
 | [Scoring tests](testing/test-results/scoring-tests.md) | 70 of 70 checks passed on 19 Dec 2026: scoring, ties, invalid scores, PIN checks, the fan pass and the prediction game |
 | [First scoring run](testing/test-results/scoring-tests-run1-before-fix.md) | The run that caught two defects, both since fixed |
@@ -15,7 +15,7 @@ The records behind the claims in the [README](../README.md), as of 19 Dec 2026. 
 
 | Record | What it shows |
 | --- | --- |
-| [Outreach](../docs/evidence/outreach-evidence) | Screenshots of our messages with local businesses, organisations and community representatives |
+| [Outreach](partnerships/outreach) | Screenshots of our messages with local businesses, organisations and community representatives |
 | [Cafe confirmations](partnerships/redacted-cafe-confirmations) | 911 Cafe, Trove Sweets and Maison Aliza agreed in writing on 18 Dec 2026 to offer fan pass holders a treat. Screenshots being added. |
 
 ## The simulated season

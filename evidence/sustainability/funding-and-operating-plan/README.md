@@ -8,7 +8,7 @@ Status words: "target" (not contacted), "asked", "replied", or "agreed in writin
 | --- | --- | --- |
 | Host festival | The festival where a pilot episode runs, for example Liwa International Festival | Target |
 | Operator (runs the episodes) | The host, or a licensed events company. In Abu Dhabi an event licence goes through a licensed company or the venue owner. | Target |
-| Youth crew partner | Al Dhafra Youth Council | Asked ([outreach](../../../docs/evidence/outreach-evidence)) |
+| Youth crew partner | Al Dhafra Youth Council | Asked ([outreach](../../partnerships/outreach)) |
 | Cafe and business partners | 911 Cafe, Trove Sweets, Maison Aliza | Agreed in writing on social media. Screenshots being added. |
 | Platform (this website) | Dhafra7 team | Built |
 

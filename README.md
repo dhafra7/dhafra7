@@ -91,7 +91,7 @@ Festival visits and overnight guests count different things (one person can visi
 
 All records are listed in the [evidence index](evidence/README.md).
 
-- **Two outside testers.** Each used the live site on their own phone. A student applied to a team and checked the status. A working professional with family in Al Dhafra joined the crew, took the course, booked a shift and checked in. Both finished in about 10 minutes, rated ease and excitement 4 of 5, and said they would use it and would travel to Al Dhafra for it ([findings](docs/TESTER_FEEDBACK.md), [screen recordings](docs/evidence/tester-videos.md)).
+- **Two outside testers.** Each used the live site on their own phone. A student applied to a team and checked the status. A working professional with family in Al Dhafra joined the crew, took the course, booked a shift and checked in. Both finished in about 10 minutes, rated ease and excitement 4 of 5, and said they would use it and would travel to Al Dhafra for it ([findings](docs/TESTER_FEEDBACK.md), [screen recordings](evidence/testing/tester-videos.md)).
 - **Both gaps fixed.** The applicant asked how people are selected and when they hear back, and the crew tester was unsure where the check-in code comes from. Applicants now see the selection steps and when they hear back, and crew see that the shift lead gives the code ([the fix](https://github.com/dhafra7/dhafra7/commit/a415448)).
 - **Automated tests all pass.** They cover scoring, ties, invalid input, PIN checks, the fan pass and cafe check, the prediction game, and each role's main flow: applying and team selection, judging, the crew course through check-in, and the organiser book. The run on 19 Dec 2026 passed 70 of 70 scoring checks ([results](evidence/testing/test-results/scoring-tests.md)) and 93 of 93 smoke checks. The first scoring run caught two defects, both fixed: a judge's typo or an unknown team was silently dropped instead of rejected.
 - **A bilingual survey** for UAE residents, young people in Al Dhafra and local sellers runs at [dhafra7.com/survey](https://dhafra7.com/survey/) ([code](survey)).
@@ -102,7 +102,7 @@ All records are listed in the [evidence index](evidence/README.md).
 - **The Federal Youth Authority** replied to our email and referred us to the head of the Al Dhafra Youth Council, inviting direct contact to discuss cooperation.
 - **A Liwa date business** passed our request for a management or marketing contact to a colleague, and said it will follow up.
 
-See the [outreach screenshots](docs/evidence/outreach-evidence).
+See the [outreach screenshots](evidence/partnerships/outreach).
 
 ## What already exists, and how we differ
 
@@ -244,7 +244,7 @@ supabase/schema.sql  The one table the app needs
 scripts/             Smoke test and scoring tests
 evidence/            Testers, tests, outreach, simulated season, pilot cost and operating plan
 survey/              The community survey (separate app)
-docs/                Simulation statement, tester scripts and feedback, outreach screenshots, design reference, credits, AI disclosure
+docs/                Simulation statement, tester scripts and feedback, design reference, credits, AI disclosure
 ```
 
 </details>

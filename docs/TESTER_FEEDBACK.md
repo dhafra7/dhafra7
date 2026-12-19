@@ -3,7 +3,7 @@
 Two external testers used the live site, https://dhafra7.com, on 15 Dec 2026.
 Each tester followed one tester script on their own phone.
 Then each filled in the feedback form at `/feedback`.
-Raw answers: [`evidence/tester-feedback-2026-12-15.json`](evidence/tester-feedback-2026-12-15.json).
+Raw answers: [`tester-feedback-2026-12-15.json`](../evidence/testing/anonymised-tester-feedback/tester-feedback-2026-12-15.json).
 Testers gave a role, not a name.
 
 ## Summary
