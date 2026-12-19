@@ -31,7 +31,15 @@
   .experience-page .xp-team[data-state="done"] > b, .experience-page .xp-wide { display: none; }
   .experience-page .xp-team .xp-disc { display: grid; }
   .experience-page .xp-who { font-size: 12px; }
-  .experience-page .xp-route-note:not([data-start]) { display: none; }
+  /* Season complete: nothing is current, so the three finished blocks share the row. */
+  .experience-page .xp-route > ol:not(:has(> li[data-state="now"])) > li { flex: 1 1 auto; }
+}
+@media (max-width: 359px) {
+  /* The smallest phones: the other blocks shrink to their content, so the current one has room for its three phases. */
+  .experience-page .xp-route > ol > li { flex-basis: min-content; min-width: 64px; }
+  .experience-page .xp-route > ol > li > b { overflow-wrap: normal; }
+  .experience-page .xp-team .xp-tick { display: none; }
+  .experience-page .xp-phase li { flex: 1 1 auto; min-width: 0; font-size: 11px; }
 }
 .experience-page .xp-sheet { max-width: 1040px; }
 .experience-page .xp-sheet h2 { font-size: clamp(24px, 2.4vw, 32px); }

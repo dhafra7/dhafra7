@@ -272,7 +272,9 @@ const Tick = () => (
 function Route({ step, emirate }: { step: number; emirate: Emirate | null }) {
   const episode = (n: 1 | 2, name: React.ReactNode) => {
     const first = n === 1 ? 1 : 4; // the step that starts this episode
-    const state = step > first + 2 ? "done" : step >= first ? "now" : undefined;
+    // Liwa is played once Dalma starts; Dalma is played on the season table, the last screen.
+    const played = n === 1 ? step > first + 2 : step >= 6;
+    const state = played ? "done" : step >= first ? "now" : undefined;
     return (
       <li data-state={state} aria-current={state === "now" ? "step" : undefined}>
         <span className="xp-k">Episode {n}</span>
@@ -308,7 +310,8 @@ function Route({ step, emirate }: { step: number; emirate: Emirate | null }) {
         {episode(1, "Liwa")}
         {episode(2, <>Dalma<span className="xp-wide"> Island</span></>)}
       </ol>
-      <p className="xp-route-note" data-start={step === 0 ? "true" : undefined}><b>About 3 minutes.</b> <span>You can stop after Liwa.</span></p>
+      {step === 0 && <p className="xp-route-note"><b>About 3 minutes.</b> <span>You can stop after Liwa.</span></p>}
+      {step === 6 && <p className="xp-route-note"><b>Season complete.</b></p>}
     </nav>
   );
 }
