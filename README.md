@@ -46,6 +46,7 @@ All records are listed in the [evidence index](evidence/README.md).
 - **Automated tests all pass.** They cover scoring, ties, invalid input, PIN checks, the fan pass and cafe check, the prediction game, and each role's main flow: applying and team selection, judging, the crew course through check-in, and the organiser book. The run on 19 Dec 2026 passed 74 of 74 scoring checks ([results](evidence/testing/test-results/scoring-tests.md)) and 97 of 97 smoke checks. The first scoring run caught two defects, both fixed: a judge's typo or an unknown team was silently dropped instead of rejected.
 - **A bilingual survey** for UAE residents, young people in Al Dhafra and local sellers runs at [dhafra7.com/survey](https://dhafra7.com/survey/) ([code](survey)).
 - **29 people answered the survey** from 15 to 19 Dec 2026. 18 of 28 (64%) would make at least one extra trip to Al Dhafra for Dhafra7, and 22 of 25 (88%) would spend more than AED 50 at local food and cafe stalls. 19 of 26 (73%) said not knowing what is on or what there is to do makes a trip harder, something a published season of rounds addresses directly. Most wanted challenges: finding the way at night by the stars and falconry ([results](evidence/survey/README.md)).
+- **Recorded on the live site since 15 Dec:** 7 team applications, 4 youth crew sign-ups (3 booked a shift and checked in), 11 fan passes for 5 emirates and 13 plays of the fan demo. Many came from tester runs; each went through the same screens a real round would use.
 
 ## Try it in five minutes
 
