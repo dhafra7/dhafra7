@@ -4,6 +4,7 @@ import { getStore } from "@/lib/store";
 import type { FanPass, Redemption } from "@/lib/fanpass";
 import type { Application, CrewApplicant } from "@/lib/types";
 import { DECK_URL, REPO_URL, VIDEO_URL } from "@/lib/links";
+import { CAFE_LOGOS } from "@/lib/fanpass";
 import "./judges.css";
 
 export const metadata: Metadata = { title: "For the judges" };
@@ -22,6 +23,24 @@ const ROLES: Role[] = [
   { who: "Resident who wants to compete", task: "Apply to your emirate's team. Check your status.", links: [["/join", "Apply"], ["/join/status", "Status"]], key: "No PIN" },
   { who: "Organiser", task: "See applications, squads, crew shifts and fan pass counts.", links: [["/organiser", "Season book"]], key: "0000 (look only, contacts hidden)" },
   { who: "Visitor", task: "See the season's festivals. Plan the trip by train or car.", links: [["/season", "Season"], ["/visit", "Plan a visit"]], key: "No PIN" },
+];
+
+const PARTNERS = [
+  { id: "cafe1", name: "911 Cafe", said: "“We agree.” Joins the souq with its coffee cart.", via: "Instagram, 18 Dec 2026" },
+  { id: "cafe2", name: "Trove Sweets", said: "Wants to take part at the Liwa Dates Festival and Madinat Zayed.", via: "WhatsApp, 18 Dec 2026" },
+  { id: "cafe3", name: "Maison Aliza", said: "“Delighted to participate and collaborate with your team.”", via: "WhatsApp, 18 Dec 2026" },
+];
+
+const OUTREACH: [string, string][] = [
+  ["Alladdin Event Rentals", "Written quote: tent, 50 chairs and 2 tables, delivered to Liwa, AED 23,100. Asked to be our tent partner."],
+  ["Federal Youth Authority", "Emailed 14 Dec. Replied and referred us to the Al Dhafra Youth Council."],
+  ["Abu Dhabi Heritage Authority", "Emailed 19 Dec. Awaiting reply."],
+  ["Emirates Villages", "Emailed 19 Dec. Awaiting reply."],
+  ["Abu Dhabi Sports Council", "Emailed 19 Dec. Awaiting reply."],
+  ["Liwa Village", "Emailed 19 Dec. Automatic reply only so far."],
+  ["Aldhafra Resort, Qasr Al Sarab", "Messaged 19 Dec. Awaiting reply."],
+  ["Al Artaa Resort", "Messaged 19 Dec. Declined."],
+  ["Liwa Dates", "Messaged 19 Dec. Declined."],
 ];
 
 async function counts() {
@@ -162,7 +181,6 @@ export default async function JudgesPage() {
               <li>The seven teams and their scores.</li>
               <li>The judges, shifts and pay.</li>
               <li>The results in the 3-minute demo.</li>
-              <li>The two Dalma cafe examples.</li>
             </ul>
           </div>
           <div className="card">
@@ -175,6 +193,47 @@ export default async function JudgesPage() {
           </div>
         </div>
       </section>
+
+      <section className="section">
+        <div className="section-head">
+          <div>
+            <p className="eyebrow">Partners</p>
+            <h2>Local cafes that said yes</h2>
+          </div>
+        </div>
+        <div className="judges-partners">
+          {PARTNERS.map((p) => (
+            <div key={p.id} className="card judges-partner">
+              <img src={CAFE_LOGOS[p.id]} alt={`${p.name} logo`} width={64} height={64} />
+              <div>
+                <h3>{p.name}</h3>
+                <p>{p.said}</p>
+                <small className="muted">{p.via}</small>
+              </div>
+            </div>
+          ))}
+        </div>
+        <p className="muted">
+          In writing, in principle. No contract yet. <a className="go" href={`${REPO_URL}/tree/main/evidence/partnerships/redacted-cafe-confirmations`} target="_blank" rel="noopener">See the messages</a>
+        </p>
+
+        <h3 className="judges-roles-title">Outreach and quotes (not counted as partners)</h3>
+        <div className="table-wrap">
+          <table className="judges-roles">
+            <thead><tr><th>Who</th><th>Where it stands</th></tr></thead>
+            <tbody>
+              {OUTREACH.map(([who, status]) => (
+                <tr key={who}><th scope="row">{who}</th><td>{status}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="muted">
+          <a className="go" href={`${REPO_URL}/tree/main/evidence/partnerships/outreach`} target="_blank" rel="noopener">Outreach screenshots</a>{" "}
+          <a className="go" href={`${REPO_URL}/tree/main/evidence/sustainability/supplier-quotations`} target="_blank" rel="noopener">Quotes</a>
+        </p>
+      </section>
+
     </main>
   );
 }

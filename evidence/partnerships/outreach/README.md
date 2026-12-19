@@ -19,7 +19,8 @@ The three cafes that confirmed in writing are in [redacted-cafe-confirmations](.
 | Emirates Villages | Email | 19 Dec 2026 | Awaiting reply |
 | Abu Dhabi Sports Council | Email | 19 Dec 2026 | Awaiting reply |
 | Liwa Village | Email | 19 Dec 2026 | Automatic vendor-form message only. No reply from a person yet. |
-| Al Artaa Resort | WhatsApp | 19 Dec 2026 | Awaiting reply |
+| Al Artaa Resort | WhatsApp | 19 Dec 2026 | Declined |
+| Alladdin Event Rentals | WhatsApp | 19 Dec 2026 | Written quote for Liwa, AED 23,100. Asked to be our tent partner: awaiting reply. |
 | Aldhafra Resort | WhatsApp | 19 Dec 2026 | Awaiting reply |
 | Qasr Al Sarab | WhatsApp | 19 Dec 2026 | Awaiting reply |
 | Liwa Dates | WhatsApp | 19 Dec 2026 | Declined |

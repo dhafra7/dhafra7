@@ -14,7 +14,7 @@ import { EMIRATES, type Challenge, type ChallengeResult, type Emirate, type Stan
 import type { FanPass } from "@/lib/fanpass";
 import LiveBroadcast from "./LiveBroadcast";
 
-interface Cafe { id: string; name: string; town: string; offer: string; placeholder: boolean }
+interface Cafe { id: string; name: string; town: string; offer: string; placeholder: boolean; logo?: string | null }
 interface Prediction {
   id: string; episode: 1 | 2; picks: Record<string, Emirate>; results: ChallengeResult[]; events: SimEvent[];
   standings: Standing[]; pickPoints: number; seasonPickPoints: number;
@@ -28,7 +28,6 @@ interface Played {
 }
 
 const PHASES = ["Predict", "Watch", "Results"];
-const isDalma = (c: Cafe) => /dalma/i.test(c.town);
 const DALMA = SEASON.find((r) => /dalma/i.test(r.place)) ?? SEASON[4];
 const ORD = (n: number) => `${n}${["st", "nd", "rd"][((n + 90) % 100 - 10) % 10 - 1] ?? "th"}`;
 
@@ -192,7 +191,7 @@ export default function Experience() {
                 <p className="muted xp-small">
                   Season prediction points: {p.prediction.seasonPickPoints}. Right winner: {PICK_POINTS} points. Your own team, picked and winning: +{OWN_TEAM_BONUS}.
                 </p>
-                <Offers cafes={cafes.filter((c) => (step === 3 ? !isDalma(c) : isDalma(c)))} title={step === 3 ? "Liwa partner offers" : "Dalma partner offers"} />
+                <Offers cafes={cafes} title="Partner cafes" />
                 {step === 3 && (
                   <div className="send">
                     <span className="muted">Next stop: Dalma Island.</span>
@@ -232,7 +231,7 @@ export default function Experience() {
                     <h2 id="treat-title">One pass, all season</h2>
                     <p>Show your pass at partners along the season. Staff scan the code and give their offer. In a real season, the top fan of each round wins a partner treat.</p>
                     <Offers cafes={cafes} title="All partner offers" />
-                    {cafes.some((c) => c.placeholder) && <p className="notice">Offers marked "to be confirmed" are waiting for the cafe's approval. Dalma listings are test examples.</p>}
+                    {cafes.some((c) => c.placeholder) && <p className="notice">These cafes agreed in writing to join. Each cafe will set its own offer.</p>}
                     <Link className="link-btn" href={`/fan?code=${pass.id}`}>Open my full pass</Link>
                   </div>
                 </section>
@@ -371,6 +370,7 @@ function Offers({ cafes, title }: { cafes: Cafe[]; title: string }) {
       <ul className="xp-offers">
         {cafes.map((c) => (
           <li key={c.id}>
+            {c.logo && <img className="xp-offer-logo" src={c.logo} alt="" width={36} height={36} />}
             <strong>{c.name}</strong> <small className="muted">{c.town}</small>
             <span>{c.offer}</span>
           </li>

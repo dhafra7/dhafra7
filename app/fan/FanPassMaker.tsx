@@ -8,7 +8,7 @@ import FanPassCard from "@/components/FanPassCard";
 import { EMIRATES, type Emirate } from "@/lib/types";
 import type { FanPass } from "@/lib/fanpass";
 
-interface Cafe { id: string; name: string; town: string; offer: string; placeholder: boolean }
+interface Cafe { id: string; name: string; town: string; offer: string; placeholder: boolean; logo?: string | null }
 
 const SAVED = "dhafra7-fan-pass";
 
@@ -115,12 +115,13 @@ export default function FanPassMaker() {
         </div>
         {cafes.some((c) => c.placeholder) && (
           <p className="notice fan-offers-note">
-            Offers marked "to be confirmed" are waiting for the cafe's approval. Dalma listings are test examples.
+            These cafes agreed in writing to join. Each cafe will set its own offer.
           </p>
         )}
         <div className="grid">
           {cafes.map((c) => (
             <article key={c.id} className="card fan-offer">
+              {c.logo && <img className="fan-offer-logo" src={c.logo} alt={`${c.name} logo`} width={56} height={56} />}
               <small className="muted">{c.town}</small>
               <h3>{c.name}</h3>
               <p>{c.offer}</p>

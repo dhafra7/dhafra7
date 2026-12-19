@@ -44,30 +44,32 @@ export function seedCafes(): Cafe[] {
     { id: "cafe1", name: "911 Cafe", town: "Town to be confirmed", offer: "Offer to be confirmed by the cafe.", pin: process.env.CAFE_PIN_1 || "4401", placeholder: true },
     { id: "cafe2", name: "Trove Sweets", town: "Town to be confirmed", offer: "Offer to be confirmed by the cafe.", pin: process.env.CAFE_PIN_2 || "4402", placeholder: true },
     { id: "cafe3", name: "Maison Aliza", town: "Town to be confirmed", offer: "Offer to be confirmed by the cafe.", pin: process.env.CAFE_PIN_3 || "4403", placeholder: true },
-    { id: "cafe4", name: "Dalma partner 1 (placeholder)", town: "Dalma Island", offer: "Free karak with any breakfast.", pin: process.env.CAFE_PIN_4 || "4404", placeholder: true },
-    { id: "cafe5", name: "Dalma partner 2 (placeholder)", town: "Dalma Island", offer: "Fan price on a fresh fish lunch.", pin: process.env.CAFE_PIN_5 || "4405", placeholder: true },
   ];
 }
 
-/** Cafes, adding any placeholder cafe the database does not have yet. Edited cafes are never overwritten. */
+/** The two old Dalma test listings. They stay in the database but are no longer shown or usable. */
+const RETIRED = new Set(["cafe4", "cafe5"]);
+
+/** Logos of the partner cafes, taken from their own social media profiles. */
+export const CAFE_LOGOS: Record<string, string> = {
+  cafe1: "/partners/911-cafe.png",
+  cafe2: "/partners/trove-sweets.png",
+  cafe3: "/partners/maison-aliza.png",
+};
+
+/** Cafes, adding any partner cafe the database does not have yet. Edited cafes are never overwritten. */
 export async function listCafes(store: Store = getStore()): Promise<Cafe[]> {
-  let cafes = await store.list<Cafe>("cafe");
+  let cafes = (await store.list<Cafe>("cafe")).filter((c) => !RETIRED.has(c.id));
   const missing = seedCafes().filter((s) => !cafes.some((c) => c.id === s.id));
   if (missing.length) {
     for (const c of missing) await store.put("cafe", c);
-    cafes = await store.list<Cafe>("cafe");
+    cafes = (await store.list<Cafe>("cafe")).filter((c) => !RETIRED.has(c.id));
   }
   return cafes.sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }));
 }
 
-/** What fans see. Seeded test listings say "(test example)" rather than the internal word "placeholder". */
-export const publicCafe = ({ id, name, town, offer, placeholder }: Cafe) => ({
-  id,
-  name: name.replace(/\s*\(placeholder\)\s*$/i, " (test example)"),
-  town,
-  offer,
-  placeholder,
-});
+/** What fans see: never the staff PIN. */
+export const publicCafe = ({ id, name, town, offer, placeholder }: Cafe) => ({ id, name, town, offer, placeholder, logo: CAFE_LOGOS[id] ?? null });
 
 const ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // no 0/O or 1/I mix-ups when read aloud
 export function newPassCode(): string {

@@ -21,8 +21,8 @@ Round 1 is a simulation built on real places and public data. This page lists wh
 - The six crew shifts, their times, capacities, pay rate (AED 60 an hour, the rate in our pilot budget) and check-in codes.
 - Dhafra7 Souq stall list.
 - Round dates 18 to 19 December 2026 inside the festival window.
-- The three partner cafes on the fan pass, until each cafe approves its listing. Every cafe visit is recorded as a test unless the cafe marks it real.
-- All seven teams' results in "Experience the Championship" (/experience), and the two Dalma partners. Fans' predictions are real and are stored. Simulated results never touch the official leaderboard.
+- The offers of the three partner cafes, until each cafe sets its own. Every cafe visit is recorded as a test unless the cafe marks it real.
+- All seven teams' results in "Experience the Championship" (/experience). Fans' predictions are real and are stored. Simulated results never touch the official leaderboard.
 
 ## Not yet real
 

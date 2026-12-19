@@ -206,3 +206,4 @@
 .experience-page .xp-gain-num small { display: block; font-size: 13px; font-weight: 400; color: var(--body); }
 .experience-page .xp-gain-grid .go { margin-top: auto; align-self: flex-start; }
 @media (max-width: 900px) { .experience-page .xp-gain-grid { grid-template-columns: 1fr; } }
+.experience-page .xp-offer-logo { width: 36px; height: 36px; border-radius: 50%; vertical-align: middle; margin-right: 10px; }

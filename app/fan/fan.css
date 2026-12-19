@@ -16,3 +16,5 @@
 @media (max-width: 760px) {
   .fan-page .fan-result { grid-template-columns: 1fr; }
 }
+
+.fan-offer-logo { width: 56px; height: 56px; border-radius: 50%; display: block; margin-bottom: 10px; }
