@@ -8,7 +8,7 @@
 <p align="center">
   <sub>Tatweer Hackathon 2026, Track 2 (Community).</sub>
   <br><br>
-  <a href="https://dhafra7.com/judges"><b>Every screen and its PIN: dhafra7.com/judges</b></a>
+  <a href="https://youtu.be/t1uvp-e_OYM"><b>▶ Watch the demo video</b></a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="https://dhafra7.com/judges"><b>Every screen and its PIN: dhafra7.com/judges</b></a>
   <br>
   <a href="https://dhafra7.com">Live&nbsp;site</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="JUDGES.md"><b>JUDGES.md</b>:&nbsp;all&nbsp;proof&nbsp;in&nbsp;one&nbsp;file</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="evidence/README.md">Evidence</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="docs/SIMULATION.md">What&nbsp;is&nbsp;simulated</a>
 </p>

@@ -1,5 +1,5 @@
 # Demo video
 
-Not published yet. When it is, the link goes at the top of the [README](README.md) and on [dhafra7.com/judges](https://dhafra7.com/judges).
+[▶ Watch the demo video on YouTube](https://youtu.be/t1uvp-e_OYM)
 
-Until then, try the live site: [dhafra7.com/judges](https://dhafra7.com/judges) has every screen and PIN.
+To try the live site yourself: [dhafra7.com/judges](https://dhafra7.com/judges) has every screen and PIN.
