@@ -14,7 +14,8 @@ const primary = [
 ];
 
 const extra = [
-  ["/experience", "Try the fan pass"],
+  ["/fan", "Fan pass"],
+  ["/experience", "3-minute demo"],
   ["/register", "Team selection"],
   ["/crew", "Youth crew"],
   ["/join/status", "Check application"],
