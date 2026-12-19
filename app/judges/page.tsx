@@ -109,8 +109,8 @@ export default async function JudgesPage() {
           <div className="card">
             <p className="judges-time">1 minute</p>
             <h3>Get a fan pass. Then use it at a cafe.</h3>
-            <p>Make a free pass on your phone. Then open the cafe screen with PIN <code>4401</code> and check the pass.</p>
-            <p className="muted">Shows: how local cafes gain visitors, and how each visit is counted.</p>
+            <p>Make a free pass on your phone. Open the cafe screen with PIN <code>4401</code> and record a visit. Then pick Round 2 and check the same pass: it shows a returning fan.</p>
+            <p className="muted">Shows: how local cafes gain visitors, and how returning fans are counted.</p>
             <p><a className="go" href="/fan" target="_blank" rel="noopener">Fan pass <Arrow diagonal /></a> <a className="go" href="/cafe" target="_blank" rel="noopener">Cafe screen <Arrow diagonal /></a></p>
           </div>
           <div className="card">

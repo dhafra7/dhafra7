@@ -25,6 +25,9 @@ export default function CafeDesk() {
   const [firstTime, setFirstTime] = useState("");
   const [test, setTest] = useState(true);
   const [canReal, setCanReal] = useState(false);
+  const [rounds, setRounds] = useState<{ id: string; label: string }[]>([]);
+  const [round, setRound] = useState("round-1");
+  const [visits, setVisits] = useState<{ before: number; hereBefore: number } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -52,19 +55,22 @@ export default function CafeDesk() {
 
   async function login(ev: React.FormEvent) {
     ev.preventDefault();
-    const { ok, data } = await call<{ cafe: Cafe; canRecordReal: boolean; redemptions: Redemption[] }>({ action: "login" });
+    const { ok, data } = await call<{ cafe: Cafe; canRecordReal: boolean; round: string; rounds: { id: string; label: string }[]; redemptions: Redemption[] }>({ action: "login" });
     if (!ok) return;
     setCafe(data.cafe);
     setCanReal(Boolean(data.canRecordReal));
+    setRounds(data.rounds ?? []);
+    setRound(data.round ?? "round-1");
     setHistory(data.redemptions);
   }
 
   async function check(ev: React.FormEvent) {
     ev.preventDefault();
     setChecked(null);
-    const { ok, data } = await call<{ pass: FanPass; usedHere: Redemption | null }>({ action: "check", code });
+    const { ok, data } = await call<{ pass: FanPass; usedHere: Redemption | null; visitsBefore: number; visitsHereBefore: number }>({ action: "check", code, round });
     if (ok) {
       setChecked(data);
+      setVisits({ before: data.visitsBefore ?? 0, hereBefore: data.visitsHereBefore ?? 0 });
       setValue("");
       setFirstTime("");
     }
@@ -80,6 +86,7 @@ export default function CafeDesk() {
       valueAed: value,
       firstTime,
       test,
+      round,
     });
     if (!ok) return;
     setHistory(data.redemptions);
@@ -125,6 +132,15 @@ export default function CafeDesk() {
       <div className="cafe-desk">
         <section className="sheet" aria-label="Check a fan pass">
           <form onSubmit={check}>
+            {rounds.length > 0 && (
+              <label className="field" htmlFor="cafe-round">
+                Round (test PINs only)
+                <select id="cafe-round" value={round} onChange={(e) => { setRound(e.target.value); setChecked(null); }}>
+                  {rounds.map((r) => <option key={r.id} value={r.id}>{r.label}</option>)}
+                </select>
+                <small>A pass works once per cafe in each round. Pick another round to try a returning fan.</small>
+              </label>
+            )}
             <label className="field" htmlFor="pass-code">
               Fan pass code
               <input id="pass-code" className="cafe-code-input" value={code} placeholder="D7-XXXXXX" autoCapitalize="characters"
@@ -150,11 +166,15 @@ export default function CafeDesk() {
               </div>
               {used ? (
                 <p className="success" role="status">
-                  {msg ?? "Already used here."} Recorded {when(used.redeemedAt)}{used.test ? " as a test" : ""}.
+                  {msg ?? "Already used here in this round."} Recorded {when(used.redeemedAt)}{used.test ? " as a test" : ""}.
                 </p>
               ) : (
                 <form onSubmit={redeem}>
-                  <p className="success">Valid pass. Not used here yet. Give the offer.</p>
+                  <p className="success">
+                    {visits && visits.before > 0
+                      ? `Returning fan: this is visit ${visits.before + 1}${visits.hereBefore > 0 ? `, and visit ${visits.hereBefore + 1} at your cafe` : ""}. Give the offer.`
+                      : "Valid pass. First visit with this pass. Give the offer."}
+                  </p>
                   <label className="field" htmlFor="bill">
                     Bill total in AED (optional)
                     <input id="bill" inputMode="decimal" value={value} onChange={(e) => setValue(e.target.value)} placeholder="e.g. 28" />
@@ -198,7 +218,7 @@ export default function CafeDesk() {
                   <TeamMascot emirate={r.emirate} size={24} />
                   <span>
                     <strong>{r.emirate}</strong> <code>{r.passCode}</code>
-                    <small>{when(r.redeemedAt)}{r.valueAed != null ? `, AED ${r.valueAed}` : ""}, first visit: {r.firstTime}</small>
+                    <small>{when(r.redeemedAt)}, {(r.round ?? "round-1").replace("round-", "round ")}{r.visitNumber ? `, visit ${r.visitNumber}` : ""}{r.valueAed != null ? `, AED ${r.valueAed}` : ""}, first visit: {r.firstTime}</small>
                   </span>
                   <span className={`badge ${r.test ? "scheduled" : "final"}`}>{r.test ? "Test" : "Real"}</span>
                 </li>

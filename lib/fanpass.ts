@@ -30,6 +30,7 @@ export interface Redemption {
   id: string; // `${cafeId}:${passCode}:${round}` (older Round 1 records: `${cafeId}:${passCode}`), so a pass can be used once per cafe in each round
   passCode: string;
   round?: string; // the round the visit belongs to; older records are Round 1
+  visitNumber?: number; // this pass's visit count across all partner cafes and rounds, this one included
   cafeId: string;
   cafeName: string;
   emirate: Emirate;
@@ -50,6 +51,17 @@ export function seedCafes(): Cafe[] {
 
 /** The round fan pass visits count towards now. A pass can be used once per cafe in each round, so a fan who comes back next round can use it again. */
 export const CURRENT_ROUND = process.env.FAN_PASS_ROUND || "round-1";
+
+/** Rounds a visit can belong to. Test PINs may pick one, so judges can try a returning fan. */
+export const ROUNDS: { id: string; label: string }[] = [
+  { id: "round-1", label: "Round 1, Liwa" },
+  { id: "round-2", label: "Round 2, Al Mugheirah" },
+  { id: "round-3", label: "Round 3, Liwa" },
+  { id: "round-4", label: "Round 4, Madinat Zayed" },
+  { id: "round-5", label: "Round 5, Dalma" },
+  { id: "round-6", label: "Round 6, Sila" },
+  { id: "final", label: "Final, Madinat Zayed" },
+];
 
 /** The cafe PINs printed on the public site for judges and testers. A visit recorded with one of them is always a test. */
 export const PUBLIC_DEMO_PINS = new Set(["4401", "4402", "4403", "4404", "4405"]);

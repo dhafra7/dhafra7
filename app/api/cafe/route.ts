@@ -1,7 +1,7 @@
 import { bad, ok, readJson, wrap } from "@/lib/api";
 import { getStore } from "@/lib/store";
 import { digitsText, text } from "@/lib/text";
-import { CURRENT_ROUND, PUBLIC_DEMO_PINS, listCafes, normaliseCode, publicCafe, redemptionId, type FanPass, type FirstTime, type Redemption } from "@/lib/fanpass";
+import { CURRENT_ROUND, PUBLIC_DEMO_PINS, ROUNDS, listCafes, normaliseCode, publicCafe, redemptionId, type FanPass, type FirstTime, type Redemption } from "@/lib/fanpass";
 
 export const dynamic = "force-dynamic";
 
@@ -12,7 +12,7 @@ const FIRST_TIME: FirstTime[] = ["yes", "no", "unknown"];
 //   action "check"  {code} -> is the pass real, and was it already used here
 //   action "redeem" {code, valueAed?, firstTime, test} -> records one use
 export const POST = wrap(async (req) => {
-  const b = await readJson<{ pin: string; action: string; code?: string; valueAed?: number | string | null; firstTime?: string; test?: boolean }>(req);
+  const b = await readJson<{ pin: string; action: string; code?: string; valueAed?: number | string | null; firstTime?: string; test?: boolean; round?: string }>(req);
   if (!b) return bad("Invalid JSON");
   const store = getStore();
   const pin = digitsText(b.pin, 20);
@@ -27,15 +27,19 @@ export const POST = wrap(async (req) => {
       .filter((r) => r.cafeId === cafe.id)
       .sort((a, z) => z.redeemedAt.localeCompare(a.redeemedAt));
 
-  if (b.action === "login") return ok({ cafe: publicCafe(cafe), canRecordReal, round: CURRENT_ROUND, redemptions: (await mine()).slice(0, 20) });
+  // Real visits always count for the current round. Test PINs may pick a round, to try a returning fan.
+  const round = !canRecordReal && ROUNDS.some((r) => r.id === b.round) ? (b.round as string) : CURRENT_ROUND;
+
+  if (b.action === "login") return ok({ cafe: publicCafe(cafe), canRecordReal, round: CURRENT_ROUND, rounds: canRecordReal ? [] : ROUNDS, redemptions: (await mine()).slice(0, 20) });
 
   if (b.action !== "check" && b.action !== "redeem") return bad("Unknown action");
   const code = normaliseCode(text(b.code, 300));
   const pass = await store.get<FanPass>("fanpass", code);
   if (!pass) return bad("This code is not a Dhafra7 fan pass", 404);
-  const existing = await store.get<Redemption>("redemption", redemptionId(cafe.id, pass.id));
+  const existing = await store.get<Redemption>("redemption", redemptionId(cafe.id, pass.id, round));
+  const visits = (await store.list<Redemption>("redemption")).filter((r) => r.passCode === pass.id);
 
-  if (b.action === "check") return ok({ pass, usedHere: existing });
+  if (b.action === "check") return ok({ pass, usedHere: existing, round, visitsBefore: visits.length, visitsHereBefore: visits.filter((r) => r.cafeId === cafe.id).length });
 
   if (existing) return bad("This pass was already used at this cafe in this round", 409);
   if (!FIRST_TIME.includes(b.firstTime as FirstTime)) return bad("Say if this is the customer's first visit");
@@ -47,9 +51,10 @@ export const POST = wrap(async (req) => {
     valueAed = Math.round(valueAed * 100) / 100;
   }
   const redemption: Redemption = {
-    id: redemptionId(cafe.id, pass.id),
+    id: redemptionId(cafe.id, pass.id, round),
     passCode: pass.id,
-    round: CURRENT_ROUND,
+    round,
+    visitNumber: visits.length + 1,
     cafeId: cafe.id,
     cafeName: cafe.name,
     emirate: pass.emirate,

@@ -111,7 +111,7 @@ No event links these festivals into **one season**, with **seven emirate teams**
 | Young people from Al Dhafra, 16 to 30 | Paid shifts after a short paid course, and a record of hours worked | **AED 18,000**: 40 five-hour shifts at AED 60 an hour, and the course for up to 40 people | Sign-up with a guardian's consent under 18, short lessons with quizzes, shift booking, check-in with the shift lead's code, hours and pay record |
 | Local experts: race marshals, palm-frond builders, cooks | Setting and judging the challenge in their own craft | **AED 6,000**: three judges at AED 2,000 a day | Judge phone screen: save a draft, publish, correct a final result |
 | Local suppliers | Building the well and lane, palm-frond frames, firepits, market tokens | **AED 19,300** | In the pilot budget |
-| Cafes and shops in the host town | Fans of all seven teams visiting with a pass, and a count of those visits | Each cafe funds its own offer | Cafe screen: check a pass, log the visit with bill total and first visit. One pass works once per cafe in each round, so a fan who returns next round counts again. |
+| Cafes and shops in the host town | Fans of all seven teams visiting with a pass, and a count of those visits | Each cafe funds its own offer | Cafe screen: check a pass, log the visit with bill total and first visit. One pass works once per cafe in each round. A fan who comes back next round is counted again, as visit 2, 3 and so on. |
 | Host festivals | Visitors who follow a team on to the next festival | | Leaderboard and festival big screen for a screen at the festival ground |
 | **Estimated local spending, if suppliers are local** | | **AED 43,300 of AED 94,160 (46%)** | |
 

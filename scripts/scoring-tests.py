@@ -190,6 +190,12 @@ s, j = call("/api/organiser", {"pin": ORG, "action": "view"})
 red = j.get("fan", {}).get("redemptions", [])
 by = {c: [r for r in red if r["cafeId"] == c] for c in ("cafe1", "cafe2")}
 check(F, "F4", "Organiser sees uses per cafe, all demo visits marked as tests", len(by["cafe1"]) == 1 and by["cafe1"][0]["test"] and len(by["cafe2"]) == 1 and by["cafe2"][0]["test"])
+s, j = call("/api/cafe", {"pin": "4401", "action": "check", "code": code, "round": "round-2"})
+check(F, "F5", "A returning fan: in the next round the same cafe sees the pass as unused, visit 3", s == 200 and j["usedHere"] is None and j["visitsBefore"] == 2 and j["visitsHereBefore"] == 1)
+s, j = call("/api/cafe", {"pin": "4401", "action": "redeem", "code": code, "firstTime": "no", "round": "round-2"})
+check(F, "F5", "The same pass is used again at the same cafe in the next round", s == 201 and j["redemption"]["round"] == "round-2" and j["redemption"]["visitNumber"] == 3 and j["redemption"]["test"] is True)
+s, _ = call("/api/cafe", {"pin": "4401", "action": "redeem", "code": code, "firstTime": "no", "round": "round-2"})
+check(F, "F5", "Still only once per cafe in each round", s == 409)
 check(F, "F4", "Fan pass uses never change team points", pts(state()) == st_before)
 s, _ = call("/api/organiser", {"pin": ORG, "action": "reset"})
 s, j = call("/api/organiser", {"pin": ORG, "action": "view"})
@@ -280,7 +286,7 @@ print(f"\n{passed}/{len(rows)} checks passed")
 if OUT:
     uae = datetime.now(timezone(timedelta(hours=4))).strftime("%d %b %Y, %H:%M")
     names = {1: "Points: 1st gets 7, 7th gets 1", 2: "All seven teams appear", 3: "Leaderboard updates when a judge publishes", 4: "Results stay after a refresh", 5: "Points add up across challenges", 6: "Invalid scores are rejected", 7: "No double points from a repeat submission", 8: "Ties are handled the same way every time", 9: "The public cannot change results",
-             "F1": "Fan makes a pass", "F2": "Cafe checks a code", "F3": "Cafe records a use", "F4": "Organiser sees the uses", "P1": "Predict: picks are checked", "P2": "Predict: episode scored by the same engine", "P3": "Predict: two episodes, one season table", "P4": "Predict: fans league, kept apart from official results"}
+             "F1": "Fan makes a pass", "F2": "Cafe checks a code", "F3": "Cafe records a use", "F4": "Organiser sees the uses", "F5": "Returning fans: once per cafe per round", "P1": "Predict: picks are checked", "P2": "Predict: episode scored by the same engine", "P3": "Predict: two episodes, one season table", "P4": "Predict: fans league, kept apart from official results"}
     lines = [
         "# Scoring, fan pass and prediction test results",
         "",
