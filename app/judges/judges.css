@@ -17,7 +17,9 @@
 .judges-page .judges-counts .card { display: grid; gap: 6px; padding: 18px; margin: 0; }
 .judges-page .judges-counts b { font-family: var(--display); font-size: 40px; font-weight: 400; color: var(--night); line-height: 1; }
 .judges-page .judges-counts span { color: var(--body); font-size: 14px; }
-.judges-page .judges-status { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+.judges-page .judges-status { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: var(--gutter); }
+.judges-page .judges-status .judges-status-done { border-top: 4px solid var(--sun); }
+.judges-page .judges-status .judges-status-done ul { font-size: 1.05em; }
 .judges-page .judges-status .card { margin: 0; }
 .judges-page .judges-status h3 { font-size: 19px; margin-bottom: 10px; }
 .judges-page .judges-status ul { margin: 0; padding-inline-start: 18px; display: grid; gap: 6px; color: var(--body); }

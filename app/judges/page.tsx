@@ -120,7 +120,7 @@ export default async function JudgesPage() {
         <RoleTable title="More roles, if you have time" roles={ROLES.filter((r) => !r.core)} />
       </section>
 
-      {live && (
+      {live && live.some((c) => c.n > 0) && (
         <section className="section">
           <div className="section-head split">
             <div>
@@ -141,36 +141,36 @@ export default async function JudgesPage() {
         <div className="section-head">
           <div>
             <p className="eyebrow">Honest status</p>
-            <h2>What is real today</h2>
+            <h2>Where Dhafra7 stands today</h2>
           </div>
         </div>
         <div className="judges-status">
-          <div className="card">
-            <h3>Real</h3>
+          <div className="card judges-status-done">
+            <h3>Done and working</h3>
             <ul>
-              <li>The festivals, their dates and places.</li>
-              <li>The train times to Liwa.</li>
-              <li>All the software on this site.</li>
-              <li>Two outside testers, on 15 December.</li>
-              <li>Three local cafes agreed in writing to take part.</li>
+              <li>Every role on this site works, with a real database.</li>
+              <li>Two outside testers used it on their own phones.</li>
+              <li>Three local cafes agreed in writing to join: 911 Cafe, Trove Sweets, Maison Aliza.</li>
               <li>A written tent quote for Liwa: AED 23,100.</li>
+              <li>A costed budget for the first round.</li>
+              <li>Real festivals, dates and train times, with sources.</li>
             </ul>
           </div>
           <div className="card">
-            <h3>Simulated</h3>
+            <h3>Demo data (clearly marked)</h3>
             <ul>
               <li>The seven teams and their scores.</li>
               <li>The judges, shifts and pay.</li>
-              <li>The results in Experience.</li>
-              <li>The two Dalma cafe listings and their offers.</li>
+              <li>The results in the 3-minute demo.</li>
+              <li>The two Dalma cafe examples.</li>
             </ul>
           </div>
           <div className="card">
-            <h3>Not yet</h3>
+            <h3>Next steps for the pilot</h3>
             <ul>
-              <li>No festival has agreed to host a round.</li>
-              <li>No signed contract with a partner yet.</li>
-              <li>No real round has run.</li>
+              <li>A festival hosts the first round.</li>
+              <li>Cafe agreements become signed offers.</li>
+              <li>The first real round runs and is measured.</li>
             </ul>
           </div>
         </div>
