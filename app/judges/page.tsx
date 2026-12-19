@@ -216,7 +216,7 @@ export default async function JudgesPage() {
             <h3>{t("Done and working")}</h3>
             <ul>
               <li>{t("Every role on this site works, with a real database.")}</li>
-              <li>{t("Five outside testers used it on their own phones.")}</li>
+              <li>{t("Six outside testers used it on their own phones.")}</li>
               <li>{t("Three local cafes agreed in writing to join: 911 Cafe, Trove Sweets, Maison Aliza.")}</li>
               <li>{t("A written tent quote for Liwa: AED 23,100.")}</li>
               <li>{t("A costed budget for the first round.")}</li>

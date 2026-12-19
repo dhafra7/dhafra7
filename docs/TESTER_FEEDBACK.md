@@ -1,6 +1,6 @@
 # Tester feedback
 
-Five outside testers used the live site, https://dhafra7.com, in two rounds: two on 15 Dec 2026 and three on 19 Dec 2026.
+Six outside testers used the live site, https://dhafra7.com, in two rounds: two on 15 Dec 2026 and four on 19 Dec 2026.
 Testers gave a role, not a name. Times are what testers reported in the form.
 
 ## Milestone 3: 15 Dec 2026
@@ -49,23 +49,23 @@ Testers gave a role, not a name.
 
 ## Second round: 19 Dec 2026
 
-Three more testers on 19 Dec 2026, each on the tester's own phone, with the same scripts and form.
+Four more testers on 19 Dec 2026, each on the tester's own phone, with the same scripts and form.
 Raw answers: [`tester-feedback-2026-12-19.json`](../evidence/testing/anonymised-tester-feedback/tester-feedback-2026-12-19.json).
 One record in that file, FB-LZL2, says "test" in every field. It was a check of the form, so it is not counted.
 No tester in this round gave a sentence to quote, so their answers below are paraphrased.
 
 ### Summary
 
-| | Tester 3 | Tester 4 | Tester 5 |
-|---|---|---|---|
-| Role | University student | University student | University student |
-| Script | B: judge | D: fan (predict and watch) | A: team applicant |
-| Finished the script | Yes | Yes | Yes |
-| Time taken | Not given | 4 minutes | 3 minutes |
-| Ease (1 to 5) | 5 | 5 | 4 |
-| Excitement (1 to 5) | 3 | 5 | 5 |
-| Would travel to Al Dhafra to watch or take part | Maybe | Yes | Yes |
-| Link to Al Dhafra | None | None | Lives there |
+| | Tester 3 | Tester 4 | Tester 5 | Tester 6 |
+|---|---|---|---|---|
+| Role | University student | University student | University student | University student |
+| Script | B: judge | D: fan (predict and watch) | A: team applicant | E: fan pass, cafe and judging |
+| Finished the script | Yes | Yes | Yes | Yes |
+| Time taken | Not given | 4 minutes | 3 minutes | 5 minutes |
+| Ease (1 to 5) | 5 | 5 | 4 | 5 |
+| Excitement (1 to 5) | 3 | 5 | 5 | 5 |
+| Would travel to Al Dhafra to watch or take part | Maybe | Yes | Yes | Yes |
+| Link to Al Dhafra | None | None | Lives there | None |
 
 ### Tester 3: judge (script B)
 
@@ -91,20 +91,29 @@ No tester in this round gave a sentence to quote, so their answers below are par
 - **Missing.** Nothing they could think of.
 - **What we learned.** The form itself was quick. The reading load is on the pages before it: the home page and the season calendar are long on a phone.
 
+### Tester 6: fan pass, cafe and judging (script E)
+
+- **What they did.** Made a fan pass, signed in to a cafe screen with its PIN, checked the pass and recorded a visit in Round 1, then checked it again in Round 2 and saw it counted as a returning fan. Then signed in as a judge, typed times in minutes and seconds and published.
+- **Confusing** (paraphrased). The PINs.
+- **Would they use it** (paraphrased). Yes, they would love to.
+- **Missing.** Nothing.
+- **What we learned.** The script asks one person to switch between three roles, each with its own PIN. The judge screen has one-tap test buttons; the cafe screen still asks for a typed PIN.
+
 ### What the screen recordings show
 
-Testers sent five recordings of their runs. They show the screen only and have no sound. Four are linked in [tester videos](../evidence/testing/tester-videos.md); the applicant's run is not shared because it shows personal details.
+Testers sent six recordings of their runs. They show the screen only and have no sound. Five are linked in [tester videos](../evidence/testing/tester-videos.md); the applicant's run is not shared because it shows personal details.
 
 - **Judge.** Signed in with a PIN, typed one time for all seven teams and published. The leaderboard and the big-screen view updated within seconds, with all tied teams on the same points. After one team's time was changed and published again, that team dropped to last.
 - **Fan, two runs.** Each run took about four minutes. After Next challenge, the screen still showed the bottom of the replay, and the tester scrolled up by hand to find the new challenge. It happened in both runs.
 - **Applicant.** Applying took about two minutes, from choosing an emirate to the reference number. The status check showed Received, with the first selection step marked.
+- **Fan pass, cafe and judge.** The returning-fan check and the minutes and seconds boxes both worked first time.
 - No errors or broken pages appear in any recording.
 
 ## Learnings across all testers
 
-1. All five testers finished their script. Reported times were 3 to 10 minutes; the judge gave none.
-2. Ease was 4 or 5 of 5 every time. Excitement was 3 to 5; the fan and the second applicant gave 5.
-3. Four of five said they would travel to Al Dhafra for it; the judge said maybe.
+1. All six testers finished their script. Reported times were 3 to 10 minutes; the judge gave none.
+2. Ease was 4 or 5 of 5 every time. Excitement was 3 to 5; the fan, the second applicant and the sixth tester gave 5.
+3. Five of six said they would travel to Al Dhafra for it; the judge said maybe.
 4. Nothing broke. Each problem was a next step that was not obvious: when applicants hear back, where the check-in code comes from, what unit a judge types, whether a button worked.
 5. One problem is about volume, not a single step: a page with a lot of text before the first action.
 
@@ -114,8 +123,9 @@ Testers sent five recordings of their runs. They show the screen only and have n
 | --- | --- | --- | --- | --- |
 | Tester 1 (paraphrased): wanted to know how people are selected and when they hear back | The status page now shows the four selection steps and marks the applicant's step. It says when they hear back: the reply date is set once a host festival confirms Round 1, and is posted on that page. No date is set yet, so we say so. The thank-you screen says the same. | [/join/status](https://dhafra7.com/join/status), [/join](https://dhafra7.com/join) | [a415448](https://github.com/dhafra7/dhafra7/commit/a415448) | Not yet |
 | Tester 2 (paraphrased): unsure where to find the shift lead's code | Under the check-in box: "Your shift lead gives you this code on the day. Find the lead at [shift location] when your shift starts." | [/crew/me](https://dhafra7.com/crew/me) | [a415448](https://github.com/dhafra7/dhafra7/commit/a415448) | Not yet |
-| Tester 3 (paraphrased): turning minutes into seconds was confusing | For timed challenges, each team now has a minutes box and a seconds box. The screen adds them up. A typo is still rejected with the team's name, and seconds of 60 or more are refused. | [/judge](https://dhafra7.com/judge) | [2fe905b](https://github.com/dhafra7/dhafra7/commit/2fe905b) | Not yet |
+| Tester 3 (paraphrased): turning minutes into seconds was confusing | For timed challenges, each team now has a minutes box and a seconds box. The screen adds them up. A typo is still rejected with the team's name, and seconds of 60 or more are refused. | [/judge](https://dhafra7.com/judge) | [2fe905b](https://github.com/dhafra7/dhafra7/commit/2fe905b) | Yes, 19 Dec: tester 6 typed the times in minutes and seconds without trouble |
 | Tester 4 (paraphrased): after Next challenge the page did not move, so it was unclear whether the button worked | Next challenge now scrolls the page up to the start of the new challenge. | [/experience](https://dhafra7.com/experience) | [2b8bf91](https://github.com/dhafra7/dhafra7/commit/2b8bf91) | Not yet |
 | Tester 5 (paraphrased): a lot of text | Not changed yet. The home page and the season calendar need shorter text on phones. | [/](https://dhafra7.com), [/season](https://dhafra7.com/season) | | |
+| Tester 6 (paraphrased): the PINs were confusing | Not changed yet. The cafe screen could offer one-tap test sign-in like the judge screen. | [/cafe](https://dhafra7.com/cafe) | | |
 
 Raw answers are unchanged in the export above.

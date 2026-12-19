@@ -255,5 +255,5 @@ export const pages: Record<string, string> = {
   "Then read": "ثم اقرأ",
   "Who gains, proof and costs": "من يستفيد، والأدلة، والتكاليف",
   "See the README": "اطّلع على ملف README",
-  "Five outside testers used it on their own phones.": "جرّبه خمسة مختبِرين من خارج الفريق على هواتفهم.",
+  "Six outside testers used it on their own phones.": "جرّبه ستة مختبِرين من خارج الفريق على هواتفهم.",
 };
