@@ -34,10 +34,13 @@ export const POST = wrap(async (req) => {
 
   if (b.action !== "check" && b.action !== "redeem") return bad("Unknown action");
   const code = normaliseCode(text(b.code, 300));
-  const pass = await store.get<FanPass>("fanpass", code);
+  const [pass, existing, all] = await Promise.all([
+    store.get<FanPass>("fanpass", code),
+    store.get<Redemption>("redemption", redemptionId(cafe.id, code, round)),
+    store.list<Redemption>("redemption"),
+  ]);
   if (!pass) return bad("This code is not a Dhafra7 fan pass", 404);
-  const existing = await store.get<Redemption>("redemption", redemptionId(cafe.id, pass.id, round));
-  const visits = (await store.list<Redemption>("redemption")).filter((r) => r.passCode === pass.id);
+  const visits = all.filter((r) => r.passCode === pass.id);
 
   // A returning fan used the pass in an earlier round; another cafe in this round does not count.
   const order = (id: string) => ROUNDS.findIndex((r) => r.id === id);

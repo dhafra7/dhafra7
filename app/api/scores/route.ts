@@ -17,13 +17,13 @@ export const POST = wrap(async (req) => {
   const b = await readJson<Body>(req);
   if (!b) return bad("Invalid JSON");
   const store = getStore();
-  const judges = await store.list<Judge>("judge");
-  const judge = judges.find((j) => j.pin === digitsText(b.pin, 20));
+  const many = await store.listMany(["judge", "challenge", "team"]);
+  const judge = (many.judge as Judge[]).find((j) => j.pin === digitsText(b.pin, 20));
   if (!judge) return bad("PIN not recognised", 401);
   if (!judge.challengeIds.includes(b.challengeId)) return bad("You are not the judge for this challenge", 403);
-  const challenge = await store.get<Challenge>("challenge", b.challengeId);
+  const challenge = (many.challenge as Challenge[]).find((c) => c.id === b.challengeId) ?? null;
   if (!challenge) return bad("Challenge not found", 404);
-  const teams = await store.list<Team>("team");
+  const teams = many.team as Team[];
   const teamIds = new Set(teams.map((t) => t.id));
 
   // Reject a bad entry instead of dropping it, so a judge never thinks a typo was saved.
@@ -47,7 +47,8 @@ export const POST = wrap(async (req) => {
     enteredBy: judge.name,
     enteredAt: new Date().toISOString(),
   };
-  await store.put("result", result);
-  await store.put("challenge", { ...challenge, status: b.finalise ? "final" : "live" });
-  return ok({ result, status: b.finalise ? "final" : "live" });
+  const status = b.finalise ? "final" : "live";
+  const updatedChallenge: Challenge = { ...challenge, status };
+  await store.putMany([{ kind: "result", record: result }, { kind: "challenge", record: updatedChallenge }]);
+  return ok({ result, status });
 });

@@ -19,11 +19,14 @@ export const POST = wrap(async (req) => {
   const shiftId = text(b?.shiftId, 20);
   if (!b || !code || !shiftId) return bad("Missing crew code or shift");
   const store = getStore();
-  const a = await store.get<CrewApplicant>("applicant", code);
+  const [a, shift, roster, testRound] = await Promise.all([
+    store.get<CrewApplicant>("applicant", code),
+    store.get<Shift>("shift", shiftId),
+    store.list<RosterEntry>("roster"),
+    isTestRound(),
+  ]);
   if (!a) return bad("Crew code not found", 404);
-  const shift = await store.get<Shift>("shift", shiftId);
   if (!shift) return bad("Shift not found", 404);
-  const roster = await store.list<RosterEntry>("roster");
   const entryId = `${shift.id}:${a.id}`;
 
   if (b.cancel) {
@@ -33,7 +36,7 @@ export const POST = wrap(async (req) => {
     return ok({ cancelled: true });
   }
 
-  const blocked = courseBlocksBooking(a, shift.role, await isTestRound());
+  const blocked = courseBlocksBooking(a, shift.role, testRound);
   if (blocked) return bad(blocked, 403);
   if (a.age < 18 && endsAfterMinorLimit(shift)) return bad(`Crew under 18 can book only shifts that end by ${MINOR_LATEST_END}`, 403);
   if (roster.some((r) => r.id === entryId)) return bad("You are already on this shift", 409);
@@ -48,7 +51,11 @@ export const POST = wrap(async (req) => {
   if (taken >= shift.capacity) return bad("This shift is full; pick another", 409);
 
   const entry: RosterEntry = { id: entryId, shiftId: shift.id, applicantId: a.id, bookedAt: new Date().toISOString(), checkedInAt: null };
-  await store.put("roster", entry);
-  if (a.status === "certified" || a.status === "applied") await store.put("applicant", { ...a, status: "rostered" });
+  const writes: { kind: string; record: { id: string } }[] = [{ kind: "roster", record: entry }];
+  if (a.status === "certified" || a.status === "applied") {
+    const applicant: CrewApplicant = { ...a, status: "rostered" };
+    writes.push({ kind: "applicant", record: applicant });
+  }
+  await store.putMany(writes);
   return ok({ entry }, 201);
 });

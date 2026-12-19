@@ -12,14 +12,12 @@ export const POST = wrap(async (req) => {
   const pin = digitsText(b?.pin, 20);
   if (!pin) return bad("Enter your PIN");
   const store = getStore();
-  const judges = await store.list<Judge>("judge");
-  const judge = judges.find((j) => j.pin === pin);
+  const many = await store.listMany(["judge", "challenge", "team", "result"]);
+  const judge = (many.judge as Judge[]).find((j) => j.pin === pin);
   if (!judge) return bad("PIN not recognised", 401);
-  const [challenges, teams, results] = await Promise.all([
-    store.list<Challenge>("challenge"),
-    store.list<Team>("team"),
-    store.list<ChallengeResult>("result"),
-  ]);
+  const challenges = many.challenge as Challenge[];
+  const teams = many.team as Team[];
+  const results = many.result as ChallengeResult[];
   const mine = challenges.filter((c) => judge.challengeIds.includes(c.id)).sort((a, b) => a.order - b.order);
   teams.sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }));
   return ok({

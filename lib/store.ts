@@ -10,8 +10,11 @@ import { seedRecords } from "./seed";
 export interface Store {
   mode: "memory" | "supabase";
   list<T>(kind: string): Promise<T[]>;
+  // For small kinds: one query shares the row limit across them all.
+  listMany(kinds: string[]): Promise<Record<string, unknown[]>>;
   get<T>(kind: string, id: string): Promise<T | null>;
   put<T extends { id: string }>(kind: string, record: T): Promise<T>;
+  putMany(records: { kind: string; record: { id: string } }[]): Promise<void>;
   remove(kind: string, id: string): Promise<void>;
   reset(): Promise<void>; // wipe and reseed the simulation; team applications are real, so they stay
 }
@@ -35,12 +38,21 @@ function memStore(): Store {
       for (const v of m.values()) if (v.kind === kind) out.push(v.data as T);
       return out;
     },
+    async listMany(kinds: string[]) {
+      const out: Record<string, unknown[]> = Object.fromEntries(kinds.map((kind) => [kind, []]));
+      const wanted = new Set(kinds);
+      for (const v of m.values()) if (wanted.has(v.kind)) out[v.kind].push(v.data);
+      return out;
+    },
     async get<T>(kind: string, id: string) {
       return (m.get(`${kind}:${id}`)?.data as T) ?? null;
     },
     async put<T extends { id: string }>(kind: string, record: T) {
       m.set(`${kind}:${record.id}`, { kind, data: record });
       return record;
+    },
+    async putMany(records: { kind: string; record: { id: string } }[]) {
+      for (const { kind, record } of records) m.set(`${kind}:${record.id}`, { kind, data: record });
     },
     async remove(kind: string, id: string) {
       m.delete(`${kind}:${id}`);
@@ -116,6 +128,14 @@ function supabaseStore(url: string, key: string): Store {
       if (error) throw new Error(error.message);
       return (data ?? []).map((r) => r.data as T);
     },
+    async listMany(kinds: string[]) {
+      await ensureSeeded();
+      const { data, error } = await client.from("records").select("kind, data").in("kind", kinds);
+      if (error) throw new Error(error.message);
+      const out: Record<string, unknown[]> = Object.fromEntries(kinds.map((kind) => [kind, []]));
+      for (const row of data ?? []) out[row.kind as string].push(row.data);
+      return out;
+    },
     async get<T>(kind: string, id: string) {
       await ensureSeeded();
       const { data, error } = await client.from("records").select("data").eq("id", `${kind}:${id}`).maybeSingle();
@@ -127,6 +147,11 @@ function supabaseStore(url: string, key: string): Store {
       const { error } = await client.from("records").upsert({ id: `${kind}:${record.id}`, kind, data: record });
       if (error) throw new Error(error.message);
       return record;
+    },
+    async putMany(records: { kind: string; record: { id: string } }[]) {
+      await ensureSeeded();
+      const { error } = await client.from("records").upsert(records.map(({ kind, record }) => ({ id: `${kind}:${record.id}`, kind, data: record })));
+      if (error) throw new Error(error.message);
     },
     async remove(kind: string, id: string) {
       const { error } = await client.from("records").delete().eq("id", `${kind}:${id}`);

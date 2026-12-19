@@ -19,12 +19,11 @@ export async function readJson<T>(req: Request): Promise<T | null> {
 /** Everything the public pages need in one call. Judges' PINs are never included. */
 export async function publicState() {
   const store = getStore();
-  const [rounds, challenges, teams, results] = await Promise.all([
-    store.list<Round>("round"),
-    store.list<Challenge>("challenge"),
-    store.list<Team>("team"),
-    store.list<ChallengeResult>("result"),
-  ]);
+  const many = await store.listMany(["round", "challenge", "team", "result"]);
+  const rounds = many.round as Round[];
+  const challenges = many.challenge as Challenge[];
+  const teams = many.team as Team[];
+  const results = many.result as ChallengeResult[];
   challenges.sort((a, b) => a.order - b.order);
   teams.sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }));
   const standings = computeStandings(teams, challenges, results);

@@ -9,13 +9,16 @@ export const dynamic = "force-dynamic";
 // GET /api/fan?code=D7-XXXX -> one pass, the offers, and where it has been used
 export const GET = wrap(async (req) => {
   const store = getStore();
-  const cafes = (await listCafes(store)).map(publicCafe);
   const raw = new URL(req.url).searchParams.get("code");
-  if (!raw) return ok({ cafes });
-  const pass = await store.get<FanPass>("fanpass", normaliseCode(raw));
+  if (!raw) return ok({ cafes: (await listCafes(store)).map(publicCafe) });
+  const [cafeRows, pass, redemptions] = await Promise.all([
+    listCafes(store),
+    store.get<FanPass>("fanpass", normaliseCode(raw)),
+    store.list<Redemption>("redemption"),
+  ]);
   if (!pass) return bad("Fan pass not found", 404);
-  const used = (await store.list<Redemption>("redemption")).filter((r) => r.passCode === pass.id && (r.round ?? "round-1") === CURRENT_ROUND).map((r) => r.cafeId);
-  return ok({ pass, cafes, usedAt: used });
+  const used = redemptions.filter((r) => r.passCode === pass.id && (r.round ?? "round-1") === CURRENT_ROUND).map((r) => r.cafeId);
+  return ok({ pass, cafes: cafeRows.map(publicCafe), usedAt: used });
 });
 
 // POST /api/fan {emirate, fanName?} -> a new pass

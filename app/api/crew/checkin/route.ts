@@ -13,16 +13,21 @@ export const POST = wrap(async (req) => {
   const checkinCode = digitsText(b?.checkinCode, 20).toUpperCase();
   if (!code || !shiftId || !checkinCode) return bad("Missing fields");
   const store = getStore();
-  const a = await store.get<CrewApplicant>("applicant", code);
+  const [a, shift, entry] = await Promise.all([
+    store.get<CrewApplicant>("applicant", code),
+    store.get<Shift>("shift", shiftId),
+    store.get<RosterEntry>("roster", `${shiftId}:${code}`),
+  ]);
   if (!a) return bad("Crew code not found", 404);
-  const shift = await store.get<Shift>("shift", shiftId);
   if (!shift) return bad("Shift not found", 404);
-  const entry = await store.get<RosterEntry>("roster", `${shift.id}:${a.id}`);
   if (!entry) return bad("You are not rostered on this shift", 403);
   if (entry.checkedInAt) return ok({ entry, alreadyCheckedIn: true });
   if (shift.checkinCode.toUpperCase() !== checkinCode) return bad("Check-in code does not match. Ask your shift lead.", 401);
   const updated = { ...entry, checkedInAt: new Date().toISOString() };
-  await store.put("roster", updated);
-  await store.put("applicant", { ...a, status: "checked-in" });
+  const applicant: CrewApplicant = { ...a, status: "checked-in" };
+  await store.putMany([
+    { kind: "roster", record: updated },
+    { kind: "applicant", record: applicant },
+  ]);
   return ok({ entry: updated });
 });

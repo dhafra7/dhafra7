@@ -82,14 +82,10 @@ export const POST = wrap(async (req) => {
     if (c) await store.put("challenge", { ...c, status: "live" });
   }
 
-  const [cafes, fanPasses, redemptions] = await Promise.all([
+  const [cafes, fanPasses, redemptions, teams, challenges, results, judges, applicants, shifts, roster, feedback, applications, messages] = await Promise.all([
     listCafes(store),
     store.list<FanPass>("fanpass"),
     store.list<Redemption>("redemption"),
-  ]);
-  redemptions.sort((a, z) => z.redeemedAt.localeCompare(a.redeemedAt));
-  const fan = { cafes, passCount: fanPasses.length, passesByEmirate: Object.fromEntries(fanPasses.reduce((m, p) => m.set(p.emirate, (m.get(p.emirate) ?? 0) + 1), new Map<string, number>())), redemptions };
-  const [teams, challenges, results, judges, applicants, shifts, roster, feedback, applications, messages] = await Promise.all([
     store.list<Team>("team"),
     store.list<Challenge>("challenge"),
     store.list<ChallengeResult>("result"),
@@ -101,6 +97,8 @@ export const POST = wrap(async (req) => {
     store.list<Application>("application"),
     store.list<ContactMessage>("message"),
   ]);
+  redemptions.sort((a, z) => z.redeemedAt.localeCompare(a.redeemedAt));
+  const fan = { cafes, passCount: fanPasses.length, passesByEmirate: Object.fromEntries(fanPasses.reduce((m, p) => m.set(p.emirate, (m.get(p.emirate) ?? 0) + 1), new Map<string, number>())), redemptions };
   teams.sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }));
   challenges.sort((a, b) => a.order - b.order);
   shifts.sort((a, b) => a.startsAt.localeCompare(b.startsAt));
