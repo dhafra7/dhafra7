@@ -18,7 +18,7 @@ Please screen-record your session (your phone's built-in screen recorder is fine
 5. Optional: attach a supporting document (a PDF or photo of a certificate or race result, up to 1 MB) or paste a link.
 6. Tick both boxes and tap **Send application**. Note your reference (like `JOIN-4F7K`).
 7. Tap **Check your status** and enter your reference and the phone or email you used. It should say **Received**.
-8. Tap **Selection** in the menu. Does it make sense how teams are chosen (shortlist, trial, squad announced)?
+8. Tap **Team selection** in the menu. Does it make sense how teams are chosen (shortlist, trial, squad announced)?
 
 ## Part 3: tell us (2 minutes)
 
