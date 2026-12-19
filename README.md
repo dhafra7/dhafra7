@@ -1,12 +1,25 @@
-# Dhafra7: Al Dhafra Championship
+<img src="docs/readme/banner.jpg" alt="Dhafra7: Al Dhafra Championship" width="100%">
 
 **Seven teams of UAE residents, one per emirate, compete in challenges staged inside the festivals Al Dhafra already holds.** One season table carries the points from one festival town to the next, so a fan who backs their emirate's team in Liwa has a reason to come back for the next round. Local experts set and judge each challenge, and young people from Al Dhafra work the rounds as paid crew.
 
 Tatweer Hackathon 2026, Track 2 (Community).
 
-**[Every screen and its PIN: dhafra7.com/judges](https://dhafra7.com/judges)**. Live site: [dhafra7.com](https://dhafra7.com). Evidence: [evidence/README.md](evidence/README.md). What is simulated: [docs/SIMULATION.md](docs/SIMULATION.md).
+<p align="center">
+  <a href="https://dhafra7.com/judges"><b>Every screen and its PIN: dhafra7.com/judges</b></a>
+  <br>
+  Live site: <a href="https://dhafra7.com">dhafra7.com</a>
+  &nbsp;&nbsp;|&nbsp;&nbsp;
+  Evidence: <a href="evidence/README.md">evidence/README.md</a>
+  &nbsp;&nbsp;|&nbsp;&nbsp;
+  What is simulated: <a href="docs/SIMULATION.md">docs/SIMULATION.md</a>
+</p>
 
+> [!NOTE]
 > **Where it stands.** Every role works on the live site today: teams apply, judges score, fans follow and cafes check passes. Two outside testers have used it, and three cafes have agreed to join the fan pass. The championship itself is a proposal, ready to pilot: the season on the site is simulated, and the next step is a host festival.
+
+<p align="center">
+  <a href="#try-it-in-five-minutes">Try it</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#the-problem">Problem</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#who-in-al-dhafra-gains">Who gains</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#tested-by-real-people">Testers</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#partners-and-outreach">Partners</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#what-already-exists-and-how-we-differ">Precedents</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#a-first-pilot-cost-and-who-pays">Pilot</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#how-scoring-works">Scoring</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#run-it-locally">Developers</a>
+</p>
 
 ## At a glance
 
