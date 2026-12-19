@@ -31,17 +31,6 @@ const PARTNERS = [
   { id: "cafe3", name: "Maison Aliza", said: "“Delighted to participate and collaborate with your team.”", via: "WhatsApp, 18 Dec 2026" },
 ];
 
-const OUTREACH: [string, string][] = [
-  ["Alladdin Event Rentals", "Written quote: tent, 50 chairs and 2 tables, delivered to Liwa, AED 23,100. Asked to be our tent partner."],
-  ["Federal Youth Authority", "Emailed 14 Dec. Replied and referred us to the Al Dhafra Youth Council."],
-  ["Abu Dhabi Heritage Authority", "Emailed 19 Dec. Awaiting reply."],
-  ["Emirates Villages", "Emailed 19 Dec. Awaiting reply."],
-  ["Abu Dhabi Sports Council", "Emailed 19 Dec. Awaiting reply."],
-  ["Liwa Village", "Emailed 19 Dec. Automatic reply only so far."],
-  ["Aldhafra Resort, Qasr Al Sarab", "Messaged 19 Dec. Awaiting reply."],
-  ["Al Artaa Resort", "Messaged 19 Dec. Declined."],
-  ["Liwa Dates", "Messaged 19 Dec. Declined."],
-];
 
 async function counts() {
   try {
@@ -217,21 +206,10 @@ export default async function JudgesPage() {
           In writing, in principle. No contract yet. <a className="go" href={`${REPO_URL}/tree/main/evidence/partnerships/redacted-cafe-confirmations`} target="_blank" rel="noopener">See the messages</a>
         </p>
 
-        <h3 className="judges-roles-title">Outreach and quotes (not counted as partners)</h3>
-        <div className="table-wrap">
-          <table className="judges-roles">
-            <thead><tr><th>Who</th><th>Where it stands</th></tr></thead>
-            <tbody>
-              {OUTREACH.map(([who, status]) => (
-                <tr key={who}><th scope="row">{who}</th><td>{status}</td></tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className="muted">
-          <a className="go" href={`${REPO_URL}/tree/main/evidence/partnerships/outreach`} target="_blank" rel="noopener">Outreach screenshots</a>{" "}
-          <a className="go" href={`${REPO_URL}/tree/main/evidence/sustainability/supplier-quotations`} target="_blank" rel="noopener">Quotes</a>
-        </p>
+        <ul className="judges-extra">
+          <li>Written Liwa tent quote from Alladdin Event Rentals: AED 23,100 (cost proof). <a className="go" href={`${REPO_URL}/tree/main/evidence/sustainability/supplier-quotations`} target="_blank" rel="noopener">Quote</a></li>
+          <li>The Federal Youth Authority referred us to the Al Dhafra Youth Council. <a className="go" href={`${REPO_URL}/tree/main/evidence/partnerships/outreach`} target="_blank" rel="noopener">Email</a></li>
+        </ul>
       </section>
 
     </main>

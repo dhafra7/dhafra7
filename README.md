@@ -140,26 +140,12 @@ Only partners who confirmed in writing that they will work with us are listed he
 
 - **Three local cafes confirmed in writing.** On 18 Dec 2026, 911 Cafe, Trove Sweets and Maison Aliza each confirmed on Instagram or WhatsApp that they will take part. 911 Cafe agreed to join the souq with its coffee cart. Trove Sweets chose the Liwa Dates Festival and Madinat Zayed rounds. Maison Aliza said it would be "delighted to participate and collaborate". These are agreements in principle, not contracts: each cafe's fan pass offer is still to be agreed. All three are listed on the live fan pass, each with its own login to the cafe screen ([screenshots and exact words](evidence/partnerships/redacted-cafe-confirmations)).
 
-### Outreach (not counted as partnership)
+### Also on record
 
-Messages we sent, and replies that are not yet a commitment. "Awaiting reply" means no answer yet. An automatic message is not counted as a reply.
+- A written tent quote from Alladdin Event Rentals, delivered to Liwa: AED 23,100 ([quote](evidence/sustainability/supplier-quotations)). This is cost proof, not a partnership.
+- The Federal Youth Authority replied and referred us to the Al Dhafra Youth Council ([email](evidence/partnerships/outreach)).
 
-| Who | How | Date | Status |
-| --- | --- | --- | --- |
-| Federal Youth Authority | Email | 14 Dec 2026 | Replied. Referred us to the head of the Al Dhafra Youth Council ([email screenshots](evidence/partnerships/outreach)). |
-| Abu Dhabi Heritage Authority | Email | 19 Dec 2026 | Awaiting reply |
-| Emirates Villages | Email | 19 Dec 2026 | Awaiting reply |
-| Abu Dhabi Sports Council | Email | 19 Dec 2026 | Awaiting reply |
-| Liwa Village | Email | 19 Dec 2026 | Automatic vendor-form message only. No reply from a person yet. |
-| Al Artaa Resort | WhatsApp | 19 Dec 2026 | Declined |
-| Alladdin Event Rentals | WhatsApp | 19 Dec 2026 | Written quote for Liwa, AED 23,100. Asked to be our tent partner: awaiting reply. |
-| Aldhafra Resort | WhatsApp | 19 Dec 2026 | Awaiting reply |
-| Qasr Al Sarab | WhatsApp | 19 Dec 2026 | Awaiting reply |
-| Liwa Dates | WhatsApp | 19 Dec 2026 | Declined |
-| A Liwa produce seller | WhatsApp | 19 Dec 2026 | Automatic message only. No reply from a person yet. |
-| Madinat Zayed cafes | WhatsApp | 19 Dec 2026 | Awaiting reply |
-
-Screenshots: [evidence/partnerships/outreach](evidence/partnerships/outreach). Supplier prices, such as the Alladdin Event Rentals tent quote for Liwa, are budget evidence, not partnerships: [supplier quotations](evidence/sustainability/supplier-quotations).
+[Full outreach log](evidence/partnerships/outreach/README.md#outreach-log-not-counted-as-partnership)
 
 ## What already exists, and how we differ
 

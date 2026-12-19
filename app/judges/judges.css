@@ -38,3 +38,4 @@
 .judges-page .judges-partner h3 { font-size: 19px; margin: 0 0 6px; }
 .judges-page .judges-partner p { margin: 0 0 6px; }
 @media (max-width: 900px) { .judges-page .judges-partners { grid-template-columns: 1fr; } }
+.judges-page .judges-extra { margin: 18px 0 0; padding-inline-start: 18px; display: grid; gap: 8px; }

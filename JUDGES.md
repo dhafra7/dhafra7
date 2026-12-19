@@ -157,7 +157,7 @@ Following the organisers' guidance, only messages where a partner confirms they 
 
 These are agreements in principle. No contract has been signed and no money has changed hands. Each cafe's fan pass offer is still to be agreed.
 
-**Outreach (does not count as partnership):** the full log, with each contact's status, is in the [README](README.md#outreach-not-counted-as-partnership) and [evidence/partnerships/outreach](evidence/partnerships/outreach).
+**Also on record:** a written tent quote for Liwa from Alladdin Event Rentals, AED 23,100 ([quote](evidence/sustainability/supplier-quotations)). The full outreach log is in [evidence/partnerships/outreach](evidence/partnerships/outreach/README.md).
 
 ## 6. Commit history
 
