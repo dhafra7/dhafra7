@@ -190,3 +190,4 @@ main.crew > :is(.success, .error) { max-width: 760px; }
 
 /* Where the check-in code comes from (tester 2 could not find it) */
 .crew-checkin-hint { flex-basis: 100%; color: var(--body); font-size: 14px; }
+.shift-minor { margin: 8px 0 0; font-size: 14px; font-weight: 600; color: var(--negative); }

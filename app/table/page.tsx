@@ -1,173 +1,206 @@
 "use client";
+import type { CSSProperties } from "react";
 import Link from "next/link";
-import Arrow from "@/components/Arrow";
 import { TeamMascot } from "@/components/EmirateIcon";
-import SimBanner from "@/components/SimBanner";
-import Standings, { hasFinalResults } from "@/components/Standings";
+import { hasFinalResults } from "@/components/Standings";
 import { useLiveState } from "@/components/live";
-import { STATUS_LABEL } from "@/components/status";
+import { TEAM_COLOR } from "@/lib/brand";
 import { formatRaw } from "@/lib/scoring";
+import { type Challenge, type ChallengeResult, type Emirate, type Standing } from "@/lib/types";
 import "./table.css";
 
+const teamStyle = (emirate: Emirate, extra: Record<string, string> = {}) => ({ "--team": TEAM_COLOR[emirate], ...extra }) as CSSProperties;
+
+const Chevron = () => (
+  <svg className="lb-chevron" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.2" fill="none" aria-hidden="true"><path d="m5 9 7 7 7-7" /></svg>
+);
+const Crest = ({ emirate }: { emirate: Emirate }) => (
+  <span className="lb-crest" aria-hidden="true"><TeamMascot emirate={emirate} size={26} className="lb-crest-icon" /></span>
+);
+
+/** The challenge's "How to win" sentence, e.g. "The first team to fill the tank to 150 litres wins." */
+const howToWin = (c: Challenge) => c.description.match(/How to win:\s*([^.\n]*\.)/)?.[1] ?? "";
+
+function Header({ round, progress, simulation }: { round?: string; progress?: string; simulation?: boolean }) {
+  return (
+    <>
+      <header className="lb-hero">
+        <p className="eyebrow">Proposed season 2026–27</p>
+        <h1>Leaderboard</h1>
+        {round && <p className="lb-round"><b>{round}</b><span>{progress}</span></p>}
+      </header>
+      <div className="lb-tools">
+        {simulation && <p><span className="lb-test">Test round</span> Teams, judges and scores are simulated.</p>}
+        <span className="lb-live"><span>Live<span className="lb-wide"> updates every 3 seconds</span></span></span>
+      </div>
+    </>
+  );
+}
+
+// The public leaderboard: podium, standings, the next challenge and each challenge's results. Refreshes every 3 seconds.
 export default function TablePage() {
   const { state, error } = useLiveState(3000);
-
-  if (error) {
-    return (
-      <main className="table-page">
-        <header className="page-header">
-          <p className="eyebrow">Proposed season 2026–27 · Live</p>
-          <h1>Leaderboard</h1>
-        </header>
-        <p className="error" role="alert">{error}</p>
-      </main>
-    );
-  }
 
   if (!state) {
     return (
       <main className="table-page">
-        <header className="page-header">
-          <p className="eyebrow">Proposed season 2026–27 · Live</p>
-          <h1>Leaderboard</h1>
-        </header>
-        <p className="table-loading">Loading the live leaderboard…</p>
+        <Header />
+        {error ? <p className="error" role="alert">{error}</p> : <p className="table-loading">Loading the live leaderboard…</p>}
       </main>
     );
   }
 
-  const teamById = (id: string) => state.teams.find((t) => t.id === id);
-  const updatedTime = new Date(state.generatedAt).toLocaleTimeString("en-GB", {
-    timeZone: "Asia/Dubai",
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-  });
+  const { standings, challenges, results } = state;
+  const ranked = hasFinalResults(standings);
+  const finals = challenges.filter((c) => c.status === "final").length;
+  const next = challenges.find((c) => c.status !== "final");
+  const emirateOf = (teamId: string) => standings.find((s) => s.teamId === teamId)?.emirate ?? teamId;
+  const tied = (s: Standing) => standings.some((o) => o !== s && o.position === s.position);
+  const leaderPoints = Math.max(0, ...standings.map((s) => s.points));
 
   return (
     <main className="table-page">
-      <header className="page-header">
-        <p className="eyebrow">
-          Proposed season 2026–27{state.round ? ` · ${state.round.name}` : ""}
-        </p>
-        <div className="table-head-row">
-          <h1>Leaderboard</h1>
-          <div className="table-live-meta">
-            <span className="table-live-dot">Updates every 3 seconds</span>
-            <span>Last update {updatedTime} UAE time</span>
+      <Header round={state.round?.name} progress={finals ? `${finals} of ${challenges.length} challenges final` : "No results yet"} simulation={state.round?.isSimulation} />
+      {error && <p className="error" role="alert">{error}</p>}
+
+      <div className="lb-layout">
+        <div>
+          {ranked && <Podium standings={standings} />}
+
+          <section className={ranked ? "lb-board" : "lb-lineup"} aria-label={ranked ? "Season standings" : "Emirate teams"}>
+            {ranked ? (
+              <table aria-label="Season standings">
+                <thead>
+                  <tr>
+                    <th scope="col" className="lb-rank">Pos</th>
+                    <th scope="col">Team</th>
+                    {challenges.map((c) => <th scope="col" className="lb-ch" key={c.id} title={c.title}>C{c.order}</th>)}
+                    <th scope="col" className="lb-total">Pts</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {standings.map((s) => (
+                    <tr key={s.teamId} style={teamStyle(s.emirate, { "--share": `${leaderPoints ? (s.points / leaderPoints) * 100 : 0}%` })}>
+                      <td aria-label={`${tied(s) ? "Tied for position" : "Position"} ${s.position}`}>{tied(s) && <span className="lb-tie" aria-hidden="true">=</span>}{s.position}</td>
+                      <th scope="row">
+                        <span className="lb-person">
+                          <Crest emirate={s.emirate} />
+                          <span className="lb-standing">
+                            <span>{s.emirate}</span>
+                            <span className="lb-bar" aria-hidden="true" />
+                          </span>
+                        </span>
+                      </th>
+                      {challenges.map((c) =>
+                        s.perChallenge[c.id] === undefined
+                          ? <td key={c.id} className="lb-pending" aria-label="Not final">–</td>
+                          : <td key={c.id}>{s.perChallenge[c.id]}</td>,
+                      )}
+                      <td>{s.points}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            ) : (
+              <>
+                <header>
+                  <h2>Starting lineup</h2>
+                  <p>Rankings appear when the judge publishes the first result.</p>
+                </header>
+                <ul>
+                  {[...standings].sort((a, b) => a.emirate.localeCompare(b.emirate)).map((s) => (
+                    <li key={s.teamId} className="lb-person" style={teamStyle(s.emirate)}><Crest emirate={s.emirate} />{s.emirate}</li>
+                  ))}
+                </ul>
+              </>
+            )}
+            <div className="lb-scoring">
+              <details>
+                <summary>How scoring works <Chevron /></summary>
+                <p>Each challenge awards 7 points for first place, down to 1 for seventh. Tied teams share the same place and points. Only final results count.</p>
+                <p>When season totals match, the team with more wins ranks higher. If wins match, second places decide. Teams still level share a rank, marked with an equals sign.</p>
+              </details>
+              <Link className="lb-cast" href="/overlay">
+                Broadcast view
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg>
+              </Link>
+            </div>
+          </section>
+        </div>
+
+        <aside aria-label={`${state.round?.name ?? "Round"} challenges`}>
+          {next && (
+            <section className="lb-next" style={{ "--photo": `url(/photos/${next.id}.jpg)` } as CSSProperties}>
+              <p className="label lb-caption"><b>C{next.order}</b>{finals ? "Up next" : "First up"}</p>
+              <h2>{next.title}</h2>
+              <p>{howToWin(next)}</p>
+            </section>
+          )}
+          <div className="lb-events">
+            <h2>{finals ? "Challenge results" : "Later this round"}</h2>
+            {challenges.filter((c) => c !== next).map((c) => (
+              <ChallengeItem key={c.id} challenge={c} result={results.find((r) => r.challengeId === c.id)} emirateOf={emirateOf} />
+            ))}
           </div>
-        </div>
-      </header>
-
-      <SimBanner />
-
-      <section className="table-board-sheet" aria-label="Season leaderboard">
-        <div className="table-wrap">
-          <Standings standings={state.standings} challenges={state.challenges} />
-        </div>
-        <div className="table-board-foot">
-          <p>
-            {hasFinalResults(state.standings)
-              ? "C1 to C3 are this round's 3 challenges. Only final results get points."
-              : "No final results yet. C1 to C3 are this round's 3 challenges."}
-          </p>
-          <Link className="go" href="/overlay">Broadcast view <Arrow diagonal /></Link>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="section-head">
-          <h2>Challenge results</h2>
-          <span className="label">7 pts for 1st · 1 pt for 7th</span>
-        </div>
-
-        <div className="table-challenges">
-          {state.challenges.map((c) => {
-            const r = state.results.find((x) => x.challengeId === c.id);
-            const isFinal = c.status === "final";
-            const isProvisional = c.status === "live";
-
-            return (
-              <article className="table-challenge" key={c.id}>
-                <div className="table-challenge-head">
-                  <div className="table-challenge-title">
-                    <span className="step">C{c.order}</span>
-                    <div>
-                      <span className="label">{c.type}</span>
-                      <h3>{c.title}</h3>
-                    </div>
-                  </div>
-                  <span className={`badge ${c.status}`}>{STATUS_LABEL[c.status]}</span>
-                </div>
-
-                <div className="table-challenge-meta">
-                  <span><strong>Judge:</strong> {c.judgeRole}</span>
-                  <span><strong>Unit:</strong> {c.unit}</span>
-                </div>
-
-                {r ? (
-                  <>
-                    <div className="table-wrap">
-                      <table className="table-challenge-table" aria-label={`C${c.order} ${c.title} results`}>
-                        <thead>
-                          <tr>
-                            <th scope="col" className="pos-col">Place</th>
-                            <th scope="col">Team</th>
-                            <th scope="col" className="num">Result</th>
-                            <th scope="col" className="num pts-col">Pts</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {[...r.entries]
-                            .sort((a, b) => a.rank - b.rank)
-                            .map((e) => {
-                              const t = teamById(e.teamId);
-                              return (
-                                <tr key={e.teamId} className={isFinal && e.rank === 1 && e.points > 0 ? "is-leader" : undefined}>
-                                  <td className="pos-col">{e.rank}</td>
-                                  <td>
-                                    {t ? (
-                                      <span className="team-line">
-                                        <TeamMascot emirate={t.emirate} size={28} />
-                                        <span>
-                                          <strong>{t.emirate}</strong>
-                                          <span className="team-sub">{t.name}</span>
-                                        </span>
-                                      </span>
-                                    ) : (
-                                      e.teamId
-                                    )}
-                                  </td>
-                                  <td className="num">{formatRaw(c.scoringMode, e.raw)}</td>
-                                  <td className="num pts-col">{isProvisional ? `${e.points}*` : e.points}</td>
-                                </tr>
-                              );
-                            })}
-                        </tbody>
-                      </table>
-                    </div>
-                    <div className="table-challenge-foot">
-                      <span>
-                        Entered by {r.enteredBy} at{" "}
-                        {new Date(r.enteredAt).toLocaleTimeString("en-GB", {
-                          timeZone: "Asia/Dubai",
-                          hour: "2-digit",
-                          minute: "2-digit",
-                          second: "2-digit",
-                        })}{" "}
-                        UAE time.
-                      </span>
-                      {isProvisional && <span>* Not final yet. No points until the judge publishes.</span>}
-                    </div>
-                  </>
-                ) : (
-                  <p className="table-challenge-empty">No results yet.</p>
-                )}
-              </article>
-            );
-          })}
-        </div>
-      </section>
+        </aside>
+      </div>
     </main>
+  );
+}
+
+// Order 2nd, 1st, 3rd. Every team sharing a podium place gets its own block, marked with "=".
+function Podium({ standings }: { standings: Standing[] }) {
+  const at = (position: number) => standings.filter((s) => s.position === position);
+  const blocks = [2, 1, 3].flatMap(at);
+  return (
+    <section
+      className={blocks.length > 3 ? "lb-podium lb-four" : "lb-podium"}
+      aria-label="Leading teams"
+      style={{ "--columns": blocks.map((s) => (s.position === 1 ? "1.15fr" : "1fr")).join(" ") } as CSSProperties}
+    >
+      {blocks.map((s) => {
+        const shared = at(s.position).length > 1;
+        return (
+          <div key={s.teamId} className={`lb-step lb-p${Math.min(s.position, 3)}${shared ? " lb-tied" : ""}`} style={teamStyle(s.emirate)}>
+            <span className="lb-place" aria-label={`${shared ? "Tied for place" : "Place"} ${s.position}`}>{shared && <b aria-hidden="true">=</b>}{s.position}</span>
+            <TeamMascot emirate={s.emirate} size={s.position === 1 ? 64 : 48} className="lb-step-icon" />
+            <span className="lb-nm">{s.emirate}</span>
+            <span className="lb-pt">{s.points}<small>PTS</small></span>
+          </div>
+        );
+      })}
+    </section>
+  );
+}
+
+function ChallengeItem({ challenge: c, result, emirateOf }: { challenge: Challenge; result?: ChallengeResult; emirateOf: (id: string) => string }) {
+  const final = c.status === "final" && result;
+  let caption = c.status === "live" ? "Provisional results, not counted yet" : "Scheduled";
+  if (final) {
+    const top = result.entries.filter((e) => e.rank === 1);
+    const who = top.map((e) => emirateOf(e.teamId)).join(" and ");
+    caption = c.scoringMode === "time" ? `${who} won in ${formatRaw(c.scoringMode, top[0].raw)}`
+      : c.scoringMode === "points" ? `${who} won with ${formatRaw(c.scoringMode, top[0].raw)}` : `${who} won`;
+  }
+  return (
+    <details>
+      <summary>
+        <span className="lb-code">C{c.order}</span>
+        <span className="lb-key"><strong>{c.title}</strong><small>{caption}</small></span>
+        <Chevron />
+      </summary>
+      <p>{howToWin(c)}</p>
+      <p><b>Judge:</b> {c.judgeRole}</p>
+      {final && (
+        <table aria-label={`${c.title} final results`}>
+          <thead><tr><th scope="col">Pos</th><th scope="col">Team</th><th scope="col">Result</th><th scope="col">Pts</th></tr></thead>
+          <tbody>
+            {[...result.entries].sort((a, b) => a.rank - b.rank).map((e) => (
+              <tr key={e.teamId}><td>{e.rank}</td><th scope="row">{emirateOf(e.teamId)}</th><td>{formatRaw(c.scoringMode, e.raw)}</td><td>{e.points}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </details>
   );
 }

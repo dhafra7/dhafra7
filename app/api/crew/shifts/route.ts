@@ -1,7 +1,7 @@
 import { bad, ok, readJson, wrap } from "@/lib/api";
 import { getStore } from "@/lib/store";
 import { roleLesson } from "@/lib/module";
-import type { CrewApplicant, RosterEntry, Shift } from "@/lib/types";
+import { endsAfterMinorLimit, MINOR_LATEST_END, type CrewApplicant, type RosterEntry, type Shift } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
@@ -40,6 +40,7 @@ export const POST = wrap(async (req) => {
   if (a.status === "applied") return bad("Finish the four core lessons of the crew course first", 403);
   const rl = roleLesson(shift.role);
   if (rl && !a.lessons?.[rl.id]?.passed) return bad(`Pass the "${rl.title}" lesson before booking a ${shift.role} shift`, 403);
+  if (a.age < 18 && endsAfterMinorLimit(shift)) return bad(`Crew under 18 can book only shifts that end by ${MINOR_LATEST_END}`, 403);
   if (roster.some((r) => r.id === entryId)) return bad("You are already on this shift", 409);
   const taken = roster.filter((r) => r.shiftId === shift.id).length;
   if (taken >= shift.capacity) return bad("This shift is full; pick another", 409);
