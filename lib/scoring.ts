@@ -6,7 +6,7 @@
 
 import type { Challenge, ChallengeResult, ResultEntry, ScoringMode, Standing, Team } from "./types";
 
-export const POINTS_FOR_RANK = (rank: number) => Math.max(0, 8 - rank);
+const pointsForRank = (rank: number) => Math.max(0, 8 - rank);
 
 export function rankEntries(mode: ScoringMode, raw: { teamId: string; raw: number }[]): ResultEntry[] {
   // Lower is better for time and for a direct "place" entry; higher for points.
@@ -19,7 +19,7 @@ export function rankEntries(mode: ScoringMode, raw: { teamId: string; raw: numbe
     const rank = lastRaw !== null && e.raw === lastRaw ? lastRank : i + 1;
     lastRaw = e.raw;
     lastRank = rank;
-    out.push({ teamId: e.teamId, raw: e.raw, rank, points: POINTS_FOR_RANK(rank) });
+    out.push({ teamId: e.teamId, raw: e.raw, rank, points: pointsForRank(rank) });
   });
   return out;
 }

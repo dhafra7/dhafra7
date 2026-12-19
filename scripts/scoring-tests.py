@@ -132,8 +132,7 @@ check(S, 8, "The next team is 3rd with 5 points (no 2nd place)", ent[teams[2]]["
 orders = [[x["teamId"] for x in state()["standings"]] for _ in range(3)]
 check(S, 8, "Leaderboard order is the same on every load", orders[0] == orders[1] == orders[2])
 call("/api/organiser", {"pin": ORG, "action": "reset"})
-level = [100, 100, 120, 130, 140, 150, 160]
-publish("c1", [{"teamId": t, "raw": v} for t, v in zip(teams, level)])
+publish("c1", [{"teamId": t, "raw": v} for t, v in zip(teams, tie)])
 st = state()
 pos = {x["teamId"]: x["position"] for x in st["standings"]}
 check(S, 8, "Teams level on points share a leaderboard position", pos[teams[0]] == pos[teams[1]] == 1 and pos[teams[2]] == 3, f"{pos}")
@@ -293,7 +292,7 @@ if OUT:
         "# Scoring, fan pass and prediction test results",
         "",
         f"Automated run: {uae} UAE time. Script: `scripts/scoring-tests.py`. Browser checks: {browser_note}.",
-        f"Server: local production build (`npm run build && npm start`), memory storage, the same code as the site.",
+        "Server: local production build (`npm run build && npm start`), memory storage, the same code as the site.",
         "",
         f"**Result: {passed} of {len(rows)} checks passed.**",
         "",

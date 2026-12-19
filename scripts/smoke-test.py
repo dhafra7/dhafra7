@@ -3,8 +3,7 @@
 # It scores all three challenges, runs a youth through the crew application and course,
 # saves feedback, runs team applications through selection to an announced squad,
 # and finally RESETS the simulation (team applications are kept, so ids are unique per run).
-import json, urllib.request, sys
-import os
+import base64, json, os, random, subprocess, sys, urllib.request
 B=os.environ.get("BASE_URL","http://localhost:3000")
 def call(path, body=None, method=None):
     data = json.dumps(body).encode() if body is not None else None
@@ -54,7 +53,6 @@ for lid,ans in [("basics",[2,1,1]),("visitors",[2,0,1]),("safety",[1,1,1])]:
     s,j=call("/api/crew/quiz",{"code":code,"lessonId":lid,"answers":ans}); check(s==200 and j["passed"] and not j["certificateCode"], f"lesson {lid} passed, not yet certified")
 s,j=call("/api/crew/quiz",{"code":code,"lessonId":"respect","answers":[1,1,1]}); check(s==200 and j["passed"] and j["corePassed"]==4 and j["certificateCode"], "four core lessons certify")
 # A real round keeps the course first; the seed has only a test round, so check the rule itself.
-import subprocess
 rule='import("./lib/module.ts").then(({courseBlocksBooking:f})=>console.log(JSON.stringify([f({status:"applied"},"Usher",false),f({status:"certified",lessons:{}},"Usher",false),f({status:"certified",lessons:{usher:{passed:true}}},"Usher",false),f({status:"applied"},"Usher",true)])))'
 r=json.loads(subprocess.run(["node","--no-warnings","-e",rule],capture_output=True,text=True,cwd=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..")).stdout)
 check(r[0] and "core lessons" in r[0] and r[1] and "lesson" in r[1] and r[2] is None and r[3] is None, "real round: refused before the core and role lessons, allowed after; test round: allowed")
@@ -72,7 +70,6 @@ s,j=call("/api/feedback",{"testerRole":"student","script":"C","completed":"yes",
 wrong_types=[("/api/crew/apply",{"name":{"x":1},"contact":5}),("/api/crew/checkin",{"code":5,"shiftId":["s1"],"checkinCode":7}),("/api/crew/shifts",{"code":5,"shiftId":"s1"}),("/api/crew/quiz",{"code":5,"lessonId":"basics","answers":"abc"}),("/api/feedback",{"testerRole":{"a":1},"confusing":5}),("/api/scores",{"pin":1111,"challengeId":"c1","entries":[{"teamId":"t1","raw":{"a":1}}]}),("/api/cafe",{"pin":["4401"],"action":"check","code":5}),("/api/join",{"emirate":"Ajman","name":["x"],"whatsapp":5}),("/api/experience",[1,2])]
 codes=[call(p,b)[0] for p,b in wrong_types]; check(all(400<=c<500 for c in codes), f"wrong-typed fields get a 4xx, never a server error {codes}")
 # team applications and selection (ids are unique per run because applications survive a reset)
-import random
 run=str(random.randint(100000,999999))
 base={"emirate":"Ajman","name":"Tester C","whatsapp":"050"+run+"1","email":"","adult":True,"consent":True,"challenge":"stars","from":"survey","age":24,"town":"Al Ain","strengths":["endurance","desert"],"fitness":"regular","availability":"all","about":"I run every week and grew up camping in the desert.","gender":"female"}
 s,j=call("/api/join"); before=j["total"]; beforeAj=j["counts"]["Ajman"]
@@ -87,7 +84,6 @@ for fake in ["0301234567","12345678","050123456"]:
 s,j=call("/api/join",{**base,"whatsapp":"0501234567","about":"short"}); check(s==400 and j["code"]=="about", "any 05 + 8 digits passes the WhatsApp check")
 s,j=call("/api/join",{**base,"strengths":["other"]}); check(s==400 and j["code"]=="strengthOther", "'Other' strength needs a description")
 s,j=call("/api/join",{**base,"gender":""}); check(s==400 and j["code"]=="gender", "application without gender rejected")
-import base64
 pdf=base64.b64encode(b"%PDF-1.4 smoke test certificate").decode()
 s,j=call("/api/join",{**base,"docs":[{"name":"x.exe","type":"application/x-msdownload","data":pdf}]}); check(s==400 and j["code"]=="docs", "wrong file type rejected")
 s,j=call("/api/join",{**base,"docs":[{"name":"big.pdf","type":"application/pdf","data":base64.b64encode(b"0"*1_100_000).decode()}]}); check(s==400 and j["code"]=="docSize", "oversized file rejected")

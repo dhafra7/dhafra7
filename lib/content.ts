@@ -13,13 +13,11 @@ export const SRC = {
   railOpening: "https://gulfnews.com/uae/abu-dhabi/etihad-rail-opens-liwa-and-madinat-zayed-stations-train-timings-fares-and-first-journey-1.500765996",
   railFestival: "https://www.khaleejtimes.com/uae/transport/etihad-rail-8-daily-train-trips-liwa-festival-abu-dhabi",
   etihadRail: "https://www.etihadrail.ae",
-  liwaVisitors: "https://www.wam.ae/en/article/bywhjcw-liwa-international-festival-2026-welcomes-over",
   liwaGuide: "https://platinumlist.net/guide/liwa-oasis-travel-guide/",
   stays: "https://www.bayut.com/mybayut/hotels-liwa-desert",
   liwaVisitorsMO: "https://www.mediaoffice.abudhabi/en/arts-culture/liwa-international-festival-2026-liwa-2026-highlights-al-dhafra-region-as-leading-winter-tourism-destination-in-abu-dhabi/",
   hotelGuests: "https://www.mediaoffice.abudhabi/en/tourism/abu-dhabis-culture-and-tourism-sectors-delivered-strong-growth-in-2025-with-26m-visitors/",
   visaEid: "https://economymiddleeast.com/news/uae-residents-favor-local-luxury-as-domestic-trips-surge-with-dubai-capturing-70-percent-of-spending-visa",
-  brief: "https://tatweerhackathon.com/hackathon",
 };
 
 // The problem, in three sourced numbers. Checked 18 to 19 Dec 2026.

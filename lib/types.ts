@@ -40,7 +40,6 @@ export interface Team {
   placeholder: boolean; // true until the organiser announces the emirate's selected squad
   registeredAt: string;
   squad?: string[]; // application ids of the selected people, captain first
-
 }
 
 export interface Round {

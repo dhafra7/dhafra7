@@ -1,4 +1,4 @@
-// The Arabic dictionary: exact English text → Arabic. Split by area so parallel edits stay apart.
+// The Arabic dictionary: exact English text → Arabic. Split by area of the site.
 import { common } from "./common";
 import { content } from "./content";
 import { crew } from "./crew";

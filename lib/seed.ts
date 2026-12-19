@@ -8,9 +8,9 @@ import { CREW_RATE_AED } from "./impact";
 import type { Challenge, Judge, Round, Shift, Team } from "./types";
 import { EMIRATES } from "./types";
 
-export const ROUND_ID = "r1";
+const ROUND_ID = "r1";
 
-export function seedRound(): Round {
+function seedRound(): Round {
   return {
     id: ROUND_ID,
     number: 1,
@@ -28,7 +28,7 @@ export function seedRound(): Round {
   };
 }
 
-export function seedChallenges(): Challenge[] {
+function seedChallenges(): Challenge[] {
   return [
     {
       id: "c1",
@@ -72,7 +72,7 @@ export function seedChallenges(): Challenge[] {
   ];
 }
 
-export function seedTeams(): Team[] {
+function seedTeams(): Team[] {
   const now = new Date().toISOString();
   return EMIRATES.map((emirate, i) => ({
     id: `t${i + 1}`,
@@ -86,7 +86,7 @@ export function seedTeams(): Team[] {
   }));
 }
 
-export function seedJudges(): Judge[] {
+function seedJudges(): Judge[] {
   return [
     {
       id: "j1",
@@ -112,7 +112,7 @@ export function seedJudges(): Judge[] {
   ];
 }
 
-export function seedShifts(): Shift[] {
+function seedShifts(): Shift[] {
   // Times are Gulf Standard Time (UTC+4), stored as ISO with offset.
   const mk = (id: string, role: Shift["role"], title: string, day: string, from: string, to: string, location: string, capacity: number, code: string): Shift => ({
     id,
