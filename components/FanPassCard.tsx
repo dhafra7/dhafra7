@@ -1,38 +1,87 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import QRCode from "qrcode";
 import { TeamMascot } from "@/components/EmirateIcon";
+import Logo from "@/components/Logo";
+import { EMIRATE_CODE, TEAM_COLOR, TEAM_GLOW, TEAM_MASCOT_LABEL } from "@/lib/brand";
 import { EMIRATE_ARABIC } from "@/lib/types";
 import type { FanPass } from "@/lib/fanpass";
 import "./fanpass.css";
 
-// The fan pass as a card. Its QR opens the partner cafe screen with the code filled in.
+const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
+
+// The fan pass as a collectible ticket: the team side on top, a white tear-off stub with the QR and code below.
+// Its QR opens the partner cafe screen with the code filled in.
 export default function FanPassCard({ pass }: { pass: FanPass }) {
   const [qr, setQr] = useState("");
+  const card = useRef<HTMLElement>(null);
+
   useEffect(() => {
     const link = `${window.location.origin}/cafe?code=${pass.id}`;
-    QRCode.toString(link, { type: "svg", margin: 0, errorCorrectionLevel: "M", color: { dark: "#2a0f06", light: "#ffffff" } }).then(setQr);
+    QRCode.toString(link, { type: "svg", margin: 0, errorCorrectionLevel: "M", color: { dark: "#160804", light: "#ffffff" } }).then(setQr);
   }, [pass.id]);
+
+  function tilt(e: React.PointerEvent) {
+    const el = card.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.matchMedia("(pointer: coarse)").matches) return;
+    const r = el.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width;
+    const py = (e.clientY - r.top) / r.height;
+    el.style.setProperty("--ry", `${clamp((px - 0.5) * 12, -6, 6)}deg`);
+    el.style.setProperty("--rx", `${clamp((0.5 - py) * 12, -6, 6)}deg`);
+    el.style.setProperty("--mx", `${px * 100}%`);
+    el.style.setProperty("--my", `${py * 100}%`);
+  }
+
+  function settle() {
+    const el = card.current;
+    if (!el) return;
+    el.style.setProperty("--rx", "0deg");
+    el.style.setProperty("--ry", "0deg");
+  }
+
   return (
-    <article className="fan-pass">
-      <div className="fan-pass-top">
-        <span className="fan-pass-label">Dhafra7 fan pass</span>
-        <span className="fan-pass-ar" lang="ar" dir="rtl">{EMIRATE_ARABIC[pass.emirate]}</span>
-      </div>
-      <div className="fan-pass-team">
-        <TeamMascot emirate={pass.emirate} size={54} className="fan-pass-icon" />
-        <div>
+    <article
+      className="fan-pass"
+      ref={card}
+      aria-label={`Fan pass for Team ${pass.emirate}`}
+      onPointerMove={tilt}
+      onPointerLeave={settle}
+      style={{ "--team": TEAM_COLOR[pass.emirate], "--team-glow": TEAM_GLOW[pass.emirate] } as CSSProperties}
+    >
+      <div className="fan-pass-main">
+        <span className="fan-pass-ghost" aria-hidden="true"><TeamMascot emirate={pass.emirate} size={220} className="fan-pass-ghost-icon" /></span>
+        <div className="fan-pass-top">
+          <span className="fan-pass-label"><Logo size={15} className="fan-pass-mark" />Dhafra7 fan pass</span>
+          <span className="fan-pass-code-badge">{EMIRATE_CODE[pass.emirate]}</span>
+        </div>
+        <div className="fan-pass-crest">
+          <span className="fan-pass-medallion"><TeamMascot emirate={pass.emirate} size={40} className="fan-pass-icon" /></span>
+          <span className="fan-pass-ar" lang="ar" dir="rtl">{EMIRATE_ARABIC[pass.emirate]}</span>
+        </div>
+        <div className="fan-pass-team">
           <small>I support</small>
           <strong>Team {pass.emirate}</strong>
-          {pass.fanName && <span>{pass.fanName}</span>}
+          <span className="fan-pass-mascot">{TEAM_MASCOT_LABEL[pass.emirate]}</span>
         </div>
+        <div className="fan-pass-foil" aria-hidden="true" />
       </div>
-      <div className="fan-pass-code">
+      <div className="fan-pass-stub">
         <div className="fan-qr" role="img" aria-label="QR code for the cafe" dangerouslySetInnerHTML={{ __html: qr }} />
-        <div>
-          <small>Pass code</small>
-          <code>{pass.id}</code>
-        </div>
+        <dl className="fan-pass-details">
+          {pass.fanName && (
+            <div>
+              <dt>Fan</dt>
+              <dd className="fan-pass-holder">{pass.fanName}</dd>
+            </div>
+          )}
+          <div>
+            <dt>Pass code</dt>
+            <dd><code>{pass.id}</code></dd>
+          </div>
+        </dl>
       </div>
     </article>
   );
