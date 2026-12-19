@@ -64,6 +64,7 @@ s,j=call("/api/crew/shifts"); check([x for x in j["shifts"] if x["id"]=="s1"][0]
 s,j=call("/api/crew/checkin",{"code":code,"shiftId":"s1","checkinCode":"WRONG"}); check(s==401, "wrong check-in code rejected")
 s,j=call("/api/crew/checkin",{"code":code,"shiftId":"s1","checkinCode":"gate18"}); check(s==200 and j["entry"]["checkedInAt"], "check-in works (case-insensitive)")
 s,j=call(f"/api/crew/me?code={code}"); check(j["applicant"]["status"]=="checked-in" and j["totals"]["payAed"]==240 and j["totals"]["hoursWorked"]==4, "pay record: 4 h x AED 60 = 240")
+s1,_=call("/api/crew/shifts",{"code":code,"shiftId":"s2"}); s2,_=call("/api/crew/shifts",{"code":code,"shiftId":"s6"}); check(s1==409 and s2==201, "a shift overlapping one already booked is refused, a separate one is booked")
 s,j=call("/api/crew/apply",{**crew,"name":"Teen","age":17,"guardianName":"Parent","guardianContact":"0501234501","guardianConsent":True}); teen=j["applicant"]["id"]
 for lid,ans in [("basics",[2,1,1]),("visitors",[2,0,1]),("safety",[1,1,1]),("respect",[1,1,1]),("usher",[0,1])]: call("/api/crew/quiz",{"code":teen,"lessonId":lid,"answers":ans})
 s1,_=call("/api/crew/shifts",{"code":teen,"shiftId":"s6"}); s2,_=call("/api/crew/shifts",{"code":teen,"shiftId":"s1"}); check(s1==403 and s2==201, "under 18: a shift ending after 20:00 is refused, an earlier one is booked")

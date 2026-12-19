@@ -5,6 +5,13 @@ import { arCount } from "./units";
 
 const emirate = (s: string, tr: (s: string) => string) => EMIRATE_ARABIC[s as Emirate] ?? tr(s);
 
+// English short weekday and month names ("Fri", "Dec") in Arabic, for dates the API writes in English.
+const names = new Map<string, string>();
+const name = (d: Date, o: Intl.DateTimeFormatOptions) => names.set(d.toLocaleDateString("en-GB", { ...o, timeZone: "UTC" }), d.toLocaleDateString("ar-AE", { ...o, timeZone: "UTC" }));
+for (let i = 0; i < 12; i++) name(new Date(Date.UTC(2026, i, 1)), { month: "short" });
+for (let i = 0; i < 7; i++) name(new Date(Date.UTC(2026, 0, i + 1)), { weekday: "short" });
+const arDate = (s: string) => s.replace(/[A-Z][a-z]+/g, (w) => names.get(w) ?? w).replace(", ", "، ");
+
 export const server: Record<string, string> = {
   "A cafe needs a name and an offer": "يحتاج المقهى إلى اسم وعرض",
   "A result names a team that is not in this round": "إحدى النتائج تخص فريقاً ليس في هذه الجولة",
@@ -106,6 +113,7 @@ export const SERVER_PATTERNS: Pattern[] = [
   [/^All (\d+) teams need a result before you publish$/, (m) => `تحتاج الفرق الـ${m[1]} كلها إلى نتيجة قبل النشر`],
   [/^Choose a captain for (.+) first$/, (m, tr) => `اختر قائداً لفريق ${emirate(m[1], tr)} أولاً`],
   [/^Crew under 18 can book only shifts that end by (.+)$/, (m) => `من هم دون 18 عاماً يحجزون فقط المناوبات التي تنتهي بحلول ${m[1]}`],
+  [/^You're already booked for (.+), (\S+ \d+ \S+, \d\d:\d\d)–(\d\d:\d\d)\. Choose a different time\.$/, (m, tr) => `أنت محجوز بالفعل في مناوبة «${tr(m[1])}»، ${arDate(m[2])}–${m[3]}. اختر وقتاً آخر.`],
   [/^Pass the "(.+)" lesson before booking a (.+) shift$/, (m, tr) => `اجتز درس «${tr(m[1])}» قبل حجز مناوبة ${tr(m[2])}`],
   [/^Pick a winner for (.+)$/, (m, tr) => `اختر فائزاً في ${tr(m[1])}`],
   [/^Select (\d+) to (\d+) people for (.+) first \(now (\d+)\)$/, (m, tr) => `اختر من ${m[1]} إلى ${m[2]} أشخاص لفريق ${emirate(m[3], tr)} أولاً (المختارون الآن: ${m[4]})`],

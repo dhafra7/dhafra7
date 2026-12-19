@@ -295,6 +295,7 @@ export const roles: Record<string, string> = {
   "Round (test PINs only)": "الجولة (للرموز التجريبية فقط)",
   "A pass works once per cafe in each round. Pick another round to try a returning fan.": "تُستخدم البطاقة مرة واحدة في كل مقهى خلال الجولة الواحدة. اختر جولة أخرى لتجرّب حالة المشجع العائد.",
   "Valid pass. First visit with this pass. Give the offer.": "بطاقة صالحة، وهذه أول زيارة بها. قدّم العرض.",
+  "Valid pass. Give the offer.": "بطاقة صالحة. قدّم العرض.",
   "Returning fan: this is visit {n}, and visit {here} at your cafe. Give the offer.": "مشجع عائد: هذه زيارته رقم {n}، ورقم {here} في مقهاك. قدّم العرض.",
   "Returning fan: this is visit {n}. Give the offer.": "مشجع عائد: هذه زيارته رقم {n}. قدّم العرض.",
   "Already used here in this round.": "استُخدمت هنا في هذه الجولة.",

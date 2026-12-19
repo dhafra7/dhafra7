@@ -6,6 +6,10 @@ import { endsAfterMinorLimit, MINOR_LATEST_END, type CrewApplicant, type RosterE
 
 export const dynamic = "force-dynamic";
 
+// The same formats as the shifts page, in English; the page translates the message.
+const when = (iso: string) => new Date(iso).toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Dubai" });
+const time = (iso: string) => new Date(iso).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Dubai" });
+
 // GET: open shifts with places left. POST {code, shiftId}: book a place.
 export const GET = wrap(async () => ok(await shiftList()));
 
@@ -33,6 +37,13 @@ export const POST = wrap(async (req) => {
   if (blocked) return bad(blocked, 403);
   if (a.age < 18 && endsAfterMinorLimit(shift)) return bad(`Crew under 18 can book only shifts that end by ${MINOR_LATEST_END}`, 403);
   if (roster.some((r) => r.id === entryId)) return bad("You are already on this shift", 409);
+  // Shifts that only touch (one ends as the next starts) do not overlap.
+  const start = new Date(shift.startsAt).getTime(), end = new Date(shift.endsAt).getTime();
+  for (const r of roster.filter((x) => x.applicantId === a.id)) {
+    const other = await store.get<Shift>("shift", r.shiftId);
+    if (other && start < new Date(other.endsAt).getTime() && new Date(other.startsAt).getTime() < end)
+      return bad(`You're already booked for ${other.title}, ${when(other.startsAt)}–${time(other.endsAt)}. Choose a different time.`, 409);
+  }
   const taken = roster.filter((r) => r.shiftId === shift.id).length;
   if (taken >= shift.capacity) return bad("This shift is full; pick another", 409);
 

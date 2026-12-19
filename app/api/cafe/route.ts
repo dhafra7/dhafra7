@@ -39,7 +39,11 @@ export const POST = wrap(async (req) => {
   const existing = await store.get<Redemption>("redemption", redemptionId(cafe.id, pass.id, round));
   const visits = (await store.list<Redemption>("redemption")).filter((r) => r.passCode === pass.id);
 
-  if (b.action === "check") return ok({ pass, usedHere: existing, round, visitsBefore: visits.length, visitsHereBefore: visits.filter((r) => r.cafeId === cafe.id).length });
+  // A returning fan used the pass in an earlier round; another cafe in this round does not count.
+  const order = (id: string) => ROUNDS.findIndex((r) => r.id === id);
+  const returning = visits.some((r) => order(r.round ?? CURRENT_ROUND) < order(round));
+
+  if (b.action === "check") return ok({ pass, usedHere: existing, round, returning, visitsBefore: visits.length, visitsHereBefore: visits.filter((r) => r.cafeId === cafe.id).length });
 
   if (existing) return bad("This pass was already used at this cafe in this round", 409);
   if (!FIRST_TIME.includes(b.firstTime as FirstTime)) return bad("Say if this is the customer's first visit");

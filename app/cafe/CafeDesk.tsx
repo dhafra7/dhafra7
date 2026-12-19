@@ -30,7 +30,7 @@ export default function CafeDesk() {
   const [canReal, setCanReal] = useState(false);
   const [rounds, setRounds] = useState<{ id: string; label: string }[]>([]);
   const [round, setRound] = useState("round-1");
-  const [visits, setVisits] = useState<{ before: number; hereBefore: number } | null>(null);
+  const [visits, setVisits] = useState<{ returning: boolean; before: number; hereBefore: number } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -71,10 +71,10 @@ export default function CafeDesk() {
   async function check(ev: React.FormEvent) {
     ev.preventDefault();
     setChecked(null);
-    const { ok, data } = await call<{ pass: FanPass; usedHere: Redemption | null; visitsBefore: number; visitsHereBefore: number }>({ action: "check", code, round });
+    const { ok, data } = await call<{ pass: FanPass; usedHere: Redemption | null; returning: boolean; visitsBefore: number; visitsHereBefore: number }>({ action: "check", code, round });
     if (ok) {
       setChecked(data);
-      setVisits({ before: data.visitsBefore ?? 0, hereBefore: data.visitsHereBefore ?? 0 });
+      setVisits({ returning: Boolean(data.returning), before: data.visitsBefore ?? 0, hereBefore: data.visitsHereBefore ?? 0 });
       setValue("");
       setFirstTime("");
     }
@@ -175,11 +175,11 @@ export default function CafeDesk() {
               ) : (
                 <form onSubmit={redeem}>
                   <p className="success">
-                    {visits && visits.before > 0
+                    {visits?.returning
                       ? t(visits.hereBefore > 0
                         ? "Returning fan: this is visit {n}, and visit {here} at your cafe. Give the offer."
                         : "Returning fan: this is visit {n}. Give the offer.", { n: visits.before + 1, here: visits.hereBefore + 1 })
-                      : t("Valid pass. First visit with this pass. Give the offer.")}
+                      : t(visits && visits.before > 0 ? "Valid pass. Give the offer." : "Valid pass. First visit with this pass. Give the offer.")}
                   </p>
                   <label className="field" htmlFor="bill">
                     {t("Bill total in AED (optional)")}
