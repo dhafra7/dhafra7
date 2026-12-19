@@ -34,7 +34,7 @@
 | **Working MVP (30)** | **Every role works on dhafra7.com.** A judge's result reaches the leaderboard and festival big screen in seconds. Fans make a pass, cafes check it, and a returning fan counts again next round. Automated tests all pass. | [/judges](https://dhafra7.com/judges), [JUDGES.md](JUDGES.md), [test results](evidence/testing/test-results/scoring-tests.md) |
 | **Problem and fit (20)** | **More than 700,000 visitors** came to Liwa International Festival in 23 days, but nobody measures who comes back for the next festival or what they spend locally. Users: teams of residents from all 7 emirates, fans, young people and businesses in Al Dhafra. | [The problem](#the-problem), [Who gains](#who-in-al-dhafra-gains) |
 | **Novelty (15)** | **No event we found** runs the same seven emirate teams through one points season across Al Dhafra's festivals. We credit seven precedents. | [What already exists](#what-already-exists-and-how-we-differ) |
-| **Feasibility and impact (15)** | **AED 94,160 to 119,570** for one pilot round, costed line by line, with a written Liwa tent quote. AED 43,300 is estimated local spending. Confirmed funding today: AED 0. | [Pilot](#a-first-pilot-cost-and-who-pays) |
+| **Feasibility and impact (15)** | **AED 94,160 to 119,570** for one pilot round, costed line by line, with a written Liwa tent quote. AED 43,300 is estimated local spending. | [Pilot](#a-first-pilot-cost-and-who-pays) |
 | **Partnership bonus (10)** | **Three local cafes** confirmed in writing that they will take part: 911 Cafe, Trove Sweets and Maison Aliza. | [Screenshots](evidence/partnerships/redacted-cafe-confirmations), [Partners](#partners-and-outreach) |
 
 ## Tested by real people
