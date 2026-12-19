@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
 import QRCode from "qrcode";
+import Arrow from "@/components/Arrow";
 import { getStore } from "@/lib/store";
 import type { FanPass, Redemption } from "@/lib/fanpass";
 import type { Application, CrewApplicant } from "@/lib/types";
 import { DECK_URL, REPO_URL, VIDEO_URL } from "@/lib/links";
 import { CAFE_LOGOS } from "@/lib/fanpass";
+import LiveBoard from "./LiveBoard";
+import "@/components/miniboard.css";
+import "@/components/partners.css";
 import "./judges.css";
 
 export const metadata: Metadata = { title: "For the judges" };
@@ -12,17 +16,17 @@ export const dynamic = "force-dynamic";
 
 const SITE = "https://dhafra7.com";
 
-type Role = { who: string; task: string; links: [string, string][]; key: string; core?: boolean };
+type Role = { who: string; task: string; links: [string, string][]; keys?: [string, string][]; core?: boolean };
 
 const ROLES: Role[] = [
-  { who: "Local judge", task: "Score one challenge on a phone, then publish it to the leaderboard.", links: [["/judge", "Judge screen"]], key: "1111 Well Run, 2222 Raise the Arish, 3333 Firepit Machboos", core: true },
-  { who: "Spectator", task: "Watch the leaderboard and the festival screen update.", links: [["/table", "Leaderboard"], ["/overlay", "Broadcast view"]], key: "No PIN" },
-  { who: "Fan and partner cafe", task: "Get a free fan pass. Then check it on the cafe screen.", links: [["/fan", "Fan pass"], ["/cafe", "Cafe screen"]], key: "Cafe PIN 4401", core: true },
-  { who: "Fan, 3-minute demo", task: "Pick a team. Predict winners. Watch two simulated rounds.", links: [["/experience", "Experience"]], key: "No PIN" },
-  { who: "Young person from Al Dhafra", task: "Apply to the crew. Pass the course. Book a shift. Check in.", links: [["/crew", "Youth crew"]], key: "Check-in code GATE18 (gate shift)", core: true },
-  { who: "Resident who wants to compete", task: "Apply to your emirate's team. Check your status.", links: [["/join", "Apply"], ["/join/status", "Status"]], key: "No PIN" },
-  { who: "Organiser", task: "See applications, squads, crew shifts and fan pass counts.", links: [["/organiser", "Season book"]], key: "0000 (look only, contacts hidden)" },
-  { who: "Visitor", task: "See the season's festivals. Plan the trip by train or car.", links: [["/season", "Season"], ["/visit", "Plan a visit"]], key: "No PIN" },
+  { who: "Local judge", task: "Score one challenge on a phone, then publish it to the leaderboard.", links: [["/judge", "Judge screen"]], keys: [["1111", "Well Run"], ["2222", "Raise the Arish"], ["3333", "Firepit Machboos"]], core: true },
+  { who: "Spectator", task: "Watch the leaderboard and the festival screen update.", links: [["/table", "Leaderboard"], ["/overlay", "Broadcast view"]] },
+  { who: "Fan and partner cafe", task: "Get a free fan pass. Then check it on the cafe screen.", links: [["/fan", "Fan pass"], ["/cafe", "Cafe screen"]], keys: [["4401", "Cafe PIN"]], core: true },
+  { who: "Fan, 3-minute demo", task: "Pick a team. Predict winners. Watch two simulated rounds.", links: [["/experience", "Experience"]] },
+  { who: "Young person from Al Dhafra", task: "Apply to the crew. Pass the course. Book a shift. Check in.", links: [["/crew", "Youth crew"]], keys: [["GATE18", "Check-in code, gate shift"]], core: true },
+  { who: "Resident who wants to compete", task: "Apply to your emirate's team. Check your status.", links: [["/join", "Apply"], ["/join/status", "Status"]] },
+  { who: "Organiser", task: "See applications, squads, crew shifts and fan pass counts.", links: [["/organiser", "Season book"]], keys: [["0000", "Look only, contacts hidden"]] },
+  { who: "Visitor", task: "See the season's festivals. Plan the trip by train or car.", links: [["/season", "Season"], ["/visit", "Plan a visit"]] },
 ];
 
 const PARTNERS = [
@@ -87,14 +91,10 @@ export default async function JudgesPage() {
         )}
       </header>
 
-      <section className="section judges-main">
-        <div className="section-head">
-          <div>
-            <p className="eyebrow">The main test</p>
-            <h2>A judge&apos;s phone changes the big screen</h2>
-          </div>
-        </div>
-        <div className="judges-main-grid">
+      <section className="judges-main" aria-labelledby="main-test">
+        <div className="judges-task">
+          <p className="eyebrow">The main test</p>
+          <h2 id="main-test">A judge&apos;s phone changes the big screen</h2>
           <ol className="judges-steps">
             <li>Open the <a href="/table" target="_blank" rel="noopener">leaderboard</a> on this screen.</li>
             <li>Open the <a href="/overlay" target="_blank" rel="noopener">broadcast view</a> beside it.</li>
@@ -103,18 +103,20 @@ export default async function JudgesPage() {
             <li>Type a time for each team. Press Publish to leaderboard.</li>
             <li>Watch both screens. They update in a few seconds.</li>
           </ol>
-          <figure className="judges-qr card">
+          <figure className="judges-qr">
             <div dangerouslySetInnerHTML={{ __html: qr }} />
             <figcaption>
               <b>dhafra7.com/judge</b>
-              <span>PIN 1111</span>
+              <span>PIN <code>1111</code></span>
+              <a className="go" href="/judge" target="_blank" rel="noopener">Judge screen <Arrow diagonal /></a>
             </figcaption>
           </figure>
+          <p className="judges-note">
+            The server ranks the teams and gives 7 points to first, down to 1 for last. Ties share points.
+            Save draft keeps a result off the board until it is ready. Publish changes corrects a final result.
+          </p>
         </div>
-        <p className="muted judges-note">
-          The server ranks the teams and gives 7 points to first, down to 1 for last. Ties share points.
-          Save draft keeps a result off the board until it is ready. Publish changes corrects a final result.
-        </p>
+        <LiveBoard />
       </section>
 
       <section className="section">
@@ -124,8 +126,14 @@ export default async function JudgesPage() {
             <h2>Try each person in the system</h2>
           </div>
         </div>
-        <RoleTable title="Start with these 3" roles={ROLES.filter((r) => r.core)} />
-        <RoleTable title="More roles, if you have time" roles={ROLES.filter((r) => !r.core)} />
+        <h3 className="label judges-group">Start with these 3</h3>
+        <div className="judges-core">
+          {ROLES.filter((r) => r.core).map((r, i) => <RoleCard key={r.who} role={r} n={i + 1} />)}
+        </div>
+        <h3 className="label judges-group">More roles, if you have time</h3>
+        <div className="judges-more">
+          {ROLES.filter((r) => !r.core).map((r) => <RoleCard key={r.who} role={r} />)}
+        </div>
       </section>
 
       {live && live.some((c) => c.n > 0) && (
@@ -137,11 +145,11 @@ export default async function JudgesPage() {
             </div>
             <p>Counted now from the database. They include our own tests.</p>
           </div>
-          <div className="judges-counts">
+          <dl className="judges-counts">
             {live.filter((c) => c.n > 0).map((c) => (
-              <div key={c.label} className="card"><b>{c.n}</b><span>{c.label}</span></div>
+              <div key={c.label}><dt>{c.label}</dt><dd>{c.n}</dd></div>
             ))}
-          </div>
+          </dl>
         </section>
       )}
 
@@ -164,7 +172,7 @@ export default async function JudgesPage() {
               <li>Real festivals, dates and train times, with sources.</li>
             </ul>
           </div>
-          <div className="card">
+          <div className="card judges-status-demo">
             <h3>Demo data (clearly marked)</h3>
             <ul>
               <li>The seven teams and their scores.</li>
@@ -190,23 +198,28 @@ export default async function JudgesPage() {
             <h2>Local cafes that said yes</h2>
           </div>
         </div>
-        <div className="judges-partners">
+        <ul className="partner-cards" role="list">
           {PARTNERS.map((p) => (
-            <div key={p.id} className="card judges-partner">
-              <img src={CAFE_LOGOS[p.id]} alt={`${p.name} logo`} width={64} height={64} />
-              <div>
-                <h3>{p.name}</h3>
-                <p>{p.said}</p>
-                <small className="muted">{p.via}</small>
+            <li key={p.id} className="partner-card">
+              <div className="pc-head">
+                <img className="pc-mark" src={CAFE_LOGOS[p.id]} width={64} height={64} alt="" decoding="async" />
+                <div className="pc-title">
+                  <strong className="pc-name">{p.name}</strong>
+                  <span className="pc-tags"><span className="pc-tag is-confirmed">Confirmed partner</span></span>
+                </div>
               </div>
-            </div>
+              <p className="pc-offer">
+                {p.said}
+                <small>{p.via}</small>
+              </p>
+            </li>
           ))}
-        </div>
-        <p className="muted">
+        </ul>
+        <p className="judges-partners-note">
           Each cafe confirmed in writing that it will take part. <a className="go" href={`${REPO_URL}/tree/main/evidence/partnerships/redacted-cafe-confirmations`} target="_blank" rel="noopener">See the messages</a>
         </p>
 
-        <ul className="judges-extra">
+        <ul className="judges-proof">
           <li>Written Liwa tent quote from Alladdin Event Rentals: AED 23,100 (cost proof). <a className="go" href={`${REPO_URL}/tree/main/evidence/sustainability/supplier-quotations`} target="_blank" rel="noopener">Quote</a></li>
         </ul>
       </section>
@@ -215,31 +228,23 @@ export default async function JudgesPage() {
   );
 }
 
-function RoleTable({ title, roles }: { title: string; roles: Role[] }) {
+function RoleCard({ role, n }: { role: Role; n?: number }) {
   return (
-    <>
-      <h3 className="judges-roles-title">{title}</h3>
-      <div className="table-wrap">
-        <table className="judges-roles">
-          <thead>
-            <tr><th>Who</th><th>What to do</th><th>Open</th><th>PIN or code</th></tr>
-          </thead>
-          <tbody>
-            {roles.map((r) => (
-              <tr key={r.who}>
-                <th scope="row">{r.who}</th>
-                <td>{r.task}</td>
-                <td>
-                  {r.links.map(([href, label]) => (
-                    <a key={href} className="go" href={href} target="_blank" rel="noopener">{label}</a>
-                  ))}
-                </td>
-                <td><code>{r.key}</code></td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+    <article>
+      <h4>{n && <span className="step">{n}</span>}{role.who}</h4>
+      <p>{role.task}</p>
+      {role.keys ? (
+        <ul className="judges-pins">
+          {role.keys.map(([code, note]) => <li key={code}><code>{code}</code>{note}</li>)}
+        </ul>
+      ) : (
+        <p className="judges-nopin">No PIN</p>
+      )}
+      <div className="judges-links">
+        {role.links.map(([href, label]) => (
+          <a key={href} className="go" href={href} target="_blank" rel="noopener">{label} <Arrow diagonal /></a>
+        ))}
       </div>
-    </>
+    </article>
   );
 }

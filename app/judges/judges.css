@@ -1,47 +1,94 @@
-/* For the judges: one page that opens every screen */
+/* For the judges: one complete task first, then every role */
 .judges-page .judges-extra { display: flex; flex-wrap: wrap; gap: 10px; }
-.judges-page .judges-main-grid { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 32px; align-items: start; }
-.judges-page .judges-steps { margin: 0; padding-inline-start: 22px; display: grid; gap: 12px; font-size: 18px; line-height: 1.5; }
-.judges-page .judges-steps a { color: var(--rust); text-decoration: underline; }
-.judges-page .judges-qr { margin: 0; display: grid; gap: 14px; justify-items: center; text-align: center; }
-.judges-page .judges-qr svg { width: 200px; height: 200px; display: block; }
-.judges-page .judges-qr figcaption { display: grid; gap: 4px; font-size: 15px; }
-.judges-page .judges-qr figcaption span { color: var(--body); }
-.judges-page .judges-note { margin-top: 20px; max-width: 70ch; }
-.judges-page .judges-roles th[scope="row"] { white-space: nowrap; }
-.judges-page .judges-roles td:nth-child(3) { white-space: nowrap; }
-.judges-page .judges-roles td:nth-child(3) .go { margin-inline-end: 14px; }
-.judges-page .judges-roles tbody tr + tr { border-top: 1px solid var(--line); }
-.judges-page .judges-roles code { white-space: normal; font-size: 14px; }
-.judges-page .judges-counts { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
-.judges-page .judges-counts .card { display: grid; gap: 6px; padding: 18px; margin: 0; }
-.judges-page .judges-counts b { font-family: var(--display); font-size: 40px; font-weight: 400; color: var(--night); line-height: 1; }
-.judges-page .judges-counts span { color: var(--body); font-size: 14px; }
-.judges-page .judges-status { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: var(--gutter); }
-.judges-page .judges-status .judges-status-done { border-top: 4px solid var(--sun); }
-.judges-page .judges-status .judges-status-done ul { font-size: 1.05em; }
-.judges-page .judges-status .card { margin: 0; }
-.judges-page .judges-status h3 { font-size: 19px; margin-bottom: 10px; }
-.judges-page .judges-status ul { margin: 0; padding-inline-start: 18px; display: grid; gap: 6px; color: var(--body); }
+
+/* The main test: the steps and the QR code on the left, the live standings on the right */
+.judges-main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(340px, .82fr); gap: var(--gutter); align-items: stretch; }
+.judges-task { display: flex; flex-direction: column; background: white; border: 1px solid var(--line); border-top: 7px solid var(--sun); padding: clamp(22px, 2.6vw, 32px); }
+.judges-task h2 { margin-top: 8px; font-size: clamp(28px, 2.8vw, 40px); }
+.judges-steps { margin: 16px 0 0; padding-inline-start: 24px; display: grid; gap: 9px; font-size: 17px; line-height: 1.5; }
+.judges-steps li::marker { font-weight: 800; color: var(--rust); }
+.judges-steps a { color: var(--rust); text-decoration: underline; text-underline-offset: 3px; }
+.judges-page :is(.judges-steps, .judges-qr, .judges-pins) code { padding: 1px 7px; border: 1px solid var(--edge); background: var(--paper); color: var(--night); font: 700 13px/1.5 ui-monospace, monospace; letter-spacing: .04em; }
+.judges-qr { display: flex; align-items: center; gap: 18px; margin: 22px 0 0; padding-top: 20px; border-top: 1px dashed var(--edge); }
+.judges-qr > div { flex: none; width: 132px; height: 132px; padding: 8px; background: white; border: 1px solid var(--line); }
+.judges-qr svg { display: block; width: 100%; height: 100%; }
+.judges-qr figcaption { display: grid; justify-items: start; gap: 4px; min-width: 0; }
+.judges-qr b { font-size: 18px; line-height: 1.3; color: var(--night); overflow-wrap: anywhere; }
+.judges-qr span { color: var(--body); font-size: 15px; }
+.judges-qr .go { min-height: 40px; }
+.judges-note { margin-top: auto; padding-top: 18px; color: var(--body); font-size: 14px; line-height: 1.55; }
+
+.judges-board { --night: #160804; --soft: #ffc199; display: flex; flex-direction: column; padding: clamp(22px, 2.5vw, 30px); color: white; background: radial-gradient(70% 60% at 90% 0%, rgba(217, 83, 30, .22), transparent 70%), var(--night); border-top: 7px solid var(--sun); }
+.judges-board > header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+.judges-board .eyebrow { color: var(--soft); font-size: 11px; }
+.judges-board h3 { margin-top: 6px; color: white; font: 400 clamp(28px, 2.6vw, 38px)/1.1 var(--display); text-transform: uppercase; }
+.judges-board > header > span { padding-top: 6px; color: #f0d7c9; font-size: 12px; white-space: nowrap; }
+.judges-board-status { margin-bottom: 8px; color: #ffd7b7; font-size: 14px; }
+.judges-board .mb-board { --mb-row: 50px; border-top: 1px solid #ffffff30; }
+.judges-board .mb-name { font-size: 15px; }
+.judges-board > footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 18px; margin-top: auto; padding-top: 14px; }
+.judges-board .go { min-height: 44px; color: var(--soft); font-size: 13px; }
+
+/* Roles: three core cards first, then the rest as a quieter row */
+.judges-group { margin: 0 0 10px; color: var(--rust); }
+.judges-core + .judges-group { margin-top: 28px; color: var(--body); }
+.judges-core { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+.judges-core article { display: flex; flex-direction: column; gap: 8px; padding: 20px; background: white; border: 1px solid var(--line); border-top: 4px solid var(--sun); }
+.judges-core h4 { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 720; letter-spacing: -.02em; color: var(--night); }
+.judges-more { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); background: white; border: 1px solid var(--line); }
+.judges-more article { display: flex; flex-direction: column; gap: 6px; padding: 16px; }
+.judges-more article + article { border-inline-start: 1px solid var(--line); }
+.judges-more h4 { font-size: 16px; font-weight: 720; letter-spacing: -.01em; color: var(--night); }
+.judges-page :is(.judges-core, .judges-more) :is(h4, p) { margin: 0; }
+.judges-page :is(.judges-core, .judges-more) p { color: var(--body); font-size: 14.5px; line-height: 1.45; }
+.judges-pins { list-style: none; margin: 2px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; color: var(--body); font-size: 13px; }
+.judges-pins li { display: inline-flex; align-items: center; gap: 6px; }
+.judges-page .judges-nopin { font-size: 13px; }
+.judges-links { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: auto; }
+.judges-links .go { min-height: 40px; font-size: 13px; }
+
+/* What the site has recorded, as one strip */
+.judges-counts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin: 0; background: white; border: 1px solid var(--line); overflow: hidden; }
+.judges-counts > div { display: flex; flex-direction: column-reverse; gap: 4px; padding: 14px 16px; box-shadow: -1px -1px 0 var(--line); }
+.judges-counts dd { margin: 0; font: 400 34px/1 var(--display); color: var(--night); }
+.judges-counts dt { color: var(--body); font-size: 13px; line-height: 1.3; }
+
+/* Where it stands: what is done leads */
+.judges-status { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: var(--gutter); }
+.judges-status .card { margin: 0; border-top: 4px solid var(--edge); }
+.judges-status .judges-status-done { border-top-color: var(--positive); }
+.judges-status .judges-status-demo { border-top-color: var(--sun); }
+.judges-status .judges-status-done ul { font-size: 1.05em; }
+.judges-status h3 { font-size: 19px; margin-bottom: 10px; }
+.judges-status ul { margin: 0; padding-inline-start: 18px; display: grid; gap: 6px; color: var(--body); }
+
+/* Partner cafes use the shared partner cards; the quote's source sits a little lower */
+.judges-page .pc-offer small { margin-top: 8px; }
+.judges-partners-note { margin-top: 14px; color: var(--body); }
+.judges-proof { margin: 14px 0 0; padding-inline-start: 18px; display: grid; gap: 8px; }
+.judges-page :is(.judges-partners-note, .judges-proof) .go { display: inline; }
+
+@media (max-width: 1000px) {
+  .judges-core { grid-template-columns: 1fr; gap: 12px; }
+  .judges-more { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .judges-more article { border-top: 1px solid var(--line); }
+  .judges-more article:nth-child(-n+2) { border-top: 0; }
+  .judges-more article:nth-child(odd) { border-inline-start: 0; }
+}
 @media (max-width: 900px) {
-  .judges-page .judges-main-grid { grid-template-columns: 1fr; }
-  .judges-page .judges-counts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .judges-page .judges-status { grid-template-columns: 1fr; }
-  .judges-page .judges-roles th[scope="row"], .judges-page .judges-roles td:nth-child(3) { white-space: normal; }
+  .judges-main { grid-template-columns: 1fr; }
+  .judges-status { grid-template-columns: 1fr; }
 }
-@media (max-width: 480px) {
-  .judges-page .judges-roles { font-size: clamp(12px, 3.75vw, 15px); }
-  .judges-page .judges-roles :is(td, th) { padding-inline: 3px; }
-  .judges-page .judges-roles code { overflow-wrap: normal; font-size: inherit; }
-  .judges-page .judges-roles td:nth-child(3) .go { display: flex; margin-inline-end: 0; font-size: inherit; }
+@media (max-width: 700px) {
+  .judges-task, .judges-board { margin-inline: calc(-1 * var(--pad)); border-inline: 0; }
+  .judges-steps { font-size: 16px; }
+  .judges-board .mb-board { --mb-row: 44px; }
+  .judges-qr > div { width: 104px; height: 104px; }
+  .judges-core article { padding: 16px; }
+  .judges-more { grid-template-columns: 1fr; }
+  .judges-more article, .judges-more article:nth-child(-n+2) { border-top: 1px solid var(--line); border-inline-start: 0; padding: 12px 14px; }
+  .judges-more article:first-child { border-top: 0; }
+  .judges-counts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .judges-counts > div { padding: 10px 12px; }
+  .judges-counts dd { font-size: 28px; }
 }
-
-.judges-roles-title { margin: 1.5rem 0 0.5rem; font-size: 1.05rem; }
-
-.judges-page .judges-partners { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); margin-bottom: 12px; }
-.judges-page .judges-partner { display: flex; gap: 16px; align-items: flex-start; margin: 0; }
-.judges-page .judges-partner img { width: 64px; height: 64px; border-radius: 50%; flex: none; }
-.judges-page .judges-partner h3 { font-size: 19px; margin: 0 0 6px; }
-.judges-page .judges-partner p { margin: 0 0 6px; }
-@media (max-width: 900px) { .judges-page .judges-partners { grid-template-columns: 1fr; } }
-.judges-page .judges-extra { margin: 18px 0 0; padding-inline-start: 18px; display: grid; gap: 8px; }
