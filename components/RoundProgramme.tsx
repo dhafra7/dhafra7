@@ -1,5 +1,7 @@
 import Arrow from "@/components/Arrow";
 import ChallengeCard, { type PhotoCredit } from "@/components/ChallengeCard";
+import { locale } from "@/lib/i18n";
+import { getT } from "@/lib/i18n/server";
 import type { Challenge, Round } from "@/lib/types";
 
 // Photo credits, shown in each challenge's details. Photos under the Pexels License need none.
@@ -19,36 +21,37 @@ const PHOTO_CREDIT: Record<string, PhotoCredit> = {
 };
 
 // The current round: date strip and its three challenges. Shown on the season page.
-export default function RoundProgramme({ round, challenges }: { round: Round; challenges: Challenge[] }) {
+export default async function RoundProgramme({ round, challenges }: { round: Round; challenges: Challenge[] }) {
+  const t = await getT();
   const start = new Date(round.startsOn);
   const end = new Date(round.endsOn);
-  const month = end.toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" });
+  const month = end.toLocaleDateString(locale(t.lang), { month: t.lang === "ar" ? "long" : "short", year: "numeric", timeZone: "UTC" });
   const map = `https://www.google.com/maps?q=${round.lat},${round.lng}`;
   return (
     <>
-      <section className="home-fixture" aria-label="Next round">
+      <section className="home-fixture" aria-label={t("Next round")}>
         <div className="wrap">
           <div className="date">
-            <b>{start.getUTCDate()}–{end.getUTCDate()}</b>
+            <b dir="ltr">{start.getUTCDate()}–{end.getUTCDate()}</b>
             <span className="label">{month}</span>
           </div>
           <div className="event">
             <div className="row">
-              <h2>{round.name}</h2>
-              {round.isSimulation && <span className="badge simulation">Test round</span>}
+              <h2>{t(round.name)}</h2>
+              {round.isSimulation && <span className="badge simulation">{t("Test round")}</span>}
             </div>
-            <p>{round.festival}</p>
+            <p>{t(round.festival)}</p>
           </div>
           <div className="venue">
-            <b className="label">Place</b>
-            <a href={map} target="_blank" rel="noreferrer">{round.venue} <Arrow diagonal /></a>
+            <b className="label">{t("Place")}</b>
+            <a href={map} target="_blank" rel="noreferrer">{t(round.venue)} <Arrow diagonal /></a>
           </div>
         </div>
       </section>
       <div className="wrap">
         <section className="home-round home-round-solo section">
           <div className="section-head">
-            <h2>The 3 challenges</h2>
+            <h2>{t("The 3 challenges")}</h2>
           </div>
           <div className="posters">
             {challenges.map((c) => <ChallengeCard key={c.id} challenge={c} credit={PHOTO_CREDIT[c.id]} />)}

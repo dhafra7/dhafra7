@@ -2,8 +2,11 @@
 import { useEffect, useRef, useState } from "react";
 import Arrow from "@/components/Arrow";
 import { TeamMascot } from "@/components/EmirateIcon";
+import { useT } from "@/components/LangProvider";
 import { postJson } from "@/components/live";
+import { emirateName, teamName } from "@/lib/i18n";
 import { STATUS_LABEL } from "@/components/status";
+import { digitsText } from "@/lib/text";
 import type { Challenge, ChallengeResult, Emirate } from "@/lib/types";
 import "./judge.css";
 
@@ -46,6 +49,7 @@ export default function JudgePage() {
   const [busy, setBusy] = useState(false);
   const [restoring, setRestoring] = useState(false);
   const pinInput = useRef<HTMLInputElement>(null);
+  const t = useT();
 
   // Sign back in after a reload, or keep digits typed before the page finished loading.
   useEffect(() => {
@@ -126,13 +130,13 @@ export default function JudgePage() {
         continue;
       }
       const [m = "", sec = ""] = v.split(":");
-      const mins = m.trim();
-      const secs = sec.trim();
+      const mins = digitsText(m, 20);
+      const secs = digitsText(sec, 20);
       if (mins === "" && secs === "") continue;
       const minsValid = mins === "" || Number.isFinite(Number(mins));
       const secsValid = secs === "" || Number.isFinite(Number(secs));
       if (!minsValid || !secsValid) {
-        entries.push({ teamId, raw: minsValid ? secs : mins });
+        entries.push({ teamId, raw: `${mins}:${secs}` });
         continue;
       }
       if (secs !== "" && Number(secs) >= 60) {
@@ -172,7 +176,7 @@ export default function JudgePage() {
   if (!session && restoring) {
     return (
       <main className="judge-page">
-        <p className="muted" role="status">Signing you back in…</p>
+        <p className="muted" role="status">{t("Signing you back in…")}</p>
       </main>
     );
   }
@@ -181,24 +185,24 @@ export default function JudgePage() {
     return (
       <main className="judge-page">
         <header className="page-header">
-          <p className="eyebrow">For judges</p>
-          <h1>Judge sign-in</h1>
+          <p className="eyebrow">{t("For judges")}</p>
+          <h1>{t("Judge sign-in")}</h1>
           <p className="lead">
-            The organiser gives each judge a PIN.
+            {t("The organiser gives each judge a PIN.")}
           </p>
         </header>
         <div className="sheet pin-form">
           <div className="pin-tests" role="group" aria-labelledby="pin-tests-title">
-            <h2 id="pin-tests-title" className="label">Test round</h2>
+            <h2 id="pin-tests-title" className="label">{t("Test round")}</h2>
             {TEST_PINS.map(([p, title]) => (
               <button type="button" key={p} disabled={busy} onClick={() => { setPin(p); signIn(p); }}>
-                <span>{title}</span><code>PIN {p}</code><Arrow />
+                <span>{t(title)}</span><code>{t("PIN {pin}", { pin: p })}</code><Arrow />
               </button>
             ))}
           </div>
           <form onSubmit={login}>
             <label className="field" htmlFor="judge-pin">
-              Or enter your PIN
+              {t("Or enter your PIN")}
               <input
                 id="judge-pin"
                 ref={pinInput}
@@ -210,10 +214,10 @@ export default function JudgePage() {
                 aria-invalid={error ? "true" : undefined}
               />
             </label>
-            {error && <p className="error" role="alert">{error}</p>}
+            {error && <p className="error" role="alert">{t(error)}</p>}
             <div className="send">
               <button type="submit" className="btn" disabled={busy}>
-                {busy ? "Checking…" : "Sign in"}
+                {t(busy ? "Checking…" : "Sign in")}
               </button>
             </div>
           </form>
@@ -222,24 +226,24 @@ export default function JudgePage() {
     );
   }
 
-  const placeholder = challenge?.scoringMode === "points" ? "0–100" : "place 1–7";
-  const hint =
+  const placeholder = t(challenge?.scoringMode === "points" ? "0–100" : "place 1–7");
+  const hint = t(
     challenge?.scoringMode === "time"
       ? "Fastest wins. Type each team's time in minutes and seconds, for example 2 min 34 sec."
       : challenge?.scoringMode === "points"
         ? "Highest wins. Type the final score (0 to 100)."
-        : "Type the place, 1 to 7.";
+        : "Type the place, 1 to 7.");
 
   return (
     <main className="judge-page">
       <header className="page-header">
-        <p className="eyebrow">Judge, {session.judge.role}</p>
-        <h1>{session.judge.name}</h1>
-        <button type="button" className="link-btn" onClick={signOut}>Sign out</button>
+        <p className="eyebrow">{t("Judge, {role}", { role: t(session.judge.role) })}</p>
+        <h1>{t(session.judge.name)}</h1>
+        <button type="button" className="link-btn" onClick={signOut}>{t("Sign out")}</button>
       </header>
 
       {session.challenges.length > 1 && (
-        <div className="judge-tabs" role="group" aria-label="Assigned challenges">
+        <div className="judge-tabs" role="group" aria-label={t("Assigned challenges")}>
           {session.challenges.map((c) => (
             <button
               key={c.id}
@@ -247,51 +251,51 @@ export default function JudgePage() {
               className={`btn small ${challenge?.id === c.id ? "" : "secondary"}`}
               onClick={() => pick(c)}
             >
-              C{c.order} {c.title}
+              C{c.order} {t(c.title)}
             </button>
           ))}
         </div>
       )}
 
       {challenge && (
-        <section className="sheet judge-sheet" aria-label={`Score C${challenge.order} ${challenge.title}`}>
+        <section className="sheet judge-sheet" aria-label={t("Score C{n} {challenge}", { n: challenge.order, challenge: t(challenge.title) })}>
           <div className="judge-sheet-head">
             <div className="judge-sheet-title">
               <span className="step">C{challenge.order}</span>
-              <h2>{challenge.title}</h2>
+              <h2>{t(challenge.title)}</h2>
             </div>
-            <span className={`badge ${challenge.status}`}>{challenge.status === "live" ? "Draft" : STATUS_LABEL[challenge.status]}</span>
+            <span className={`badge ${challenge.status}`}>{t(challenge.status === "live" ? "Draft" : STATUS_LABEL[challenge.status])}</span>
           </div>
 
           <div className="notice judge-hint">
-            <span className="judge-unit">Unit: {challenge.unit}</span>
-            <span>{hint} Same result = same points.</span>
+            <span className="judge-unit">{t("Unit: {unit}", { unit: t(challenge.unit) })}</span>
+            <span>{hint} {t("Same result = same points.")}</span>
           </div>
 
           <div className="judge-rows">
-            {session.teams.map((t) => (
-              <div className="judge-row" key={t.id}>
-                <label className="judge-team-label" htmlFor={`score-${t.id}`}>
-                  <TeamMascot emirate={t.emirate} size={30} />
+            {session.teams.map((team) => (
+              <div className="judge-row" key={team.id}>
+                <label className="judge-team-label" htmlFor={`score-${team.id}`}>
+                  <TeamMascot emirate={team.emirate} size={30} />
                   <span>
-                    <span className="emirate">{t.emirate}</span>
-                    <small>{t.name}</small>
+                    <span className="emirate">{emirateName(team.emirate, t.lang)}</span>
+                    <small>{teamName(team.name, t.lang)}</small>
                   </span>
                 </label>
                 {challenge.scoringMode === "time" ? (() => {
-                  const [mins = "", secs = ""] = (values[t.id] ?? "").split(":");
+                  const [mins = "", secs = ""] = (values[team.id] ?? "").split(":");
                   const setPart = (part: "min" | "sec", x: string) => {
-                    setValues({ ...values, [t.id]: part === "min" ? `${x}:${secs}` : `${mins}:${x}` });
+                    setValues({ ...values, [team.id]: part === "min" ? `${x}:${secs}` : `${mins}:${x}` });
                     if (note?.kind === "success" && note.open) setNote({ ...note, open: false });
                   };
                   return (
-                    <span className="judge-time-inputs">
+                    <span className="judge-time-inputs" dir="ltr">
                       <input
-                        id={`score-${t.id}`}
+                        id={`score-${team.id}`}
                         className="judge-score-input"
                         inputMode="numeric"
-                        placeholder="min"
-                        aria-label={`${t.emirate} minutes`}
+                        placeholder={t("min")}
+                        aria-label={t("{emirate} minutes", { emirate: emirateName(team.emirate, t.lang) })}
                         value={mins}
                         onChange={(e) => setPart("min", e.target.value)}
                       />
@@ -299,8 +303,8 @@ export default function JudgePage() {
                       <input
                         className="judge-score-input"
                         inputMode="decimal"
-                        placeholder="sec"
-                        aria-label={`${t.emirate} seconds`}
+                        placeholder={t("sec")}
+                        aria-label={t("{emirate} seconds", { emirate: emirateName(team.emirate, t.lang) })}
                         value={secs}
                         onChange={(e) => setPart("sec", e.target.value)}
                       />
@@ -308,13 +312,13 @@ export default function JudgePage() {
                   );
                 })() : (
                   <input
-                    id={`score-${t.id}`}
+                    id={`score-${team.id}`}
                     className="judge-score-input"
                     inputMode="decimal"
                     placeholder={placeholder}
-                    value={values[t.id] ?? ""}
+                    value={values[team.id] ?? ""}
                     onChange={(e) => {
-                      setValues({ ...values, [t.id]: e.target.value });
+                      setValues({ ...values, [team.id]: e.target.value });
                       if (note?.kind === "success" && note.open) setNote({ ...note, open: false });
                     }}
                   />
@@ -327,12 +331,12 @@ export default function JudgePage() {
           <div
             className={`send sticky judge-bar${challenge.status === "final" ? " is-final" : ""}`}
             role="group"
-            aria-label="Save or publish scores"
+            aria-label={t("Save or publish scores")}
           >
             <div className="judge-note" data-open={note?.open || undefined}>
               <div className="judge-note-body">
-                <div role="status">{note?.kind === "success" && <p key={note.id} className="success">{note.text}</p>}</div>
-                <div role="alert">{note?.kind === "error" && <p key={note.id} className="error">{note.text}</p>}</div>
+                <div role="status">{note?.kind === "success" && <p key={note.id} className="success">{t(note.text)}</p>}</div>
+                <div role="alert">{note?.kind === "error" && <p key={note.id} className="error">{t(note.text)}</p>}</div>
               </div>
             </div>
             <button
@@ -342,20 +346,20 @@ export default function JudgePage() {
               inert={challenge.status === "final"}
               onClick={() => save(false)}
             >
-              Save draft
+              {t("Save draft")}
             </button>
             <button type="button" className="btn judge-publish" disabled={busy} onClick={() => save(true)}>
-              <span className="judge-publish-label">Publish to leaderboard</span>
-              <span className="judge-publish-label">Publish changes</span>
+              <span className="judge-publish-label">{t("Publish to leaderboard")}</span>
+              <span className="judge-publish-label">{t("Publish changes")}</span>
             </button>
           </div>
 
           <div className="judge-foot">
             <small>
-              Made a mistake? Change the number and publish again.
+              {t("Made a mistake? Change the number and publish again.")}
             </small>
             <a className="go" href="/table" target="_blank" rel="noreferrer">
-              Open the leaderboard in a new tab <Arrow diagonal />
+              {t("Open the leaderboard in a new tab")} <Arrow diagonal />
             </a>
           </div>
         </section>

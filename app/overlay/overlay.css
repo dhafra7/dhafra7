@@ -497,7 +497,7 @@ main.overlay {
 .overlay .ov-dunes {
   position: fixed;
   width: 120vmin;
-  right: -18vmin;
+  inset-inline-end: -18vmin;
   bottom: -30vmin;
   color: rgba(255, 193, 153, .05);
   stroke-width: 1.1px;
@@ -682,4 +682,16 @@ main.overlay {
   .overlay .ov-dunes, .overlay .ov-beacon::after, .overlay .ov-updated,
   .overlay .ov-delta, .overlay .ov-ch-dot.is-live { animation: none !important; }
   .overlay .ov-fill { transition: none !important; }
+}
+
+/* Right to left: the rail, tint and telemetry bars mirror. */
+[dir="rtl"] .overlay .ov-live-board tbody tr {
+  --row-tint: linear-gradient(270deg, color-mix(in srgb, var(--team) 16%, transparent), transparent 38%);
+  box-shadow: inset calc(-1 * max(5px, calc(.26 * var(--u)))) 0 0 var(--team-glow);
+}
+[dir="rtl"] .overlay .ov-track { transform: skewX(18deg); }
+[dir="rtl"] .overlay .ov-fill { background: linear-gradient(270deg, var(--team), var(--team-glow)); }
+[dir="rtl"] .overlay .ov-live-board tbody tr.first {
+  --row-tint: linear-gradient(270deg, rgba(242, 176, 53, .16), rgba(232, 86, 30, .06) 65%, rgba(242, 176, 53, .08));
+  box-shadow: inset calc(-1 * max(5px, calc(.26 * var(--u)))) 0 0 var(--gold), inset 0 0 0 1px rgba(242, 176, 53, .28);
 }

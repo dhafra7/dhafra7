@@ -339,3 +339,4 @@
 @media (max-width: 520px) {
   .judge-page .pin-tests button { min-height: 54px; padding-inline: 12px; gap: 8px; font-size: 15px; }
 }
+[dir="rtl"] .judge-page .pin-tests button:hover { box-shadow: inset -4px 0 0 var(--sun); }

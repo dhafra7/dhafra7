@@ -4,6 +4,8 @@ import Link from "next/link";
 import { usePathname, useSelectedLayoutSegment } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Arrow from "./Arrow";
+import { useT } from "./LangProvider";
+import LanguageSwitch from "./LanguageSwitch";
 
 const REDUCE = "(prefers-reduced-motion: reduce)";
 const MENU_CLOSE_MS = 210;
@@ -64,6 +66,7 @@ function Nav({ path }: { path: string }) {
   const openRef = useRef(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const rafRef = useRef<number | null>(null);
+  const t = useT();
 
   const clearPending = useCallback(() => {
     if (timerRef.current) {
@@ -142,17 +145,20 @@ function Nav({ path }: { path: string }) {
 
   function navLink([href, title]: string[]) {
     const current = path === href ? "page" : path.startsWith(href + "/") ? "location" : undefined;
-    return <Link key={href} href={href} aria-current={current}>{title}</Link>;
+    return <Link key={href} href={href} aria-current={current}>{t(title)}</Link>;
   }
 
   return (
     <>
-      <nav className="desktop-nav" aria-label="Main">{primary.map(navLink)}</nav>
+      <nav className="desktop-nav" aria-label={t("Main")}>{primary.map(navLink)}</nav>
+      <LanguageSwitch className="mast-lang" />
       {path === "/join" ? (
-        <Link href="/join/status" className="btn">Check status <Arrow /></Link>
+        <Link href="/join/status" className="btn">{t("Check status")} <Arrow /></Link>
       ) : (
-        <Link href="/join" className="btn" aria-label="Apply to compete">
-          <span>Apply<span className="apply-suffix"> to compete</span></span> <Arrow />
+        <Link href="/join" className="btn" aria-label={t("Apply to compete")}>
+          {t.lang === "ar"
+            ? <span>قدّم<span className="apply-suffix"> للمنافسة</span></span>
+            : <span>Apply<span className="apply-suffix"> to compete</span></span>} <Arrow />
         </Link>
       )}
       <details
@@ -161,16 +167,17 @@ function Nav({ path }: { path: string }) {
         data-enhanced={enhanced ? "true" : undefined}
         data-open={menuOpen ? "true" : undefined}
       >
-        <summary aria-label="Menu" onClick={onSummaryClick}>
+        <summary aria-label={t("Menu")} onClick={onSummaryClick}>
           <span className="menu-bars" aria-hidden="true">
             <span />
             <span />
             <span />
           </span>
         </summary>
-        <nav aria-label="Main" onClick={() => closeMenu(true)}>
+        <nav aria-label={t("Main")} onClick={() => closeMenu(true)}>
           {primary.map(navLink)}
           {extra.map(navLink)}
+          <LanguageSwitch />
         </nav>
       </details>
     </>

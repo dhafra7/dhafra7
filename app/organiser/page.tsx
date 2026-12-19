@@ -1,7 +1,9 @@
 "use client";
 import { useRef, useState } from "react";
 import { TeamMascot } from "@/components/EmirateIcon";
+import { useT } from "@/components/LangProvider";
 import { postJson, useTypedEarly } from "@/components/live";
+import { emirateName, locale, teamName, type T } from "@/lib/i18n";
 import { STATUS_LABEL } from "@/components/status";
 import {
   AVAILABILITY,
@@ -50,6 +52,10 @@ export default function OrganiserPage() {
   const [book, setBook] = useState<Book | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const t = useT();
+  const seedIn = (v: string) => (t.lang === "ar" && SEEDS.includes(v) ? t(v) : v);
+  const seedOut = (v: string) => (t.lang === "ar" && SEEDS.find((x) => t(x) === v)) || v;
+  const when = (iso: string) => new Date(iso).toLocaleString(locale(t.lang), { timeZone: "Asia/Dubai" });
 
   async function openDoc(docId: string) {
     const { ok, data } = await postJson<{ name: string; type: string; data: string }>("/api/organiser", {
@@ -75,10 +81,10 @@ export default function OrganiserPage() {
     return (
       <main className="organiser-page">
         <header className="page-header">
-          <p className="eyebrow">Staff only</p>
-          <h1>Organiser</h1>
+          <p className="eyebrow">{t("Staff only")}</p>
+          <h1>{t("Organiser")}</h1>
           <p className="lead">
-            Open the event dashboard. Review applications, manage teams and challenges, see staff schedules, and read messages.
+            {t("Open the event dashboard. Review applications, manage teams and challenges, see staff schedules, and read messages.")}
           </p>
         </header>
         <form
@@ -89,7 +95,7 @@ export default function OrganiserPage() {
           }}
         >
           <label className="field" htmlFor="org-pin">
-            Organiser PIN
+            {t("Organiser PIN")}
             <input
               id="org-pin"
               ref={pinInput}
@@ -102,13 +108,13 @@ export default function OrganiserPage() {
               autoFocus
             />
           </label>
-          {error && <p className="error" role="alert">{error}</p>}
+          {error && <p className="error" role="alert">{t(error)}</p>}
           <div className="send">
             <button type="submit" className="btn" disabled={busy}>
-              {busy ? "Opening…" : "Open event dashboard"}
+              {t(busy ? "Opening…" : "Open event dashboard")}
             </button>
           </div>
-          <small className="org-signin-hint">Judges and testers: use PIN 0000. It shows the book with names and contacts hidden, and cannot change anything.</small>
+          <small className="org-signin-hint">{t("Judges and testers: use PIN 0000. It shows the book with names and contacts hidden, and cannot change anything.")}</small>
         </form>
       </main>
     );
@@ -126,20 +132,20 @@ export default function OrganiserPage() {
   return (
     <main className="organiser-page">
       <header className="page-header">
-        <p className="eyebrow">Organiser</p>
-        <h1>Event dashboard</h1>
-        {book.demo && <p className="notice">Demo view. Names and contacts are hidden. Buttons that change data are switched off for this PIN.</p>}
+        <p className="eyebrow">{t("Organiser")}</p>
+        <h1>{t("Event dashboard")}</h1>
+        {book.demo && <p className="notice">{t("Demo view. Names and contacts are hidden. Buttons that change data are switched off for this PIN.")}</p>}
       </header>
 
-      <div className="org-toolbar" role="toolbar" aria-label="Event dashboard controls">
+      <div className="org-toolbar" role="toolbar" aria-label={t("Event dashboard controls")}>
         <div className="org-toolbar-group">
           <button type="button" className="btn small secondary" disabled={busy} onClick={() => act("view")}>
-            Refresh
+            {t("Refresh")}
           </button>
           <button type="button" className="btn small secondary" onClick={download}>
-            Export JSON
+            {t("Export JSON")}
           </button>
-          <span className="org-storage">Storage: {book.storage}</span>
+          <span className="org-storage">{t("Storage: {storage}", { storage: t.soft(book.storage) })}</span>
         </div>
 {!book.demo && (
         <div className="org-toolbar-danger">
@@ -150,39 +156,39 @@ export default function OrganiserPage() {
             onClick={() => {
               if (
                 confirm(
-                  "Reset the simulation? All registrations, scores, crew and feedback will be wiped. Team applications are kept.",
+                  t("Reset the simulation? All registrations, scores, crew and feedback will be wiped. Team applications are kept."),
                 )
               ) {
                 act("reset");
               }
             }}
           >
-            Reset simulation
+            {t("Reset simulation")}
           </button>
         </div>
         )}
       </div>
 
-      <nav className="org-index" aria-label="Event dashboard sections">
-        <a href="#org-selection">Team selection <span>{book.applications.length}</span></a>
-        <a href="#org-teams">Teams <span>{book.teams.length}</span></a>
-        <a href="#org-judges">Judges <span>{book.challenges.length}</span></a>
-        <a href="#org-crew">Youth crew <span>{book.applicants.length}</span></a>
-        <a href="#org-roster">Roster <span>{book.shifts.length}</span></a>
-        <a href="#org-fan">Fan pass <span>{book.fan.redemptions.length}</span></a>
-        <a href="#org-messages">Messages <span>{book.messages.length}</span></a>
-        <a href="#org-feedback">Feedback <span>{book.feedback.length}</span></a>
+      <nav className="org-index" aria-label={t("Event dashboard sections")}>
+        <a href="#org-selection">{t("Team selection")} <span>{book.applications.length}</span></a>
+        <a href="#org-teams">{t("Teams")} <span>{book.teams.length}</span></a>
+        <a href="#org-judges">{t("Judges")} <span>{book.challenges.length}</span></a>
+        <a href="#org-crew">{t("Youth crew")} <span>{book.applicants.length}</span></a>
+        <a href="#org-roster">{t("Roster")} <span>{book.shifts.length}</span></a>
+        <a href="#org-fan">{t("Fan pass")} <span>{book.fan.redemptions.length}</span></a>
+        <a href="#org-messages">{t("Messages")} <span>{book.messages.length}</span></a>
+        <a href="#org-feedback">{t("Feedback")} <span>{book.feedback.length}</span></a>
       </nav>
 
-      {error && <p className="error" role="alert">{error}</p>}
+      {error && <p className="error" role="alert">{t(error)}</p>}
 
       <section className="section org-section" id="org-selection">
         <div className="section-head">
-          <h2>Team selection ({count(book.applications.length, "application")})</h2>
+          <h2>{t("Team selection ({n})", { n: count(t, book.applications.length, "application") })}</h2>
         </div>
         <p className="org-section-lead">
-          Shortlist people for a trial, then select {SQUAD_MIN} to {SQUAD_MAX} per emirate and make one of them captain.
-          Announcing the squad puts it on the leaderboard. {count(book.applications.filter((a) => a.from === "survey").length, "team application")} and {count(book.applicants.filter((a) => a.from === "survey").length, "crew application")} came from the survey.
+          {t("Shortlist people for a trial, then select {min} to {max} per emirate and make one of them captain. Announcing the squad puts it on the leaderboard.", { min: SQUAD_MIN, max: SQUAD_MAX })}{" "}
+          {t("{teams} and {crew} came from the survey.", { teams: count(t, book.applications.filter((a) => a.from === "survey").length, "team application"), crew: count(t, book.applicants.filter((a) => a.from === "survey").length, "crew application") })}
         </p>
 
         <div className="org-squads">
@@ -195,29 +201,29 @@ export default function OrganiserPage() {
             return (
               <article className="org-board" key={e}>
                 <div className="org-board-head">
-                  <h3><TeamMascot emirate={e} size={26} />{e}</h3>
+                  <h3><TeamMascot emirate={e} size={26} />{emirateName(e, t.lang)}</h3>
                   <div className="org-board-meta">
                     <span>
-                      {apps.length} applied, {apps.filter((a) => a.status === "shortlisted").length} shortlisted, {picked.length}/{SQUAD_MAX} selected
+                      {t("{n} applied, {s} shortlisted, {p}/{max} selected", { n: apps.length, s: apps.filter((a) => a.status === "shortlisted").length, p: picked.length, max: SQUAD_MAX })}
                     </span>
                     {team && !team.placeholder && (
-                      <span className="sel-status selected">Announced: {team.name}</span>
+                      <span className="sel-status selected">{t("Announced: {team}", { team: teamName(team.name, t.lang) })}</span>
                     )}
                   </div>
                 </div>
 
                 {apps.length === 0 ? (
-                  <p className="org-empty">No applications yet.</p>
+                  <p className="org-empty">{t("No applications yet.")}</p>
                 ) : (
                   <div className="table-wrap">
-                    <table className="org-table stack-table" aria-label={`${e} team applications`}>
+                    <table className="org-table stack-table" aria-label={t("{emirate} team applications", { emirate: emirateName(e, t.lang) })}>
                       <thead>
                         <tr>
-                          <th scope="col">Applicant</th>
-                          <th scope="col">Strengths and fit</th>
-                          <th scope="col">Why them</th>
-                          <th scope="col">Status</th>
-                          <th scope="col">Actions</th>
+                          <th scope="col">{t("Applicant")}</th>
+                          <th scope="col">{t("Strengths and fit")}</th>
+                          <th scope="col">{t("Why them")}</th>
+                          <th scope="col">{t("Status")}</th>
+                          <th scope="col">{t("Actions")}</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -225,21 +231,21 @@ export default function OrganiserPage() {
                           const st = a.status ?? "applied";
                           return (
                             <tr key={a.id}>
-                              <td data-label="Applicant">
-                                <strong>{a.name}</strong>
+                              <td data-label={t("Applicant")}>
+                                <strong>{t.soft(a.name)}</strong>
                                 {a.age ? ` (${a.age})` : ""}
-                                {a.captain && <> <span className="badge final">Captain</span></>}
+                                {a.captain && <> <span className="badge final">{t("Captain")}</span></>}
                                 <br />
                                 <small>
                                   {a.town || "–"}
                                   <br />
-                                  <span dir="ltr">{a.whatsapp}</span>
+                                  <span dir="ltr">{t.soft(a.whatsapp)}</span>
                                   {a.whatsapp && a.email && <br />}
-                                  <span dir="ltr">{a.email}</span>
+                                  <span dir="ltr">{t.soft(a.email)}</span>
                                   <br />
-                                  {a.gender === "female" ? "Female" : a.gender === "male" ? "Male" : ""}
-                                  {a.gender ? ", " : ""}
-                                  {a.id}, {a.from || "direct"}
+                                  {a.gender === "female" ? t("Female") : a.gender === "male" ? t("Male") : ""}
+                                  {a.gender ? t(", ") : ""}
+                                  {a.id}{t(", ")}{a.from || t("direct")}
                                 </small>
                                 {(a.docs?.length || a.docLink) ? (
                                   <div className="org-docs">
@@ -250,36 +256,36 @@ export default function OrganiserPage() {
                                     ))}
                                     {a.docLink && (
                                       <a href={a.docLink} target="_blank" rel="noopener noreferrer nofollow">
-                                        Link
+                                        {t("Link")}
                                       </a>
                                     )}
                                   </div>
                                 ) : null}
                               </td>
-                              <td data-label="Strengths and fit">
+                              <td data-label={t("Strengths and fit")}>
                                 <small>
                                   {(a.strengths ?? [])
                                     .map((s) =>
                                       s === "other" && a.strengthOther
-                                        ? `Other: ${a.strengthOther}`
-                                        : STRENGTHS.find((x) => x.id === s)?.en,
+                                        ? t("Other: {text}", { text: a.strengthOther })
+                                        : STRENGTHS.find((x) => x.id === s)?.[t.lang],
                                     )
                                     .join(", ") || "–"}
                                   <br />
-                                  Fitness: {FITNESS.find((x) => x.id === a.fitness)?.en ?? "–"}
+                                  {t("Fitness:")} {FITNESS.find((x) => x.id === a.fitness)?.[t.lang] ?? "–"}
                                   <br />
-                                  Rounds: {AVAILABILITY.find((x) => x.id === a.availability)?.en ?? "–"}
+                                  {t("Rounds:")} {AVAILABILITY.find((x) => x.id === a.availability)?.[t.lang] ?? "–"}
                                   <br />
-                                  Wants: {JOIN_CHALLENGES.find((c) => c.id === a.challenge)?.en ?? "–"}
+                                  {t("Wants:")} {JOIN_CHALLENGES.find((c) => c.id === a.challenge)?.[t.lang] ?? "–"}
                                 </small>
                               </td>
-                              <td data-label="Why them">
-                                <small>{a.about || "–"}</small>
+                              <td data-label={t("Why them")}>
+                                <small>{a.about ? t.soft(a.about) : "–"}</small>
                               </td>
-                              <td data-label="Status">
-                                <span className={`sel-status ${st}`}>{st.replace("-", " ")}</span>
+                              <td data-label={t("Status")}>
+                                <span className={`sel-status ${st}`}>{t.ctx("selection", st.replace("-", " "))}</span>
                               </td>
-                              <td data-label="Actions">
+                              <td data-label={t("Actions")}>
                                 <div className="org-acts">
                                   {st !== "shortlisted" && st !== "selected" && (
                                     <button
@@ -288,7 +294,7 @@ export default function OrganiserPage() {
                                       disabled={busy}
                                       onClick={() => act("set-status", { applicationId: a.id, status: "shortlisted" })}
                                     >
-                                      Shortlist
+                                      {t("Shortlist")}
                                     </button>
                                   )}
                                   {st !== "selected" && (
@@ -298,7 +304,7 @@ export default function OrganiserPage() {
                                       disabled={busy}
                                       onClick={() => act("set-status", { applicationId: a.id, status: "selected" })}
                                     >
-                                      Select
+                                      {t("Select")}
                                     </button>
                                   )}
                                   {st === "selected" && !a.captain && (
@@ -308,7 +314,7 @@ export default function OrganiserPage() {
                                       disabled={busy}
                                       onClick={() => act("set-captain", { applicationId: a.id })}
                                     >
-                                      Make captain
+                                      {t("Make captain")}
                                     </button>
                                   )}
                                   {st !== "reserve" && st !== "applied" && (
@@ -318,7 +324,7 @@ export default function OrganiserPage() {
                                       disabled={busy}
                                       onClick={() => act("set-status", { applicationId: a.id, status: "reserve" })}
                                     >
-                                      Reserve
+                                      {t("Reserve")}
                                     </button>
                                   )}
                                   {st !== "not-selected" && (
@@ -328,7 +334,7 @@ export default function OrganiserPage() {
                                       disabled={busy}
                                       onClick={() => act("set-status", { applicationId: a.id, status: "not-selected" })}
                                     >
-                                      Not selected
+                                      {t("Not selected")}
                                     </button>
                                   )}
                                 </div>
@@ -351,17 +357,18 @@ export default function OrganiserPage() {
                     }}
                   >
                     <input
+                      dir="auto"
                       name="teamName"
                       placeholder={`Team ${e}`}
                       defaultValue={team && !team.placeholder ? team.name : ""}
-                      aria-label={`Team name for ${e}`}
+                      aria-label={t("Team name for {emirate}", { emirate: emirateName(e, t.lang) })}
                     />
                     <button type="submit" className="btn small" disabled={busy || picked.length < SQUAD_MIN || !hasCaptain}>
-                      {team && !team.placeholder ? "Update squad" : "Announce squad"}
+                      {t(team && !team.placeholder ? "Update squad" : "Announce squad")}
                     </button>
                     {(picked.length < SQUAD_MIN || !hasCaptain) && (
                       <small className="muted">
-                        Needs {SQUAD_MIN} to {SQUAD_MAX} selected and a captain.
+                        {t("Needs {min} to {max} selected and a captain.", { min: SQUAD_MIN, max: SQUAD_MAX })}
                       </small>
                     )}
                   </form>
@@ -374,53 +381,53 @@ export default function OrganiserPage() {
 
       <section className="section org-section" id="org-teams">
         <div className="section-head">
-          <h2>Teams</h2>
+          <h2>{t("Teams")}</h2>
         </div>
         <div className="org-table-sheet table-wrap">
-          <table className="org-table stack-table" aria-label="Registered teams">
+          <table className="org-table stack-table" aria-label={t("Registered teams")}>
             <thead>
               <tr>
-                <th scope="col">Emirate</th>
-                <th scope="col">Team</th>
-                <th scope="col">Captain</th>
-                <th scope="col">Members</th>
-                <th scope="col">Actions</th>
+                <th scope="col">{t("Emirate")}</th>
+                <th scope="col">{t("Team")}</th>
+                <th scope="col">{t("Captain")}</th>
+                <th scope="col">{t("Members")}</th>
+                <th scope="col">{t("Actions")}</th>
               </tr>
             </thead>
             <tbody>
-              {book.teams.map((t) => (
-                <tr key={t.id}>
-                  <td data-label="Emirate">
+              {book.teams.map((tm) => (
+                <tr key={tm.id}>
+                  <td data-label={t("Emirate")}>
                     <span className="team-line">
-                      <TeamMascot emirate={t.emirate} size={26} />
-                      <strong>{t.emirate}</strong>
+                      <TeamMascot emirate={tm.emirate} size={26} />
+                      <strong>{emirateName(tm.emirate, t.lang)}</strong>
                     </span>
                   </td>
-                  <td data-label="Team">
-                    {t.name}
-                    {t.placeholder && <> <span className="badge scheduled">Placeholder</span></>}
+                  <td data-label={t("Team")}>
+                    {teamName(tm.name, t.lang)}
+                    {tm.placeholder && <> <span className="badge scheduled">{t("Placeholder")}</span></>}
                   </td>
-                  <td data-label="Captain">
-                    {t.captainName}
-                    {t.captainContact && (
+                  <td data-label={t("Captain")}>
+                    {t.soft(tm.captainName)}
+                    {tm.captainContact && (
                       <>
                         <br />
-                        <small dir="ltr">{t.captainContact}</small>
+                        <small dir="ltr">{tm.captainContact}</small>
                       </>
                     )}
                   </td>
-                  <td data-label="Members">
-                    <small>{t.members.length > 0 ? t.members.join(", ") : "–"}</small>
+                  <td data-label={t("Members")}>
+                    <small>{tm.members.length > 0 ? tm.members.map((x) => t.soft(x)).join(t(", ")) : "–"}</small>
                   </td>
-                  <td data-label="Actions">
-                    {!t.placeholder && (
+                  <td data-label={t("Actions")}>
+                    {!tm.placeholder && (
                       <button
                         type="button"
                         className="btn small secondary"
                         disabled={busy}
-                        onClick={() => act("release-team", { teamId: t.id })}
+                        onClick={() => act("release-team", { teamId: tm.id })}
                       >
-                        Release
+                        {t("Release")}
                       </button>
                     )}
                   </td>
@@ -433,17 +440,17 @@ export default function OrganiserPage() {
 
       <section className="section org-section" id="org-judges">
         <div className="section-head">
-          <h2>Judges and challenges</h2>
+          <h2>{t("Judges and challenges")}</h2>
         </div>
         <div className="org-table-sheet table-wrap">
-          <table className="org-table stack-table" aria-label="Judges and challenges">
+          <table className="org-table stack-table" aria-label={t("Judges and challenges")}>
             <thead>
               <tr>
-                <th scope="col">Challenge</th>
-                <th scope="col">Judge</th>
-                <th scope="col">PIN</th>
-                <th scope="col">Status</th>
-                <th scope="col">Actions</th>
+                <th scope="col">{t("Challenge")}</th>
+                <th scope="col">{t("Judge")}</th>
+                <th scope="col">{t("PIN")}</th>
+                <th scope="col">{t("Status")}</th>
+                <th scope="col">{t("Actions")}</th>
               </tr>
             </thead>
             <tbody>
@@ -451,21 +458,21 @@ export default function OrganiserPage() {
                 const j = book.judges.find((x) => x.challengeIds.includes(c.id));
                 return (
                   <tr key={c.id}>
-                    <td data-label="Challenge">
-                      <strong>C{c.order}</strong> {c.title}
+                    <td data-label={t("Challenge")}>
+                      <strong>C{c.order}</strong> {t(c.title)}
                     </td>
-                    <td data-label="Judge">
-                      {j?.name}
+                    <td data-label={t("Judge")}>
+                      {j && t(j.name)}
                       <br />
-                      <small>{j?.role}</small>
+                      <small>{j && t(j.role)}</small>
                     </td>
-                    <td data-label="PIN">
+                    <td data-label={t("PIN")}>
                       <code>{j?.pin}</code>
                     </td>
-                    <td data-label="Status">
-                      <span className={`badge ${c.status}`}>{STATUS_LABEL[c.status]}</span>
+                    <td data-label={t("Status")}>
+                      <span className={`badge ${c.status}`}>{t(STATUS_LABEL[c.status])}</span>
                     </td>
-                    <td data-label="Actions">
+                    <td data-label={t("Actions")}>
                       {c.status === "final" && (
                         <button
                           type="button"
@@ -473,7 +480,7 @@ export default function OrganiserPage() {
                           disabled={busy}
                           onClick={() => act("reopen-challenge", { challengeId: c.id })}
                         >
-                          Reopen
+                          {t("Reopen")}
                         </button>
                       )}
                     </td>
@@ -487,68 +494,68 @@ export default function OrganiserPage() {
 
       <section className="section org-section" id="org-crew">
         <div className="section-head">
-          <h2>Youth crew ({book.applicants.length})</h2>
+          <h2>{t("Youth crew ({n})", { n: book.applicants.length })}</h2>
         </div>
         <div className="org-table-sheet table-wrap">
-          <table className="org-table stack-table" aria-label="Youth crew applicants">
+          <table className="org-table stack-table" aria-label={t("Youth crew applicants")}>
             <thead>
               <tr>
-                <th scope="col">Code</th>
-                <th scope="col">Name</th>
-                <th scope="col">Town and details</th>
-                <th scope="col">Roles</th>
-                <th scope="col">Status</th>
-                <th scope="col">Course</th>
+                <th scope="col">{t("Code")}</th>
+                <th scope="col">{t("Name")}</th>
+                <th scope="col">{t("Town and details")}</th>
+                <th scope="col">{t("Roles")}</th>
+                <th scope="col">{t("Status")}</th>
+                <th scope="col">{t("Course")}</th>
               </tr>
             </thead>
             <tbody>
               {book.applicants.map((a) => (
                 <tr key={a.id}>
-                  <td data-label="Code"><code>{a.id}</code></td>
-                  <td data-label="Name">
-                    <strong>{a.name}</strong> ({a.age})
+                  <td data-label={t("Code")}><code>{a.id}</code></td>
+                  <td data-label={t("Name")}>
+                    <strong>{t.soft(a.name)}</strong> ({a.age})
                     <br />
-                    <small dir="ltr">{a.contact}</small>
+                    <small dir="ltr">{t.soft(a.contact)}</small>
                   </td>
-                  <td data-label="Town and details">
-                    {a.town}
+                  <td data-label={t("Town and details")}>
+                    {t.soft(a.town)}
                     <br />
                     <small>
-                      {a.occupation}
-                      {a.days?.length ? `, ${a.days.join(", ")}` : ""}
+                      {a.occupation && t.soft(a.occupation)}
+                      {a.days?.length ? `, ${a.days.map((d) => t.soft(d)).join(", ")}` : ""}
                       {a.experience?.length ? (
                         <>
                           <br />
-                          {a.experience.join(", ")}
+                          {a.experience.map((x) => t.soft(x)).join(", ")}
                         </>
                       ) : null}
                       {a.why ? (
                         <>
                           <br />
-                          <em>{a.why}</em>
+                          <em>{t.soft(a.why)}</em>
                         </>
                       ) : null}
                       {a.guardianName ? (
                         <>
                           <br />
-                          Guardian: {a.guardianName} {a.guardianContact}
+                          {t("Guardian:")} {t.soft(a.guardianName)} {t.soft(a.guardianContact ?? "")}
                         </>
                       ) : null}
                     </small>
                   </td>
-                  <td data-label="Roles">
-                    <small>{a.rolesWanted.join(", ")}</small>
+                  <td data-label={t("Roles")}>
+                    <small>{a.rolesWanted.map((r) => t(r)).join(", ")}</small>
                   </td>
-                  <td data-label="Status">
-                    <span className={`badge ${a.status}`}>{a.status}</span>
+                  <td data-label={t("Status")}>
+                    <span className={`badge ${a.status}`}>{t.ctx("crew", a.status)}</span>
                   </td>
-                  <td data-label="Course">
-                    {a.quizScore ?? 0}/4 core
+                  <td data-label={t("Course")}>
+                    {t("{n}/4 core", { n: a.quizScore ?? 0 })}
                     {Object.entries(a.lessons ?? {}).filter(([, v]) => v.passed).length > (a.quizScore ?? 0) && (
                       <>
                         <br />
                         <small>
-                          +{Object.entries(a.lessons ?? {}).filter(([, v]) => v.passed).length - (a.quizScore ?? 0)} role
+                          {t("+{n} role", { n: Object.entries(a.lessons ?? {}).filter(([, v]) => v.passed).length - (a.quizScore ?? 0) })}
                         </small>
                       </>
                     )}
@@ -563,7 +570,7 @@ export default function OrganiserPage() {
               ))}
               {book.applicants.length === 0 && (
                 <tr>
-                  <td colSpan={6} className="muted org-empty-cell">No applicants yet.</td>
+                  <td colSpan={6} className="muted org-empty-cell">{t("No applicants yet.")}</td>
                 </tr>
               )}
             </tbody>
@@ -573,7 +580,7 @@ export default function OrganiserPage() {
 
       <section className="section org-section" id="org-roster">
         <div className="section-head">
-          <h2>Roster</h2>
+          <h2>{t("Roster")}</h2>
         </div>
         <div className="org-roster-grid">
           {book.shifts.map((s) => {
@@ -581,21 +588,21 @@ export default function OrganiserPage() {
             return (
               <article className="org-roster-card" key={s.id}>
                 <div className="org-roster-top">
-                  <h3>{s.title}</h3>
-                  <span className="badge scheduled">{s.role}</span>
+                  <h3>{t(s.title)}</h3>
+                  <span className="badge scheduled">{t(s.role)}</span>
                 </div>
                 <p className="org-roster-meta">
-                  {new Date(s.startsAt).toLocaleString("en-GB", {
+                  {new Date(s.startsAt).toLocaleString(locale(t.lang), {
                     day: "numeric",
                     month: "short",
                     hour: "2-digit",
                     minute: "2-digit",
                     timeZone: "Asia/Dubai",
-                  })}, {s.location}
+                  })}{t(", ")}{t(s.location)}
                 </p>
                 <div className="org-roster-code">
-                  <span>Check-in code for the shift lead: <code>{s.checkinCode}</code></span>
-                  <span>{rows.length}/{s.capacity} booked</span>
+                  <span>{t("Check-in code for the shift lead:")} <code>{s.checkinCode}</code></span>
+                  <span>{t("{n}/{total} booked", { n: rows.length, total: s.capacity })}</span>
                 </div>
                 {rows.length > 0 && (
                   <ul className="org-roster-list">
@@ -604,10 +611,10 @@ export default function OrganiserPage() {
                         <span>{name(r.applicantId)} <small>({r.applicantId})</small></span>
                         {r.checkedInAt ? (
                           <span className="badge checked-in">
-                            checked in {new Date(r.checkedInAt).toLocaleTimeString("en-GB", { timeZone: "Asia/Dubai" })}
+                            {t("checked in {time}", { time: new Date(r.checkedInAt).toLocaleTimeString(locale(t.lang), { timeZone: "Asia/Dubai" }) })}
                           </span>
                         ) : (
-                          <span className="badge rostered">booked</span>
+                          <span className="badge rostered">{t("booked")}</span>
                         )}
                       </li>
                     ))}
@@ -621,39 +628,39 @@ export default function OrganiserPage() {
 
       <section className="section org-section" id="org-fan">
         <div className="section-head">
-          <h2>Fan pass</h2>
+          <h2>{t("Fan pass")}</h2>
         </div>
         <p className="org-section-lead">
-          {book.fan.passCount} passes made. Uses are counted per cafe. Tests are kept apart from real sales. The fan pass never changes team scores.
+          {t("{n} passes made. Uses are counted per cafe. Tests are kept apart from real sales. The fan pass never changes team scores.", { n: book.fan.passCount })}
         </p>
         <div className="org-table-sheet table-wrap">
-          <table className="org-table stack-table" aria-label="Fan pass uses by cafe">
+          <table className="org-table stack-table" aria-label={t("Fan pass uses by cafe")}>
             <thead>
               <tr>
-                <th scope="col">Cafe</th>
-                <th scope="col" className="num">Real uses</th>
-                <th scope="col" className="num">Real spend (AED)</th>
-                <th scope="col">First visit (real)</th>
-                <th scope="col" className="num">Test uses</th>
+                <th scope="col">{t("Cafe")}</th>
+                <th scope="col" className="num">{t("Real uses")}</th>
+                <th scope="col" className="num">{t("Real spend (AED)")}</th>
+                <th scope="col">{t("First visit (real)")}</th>
+                <th scope="col" className="num">{t("Test uses")}</th>
               </tr>
             </thead>
             <tbody>
               {book.fan.cafes.map((c) => {
                 const mine = book.fan.redemptions.filter((r) => r.cafeId === c.id);
                 const real = mine.filter((r) => !r.test);
-                const spend = real.reduce((t, r) => t + (r.valueAed ?? 0), 0);
+                const spend = real.reduce((sum, r) => sum + (r.valueAed ?? 0), 0);
                 const count = (v: string) => real.filter((r) => r.firstTime === v).length;
                 return (
                   <tr key={c.id}>
-                    <td data-label="Cafe">
-                      <strong>{c.name}</strong>
-                      {c.placeholder && <> <span className="badge scheduled">Not approved</span></>}
-                      <br /><small>{c.town}, PIN {c.pin}</small>
+                    <td data-label={t("Cafe")}>
+                      <strong><bdi>{t.soft(c.name)}</bdi></strong>
+                      {c.placeholder && <> <span className="badge scheduled">{t("Not approved")}</span></>}
+                      <br /><small>{t("{town}, PIN {pin}", { town: t.soft(c.town), pin: c.pin })}</small>
                     </td>
-                    <td data-label="Real uses" className="num">{real.length}</td>
-                    <td data-label="Real spend (AED)" className="num">{spend.toFixed(2)}</td>
-                    <td data-label="First visit (real)"><small>Yes {count("yes")}, No {count("no")}, Unknown {count("unknown")}</small></td>
-                    <td data-label="Test uses" className="num">{mine.length - real.length}</td>
+                    <td data-label={t("Real uses")} className="num">{real.length}</td>
+                    <td data-label={t("Real spend (AED)")} className="num">{spend.toFixed(2)}</td>
+                    <td data-label={t("First visit (real)")}><small>{t("Yes {yes}, No {no}, Unknown {unknown}", { yes: count("yes"), no: count("no"), unknown: count("unknown") })}</small></td>
+                    <td data-label={t("Test uses")} className="num">{mine.length - real.length}</td>
                   </tr>
                 );
               })}
@@ -661,7 +668,7 @@ export default function OrganiserPage() {
           </table>
         </div>
 
-        <h3 className="org-subhead">Cafe listings and offers</h3>
+        <h3 className="org-subhead">{t("Cafe listings and offers")}</h3>
         <div className="org-feed">
           {book.fan.cafes.map((c) => (
             <form
@@ -673,48 +680,48 @@ export default function OrganiserPage() {
                 act("set-cafe", {
                   cafeId: c.id,
                   name: String(f.get("name") ?? ""),
-                  town: String(f.get("town") ?? ""),
-                  offer: String(f.get("offer") ?? ""),
+                  town: seedOut(String(f.get("town") ?? "")),
+                  offer: seedOut(String(f.get("offer") ?? "")),
                   placeholder: f.get("approved") ? false : true,
                 });
               }}
             >
-              <label className="field">Cafe name<input name="name" defaultValue={c.name} required maxLength={60} /></label>
-              <label className="field">Town<input name="town" defaultValue={c.town} maxLength={60} /></label>
-              <label className="field wide">Offer<input name="offer" defaultValue={c.offer} required maxLength={160} /></label>
-              <label className="check wide"><input type="checkbox" name="approved" defaultChecked={!c.placeholder} /> The cafe approved this listing in writing</label>
-              <div className="wide"><button type="submit" className="btn small" disabled={busy}>Save {c.id}</button></div>
+              <label className="field">{t("Cafe name")}<input dir="auto" name="name" defaultValue={c.name} required maxLength={60} /></label>
+              <label className="field">{t("Town")}<input dir="auto" name="town" defaultValue={seedIn(c.town)} maxLength={60} /></label>
+              <label className="field wide">{t("Offer")}<input dir="auto" name="offer" defaultValue={seedIn(c.offer)} required maxLength={160} /></label>
+              <label className="check wide"><input type="checkbox" name="approved" defaultChecked={!c.placeholder} /> {t("The cafe approved this listing in writing")}</label>
+              <div className="wide"><button type="submit" className="btn small" disabled={busy}>{t("Save {id}", { id: c.id })}</button></div>
             </form>
           ))}
         </div>
 
-        <h3 className="org-subhead">Latest uses</h3>
+        <h3 className="org-subhead">{t("Latest uses")}</h3>
         {book.fan.redemptions.length === 0 ? (
-          <p className="muted">No uses yet.</p>
+          <p className="muted">{t("No uses yet.")}</p>
         ) : (
           <div className="org-table-sheet table-wrap">
-            <table className="org-table stack-table" aria-label="Latest fan pass uses">
+            <table className="org-table stack-table" aria-label={t("Latest fan pass uses")}>
               <thead>
                 <tr>
-                  <th scope="col">When (UAE)</th>
-                  <th scope="col">Cafe</th>
-                  <th scope="col">Team</th>
-                  <th scope="col">Pass</th>
-                  <th scope="col" className="num">Bill (AED)</th>
-                  <th scope="col">First visit</th>
-                  <th scope="col">Type</th>
+                  <th scope="col">{t("When (UAE)")}</th>
+                  <th scope="col">{t("Cafe")}</th>
+                  <th scope="col">{t("Team")}</th>
+                  <th scope="col">{t("Pass")}</th>
+                  <th scope="col" className="num">{t("Bill (AED)")}</th>
+                  <th scope="col">{t("First visit")}</th>
+                  <th scope="col">{t("Type")}</th>
                 </tr>
               </thead>
               <tbody>
                 {book.fan.redemptions.slice(0, 50).map((r) => (
                   <tr key={r.id}>
-                    <td data-label="When">{new Date(r.redeemedAt).toLocaleString("en-GB", { timeZone: "Asia/Dubai" })}</td>
-                    <td data-label="Cafe">{r.cafeName}</td>
-                    <td data-label="Team">{r.emirate}</td>
-                    <td data-label="Pass"><code>{r.passCode}</code></td>
-                    <td data-label="Bill" className="num">{r.valueAed ?? "–"}</td>
-                    <td data-label="First visit">{r.firstTime}</td>
-                    <td data-label="Type"><span className={`badge ${r.test ? "scheduled" : "final"}`}>{r.test ? "Test" : "Real"}</span></td>
+                    <td data-label={t("When")}>{when(r.redeemedAt)}</td>
+                    <td data-label={t("Cafe")}><bdi>{t.soft(r.cafeName)}</bdi></td>
+                    <td data-label={t("Team")}>{emirateName(r.emirate, t.lang)}</td>
+                    <td data-label={t("Pass")}><code>{r.passCode}</code></td>
+                    <td data-label={t("Bill")} className="num">{r.valueAed ?? "–"}</td>
+                    <td data-label={t("First visit")}>{t.ctx("first", r.firstTime)}</td>
+                    <td data-label={t("Type")}><span className={`badge ${r.test ? "scheduled" : "final"}`}>{t(r.test ? "Test" : "Real")}</span></td>
                   </tr>
                 ))}
               </tbody>
@@ -725,23 +732,23 @@ export default function OrganiserPage() {
 
       <section className="section org-section" id="org-messages">
         <div className="section-head">
-          <h2>Contact messages ({book.messages.length})</h2>
+          <h2>{t("Contact messages ({n})", { n: book.messages.length })}</h2>
         </div>
         {book.messages.length === 0 ? (
-          <p className="muted">No messages yet.</p>
+          <p className="muted">{t("No messages yet.")}</p>
         ) : (
           <div className="org-feed">
             {book.messages.map((m) => (
               <article className="org-feed-card" key={m.id}>
                 <div className="org-feed-head">
-                  <span className="badge scheduled">{m.topic}</span>
-                  <strong>{m.name}</strong>
-                  <span dir="ltr">{m.contact}</span>
+                  <span className="badge scheduled">{t.soft(m.topic)}</span>
+                  <strong>{t.soft(m.name)}</strong>
+                  <span dir="ltr">{t.soft(m.contact)}</span>
                   <span className="org-feed-time">
-                    {new Date(m.sentAt).toLocaleString("en-GB", { timeZone: "Asia/Dubai" })} UAE
+                    {t("{when} UAE", { when: when(m.sentAt) })}
                   </span>
                 </div>
-                <p className="org-feed-body">{m.message}</p>
+                <p className="org-feed-body">{t.soft(m.message)}</p>
               </article>
             ))}
           </div>
@@ -750,10 +757,10 @@ export default function OrganiserPage() {
 
       <section className="section org-section" id="org-feedback">
         <div className="section-head">
-          <h2>Tester feedback ({book.feedback.length})</h2>
+          <h2>{t("Tester feedback ({n})", { n: book.feedback.length })}</h2>
         </div>
         {book.feedback.length === 0 ? (
-          <p className="muted">No feedback yet.</p>
+          <p className="muted">{t("No feedback yet.")}</p>
         ) : (
           <div className="org-feed">
             {book.feedback.map((f) => (
@@ -761,27 +768,27 @@ export default function OrganiserPage() {
                 <div className="org-feed-head">
                   <strong>{f.testerRole}</strong>
                   <span className="badge scheduled">
-                    Script {f.script}{f.scriptOther ? ` (${f.scriptOther})` : ""}
+                    {t("Script {x}", { x: f.script })}{f.scriptOther ? ` (${f.scriptOther})` : ""}
                   </span>
                   <span className="org-feed-time">
-                    {new Date(f.submittedAt).toLocaleString("en-GB", { timeZone: "Asia/Dubai" })} UAE
+                    {t("{when} UAE", { when: when(f.submittedAt) })}
                   </span>
                 </div>
                 <div className="org-metrics">
-                  <span>Completed: <strong>{f.completed}</strong></span>
-                  {f.minutes != null && <span>Time: <strong>{f.minutes} min</strong></span>}
-                  {f.ease != null && <span>Ease: <strong>{f.ease}/5</strong></span>}
-                  {f.excitement != null && <span>Excitement: <strong>{f.excitement}/5</strong></span>}
-                  {f.wouldTravel && <span>Would travel: <strong>{f.wouldTravel}</strong></span>}
-                  {f.dhafraLink && <span>Al Dhafra: <strong>{f.dhafraLink}</strong></span>}
+                  <span>{t("Completed:")} <strong>{t.ctx("answer", f.completed)}</strong></span>
+                  {f.minutes != null && <span>{t("Time:")} <strong>{t("{n} min", { n: f.minutes })}</strong></span>}
+                  {f.ease != null && <span>{t("Ease:")} <strong>{f.ease}/5</strong></span>}
+                  {f.excitement != null && <span>{t("Excitement:")} <strong>{f.excitement}/5</strong></span>}
+                  {f.wouldTravel && <span>{t("Would travel:")} <strong>{t.ctx("answer", f.wouldTravel)}</strong></span>}
+                  {f.dhafraLink && <span>{t("Al Dhafra:")} <strong>{t.ctx("answer", f.dhafraLink)}</strong></span>}
                 </div>
-                {f.confusing && <p><small><strong>Confusing:</strong> {f.confusing}</small></p>}
-                {f.wouldUse && <p><small><strong>Would take part:</strong> {f.wouldUse}</small></p>}
-                {f.missing && <p><small><strong>Missing:</strong> {f.missing}</small></p>}
+                {f.confusing && <p><small><strong>{t("Confusing:")}</strong> {f.confusing}</small></p>}
+                {f.wouldUse && <p><small><strong>{t("Would take part:")}</strong> {f.wouldUse}</small></p>}
+                {f.missing && <p><small><strong>{t("Missing:")}</strong> {f.missing}</small></p>}
                 {f.quote && (
                   <p className="org-quote">
                     &ldquo;{f.quote}&rdquo;{" "}
-                    <small>{f.quoteOk ? "(may quote)" : "(not for quoting)"}</small>
+                    <small>{t(f.quoteOk ? "(may quote)" : "(not for quoting)")}</small>
                   </p>
                 )}
               </article>
@@ -793,4 +800,6 @@ export default function OrganiserPage() {
   );
 }
 
-const count = (n: number, noun: string) => `${n} ${noun}${n === 1 ? "" : "s"}`;
+const count = (t: T, n: number, noun: string) => t(n === 1 ? `{n} ${noun}` : `{n} ${noun}s`, { n });
+
+const SEEDS = ["Town to be confirmed", "Offer to be confirmed by the cafe."];

@@ -2,7 +2,9 @@
 import { useEffect, useState } from "react";
 import Arrow from "@/components/Arrow";
 import { TeamMascot } from "@/components/EmirateIcon";
+import { useT } from "@/components/LangProvider";
 import { postJson } from "@/components/live";
+import { emirateName } from "@/lib/i18n";
 import "@/components/fanpass.css";
 import FanPassCard from "@/components/FanPassCard";
 import PartnerCards from "@/components/PartnerCards";
@@ -22,6 +24,7 @@ export default function FanPassMaker() {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [loaded, setLoaded] = useState(false);
+  const t = useT();
 
   // Reopen a pass from the link (?code=) or from this phone's last pass.
   useEffect(() => {
@@ -70,45 +73,45 @@ export default function FanPassMaker() {
   return (
     <>
       {pass ? (
-        <section className="fan-result" aria-label="Your fan pass">
+        <section className="fan-result" aria-label={t("Your fan pass")}>
           <FanPassCard pass={pass} />
           <div className="fan-howto">
-            <h2>How to use it</h2>
+            <h2>{t("How to use it")}</h2>
             <ol>
-              <li>Visit a partner cafe below.</li>
-              <li>Show this screen to the staff.</li>
-              <li>They scan the code and give you the offer.</li>
+              <li>{t("Visit a partner cafe below.")}</li>
+              <li>{t("Show this screen to the staff.")}</li>
+              <li>{t("They scan the code and give you the offer.")}</li>
             </ol>
-            <p className="notice">The pass is free. It never changes team scores. Take a screenshot to keep it.</p>
-            <button type="button" className="link-btn" onClick={startOver}>Make a pass for another team</button>
+            <p className="notice">{t("The pass is free. It never changes team scores. Take a screenshot to keep it.")}</p>
+            <button type="button" className="link-btn" onClick={startOver}>{t("Make a pass for another team")}</button>
           </div>
         </section>
       ) : (
         <form className="sheet fan-form" data-pending={loaded ? undefined : ""} onSubmit={make}>
           <fieldset>
-            <legend><span className="step">1</span> Pick your team</legend>
-            <div className="fan-teams" role="radiogroup" aria-label="Emirate team">
+            <legend><span className="step">1</span> {t("Pick your team")}</legend>
+            <div className="fan-teams" role="radiogroup" aria-label={t("Emirate team")}>
               {EMIRATES.map((e) => (
                 <label key={e} className="fan-team">
                   <input type="radio" name="emirate" value={e} checked={emirate === e} onChange={() => setEmirate(e)} />
                   <TeamMascot emirate={e} size={34} />
-                  <span>{e}</span>
+                  <span>{emirateName(e, t.lang)}</span>
                 </label>
               ))}
             </div>
           </fieldset>
           <fieldset>
-            <legend><span className="step">2</span> Your first name</legend>
+            <legend><span className="step">2</span> {t("Your first name")}</legend>
             <label className="field" htmlFor="fan-name">
-              First name (optional)
+              {t("First name (optional)")}
               <input id="fan-name" value={fanName} maxLength={20} autoComplete="given-name" onChange={(e) => setFanName(e.target.value)} />
-              <small>Some cafes write it on your drink. We ask for nothing else.</small>
+              <small>{t("Some cafes write it on your drink. We ask for nothing else.")}</small>
             </label>
           </fieldset>
-          {error && <p className="error" role="alert">{error}</p>}
+          {error && <p className="error" role="alert">{t(error)}</p>}
           <div className="send">
             <button type="submit" className="btn" disabled={busy}>
-              {busy ? "Making your pass…" : <>Get my fan pass <Arrow /></>}
+              {busy ? t("Making your pass…") : <>{t("Get my fan pass")} <Arrow /></>}
             </button>
           </div>
         </form>
@@ -116,11 +119,11 @@ export default function FanPassMaker() {
 
       <section className="section fan-offers" data-pending={loaded ? undefined : ""} aria-labelledby="offers-title">
         <div className="section-head">
-          <h2 id="offers-title">Partner cafes</h2>
+          <h2 id="offers-title">{t("Partner cafes")}</h2>
         </div>
         {cafes.some((c) => c.placeholder) && (
           <p className="notice fan-offers-note">
-            These cafes agreed in writing to join. Each cafe will set its own offer.
+            {t("These cafes agreed in writing to join. Each cafe will set its own offer.")}
           </p>
         )}
         <PartnerCards partners={cafes.map((c) => ({ ...c, used: usedAt.includes(c.id) }))} />

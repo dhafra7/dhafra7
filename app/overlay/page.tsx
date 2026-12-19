@@ -2,12 +2,14 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { TeamMascot } from "@/components/EmirateIcon";
+import { useT } from "@/components/LangProvider";
 import { useFlipList } from "@/components/Motion";
 import { Wordmark, duneSeven } from "@/components/Logo";
 import { hasFinalResults } from "@/components/Standings";
 import { useLiveState } from "@/components/live";
 import { STATUS_LABEL } from "@/components/status";
 import { EMIRATE_CODE, TEAM_COLOR, TEAM_GLOW } from "@/lib/brand";
+import { emirateName, locale } from "@/lib/i18n";
 import type { Emirate } from "@/lib/types";
 import "./overlay.css";
 
@@ -21,6 +23,7 @@ const teamVars = (e: Emirate, share: number) => ({
 // from phones to 4K and ultrawide displays, and scales with the viewport.
 export default function OverlayPage() {
   const { state } = useLiveState(2000);
+  const t = useT();
   const standings = state?.standings;
   const { register, deltas } = useFlipList((standings ?? []).map((s) => s.teamId));
 
@@ -63,8 +66,8 @@ export default function OverlayPage() {
         <div className="ov-inner">
           <header className="ov-head">
             <div className="ov-id">
-              <Link href="/" className="ov-home" aria-label="Dhafra7 home"><Wordmark className="ov-wordmark" size={36} /></Link>
-              <h1 className="ov-title">Leaderboard</h1>
+              <Link href="/" className="ov-home" aria-label={t("Dhafra7 home")}><Wordmark className="ov-wordmark" size={36} /></Link>
+              <h1 className="ov-title">{t("Leaderboard")}</h1>
             </div>
           </header>
         </div>
@@ -75,7 +78,7 @@ export default function OverlayPage() {
   const live = state.challenges.find((c) => c.status === "live");
   const ranked = hasFinalResults(state.standings);
   const leaderPoints = Math.max(0, ...state.standings.map((s) => s.points));
-  const time = new Date(state.generatedAt).toLocaleTimeString("en-GB", {
+  const time = new Date(state.generatedAt).toLocaleTimeString(locale(t.lang), {
     timeZone: "Asia/Dubai",
     hour: "2-digit",
     minute: "2-digit",
@@ -92,40 +95,40 @@ export default function OverlayPage() {
       <div className="ov-inner">
         <header className="ov-head">
           <div className="ov-id">
-            <Link href="/" className="ov-home" aria-label="Dhafra7 home"><Wordmark className="ov-wordmark" size={36} /></Link>
-            <h1 className="ov-title">Leaderboard</h1>
+            <Link href="/" className="ov-home" aria-label={t("Dhafra7 home")}><Wordmark className="ov-wordmark" size={36} /></Link>
+            <h1 className="ov-title">{t("Leaderboard")}</h1>
             <span className="ov-round">
-              <span className="ov-round-prefix">Al Dhafra Championship, </span>
-              {state.round?.name ?? "Proposed season 2026–27"}
+              <span className="ov-round-prefix">{t("Al Dhafra Championship, ")}</span>
+              {t(state.round?.name ?? "Proposed season 2026–27")}
             </span>
             {state.round?.isSimulation && (
-              <span className="badge simulation">Simulation</span>
+              <span className="badge simulation">{t("Simulation")}</span>
             )}
-            {updated && <span className="ov-updated" role="status">Scores updated</span>}
+            {updated && <span className="ov-updated" role="status">{t("Scores updated")}</span>}
           </div>
 
           <div className={`ov-now${live ? " is-live" : ""}`}>
             {live ? (
               <>
-                <span className="label"><span className="ov-beacon" aria-hidden="true" />Now scoring C{live.order}</span>
-                <b>{live.title}</b>
+                <span className="label"><span className="ov-beacon" aria-hidden="true" />{t("Now scoring C{n}", { n: live.order })}</span>
+                <b>{t(live.title)}</b>
               </>
             ) : (
               <>
-                <span className="label">Proposed season 2026–27</span>
-                <b>Overall</b>
+                <span className="label">{t("Proposed season 2026–27")}</span>
+                <b>{t("Overall")}</b>
               </>
             )}
           </div>
         </header>
 
-        <section className="ov-board" aria-label="Broadcast leaderboard">
-          <table className="board compact ov-live-board" aria-label="Season leaderboard">
+        <section className="ov-board" aria-label={t("Broadcast leaderboard")}>
+          <table className="board compact ov-live-board" aria-label={t("Season leaderboard")}>
             <thead>
               <tr>
-                <th scope="col" className="pos">Pos</th>
-                <th scope="col">Emirate</th>
-                <th scope="col" className="pts num">Pts</th>
+                <th scope="col" className="pos">{t("Pos")}</th>
+                <th scope="col">{t("Emirate")}</th>
+                <th scope="col" className="pts num">{t("Pts")}</th>
               </tr>
             </thead>
             <tbody>
@@ -144,9 +147,9 @@ export default function OverlayPage() {
                       <span className="team-line">
                         <span className="ov-crest" aria-hidden="true"><TeamMascot emirate={s.emirate} size={30} /></span>
                         <span className="code">{EMIRATE_CODE[s.emirate]}</span>
-                        <span className="ov-name">{s.emirate}</span>
-                        {d > 0 && <span className="ov-delta is-up" aria-label={`Climbed ${d} ${d === 1 ? "place" : "places"}`}>▲{d}</span>}
-                        {d < 0 && <span className="ov-delta is-down" aria-label={`Dropped ${-d} ${d === -1 ? "place" : "places"}`}>▼{-d}</span>}
+                        <span className="ov-name">{emirateName(s.emirate, t.lang)}</span>
+                        {d > 0 && <span className="ov-delta is-up" aria-label={t(d === 1 ? "Climbed {n} place" : "Climbed {n} places", { n: d })}>▲{d}</span>}
+                        {d < 0 && <span className="ov-delta is-down" aria-label={t(d === -1 ? "Dropped {n} place" : "Dropped {n} places", { n: -d })}>▼{-d}</span>}
                         <span className="ov-track" aria-hidden="true"><span className="ov-fill" /></span>
                       </span>
                     </th>
@@ -163,18 +166,18 @@ export default function OverlayPage() {
             {state.challenges.map((c) => (
               <span className="ov-ch" key={c.id}>
                 <strong>C{c.order}</strong>
-                <span>{c.title}</span>
+                <span>{t(c.title)}</span>
                 <span className={`badge ${c.status}`}>
                   {c.status === "live" && <span className="ov-ch-dot is-live" aria-hidden="true" />}
                   {c.status === "final" && <span className="ov-ch-dot is-final" aria-hidden="true" />}
-                  {STATUS_LABEL[c.status]}
+                  {t(STATUS_LABEL[c.status])}
                 </span>
               </span>
             ))}
           </div>
           <div className="ov-clock">
-            <span>{ranked ? "Final results only" : "Awaiting first final result"}</span>
-            <span>{time} GST</span>
+            <span>{t(ranked ? "Final results only" : "Awaiting first final result")}</span>
+            <span><bdi dir="ltr">{time}</bdi> {t("GST")}</span>
           </div>
         </footer>
       </div>

@@ -3,7 +3,9 @@ import { useEffect, useRef, useState } from "react";
 import Arrow from "@/components/Arrow";
 import LiwaBackdrop from "@/components/LiwaBackdrop";
 import SimBanner from "@/components/SimBanner";
+import { useT } from "@/components/LangProvider";
 import { postJson } from "@/components/live";
+import { rich } from "@/lib/i18n/rich";
 import { setCode, useCrewCode } from "@/components/crewCode";
 import { latinDigits } from "@/lib/text";
 import { AL_DHAFRA_TOWNS, CREW_DAYS, CREW_EXPERIENCE, CREW_LANGUAGES, CREW_OCCUPATIONS, CREW_ROLES, type CrewApplicant, type CrewRole } from "@/lib/types";
@@ -25,6 +27,7 @@ export default function CrewApplyPage() {
   const [codeIn, setCodeIn] = useState("");
   const [from, setFrom] = useState("");
   const confirmation = useRef<HTMLHeadingElement>(null);
+  const t = useT();
   useEffect(() => {
     setFrom(new URLSearchParams(location.search).get("from") ?? "");
   }, []);
@@ -52,7 +55,7 @@ export default function CrewApplyPage() {
         <label className="chip" key={v}>
           <input type="checkbox" checked={chosen.includes(v)} onChange={(e) => onToggle(v, e.target.checked)} />
           <span className="box" aria-hidden="true" />
-          {v}
+          {t(v)}
         </label>
       ))}
     </div>
@@ -62,23 +65,23 @@ export default function CrewApplyPage() {
     return (
       <main className="crew">
         <header className="page-header">
-          <p className="eyebrow">Youth crew, application received</p>
-          <h1 ref={confirmation} tabIndex={-1}>Welcome to the crew, {done.name.split(" ")[0]}</h1>
+          <p className="eyebrow">{t("Youth crew, application received")}</p>
+          <h1 ref={confirmation} tabIndex={-1}>{t("Welcome to the crew, {name}", { name: done.name.split(" ")[0] })}</h1>
         </header>
         <div className="crew-done">
           <section className="crew-code-card">
-            <span className="label">Your crew code</span>
-            <b>{done.id}</b>
-            <p>Write it down. You need it to log in.</p>
+            <span className="label">{t("Your crew code")}</span>
+            <b dir="ltr">{done.id}</b>
+            <p>{t("Write it down. You need it to log in.")}</p>
           </section>
           <section className="sheet">
-            <h2>What to do next</h2>
+            <h2>{t("What to do next")}</h2>
             <ol className="crew-next">
-              <li><a href="/crew/learn">Do the crew course</a>: 4 short lessons, each with a quick test.</li>
-              <li>Pass the lesson for your role, then <a href="/crew/shifts">book a shift</a>.</li>
-              <li>On the day, check in on <a href="/crew/me">your crew page</a> with the code your leader gives you.</li>
+              <li>{rich(t("<0>Do the crew course</0>: 4 short lessons, each with a quick test."), [(s) => <a href="/crew/learn">{s}</a>])}</li>
+              <li>{rich(t("Pass the lesson for your role, then <0>book a shift</0>."), [(s) => <a href="/crew/shifts">{s}</a>])}</li>
+              <li>{rich(t("On the day, check in on <0>your crew page</0> with the code your leader gives you."), [(s) => <a href="/crew/me">{s}</a>])}</li>
             </ol>
-            <a className="btn" href="/crew/learn">Start the course <Arrow /></a>
+            <a className="btn" href="/crew/learn">{t("Start the course")} <Arrow /></a>
           </section>
         </div>
       </main>
@@ -90,10 +93,10 @@ export default function CrewApplyPage() {
       <section className="land on-dark intro">
         <LiwaBackdrop />
         <div className="wrap">
-          <p className="eyebrow">Al Dhafra youth, ages 16 to 30</p>
-          <h1>Join the youth crew</h1>
+          <p className="eyebrow">{t("Al Dhafra youth, ages 16 to 30")}</p>
+          <h1>{t("Join the youth crew")}</h1>
           <p className="lead">
-            Paid work at every round for ages 16 to 30. Do a short course, then book shifts. No driving licence needed.
+            {t("Paid work at every round for ages 16 to 30. Do a short course, then book shifts. No driving licence needed.")}
           </p>
         </div>
       </section>
@@ -101,111 +104,111 @@ export default function CrewApplyPage() {
         <SimBanner />
         {existing !== "" && (
           <div className={existing === null ? "card crew-saved crew-in" : "card crew-saved"}>
-            <span className="label">On this device</span>
+            <span className="label">{t("On this device")}</span>
             {/* Until the saved code is read, a hidden stand-in of the same length keeps the line breaks. */}
-            <p>You already have a crew code on this device: <strong dir="ltr" data-pending={existing === null || undefined}>{existing ?? "CREW-0000"}</strong>.</p>
-            <a className="go" href="/crew/me">Go to my crew page <Arrow /></a>
+            <p>{rich(t("You already have a crew code on this device: <0>{code}</0>.", { code: existing ?? "CREW-0000" }), [(x) => <strong dir="ltr" data-pending={existing === null || undefined}>{x}</strong>])}</p>
+            <a className="go" href="/crew/me">{t("Go to my crew page")} <Arrow /></a>
           </div>
         )}
         <form className="sheet crew-form" onSubmit={submit}>
           <fieldset disabled={busy}>
-            <legend><span className="step">01</span>About you</legend>
+            <legend><span className="step">01</span>{t("About you")}</legend>
             <div className="fields">
-              <label className="field wide">Full name
+              <label className="field wide">{t("Full name")}
                 <input autoComplete="name" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} required />
               </label>
-              <label className="field">Age
+              <label className="field">{t("Age")}
                 <input inputMode="numeric" value={f.age} onChange={(e) => setF({ ...f, age: e.target.value })} required />
               </label>
-              <label className="field">Your town
+              <label className="field">{t("Your town")}
                 <select value={f.town} onChange={(e) => setF({ ...f, town: e.target.value })} required>
-                  <option value="">Choose…</option>
-                  {AL_DHAFRA_TOWNS.map((t) => <option key={t}>{t}</option>)}
+                  <option value="">{t("Choose…")}</option>
+                  {AL_DHAFRA_TOWNS.map((x) => <option key={x} value={x}>{t(x)}</option>)}
                 </select>
               </label>
               {f.town === "Other" && (
-                <label className="field wide">Your town
-                  <input placeholder="Write your town" value={f.townOther} onChange={(e) => setF({ ...f, townOther: e.target.value })} required maxLength={60} />
+                <label className="field wide">{t("Your town")}
+                  <input placeholder={t("Write your town")} value={f.townOther} onChange={(e) => setF({ ...f, townOther: e.target.value })} required maxLength={60} />
                 </label>
               )}
-              <label className="field wide">Phone or email
+              <label className="field wide">{t("Phone or email")}
                 <input dir="ltr" value={f.contact} onChange={(e) => setF({ ...f, contact: e.target.value })} required />
               </label>
             </div>
           </fieldset>
 
           <fieldset disabled={busy}>
-            <legend><span className="step">02</span>Your crew work</legend>
+            <legend><span className="step">02</span>{t("Your crew work")}</legend>
             <div className="fields">
               <div className="wide">
-                <p className="prompt" id="roles-label">Roles you would like <span className="opt">(pick any)</span></p>
+                <p className="prompt" id="roles-label">{t("Roles you would like")} <span className="opt">{t("(pick any)")}</span></p>
                 {chips(CREW_ROLES, roles, (v, on) => toggle(roles, (x) => setRoles(x as CrewRole[]), v, on), "roles-label")}
               </div>
               <div className="wide">
-                <p className="prompt" id="lang-label">Languages you speak</p>
-                <small>Choose one or more.</small>
+                <p className="prompt" id="lang-label">{t("Languages you speak")}</p>
+                <small>{t("Choose one or more.")}</small>
                 {chips(CREW_LANGUAGES, languages, (v, on) => toggle(languages, setLanguages, v, on), "lang-label")}
               </div>
               {languages.includes("Other") && (
-                <label className="field wide">Other languages
-                  <input placeholder="e.g. Swahili, Somali" value={f.languagesOther} onChange={(e) => setF({ ...f, languagesOther: e.target.value })} required maxLength={80} />
+                <label className="field wide">{t("Other languages")}
+                  <input placeholder={t("e.g. Swahili, Somali")} value={f.languagesOther} onChange={(e) => setF({ ...f, languagesOther: e.target.value })} required maxLength={80} />
                 </label>
               )}
-              <label className="field wide">Do you study or work?
+              <label className="field wide">{t("Do you study or work?")}
                 <select value={f.occupation} onChange={(e) => setF({ ...f, occupation: e.target.value })} required>
-                  <option value="">Choose…</option>
-                  {CREW_OCCUPATIONS.map((o) => <option key={o}>{o}</option>)}
+                  <option value="">{t("Choose…")}</option>
+                  {CREW_OCCUPATIONS.map((o) => <option key={o} value={o}>{t(o)}</option>)}
                 </select>
               </label>
               {f.occupation === "Other" && (
-                <label className="field wide">What you do
-                  <input placeholder="Tell us what you do" value={f.occupationOther} onChange={(e) => setF({ ...f, occupationOther: e.target.value })} required maxLength={60} />
+                <label className="field wide">{t("What you do")}
+                  <input placeholder={t("Tell us what you do")} value={f.occupationOther} onChange={(e) => setF({ ...f, occupationOther: e.target.value })} required maxLength={60} />
                 </label>
               )}
               <div className="wide">
-                <p className="prompt" id="exp-label">Experience <span className="opt">(pick any)</span></p>
+                <p className="prompt" id="exp-label">{t("Experience")} <span className="opt">{t("(pick any)")}</span></p>
                 {chips(CREW_EXPERIENCE, experience, (v, on) => toggle(experience, setExperience, v, on), "exp-label")}
               </div>
               {experience.includes("Other") && (
-                <label className="field wide">Other experience
-                  <input placeholder="Describe your other experience" value={f.experienceOther} onChange={(e) => setF({ ...f, experienceOther: e.target.value })} required maxLength={60} />
+                <label className="field wide">{t("Other experience")}
+                  <input placeholder={t("Describe your other experience")} value={f.experienceOther} onChange={(e) => setF({ ...f, experienceOther: e.target.value })} required maxLength={60} />
                 </label>
               )}
               <div className="wide">
-                <p className="prompt" id="days-label">Days you can work at a round</p>
+                <p className="prompt" id="days-label">{t("Days you can work at a round")}</p>
                 {chips(CREW_DAYS, days, (v, on) => toggle(days, setDays, v, on), "days-label")}
               </div>
-              <label className="field wide">Why do you want to join the crew?
-                <textarea rows={3} value={f.why} onChange={(e) => setF({ ...f, why: e.target.value })} required minLength={15} maxLength={400} placeholder="One or two sentences" />
+              <label className="field wide">{t("Why do you want to join the crew?")}
+                <textarea rows={3} value={f.why} onChange={(e) => setF({ ...f, why: e.target.value })} required minLength={15} maxLength={400} placeholder={t("One or two sentences")} />
               </label>
             </div>
           </fieldset>
 
           {minor && (
             <fieldset disabled={busy} className="crew-minor-fieldset">
-              <legend><span className="step">03</span>Parent or guardian</legend>
-              <p className="hint">You are under 18, so a parent or guardian must agree.</p>
+              <legend><span className="step">03</span>{t("Parent or guardian")}</legend>
+              <p className="hint">{t("You are under 18, so a parent or guardian must agree.")}</p>
               <div className="fields">
-                <label className="field">Parent or guardian&apos;s name
+                <label className="field">{t("Parent or guardian's name")}
                   <input value={f.guardianName} onChange={(e) => setF({ ...f, guardianName: e.target.value })} required />
                 </label>
-                <label className="field">Parent or guardian&apos;s phone
+                <label className="field">{t("Parent or guardian's phone")}
                   <input type="tel" dir="ltr" value={f.guardianContact} onChange={(e) => setF({ ...f, guardianContact: e.target.value })} required />
                 </label>
               </div>
-              <label className="check"><input type="checkbox" checked={guardianConsent} onChange={(e) => setGuardianConsent(e.target.checked)} required />My parent or guardian agrees that I join the crew.</label>
+              <label className="check"><input type="checkbox" checked={guardianConsent} onChange={(e) => setGuardianConsent(e.target.checked)} required />{t("My parent or guardian agrees that I join the crew.")}</label>
             </fieldset>
           )}
 
-          {error && <p className="error" role="alert">{error}</p>}
-          <div className="send"><span /><button className="btn" disabled={busy}>{busy ? "Sending…" : "Apply"} <Arrow /></button></div>
+          {error && <p className="error" role="alert">{t(error)}</p>}
+          <div className="send"><span /><button className="btn" disabled={busy}>{t(busy ? "Sending…" : "Apply")} <Arrow /></button></div>
         </form>
         <form className="card crew-return" onSubmit={(e) => { e.preventDefault(); if (codeIn.trim()) { setCode(codeIn.trim()); location.href = "/crew/me"; } }}>
-          <h2>Already applied on another device?</h2>
-          <label className="field">Your crew code
+          <h2>{t("Already applied on another device?")}</h2>
+          <label className="field">{t("Your crew code")}
             <input dir="ltr" placeholder="CREW-XXXX" value={codeIn} onChange={(e) => setCodeIn(e.target.value)} />
           </label>
-          <button className="btn secondary">Open my crew page</button>
+          <button className="btn secondary">{t("Open my crew page")}</button>
         </form>
       </div>
     </main>

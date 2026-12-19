@@ -158,5 +158,5 @@
 .about-two { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .about-two > div { background: white; border: 1px solid var(--line); padding: 20px 24px; }
 .about-two h2 { font-size: 22px; margin-bottom: 10px; }
-.about-two ul { margin: 0; padding-left: 18px; line-height: 1.6; color: var(--body); }
+.about-two ul { margin: 0; padding-inline-start: 18px; line-height: 1.6; color: var(--body); }
 @media (max-width: 760px) { .about-two { grid-template-columns: 1fr; } }

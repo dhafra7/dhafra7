@@ -42,7 +42,7 @@ main.table-page {
 .table-page .lb-p3 { min-height: 184px; }
 .table-page .lb-place { position: relative; font: 400 44px/1 var(--display); }
 .table-page .lb-p1 .lb-place { font-size: 58px; }
-.table-page .lb-place b { position: absolute; top: 50%; right: 100%; transform: translate(-6%, -51%); font: 800 .64em/1 var(--sans); }
+.table-page .lb-place b { position: absolute; top: 50%; inset-inline-end: 100%; transform: translate(-6%, -51%); font: 800 .64em/1 var(--sans); }
 .table-page .lb-step-icon { margin: 6px 0 4px; color: white; }
 .table-page .lb-nm { font-size: 15px; font-weight: 750; line-height: 1.2; }
 .table-page .lb-pt { margin-top: 6px; font: 400 26px/1 var(--display); }
@@ -144,7 +144,7 @@ main.table-page {
   .table-page .lb-tools { padding-block: 12px 14px; font-size: 12px; line-height: 1.35; }
   .table-page .lb-tools p { gap: 8px; }
   .table-page .lb-test { padding: 4px 6px; font-size: 11px; }
-  .table-page .lb-live { position: absolute; right: 0; bottom: 100%; gap: 6px; font-size: 13px; line-height: 1.45; }
+  .table-page .lb-live { position: absolute; inset-inline-end: 0; bottom: 100%; gap: 6px; font-size: 13px; line-height: 1.45; }
   .table-page .lb-live::before { width: 6px; height: 6px; }
   .table-page .lb-wide { display: none; }
   .table-page .lb-layout { gap: 22px; }
@@ -163,7 +163,7 @@ main.table-page {
   .table-page .lb-board thead th { height: 35px; font-size: 10px; letter-spacing: .06em; }
   .table-page .lb-board tbody tr { height: 46px; }
   .table-page .lb-board tbody td { font-size: 15px; }
-  .table-page .lb-board tbody td:first-child { padding-left: 5px; box-shadow: inset 3px 0 0 var(--team); font-size: 15px; }
+  .table-page .lb-board tbody td:first-child { padding-inline-start: 5px; box-shadow: inset 3px 0 0 var(--team); font-size: 15px; }
   .table-page .lb-tie { transform: translate(-112%, 4px); font-size: 10px; }
   .table-page .lb-board tbody td:last-child { font-size: 27px; }
   .table-page .lb-person { gap: 9px; font-size: 14px; }
@@ -367,4 +367,17 @@ main.table-page {
     animation: none !important;
   }
   .table-page .lb-bar::before { transition: none !important; }
+}
+
+/* Right to left: the team rail, tie marks and bars mirror. */
+[dir="rtl"] .table-page .lb-board tbody td:first-child { box-shadow: inset -4px 0 0 var(--team); }
+[dir="rtl"] .table-page .lb-tie { transform: translate(112%, 5px); }
+[dir="rtl"] .table-page .lb-place b { transform: translate(6%, -51%); }
+[dir="rtl"] .table-page .lb-bar::before { background: linear-gradient(270deg, var(--team), var(--team-glow, var(--team))); }
+[dir="rtl"] .table-page .lb-lineup li { box-shadow: inset -4px 0 0 var(--team); }
+[dir="rtl"] .table-page .lb-lineup li:hover { transform: translateX(-3px); }
+[dir="rtl"] .table-page .lb-caption b { padding: 6px 8px 6px 11px; clip-path: polygon(0 0, 100% 0, 100% 100%, 15% 100%); }
+@media (max-width: 700px) {
+  [dir="rtl"] .table-page .lb-board tbody td:first-child { box-shadow: inset -3px 0 0 var(--team); }
+  [dir="rtl"] .table-page .lb-tie { transform: translate(112%, 4px); }
 }

@@ -1,7 +1,10 @@
+"use client";
 import type { Challenge, Standing } from "@/lib/types";
 import { EMIRATE_ARABIC } from "@/lib/types";
 import { EMIRATE_CODE } from "@/lib/brand";
 import { TeamMascot } from "@/components/EmirateIcon";
+import { useT } from "@/components/LangProvider";
+import { emirateName, teamName } from "@/lib/i18n";
 
 type Props = {
   standings: Standing[];
@@ -17,16 +20,18 @@ export function hasFinalResults(standings: Standing[]) {
 
 export default function Standings({ standings, challenges, compact = false, codes = false }: Props) {
   const ranked = hasFinalResults(standings);
+  const t = useT();
+  const ar = t.lang === "ar";
   return (
-    <table className={compact ? "board compact" : "board"} aria-label="Season leaderboard">
+    <table className={compact ? "board compact" : "board"} aria-label={t("Season leaderboard")}>
       <thead>
         <tr>
-          <th scope="col" className="pos">Pos</th>
-          <th scope="col">{compact ? "Emirate" : "Team"}</th>
+          <th scope="col" className="pos">{t("Pos")}</th>
+          <th scope="col">{t(compact ? "Emirate" : "Team")}</th>
           {!compact && challenges.map((c) => (
-            <th scope="col" key={c.id} className="num" title={c.title}>C{c.order}</th>
+            <th scope="col" key={c.id} className="num" title={t(c.title)}>C{c.order}</th>
           ))}
-          <th scope="col" className="pts num">Pts</th>
+          <th scope="col" className="pts num">{t("Pts")}</th>
         </tr>
       </thead>
       <tbody>
@@ -38,11 +43,11 @@ export default function Standings({ standings, challenges, compact = false, code
                 <TeamMascot emirate={s.emirate} size={30} />
                 {codes && <span className="code">{EMIRATE_CODE[s.emirate]}</span>}
                 <span>
-                  {s.emirate}
+                  {emirateName(s.emirate, t.lang)}
                   {!compact && (
                     <>
-                      {" "}<span lang="ar" dir="rtl">{EMIRATE_ARABIC[s.emirate]}</span>
-                      <small>{s.teamName}</small>
+                      {!ar && <>{" "}<span lang="ar" dir="rtl">{EMIRATE_ARABIC[s.emirate]}</span></>}
+                      <small>{teamName(s.teamName, t.lang)}</small>
                     </>
                   )}
                 </span>

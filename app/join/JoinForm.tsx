@@ -4,7 +4,8 @@ import Arrow from "@/components/Arrow";
 import { EmirateLandmark } from "@/components/EmirateIcon";
 import LiwaBackdrop from "@/components/LiwaBackdrop";
 import { postJson } from "@/components/live";
-import LanguageButton from "./LanguageButton";
+import { useLang } from "@/components/LangProvider";
+import LanguageSwitch from "@/components/LanguageSwitch";
 import { AVAILABILITY, DOC_MAX_BYTES, DOC_MAX_FILES, DOC_TYPES, EMIRATES, EMIRATE_ARABIC, FITNESS, GENDERS, JOIN_CHALLENGES, STRENGTHS, type Emirate } from "@/lib/types";
 import "./join.css";
 
@@ -18,7 +19,7 @@ const readAsBase64 = (file: File) =>
     r.readAsDataURL(file);
   });
 
-export type Lang = "en" | "ar";
+type Lang = "en" | "ar";
 type Counts = { counts: Record<Emirate, number>; total: number; id?: string };
 
 const TEXT = {
@@ -105,7 +106,7 @@ const TEXT = {
     switchTo: "English",
     eyebrow: "باب التقديم للفرق مفتوح",
     title: "نافِس باسم إمارتك",
-    lead: "سبعة فرق، فريق لكل إمارة، تتنافس في تحديات ضمن مهرجانات الظفرة. قدّم طلبك بشكل فردي: نختار قائمة أولية وندعوها إلى تجربة قصيرة، ثم نختار ما يصل إلى خمسة أشخاص لكل إمارة بينهم قائد الفريق.",
+    lead: "سبعة فرق، فريق لكل إمارة، تتنافس في تحديات ضمن مهرجانات الظفرة. قدّم طلبك بشكل فردي: نُعدّ قائمة أولية وندعو المرشّحين فيها إلى تجربة قصيرة، ثم نختار ما يصل إلى خمسة أشخاص لكل إمارة بينهم قائد الفريق.",
     emirateStep: "إمارتك",
     emirateHint: "الإمارة التي تريد أن تمثّلها.",
     aboutStep: "معلوماتك",
@@ -130,14 +131,14 @@ const TEXT = {
     docsPick: "أرفق ملفات",
     docsRemove: "إزالة",
     docLink: "أو رابط",
-    docLinkHint: "مثل حسابك في Strava أو صفحة نادٍ أو فيديو لك. يجب أن يبدأ بـ https://",
+    docLinkHint: "مثل حسابك في Strava أو صفحة نادٍ أو فيديو لك. يجب أن يبدأ بـ \u2066https://\u2069",
     contactHint: "اكتب واحداً منهما على الأقل لنتواصل معك.",
     challenge: "أي تحدٍّ تودّ أن تجرّبه أكثر؟",
     optional: "اختياري",
     pickOne: "اختر",
     chooseOne: "اختر تحدياً",
     confirmStep: "التأكيد",
-    adult: "عمري 18 سنة أو أكثر.",
+    adult: "عمري 18 عاماً أو أكثر.",
     consent: "يمكن لـ Dhafra7 التواصل معي بخصوص اختيار الفرق. تُستخدم بياناتي لهذا الغرض فقط.",
     send: "أرسل الطلب",
     sending: "جارٍ الإرسال…",
@@ -149,9 +150,9 @@ const TEXT = {
     doneBody: (e: string) => `وصلنا طلبك للانضمام إلى فريق ${e}. سنتواصل معك بخصوص اختيار الفرق.`,
     ref: "رقم طلبك",
     next: "الخطوات التالية",
-    when: "موعد الرد: نحدده عندما يؤكد مهرجان مستضيف الجولة الأولى. تابع صفحة حالة طلبك.",
-    steps: ["نراجع كل الطلبات الخاصة بإمارتك.", "ندعو أصحاب القائمة الأولية إلى تجربة قصيرة.", "نختار ما يصل إلى خمسة أشخاص لكل إمارة، أحدهم قائد، مع احتياط.", "نعلن الفريق ويظهر في لوحة الصدارة."],
-    status: "تحقّق من حالة طلبك",
+    when: "موعد الرد: نحدّده بعد أن يؤكّد أحد المهرجانات استضافة الجولة الأولى. تابع صفحة حالة طلبك.",
+    steps: ["نراجع كل الطلبات الخاصة بإمارتك.", "ندعو المرشّحين في القائمة الأولية إلى تجربة قصيرة.", "نختار ما يصل إلى خمسة أشخاص لكل إمارة، أحدهم قائد، مع احتياط.", "نعلن الفريق ويظهر في لوحة الصدارة."],
+    status: "تابع حالة طلبك",
     applyingFor: "تقدّم لفريق",
     copy: "نسخ",
     copied: "تم النسخ",
@@ -160,21 +161,21 @@ const TEXT = {
     errors: {
       emirate: "اختر إمارتك.",
       name: "اكتب اسمك الكامل.",
-      whatsapp: "رقم الواتساب غير صحيح. الأرقام الإماراتية تبدأ بـ 05 ثم 8 أرقام، مثل 050 412 7389.",
+      whatsapp: "رقم الواتساب غير صحيح. الأرقام الإماراتية تبدأ بـ 05 ثم 8 أرقام، مثل \u2066050 412 7389\u2069.",
       email: "البريد الإلكتروني غير صحيح.",
       gender: "اختر الجنس.",
       strengthOther: "اكتب نقطة قوتك الأخرى.",
       docs: "أرفق ملفات PDF أو JPG أو PNG فقط، ملفين كحد أقصى.",
       docSize: "يجب ألا يتجاوز حجم كل ملف 1 ميغابايت.",
-      docLink: "يجب أن يبدأ الرابط بـ https://",
+      docLink: "يجب أن يبدأ الرابط بـ \u2066https://\u2069",
       contact: "اكتب رقم واتساب أو بريداً إلكترونياً.",
-      age: "اكتب عمرك (18 سنة أو أكثر).",
+      age: "اكتب عمرك (18 عاماً أو أكثر).",
       town: "أخبرنا أين تسكن.",
       strengths: "اختر نقطة قوة واحدة على الأقل.",
       fitness: "أخبرنا عن مستوى نشاطك.",
       availability: "أخبرنا أي الجولات تستطيع حضورها.",
-      about: "أخبرنا في جملة أو جملتين لماذا نختارك.",
-      adult: "يجب أن يكون عمرك 18 سنة أو أكثر لتقديم الطلب.",
+      about: "أخبرنا في جملتين أو ثلاث لماذا نختارك.",
+      adult: "يجب أن يكون عمرك 18 عاماً أو أكثر لتقديم الطلب.",
       consent: "ضع علامة في المربع لتوافق على أن نتواصل معك.",
       other: "لم يُرسل طلبك. يُرجى المحاولة مرة أخرى.",
       offline: "لا يوجد اتصال، لذلك لم يُرسل طلبك. تحقّق من الشبكة وحاول مرة أخرى.",
@@ -184,8 +185,8 @@ const TEXT = {
 
 const emirateName = (e: Emirate, lang: Lang) => (lang === "ar" ? EMIRATE_ARABIC[e] : e);
 
-export default function JoinForm({ initialLang }: { initialLang: Lang }) {
-  const [lang, setLang] = useState<Lang>(initialLang);
+export default function JoinForm() {
+  const lang = useLang();
   const [from, setFrom] = useState("");
   const [f, setF] = useState({ emirate: "" as Emirate | "", name: "", age: "", town: "", whatsapp: "", email: "", challenge: "", fitness: "", availability: "", about: "", gender: "", strengthOther: "", docLink: "", website: "" });
   const [docs, setDocs] = useState<Doc[]>([]);
@@ -204,7 +205,6 @@ export default function JoinForm({ initialLang }: { initialLang: Lang }) {
   useEffect(() => {
     const q = new URLSearchParams(location.search);
     setFrom(q.get("from") ?? "");
-    if (q.get("lang") === "ar" || (q.get("lang") !== "en" && navigator.language.startsWith("ar"))) setLang("ar");
   }, []);
 
   useEffect(() => {
@@ -284,7 +284,7 @@ export default function JoinForm({ initialLang }: { initialLang: Lang }) {
       <div className="wrap">
         <div className="intro-top">
           <p className="eyebrow">{eyebrow}</p>
-          <LanguageButton lang={lang} onChange={setLang} className="on-photo" />
+          <LanguageSwitch className="on-photo" />
         </div>
         <h1 ref={done ? confirmation : undefined} tabIndex={done ? -1 : undefined}>{title}</h1>
         {lead && <p className="lead">{lead}</p>}

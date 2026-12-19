@@ -24,7 +24,7 @@
   content: "";
   position: absolute;
   inset-block: 7px;
-  left: -9px;
+  inset-inline-start: -9px;
   width: 3px;
   background: var(--sun);
 }
@@ -35,7 +35,7 @@
   text-align: end;
   padding-inline-end: 6px;
 }
-.mb-tie { margin-right: 1px; font-size: .82em; }
+.mb-tie { margin-inline-end: 1px; font-size: .82em; }
 .mb-crest {
   display: grid;
   place-items: center;

@@ -1,4 +1,6 @@
-import type { Emirate } from "@/lib/types";
+"use client";
+import { useLang } from "@/components/LangProvider";
+import { EMIRATE_ARABIC, type Emirate } from "@/lib/types";
 
 // Two icon sets on a 48 x 48 grid in currentColor.
 // Landmarks show the emirate as a place: line drawings with a 2.5 stroke on a ground line at y 42.
@@ -124,12 +126,18 @@ const MASCOTS: Record<Emirate, { animal: string; d: string }> = {
   },
 };
 
+const ANIMAL_AR: Record<string, string> = {
+  gazelle: "الغزال", falcon: "الصقر", "Arabian leopard": "النمر العربي", "Arabian horse": "الحصان العربي",
+  "Socotra cormorant": "غاق سقطرى", "mountain goat": "الوعل الجبلي", "reef shark": "قرش الشعاب",
+};
+
 type IconProps = { emirate: Emirate; size?: number; className?: string };
 
 // The emirate as a place, e.g. where an applicant lives.
 export function EmirateLandmark({ emirate, size = 28, className = "em-icon" }: IconProps) {
+  const ar = useLang() === "ar";
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" role="img" aria-label={`${emirate} landmark`}>
+    <svg className={className} width={size} height={size} viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" role="img" aria-label={ar ? `معلم من ${EMIRATE_ARABIC[emirate]}` : `${emirate} landmark`}>
       {LANDMARKS[emirate].map((d, i) => <path key={i} d={d} />)}
     </svg>
   );
@@ -137,8 +145,9 @@ export function EmirateLandmark({ emirate, size = 28, className = "em-icon" }: I
 
 // The emirate's team in the championship.
 export function TeamMascot({ emirate, size = 28, className = "em-icon" }: IconProps) {
+  const ar = useLang() === "ar";
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 48 48" fill="currentColor" role="img" aria-label={`${emirate} ${MASCOTS[emirate].animal}`}>
+    <svg className={className} width={size} height={size} viewBox="0 0 48 48" fill="currentColor" role="img" aria-label={ar ? `${ANIMAL_AR[MASCOTS[emirate].animal]}، ${EMIRATE_ARABIC[emirate]}` : `${emirate} ${MASCOTS[emirate].animal}`}>
       <path d={MASCOTS[emirate].d} fillRule="evenodd" />
     </svg>
   );

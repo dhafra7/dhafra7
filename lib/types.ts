@@ -210,10 +210,10 @@ export interface Feedback {
 export const JOIN_CHALLENGES = [
   { id: "dune-relay", en: "The Well Run: pull water from a well and carry it up the dune", ar: "تحدي البئر: سحب الماء وحمله إلى أعلى الكثيب" },
   { id: "stars", en: "Raise the Arish: build a palm-frond house", ar: "بناء العريش من سعف النخيل" },
-  { id: "food", en: "Local food contest", ar: "مسابقة الأكل المحلي" },
+  { id: "food", en: "Local food contest", ar: "مسابقة الطبخ الشعبي" },
   { id: "camel", en: "Camel presentation", ar: "عرض الإبل" },
   { id: "falconry", en: "Falconry", ar: "الصقارة" },
-  { id: "rowing", en: "Traditional boat rowing", ar: "التجديف بقارب تقليدي" },
+  { id: "rowing", en: "Traditional boat rowing", ar: "التجديف بالقوارب التراثية" },
   { id: "dates", en: "Date harvest and grading", ar: "حصاد التمور وفرزها" },
   { id: "beach-games", en: "Emirati beach games", ar: "ألعاب شاطئية إماراتية" },
 ] as const;

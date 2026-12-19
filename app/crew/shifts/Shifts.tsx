@@ -1,15 +1,17 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Arrow from "@/components/Arrow";
+import { useT } from "@/components/LangProvider";
 import { postJson } from "@/components/live";
+import { locale, type Lang } from "@/lib/i18n";
+import { rich } from "@/lib/i18n/rich";
 import { useCrewCode } from "@/components/crewCode";
 import { CORE_LESSONS, roleLesson } from "@/lib/module";
 import { endsAfterMinorLimit, MINOR_LATEST_END, type CrewApplicant, type Shift } from "@/lib/types";
 
 type ShiftRow = Omit<Shift, "checkinCode"> & { booked: number };
-// Node and browsers can punctuate en-GB dates differently, so the elements showing these skip the hydration check.
-const fmt = (iso: string) => new Date(iso).toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Dubai" });
-const fmtT = (iso: string) => new Date(iso).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Dubai" });
+const fmt = (iso: string, lang: Lang) => new Date(iso).toLocaleString(locale(lang), { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Dubai" });
+const fmtT = (iso: string, lang: Lang) => new Date(iso).toLocaleTimeString(locale(lang), { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Dubai" });
 
 export default function Shifts({ initial }: { initial: { shifts: ShiftRow[]; testRound: boolean } | null }) {
   const code = useCrewCode();
@@ -22,6 +24,8 @@ export default function Shifts({ initial }: { initial: { shifts: ShiftRow[]; tes
   const [busy, setBusy] = useState(false);
   const [known, setKnown] = useState(false);
   const sending = useRef(false); // a second tap while a booking is on its way is ignored
+  const t = useT();
+  const lang = t.lang;
 
   async function load(c: string) {
     try {
@@ -73,31 +77,31 @@ export default function Shifts({ initial }: { initial: { shifts: ShiftRow[]; tes
   return (
     <main className="crew">
       <header className="page-header">
-        <p className="eyebrow">Youth crew</p>
-        <h1>Round 1 shifts</h1>
-        <p className="lead">Liwa, 18 to 19 December (test round). Pay: AED 60 an hour (proposed rate).</p>
-        {!code && <p className={code === null ? "notice crew-out" : "notice"}><strong><a href="/crew">Apply first</a> to book.</strong></p>}
+        <p className="eyebrow">{t("Youth crew")}</p>
+        <h1>{t("Round 1 shifts")}</h1>
+        <p className="lead">{t("Liwa, 18 to 19 December (test round). Pay: AED 60 an hour (proposed rate).")}</p>
+        {!code && <p className={code === null ? "notice crew-out" : "notice"}><strong>{rich(t("<0>Apply first</0> to book."), [(x) => <a href="/crew">{x}</a>])}</strong></p>}
         {applicant && (
           <div className="shift-course">
-            <p><b>{coreDone} of {CORE_LESSONS.length}</b> core lessons passed</p>
+            <p>{rich(t("<0>{n} of {total}</0> core lessons passed", { n: coreDone, total: CORE_LESSONS.length }), [(x) => <b>{x}</b>])}</p>
             {nextLesson ? (
               <a className="go" href={`/crew/learn?lesson=${nextLesson.id}`}>
-                {nextCore ? (coreDone === 0 ? `Start ${nextCore.title}` : "Continue course") : `Pass the ${nextRole?.role} lesson`} <Arrow />
+                {nextCore ? (coreDone === 0 ? t("Start {title}", { title: t(nextCore.title) }) : t("Continue course")) : t("Pass the {role} lesson", { role: nextRole?.role ? t(nextRole.role) : "" })} <Arrow />
               </a>
             ) : (
-              <span>Course complete for your chosen roles.</span>
+              <span>{t("Course complete for your chosen roles.")}</span>
             )}
           </div>
         )}
         {applicant && testRound && nextLesson && (
-          <p className="shift-test">Test round: you can book before finishing the course. In a real round, the course comes first.</p>
+          <p className="shift-test">{t("Test round: you can book before finishing the course. In a real round, the course comes first.")}</p>
         )}
       </header>
-      {error && <p className="error" role="alert">{error}</p>}
-      {msg && <p className="success" role="status">{msg} <a href="/crew/me"><strong>Open my crew page</strong></a></p>}
+      {error && <p className="error" role="alert">{t(error)}</p>}
+      {msg && <p className="success" role="status">{t(msg)} <a href="/crew/me"><strong>{t("Open my crew page")}</strong></a></p>}
       {groups.map((g) => (
         <section key={g.title ?? "all"} className="shift-group" data-pending={pending || undefined}>
-          {g.title && <h2 className="crew-section-title">{g.title}</h2>}
+          {g.title && <h2 className="crew-section-title">{t(g.title)}</h2>}
           <ul className="crew-list">
             {g.list.map((s) => {
               const left = s.capacity - s.booked;
@@ -113,24 +117,24 @@ export default function Shifts({ initial }: { initial: { shifts: ShiftRow[]; tes
               return (
                 <li key={s.id} className="shift-row">
                   <div className="shift-date" aria-hidden="true">
-                    <span suppressHydrationWarning>{start.toLocaleDateString("en-GB", { weekday: "short", timeZone: "Asia/Dubai" })}</span>
-                    <b suppressHydrationWarning>{fmtT(s.startsAt)}</b>
-                    <span suppressHydrationWarning>{start.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Asia/Dubai" })}</span>
+                    <span suppressHydrationWarning>{start.toLocaleDateString(locale(lang), { weekday: "short", timeZone: "Asia/Dubai" })}</span>
+                    <b suppressHydrationWarning>{fmtT(s.startsAt, lang)}</b>
+                    <span suppressHydrationWarning>{start.toLocaleDateString(locale(lang), { day: "numeric", month: "short", timeZone: "Asia/Dubai" })}</span>
                   </div>
                   <div>
-                    <div className="crew-row-title"><h3>{s.title}</h3><span className="pill scheduled">{s.role}</span>{have && <span className="pill selected">Booked</span>}</div>
-                    <p className="crew-facts"><span suppressHydrationWarning>{fmt(s.startsAt)} to {fmtT(s.endsAt)}</span><span>{hours} h</span><span>{s.location}</span></p>
-                    {tooLate && !have && <p className="shift-minor">Ends after {MINOR_LATEST_END}. Crew under 18 can book shifts that end by {MINOR_LATEST_END}.</p>}
+                    <div className="crew-row-title"><h3>{t(s.title)}</h3><span className="pill scheduled">{t(s.role)}</span>{have && <span className="pill selected">{t("Booked")}</span>}</div>
+                    <p className="crew-facts"><span suppressHydrationWarning>{t("{from} to {to}", { from: fmt(s.startsAt, lang), to: fmtT(s.endsAt, lang) })}</span><span>{t("{n} h", { n: hours })}</span><span>{t(s.location)}</span></p>
+                    {tooLate && !have && <p className="shift-minor">{t("Ends after {time}. Crew under 18 can book shifts that end by {time}.", { time: MINOR_LATEST_END })}</p>}
                   </div>
                   <div className="shift-side">
-                    <span className={left > 0 ? "shift-left" : "shift-left full"}>{left > 0 ? `${left} of ${s.capacity} places left` : "Full"}</span>
-                    <span className="pay"><b>AED {hours * s.hourlyRateAed}</b> for the shift</span>
+                    <span className={left > 0 ? "shift-left" : "shift-left full"}>{left > 0 ? t("{n} of {total} places left", { n: left, total: s.capacity }) : t("Full")}</span>
+                    <span className="pay">{rich(t("<0>AED {n}</0> for the shift", { n: hours * s.hourlyRateAed }), [(x) => <b>{x}</b>])}</span>
                     {have ? (
-                      <button className="btn small secondary" disabled={busy} onClick={() => book(s.id, true)}>Cancel</button>
+                      <button className="btn small secondary" disabled={busy} onClick={() => book(s.id, true)}>{t("Cancel")}</button>
                     ) : applicant && needed && !testRound && !tooLate && left > 0 ? (
-                      <a className="btn small secondary" href={"/crew/learn?lesson=" + needed.id}>{needed.role ? `${needed.role} lesson` : coreDone === 0 ? "Start course" : "Continue course"} <Arrow /></a>
+                      <a className="btn small secondary" href={"/crew/learn?lesson=" + needed.id}>{needed.role ? t("{role} lesson", { role: t(needed.role) }) : coreDone === 0 ? t("Start course") : t("Continue course")} <Arrow /></a>
                     ) : (
-                      <button className="btn small" disabled={busy || !applicant || left <= 0 || tooLate} onClick={() => book(s.id)}>{left > 0 ? "Book" : "Full"}</button>
+                      <button className="btn small" disabled={busy || !applicant || left <= 0 || tooLate} onClick={() => book(s.id)}>{t(left > 0 ? "Book" : "Full")}</button>
                     )}
                   </div>
                 </li>
@@ -139,7 +143,7 @@ export default function Shifts({ initial }: { initial: { shifts: ShiftRow[]; tes
           </ul>
         </section>
       ))}
-      <p className="crew-after"><a className="go" href="/crew/me">My crew page <Arrow /></a></p>
+      <p className="crew-after"><a className="go" href="/crew/me">{t("My crew page")} <Arrow /></a></p>
     </main>
   );
 }

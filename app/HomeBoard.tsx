@@ -5,6 +5,7 @@ import MiniBoard from "@/components/MiniBoard";
 import { TeamMascot } from "@/components/EmirateIcon";
 import { hasFinalResults } from "@/components/Standings";
 import { useLiveState } from "@/components/live";
+import { useT } from "@/components/LangProvider";
 import { TEAM_COLOR } from "@/lib/brand";
 import { EMIRATES, type Standing } from "@/lib/types";
 
@@ -20,36 +21,37 @@ const emptyStandings: Standing[] = [...EMIRATES].sort((a, b) => a.localeCompare(
 }));
 
 export default function HomeBoard() {
+  const t = useT();
   const { state } = useLiveState(5000);
   const standings = state?.standings ?? emptyStandings;
   const ranked = hasFinalResults(standings);
   return (
     <>
-      <aside className="home-board-card hero-in" aria-label="Live leaderboard">
+      <aside className="home-board-card hero-in" aria-label={t("Live leaderboard")}>
         <header>
-          <b>{state?.round?.name ?? "Round 1: Liwa"}</b>
-          <span className="home-board-live"><i />Live</span>
+          <b>{state?.round?.name ? t(state.round.name) : t("Round 1: Liwa")}</b>
+          <span className="home-board-live"><i />{t("Live")}</span>
         </header>
-        <p>Test round. Teams and scores are simulated.</p>
+        <p>{t("Test round. Teams and scores are simulated.")}</p>
         <MiniBoard standings={standings} ranked={ranked} />
         <footer>
           {ranked ? (
-            <Link className="go" href="/table">Full leaderboard <Arrow /></Link>
+            <Link className="go" href="/table">{t("Full leaderboard")} <Arrow /></Link>
           ) : (
             <>
-              <span>No results yet.</span>
-              <Link className="go" href="/judges">Publish the first one <Arrow /></Link>
+              <span>{t("No results yet.")}</span>
+              <Link className="go" href="/judges">{t("Publish the first one")} <Arrow /></Link>
             </>
           )}
         </footer>
       </aside>
-      <aside className="home-board-strip hero-in" aria-label="Live leaderboard">
+      <aside className="home-board-strip hero-in" aria-label={t("Live leaderboard")}>
         <div aria-hidden="true">
           {standings.map((s) => (
             <span key={s.teamId} style={{ background: TEAM_COLOR[s.emirate] }}><TeamMascot emirate={s.emirate} size={20} /></span>
           ))}
         </div>
-        <Link className="go" href="/table">Seven teams, one live table <Arrow /></Link>
+        <Link className="go" href="/table">{t("Seven teams, one live table")} <Arrow /></Link>
       </aside>
     </>
   );

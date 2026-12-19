@@ -1,0 +1,158 @@
+// Visitor content (lib/content.ts): the season, travel, places, stays, who benefits and the FAQ.
+export const content: Record<string, string> = {
+  // The problem
+  "visits to Liwa International Festival in 23 days (Dec 2025 to Jan 2026).": "زيارة لمهرجان ليوا الدولي خلال 23 يوماً (من ديسمبر 2025 إلى يناير 2026).",
+  "guests in Al Dhafra's hotels in the whole of 2025.": "نزيل في فنادق الظفرة طوال عام 2025.",
+  "of UAE residents' local trip spending went to Dubai over Eid Al Adha 2025 (5 to 8 June).": "من إنفاق سكان الإمارات على الرحلات الداخلية ذهب إلى دبي في عطلة عيد الأضحى 2025 (من 5 إلى 8 يونيو).",
+  "Abu Dhabi Media Office": "مكتب أبوظبي الإعلامي",
+  "Visa, via Economy Middle East": "فيزا، عبر Economy Middle East",
+
+  // Season rounds
+  "Round 1": "الجولة الأولى",
+  "Round 2": "الجولة الثانية",
+  "Round 3": "الجولة الثالثة",
+  "Round 4": "الجولة الرابعة",
+  "Round 5": "الجولة الخامسة",
+  "Round 6": "الجولة السادسة",
+  "round|Final": "الختام",
+  "Dec 2026": "ديسمبر 2026",
+  "Feb 2027": "فبراير 2027",
+  "Jul 2027": "يوليو 2027",
+  "Oct 2027": "أكتوبر 2027",
+  "Nov 2027": "نوفمبر 2027",
+  "Dec 2027": "ديسمبر 2027",
+  "Fri 18 – Sat 19 Dec 2026": "الجمعة 18 – السبت 19 ديسمبر 2026",
+  "Fri 19 – Sat 20 Feb 2027": "الجمعة 19 – السبت 20 فبراير 2027",
+  "Fri 16 – Sat 17 Jul 2027": "الجمعة 16 – السبت 17 يوليو 2027",
+  "Fri 22 – Sat 23 Oct 2027": "الجمعة 22 – السبت 23 أكتوبر 2027",
+  "Fri 5 – Sat 6 Nov 2027": "الجمعة 5 – السبت 6 نوفمبر 2027",
+  "Fri 3 – Sat 4 Dec 2027": "الجمعة 3 – السبت 4 ديسمبر 2027",
+  "Fri 17 – Sat 18 Dec 2027": "الجمعة 17 – السبت 18 ديسمبر 2027",
+  "Fri": "الجمعة",
+  "Sat": "السبت",
+  "Jan": "يناير", "Feb": "فبراير", "Mar": "مارس", "Apr": "أبريل", "May": "مايو", "Jun": "يونيو",
+  "Jul": "يوليو", "Aug": "أغسطس", "Sep": "سبتمبر", "Oct": "أكتوبر", "Nov": "نوفمبر", "Dec": "ديسمبر",
+  "Al Dhafra Maritime Festival": "مهرجان الظفرة البحري",
+  "Liwa Dates Festival": "مهرجان ليوا للرطب",
+  "Al Dhafra Dates Festival": "مهرجان الظفرة للتمور",
+  "Al Sila Marine Festival": "مهرجان السلع البحري",
+  "Al Dhafra Festival": "مهرجان الظفرة",
+  "Tal Moreeb, Liwa": "تل مرعب، ليوا",
+  "Al Mugheirah coast": "ساحل المغيرة",
+  "Madinat Zayed": "مدينة زايد",
+  "Sila waterfront": "واجهة السلع البحرية",
+  "Festival runs 11 Dec 2026 – 2 Jan 2027 (confirmed)": "يُقام المهرجان من 11 ديسمبر 2026 إلى 2 يناير 2027 (مؤكد)",
+  "Expected July 2027. Last year: 14 – 23 Jul 2026.": "متوقع في يوليو 2027. العام الماضي: من 14 إلى 23 يوليو 2026",
+  "Expected October 2027. Last year: 16 – 25 Oct 2026.": "متوقع في أكتوبر 2027. العام الماضي: من 16 إلى 25 أكتوبر 2026",
+  "Expected October to November 2027. Last year: 30 Oct – 15 Nov 2026.": "متوقع بين أكتوبر ونوفمبر 2027. العام الماضي: من 30 أكتوبر إلى 15 نوفمبر 2026",
+  "Expected December 2027. Last year: 2 – 7 Dec 2026.": "متوقع في ديسمبر 2027. العام الماضي: من 2 إلى 7 ديسمبر 2026",
+  "Expected December 2027. Last year: 12 – 19 Dec 2026.": "متوقع في ديسمبر 2027. العام الماضي: من 12 إلى 19 ديسمبر 2026",
+  "The Well Run, Raise the Arish, Firepit Machboos.": "تحدي البئر، وبناء العريش، ومكبوس على الحطب.",
+  "Challenges about boats and the sea.": "تحديات عن القوارب والبحر.",
+  "Challenges in the evening, when it is cooler.": "تحديات في المساء حين يلطف الجو.",
+  "Challenges about date farming.": "تحديات عن زراعة النخيل والتمور.",
+  "Challenges about the sea and island life.": "تحديات عن البحر وحياة الجزر.",
+  "Challenges about the sea, on the west coast.": "تحديات عن البحر على الساحل الغربي.",
+  "The last round of the season, next to the big camel show.": "آخر جولات الموسم، بجوار مزاينة الإبل الكبرى.",
+
+  // Trains
+  "During the Liwa festival, trains go from Abu Dhabi (Mohamed bin Zayed City) to Liwa in about 80 minutes. They stop at Madinat Zayed.":
+    "خلال مهرجان ليوا، تنطلق القطارات من أبوظبي (مدينة محمد بن زايد) إلى ليوا في نحو 80 دقيقة، مع توقف في مدينة زايد.",
+  "Festival trains run only from 10 December 2026 to 3 January 2027: 8 a day, 4 each way. For other rounds, plan to drive.":
+    "قطارات المهرجان تعمل فقط من 10 ديسمبر 2026 إلى 3 يناير 2027: 8 رحلات يومياً، 4 في كل اتجاه. أما الجولات الأخرى فخطّط للذهاب بالسيارة.",
+  "Abu Dhabi → Liwa": "أبوظبي ← ليوا",
+  "Abu Dhabi → Madinat Zayed": "أبوظبي ← مدينة زايد",
+  "Madinat Zayed → Liwa": "مدينة زايد ← ليوا",
+  "Liwa → Abu Dhabi": "ليوا ← أبوظبي",
+  "from AED 59": "من 59 درهماً",
+  "from AED 49": "من 49 درهماً",
+  "from AED 19": "من 19 درهماً",
+  "AED 149": "149 درهماً",
+  "AED 139": "139 درهماً",
+  "AED 49": "49 درهماً",
+  "Book on the Etihad Rail app or etihadrail.ae. Check times before you go.": "احجز عبر تطبيق قطارات الاتحاد أو موقع etihadrail.ae، وتأكّد من المواعيد قبل انطلاقك.",
+  "There is no bus from Liwa station to Tal Moreeb yet. Take a taxi or ask for a lift.": "لا توجد حافلة من محطة ليوا إلى تل مرعب حتى الآن. استقلّ سيارة أجرة أو اطلب من أحد توصيلك.",
+
+  // Driving
+  "Abu Dhabi to Liwa is about 250 km, about 2.5 hours, through Madinat Zayed.": "المسافة من أبوظبي إلى ليوا نحو 250 كم، أي قرابة ساعتين ونصف، مروراً بمدينة زايد.",
+  "Tal Moreeb is about 20 km south of Mezaira'a, the main town in Liwa. The road is paved.": "يقع تل مرعب على بعد نحو 20 كم جنوب مزيرعة، المدينة الرئيسية في ليوا، والطريق معبّد.",
+  "Get fuel and water in Madinat Zayed or Mezaira'a. There are few shops in the desert.": "تزوّد بالوقود والماء في مدينة زايد أو مزيرعة، فالمحلات قليلة في الصحراء.",
+  "Drive on sand only in a 4×4, and never alone. Download maps first: the phone signal is weak. In an emergency, call 999.":
+    "لا تقُد على الرمال إلا بسيارة دفع رباعي، ولا تذهب وحدك أبداً. نزّل الخرائط مسبقاً لأن إشارة الهاتف ضعيفة، وفي الطوارئ اتصل بالرقم 999.",
+
+  // Places
+  "Tal Moreeb": "تل مرعب",
+  "One of the highest dunes in the UAE, about 300 m. Go at sunrise or late afternoon.": "من أعلى الكثبان الرملية في الدولة، بارتفاع نحو 300 متر. زره عند الشروق أو في آخر العصر.",
+  "About 20 km south of Mezaira'a": "نحو 20 كم جنوب مزيرعة",
+  "Liwa Village": "قرية ليوا",
+  "The festival ground: rides, a heritage village, falcons, poetry, a majlis and old games.": "أرض المهرجان: ألعاب ترفيهية، وقرية تراثية، وصقور، وشعر، ومجلس، وألعاب شعبية.",
+  "Tal Moreeb, festival days": "تل مرعب، أيام المهرجان",
+  "Liwa forts": "حصون ليوا",
+  "Five old forts with shops, food and crafts during the festival.": "خمسة حصون قديمة فيها محلات وأطعمة وحِرف خلال المهرجان.",
+  "Around the Liwa oasis": "حول واحة ليوا",
+  "Mezaira'a": "مزيرعة",
+  "Liwa's main town, with fuel, shops and food.": "المدينة الرئيسية في ليوا، فيها محطات وقود ومحلات ومطاعم.",
+  "Liwa oasis": "واحة ليوا",
+  "Date palm groves": "بساتين النخيل",
+  "Palm farms along the roads. They are private, so look from the road.": "مزارع نخيل على جانبي الطرق. إنها ملكيات خاصة، فاكتفِ بمشاهدتها من الطريق.",
+  "Liwa oasis villages": "قرى واحة ليوا",
+  "Al Dhafra Festival finale": "ختام مهرجان الظفرة",
+  "Camel beauty show, falcons, saluki and horse racing, and a traditional market.": "مزاينة الإبل، والصقور، وسباقات السلوقي والخيل، وسوق شعبي.",
+  "Madinat Zayed, 12 – 19 Dec 2026": "مدينة زايد، من 12 إلى 19 ديسمبر 2026",
+
+  // Stays
+  "Liwa Hotel": "فندق ليوا",
+  "Hotel with desert views, a restaurant and desert trips.": "فندق يطل على الصحراء، فيه مطعم ورحلات صحراوية.",
+  "Mezaira'a, Liwa": "مزيرعة، ليوا",
+  "Tilal Liwa Hotel": "فندق تلال ليوا",
+  "Large hotel in a traditional style, with a spa.": "فندق كبير بطراز تراثي، وفيه سبا.",
+  "Qasr Al Sarab Desert Resort by Anantara": "قصر السراب منتجع الصحراء بإدارة أنانتارا",
+  "Luxury resort in the desert.": "منتجع فاخر في قلب الصحراء.",
+  "Liwa desert": "صحراء ليوا",
+  "Liwa Nights Bedouin Glamping": "ليالي ليوا للتخييم البدوي الفاخر",
+  "Comfortable tents, with walks and camel rides.": "خيام مريحة، مع جولات مشي وركوب الإبل.",
+  "Tal Moreeb Road": "طريق تل مرعب",
+  "Festival camping and RV spaces": "مواقع التخييم والكرفانات في المهرجان",
+  "Book a camping or caravan space in the Liwa festival app.": "احجز موقعاً للتخييم أو للكرفان عبر تطبيق مهرجان ليوا.",
+
+  // Who benefits
+  "Local vendors": "الباعة المحليون",
+  "A stall at every round, with no commission. People from the host town get stalls first.": "كشك في كل جولة بلا عمولة، والأولوية لأهل المدينة المستضيفة.",
+  "Local masters": "أهل الخبرة المحليون",
+  "Local marshals, craft masters and cooks teach and judge. They get paid. Each round buys palms, mats and food from local farms and families.":
+    "المراقبون والحِرفيون والطهاة من أهل المنطقة يعلّمون ويحكّمون مقابل أجر. وتشتري كل جولة السعف والحُصر والطعام من المزارع والأسر المحلية.",
+  "Young people": "الشباب",
+  "Paid work at every round, for ages 16 to 30. First, a short course. Their hours count for their CV.":
+    "عمل مدفوع في كل جولة لمن أعمارهم من 16 إلى 30 عاماً، بعد دورة قصيرة. وتُحتسب ساعاتهم في سيرهم الذاتية.",
+  "Host festivals and towns": "المهرجانات والمدن المستضيفة",
+  "Fans from all seven emirates come, stay, eat and shop. Each round is in a different town.":
+    "يأتي المشجعون من الإمارات السبع، فيقيمون ويأكلون ويتسوّقون. وكل جولة في مدينة مختلفة.",
+  "Team sponsors pay for the championship.": "رعاة الفرق يموّلون البطولة.",
+  "Bigger vendors pay for their stalls.": "الباعة الكبار يدفعون رسوم أكشاكهم.",
+  "Local families and farms get stalls first, at a lower price.": "الأسر والمزارع المحلية لها الأولوية في الأكشاك وبسعر أقل.",
+
+  // FAQ
+  "Is Dhafra7 happening for real?": "هل Dhafra7 بطولة حقيقية؟",
+  "Not yet. We are building it for the Tatweer Hackathon. The festival, dates and place are real. The teams, scores and shifts are test data. Next, we want to run a real test round at a festival.":
+    "ليس بعد. نبنيها ضمن هاكاثون تطوير. المهرجان والمواعيد والمكان حقيقية، أما الفرق والنتائج والمناوبات فبيانات تجريبية. خطوتنا التالية تنظيم جولة تجريبية حقيقية في أحد المهرجانات.",
+  "Who can compete?": "من يمكنه المنافسة؟",
+  "Anyone 18 or older can apply for the emirate they live in. It is free. We pick up to 5 people per emirate after a short trial.":
+    "يمكن لكل من بلغ 18 عاماً أن يتقدّم لتمثيل الإمارة التي يسكن فيها، والتقديم مجاني. نختار ما يصل إلى 5 أشخاص لكل إمارة بعد تجربة قصيرة.",
+  "How are points scored?": "كيف تُحتسب النقاط؟",
+  "Each round has 3 challenges. In each one, 1st place gets 7 points and 7th gets 1. Points add up over the whole season.":
+    "في كل جولة 3 تحديات. في كل تحدٍّ ينال المركز الأول 7 نقاط والمركز السابع نقطة واحدة، وتتراكم النقاط طوال الموسم.",
+  "Who judges?": "من يحكّم؟",
+  "Local experts from Al Dhafra, chosen by the organiser. They type results on their phone and the leaderboard updates in seconds.":
+    "أهل خبرة من الظفرة يختارهم المنظّم. يُدخلون النتائج من هواتفهم، فتُحدَّث لوحة الصدارة خلال ثوانٍ.",
+  "How do I watch?": "كيف أتابع؟",
+  "Come to the festival, or follow the live leaderboard on this site.": "تعالَ إلى المهرجان، أو تابع لوحة الصدارة المباشرة على هذا الموقع.",
+  "How do I get to Liwa without a car?": "كيف أصل إلى ليوا دون سيارة؟",
+  "For Round 1, take the festival train to Liwa. See Plan your visit for times.": "في الجولة الأولى، استقلّ قطار المهرجان إلى ليوا. تجد المواعيد في صفحة «خطّط لزيارتك».",
+  "Can young people from Al Dhafra work at the rounds?": "هل يمكن لشباب الظفرة العمل في الجولات؟",
+  "Yes, if you are 16 to 30. Under 18 needs a parent's OK. Apply, do a short course, then book paid shifts. No driving licence needed.":
+    "نعم، إذا كان عمرك بين 16 و30 عاماً، ومن هم دون 18 يحتاجون موافقة ولي الأمر. قدّم طلبك، وأكمل دورة قصيرة، ثم احجز مناوبات مدفوعة. لا حاجة إلى رخصة قيادة.",
+  "Is it safe in the desert?": "هل الصحراء آمنة؟",
+  "Yes. Each round has marshals and a medical team. On your own, carry water and call 999 in an emergency.":
+    "نعم. في كل جولة مراقبون وفريق طبي. وإذا تنقّلت وحدك فاحمل الماء واتصل بالرقم 999 في الطوارئ.",
+  "Expected February 2027. Last confirmed edition: 14 – 23 Feb 2025.": "متوقع في فبراير 2027. آخر دورة مؤكدة: من 14 إلى 23 فبراير 2025",
+};

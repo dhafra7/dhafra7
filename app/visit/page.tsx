@@ -2,9 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Arrow from "@/components/Arrow";
 import { DRIVE, PLACES, SRC, STAYS, TRAINS } from "@/lib/content";
+import { getT } from "@/lib/i18n/server";
 import "./visit.css";
 
-export const metadata: Metadata = { title: "Plan your visit" };
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: (await getT())("Plan your visit") };
+}
 
 const TIPS = [
   "Days are warm but nights are cold. Bring a jacket.",
@@ -13,83 +16,84 @@ const TIPS = [
   "The festival has prayer rooms, food and first aid. See the Liwa festival app for the programme.",
 ];
 
-export default function VisitPage() {
+export default async function VisitPage() {
+  const t = await getT();
   return (
     <main className="visit-page">
       <header className="page-header">
-        <p className="eyebrow">Round 1 · Liwa International Festival · 11 Dec 2026 – 2 Jan 2027</p>
-        <h1>Plan your visit</h1>
+        <p className="eyebrow">{t("Round 1 · Liwa International Festival · 11 Dec 2026 – 2 Jan 2027")}</p>
+        <h1>{t("Plan your visit")}</h1>
         <p className="lead">
-          How to get to Liwa, where to stay and what to see. Checked on 15 December 2026. Check times before you go.
+          {t("How to get to Liwa, where to stay and what to see. Checked on 15 December 2026. Check times before you go.")}
         </p>
       </header>
 
-      <div className="visit-facts" aria-label="Round 1 visitor summary">
+      <div className="visit-facts" aria-label={t("Round 1 visitor summary")}>
         <div className="visit-fact">
-          <span className="label">Round 1 weekend</span>
-          <strong>18–19 Dec 2026</strong>
-          <small>Tal Moreeb, Liwa</small>
+          <span className="label">{t("Round 1 weekend")}</span>
+          <strong>{t("18–19 Dec 2026")}</strong>
+          <small>{t("Tal Moreeb, Liwa")}</small>
         </div>
         <div className="visit-fact">
-          <span className="label">Host festival</span>
-          <strong>11 Dec 2026 – 2 Jan 2027</strong>
-          <small>Liwa International Festival</small>
+          <span className="label">{t("Host festival")}</span>
+          <strong>{t("11 Dec 2026 – 2 Jan 2027")}</strong>
+          <small>{t("Liwa International Festival")}</small>
         </div>
         <div className="visit-fact">
-          <span className="label">By Etihad Rail</span>
-          <strong>~80 min from Abu Dhabi</strong>
-          <small>8 festival trains daily</small>
+          <span className="label">{t("By Etihad Rail")}</span>
+          <strong>{t("~80 min from Abu Dhabi")}</strong>
+          <small>{t("8 festival trains daily")}</small>
         </div>
         <div className="visit-fact">
-          <span className="label">Public sources checked</span>
-          <strong>15 December 2026</strong>
-          <small>Confirm times before travel</small>
+          <span className="label">{t("Public sources checked")}</span>
+          <strong>{t("15 December 2026")}</strong>
+          <small>{t("Confirm times before travel")}</small>
         </div>
       </div>
 
-      <nav className="visit-jump" aria-label="Visitor guide sections">
-        <a href="#train">Etihad Rail</a>
-        <a href="#driving">Driving</a>
-        <a href="#places">Places to see</a>
-        <a href="#stays">Where to stay</a>
-        <a href="#tips">Visitor tips</a>
+      <nav className="visit-jump" aria-label={t("Visitor guide sections")}>
+        <a href="#train">{t("Etihad Rail")}</a>
+        <a href="#driving">{t("Driving")}</a>
+        <a href="#places">{t("Places to see")}</a>
+        <a href="#stays">{t("Where to stay")}</a>
+        <a href="#tips">{t("Visitor tips")}</a>
       </nav>
 
       <section className="section" id="train">
         <div className="section-head split">
           <div>
-            <p className="eyebrow">By train</p>
-            <h2>Etihad Rail to Liwa</h2>
+            <p className="eyebrow">{t("By train")}</p>
+            <h2>{t("Etihad Rail to Liwa")}</h2>
           </div>
           <p>
-            {TRAINS.summary}{" "}
+            {t(TRAINS.summary)}{" "}
             <a className="visit-src" href={SRC.railOpening} target="_blank" rel="noreferrer">
-              Source <Arrow diagonal />
+              {t("Source")} <Arrow diagonal />
             </a>
           </p>
         </div>
 
         <div className="visit-rail-grid">
           <article className="visit-card">
-            <h3>Festival timetable</h3>
+            <h3>{t("Festival timetable")}</h3>
             <p>
-              {TRAINS.festival}{" "}
+              {t(TRAINS.festival)}{" "}
               <a className="visit-src" href={SRC.railFestival} target="_blank" rel="noreferrer">
-                Source <Arrow diagonal />
+                {t("Source")} <Arrow diagonal />
               </a>
             </p>
             <div className="table-wrap">
-              <table className="visit-table" aria-label="Festival train departures">
+              <table className="visit-table" aria-label={t("Festival train departures")}>
                 <thead>
                   <tr>
-                    <th scope="col">Abu Dhabi → Liwa</th>
-                    <th scope="col">Liwa → Abu Dhabi</th>
+                    <th scope="col">{t("Abu Dhabi → Liwa")}</th>
+                    <th scope="col">{t("Liwa → Abu Dhabi")}</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {TRAINS.toLiwa.map((t, i) => (
-                    <tr key={t}>
-                      <td>{t}</td>
+                  {TRAINS.toLiwa.map((time, i) => (
+                    <tr key={time}>
+                      <td>{time}</td>
                       <td>{TRAINS.fromLiwa[i]}</td>
                     </tr>
                   ))}
@@ -99,22 +103,22 @@ export default function VisitPage() {
           </article>
 
           <article className="visit-card">
-            <h3>One-way fares</h3>
+            <h3>{t("One-way fares")}</h3>
             <div className="table-wrap">
-              <table className="visit-table" aria-label="One-way Etihad Rail fares">
+              <table className="visit-table" aria-label={t("One-way Etihad Rail fares")}>
                 <thead>
                   <tr>
-                    <th scope="col">Route</th>
-                    <th scope="col" className="num">Comfort</th>
-                    <th scope="col" className="num">Premium</th>
+                    <th scope="col">{t("Route")}</th>
+                    <th scope="col" className="num">{t("Comfort")}</th>
+                    <th scope="col" className="num">{t("Premium")}</th>
                   </tr>
                 </thead>
                 <tbody>
                   {TRAINS.fares.map(([r, c, p]) => (
                     <tr key={r}>
-                      <td>{r}</td>
-                      <td className="num">{c}</td>
-                      <td className="num">{p}</td>
+                      <td>{t(r)}</td>
+                      <td className="num">{t(c)}</td>
+                      <td className="num">{t(p)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -122,7 +126,7 @@ export default function VisitPage() {
             </div>
             <p>
               <small>
-                {TRAINS.booking}{" "}
+                {t(TRAINS.booking)}{" "}
                 <a className="visit-src" href={SRC.etihadRail} target="_blank" rel="noreferrer">
                   etihadrail.ae <Arrow diagonal />
                 </a>
@@ -132,21 +136,21 @@ export default function VisitPage() {
         </div>
 
         <div className="visit-lastmile" role="note">
-          <span className="label">Last-mile warning · From Liwa station</span>
-          <p>{TRAINS.lastMile}</p>
+          <span className="label">{t("Last-mile warning · From Liwa station")}</span>
+          <p>{t(TRAINS.lastMile)}</p>
         </div>
       </section>
 
       <section className="section" id="driving">
         <div className="section-head split">
           <div>
-            <p className="eyebrow">By car</p>
-            <h2>Driving to Liwa</h2>
+            <p className="eyebrow">{t("By car")}</p>
+            <h2>{t("Driving to Liwa")}</h2>
           </div>
           <p>
-            Advice from a Liwa travel guide.{" "}
+            {t("Advice from a Liwa travel guide.")}{" "}
             <a className="visit-src" href={SRC.liwaGuide} target="_blank" rel="noreferrer">
-              Source <Arrow diagonal />
+              {t("Source")} <Arrow diagonal />
             </a>
           </p>
         </div>
@@ -154,7 +158,7 @@ export default function VisitPage() {
           {DRIVE.map((d, i) => (
             <li key={d}>
               <span className="step">{String(i + 1).padStart(2, "0")}</span>
-              <span>{d}</span>
+              <span>{t(d)}</span>
             </li>
           ))}
         </ol>
@@ -163,22 +167,22 @@ export default function VisitPage() {
       <section className="section" id="places">
         <div className="section-head split">
           <div>
-            <p className="eyebrow">While you are there</p>
-            <h2>Places to see</h2>
+            <p className="eyebrow">{t("While you are there")}</p>
+            <h2>{t("Places to see")}</h2>
           </div>
           <p>
-            Close to the round.
+            {t("Close to the round.")}
           </p>
         </div>
         <div className="visit-places">
           {PLACES.map((p) => (
             <article key={p.name} className="visit-place">
-              <h3>{p.name}</h3>
-              <p>{p.what}</p>
+              <h3>{t(p.name)}</h3>
+              <p>{t(p.what)}</p>
               <div className="visit-place-foot">
-                <span>{p.where}</span>
+                <span>{t(p.where)}</span>
                 <a className="visit-src" href={p.source} target="_blank" rel="noreferrer">
-                  Source <Arrow diagonal />
+                  {t("Source")} <Arrow diagonal />
                 </a>
               </div>
             </article>
@@ -189,23 +193,23 @@ export default function VisitPage() {
       <section className="section" id="stays">
         <div className="section-head split">
           <div>
-            <p className="eyebrow">Stay the weekend</p>
-            <h2>Where to stay</h2>
+            <p className="eyebrow">{t("Stay the weekend")}</p>
+            <h2>{t("Where to stay")}</h2>
           </div>
           <p>
-            Book early during the festival. We have no deal with these places.{" "}
+            {t("Book early during the festival. We have no deal with these places.")}{" "}
             <a className="visit-src" href={SRC.stays} target="_blank" rel="noreferrer">
-              Source <Arrow diagonal />
+              {t("Source")} <Arrow diagonal />
             </a>
           </p>
         </div>
         <div className="visit-places">
           {STAYS.map((s) => (
             <article key={s.name} className="visit-place">
-              <h3>{s.name}</h3>
-              <p>{s.what}</p>
+              <h3>{t(s.name)}</h3>
+              <p>{t(s.what)}</p>
               <div className="visit-place-foot">
-                <span>{s.where}</span>
+                <span>{t(s.where)}</span>
               </div>
             </article>
           ))}
@@ -215,26 +219,26 @@ export default function VisitPage() {
       <section className="section" id="tips">
         <div className="section-head split">
           <div>
-            <p className="eyebrow">Good to know</p>
-            <h2>Tips for first-time visitors</h2>
+            <p className="eyebrow">{t("Good to know")}</p>
+            <h2>{t("Tips for first-time visitors")}</h2>
           </div>
           <p>
-            What to bring and how to behave.
+            {t("What to bring and how to behave.")}
           </p>
         </div>
         <ol className="visit-list">
           {TIPS.map((tip, i) => (
             <li key={tip}>
               <span className="step">{String(i + 1).padStart(2, "0")}</span>
-              <span>{tip}</span>
+              <span>{t(tip)}</span>
             </li>
           ))}
         </ol>
       </section>
 
       <div className="actions">
-        <Link className="btn" href="/season">Full season calendar <Arrow /></Link>
-        <Link className="btn secondary" href="/join">Apply to compete <Arrow /></Link>
+        <Link className="btn" href="/season">{t("Full season calendar")} <Arrow /></Link>
+        <Link className="btn secondary" href="/join">{t("Apply to compete")} <Arrow /></Link>
       </div>
     </main>
   );

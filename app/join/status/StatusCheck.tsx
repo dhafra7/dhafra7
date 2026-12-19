@@ -2,7 +2,8 @@
 import { useEffect, useState } from "react";
 import Arrow from "@/components/Arrow";
 import { EmirateLandmark } from "@/components/EmirateIcon";
-import LanguageButton from "../LanguageButton";
+import { useLang } from "@/components/LangProvider";
+import LanguageSwitch from "@/components/LanguageSwitch";
 import "../join.css";
 import { EMIRATE_ARABIC, type Emirate, type SelectionStatus } from "@/lib/types";
 
@@ -30,7 +31,7 @@ const TEXT = {
     when: "When you hear back: first, a host festival must confirm Round 1. Then we set the reply date. We post it on this page. No date is set yet.",
   },
   ar: {
-    eyebrow: "اختيار الفرق", title: "تحقّق من حالة طلبك", ref: "رقم طلبك", contact: "رقم الواتساب أو البريد الذي قدّمت به",
+    eyebrow: "اختيار الفرق", title: "تابع حالة طلبك", ref: "رقم طلبك", contact: "رقم الواتساب أو البريد الذي قدّمت به",
     check: "تحقّق", checking: "جارٍ التحقق…", notFound: "لا يوجد طلب يطابق هذا الرقم وبيانات التواصل.", failed: "تعذّر التحقق الآن. حاول مرة أخرى.",
     label: { applied: "تم الاستلام", shortlisted: "في القائمة الأولية", selected: "تم اختيارك", reserve: "احتياط", "not-selected": "لم يتم اختيارك هذا الموسم" } as Record<SelectionStatus, string>,
     say: {
@@ -42,14 +43,14 @@ const TEXT = {
     } as Record<SelectionStatus, string>,
     captain: "أنت قائد الفريق.", announced: (n: string) => `تم إعلان الفريق: ${n}.`, apply: "قدّم للمنافسة",
     stepsTitle: "كيف يتم الاختيار",
-    steps: ["نراجع كل الطلبات الخاصة بإمارتك.", "ندعو أصحاب القائمة الأولية إلى تجربة قصيرة.", "نختار ما يصل إلى خمسة أشخاص لكل إمارة، أحدهم قائد، مع احتياط.", "نعلن الفريق."],
+    steps: ["نراجع كل الطلبات الخاصة بإمارتك.", "ندعو المرشّحين في القائمة الأولية إلى تجربة قصيرة.", "نختار ما يصل إلى خمسة أشخاص لكل إمارة، أحدهم قائد، مع احتياط.", "نعلن الفريق."],
     you: "أنت هنا",
-    when: "موعد الرد: نحدده عندما يؤكد مهرجان مستضيف الجولة الأولى، وننشره في هذه الصفحة. لم يُحدَّد موعد بعد.",
+    when: "موعد الرد: نحدّده بعد أن يؤكّد أحد المهرجانات استضافة الجولة الأولى، وننشره في هذه الصفحة. لم يُحدَّد موعد بعد.",
   },
 };
 
-export default function StatusCheck({ initialLang, initialId }: { initialLang: Lang; initialId: string }) {
-  const [lang, setLang] = useState<Lang>(initialLang);
+export default function StatusCheck({ initialId = "" }: { initialId?: string }) {
+  const lang = useLang();
   const [id, setId] = useState(initialId);
   const [contact, setContact] = useState("");
   const [busy, setBusy] = useState(false);
@@ -60,7 +61,6 @@ export default function StatusCheck({ initialLang, initialId }: { initialLang: L
   useEffect(() => {
     const q = new URLSearchParams(location.search);
     setId(q.get("id") ?? "");
-    if (q.get("lang") === "ar") setLang("ar");
   }, []);
 
   async function check(ev: React.FormEvent) {
@@ -83,7 +83,7 @@ export default function StatusCheck({ initialLang, initialId }: { initialLang: L
       <header className="page-header">
         <div className="join-status-top">
           <p className="eyebrow">{t.eyebrow}</p>
-          <LanguageButton lang={lang} onChange={setLang} />
+          <LanguageSwitch />
         </div>
         <h1>{t.title}</h1>
       </header>
@@ -117,7 +117,7 @@ export default function StatusCheck({ initialLang, initialId }: { initialLang: L
           {t.steps.map((s, i) => (
             <li key={s} aria-current={r && STEP[r.status] === i ? "step" : undefined}>
               {s}
-              {r && STEP[r.status] === i && <b className="join-here"> · {t.you}</b>}
+              {r && STEP[r.status] === i && <b className="join-here">{lang === "ar" ? " " : " · "}{t.you}</b>}
             </li>
           ))}
         </ol>
