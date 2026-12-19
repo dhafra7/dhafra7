@@ -24,7 +24,7 @@ export function seedRound(): Round {
     endsOn: "2026-12-19",
     isSimulation: true,
     simulationNote:
-      "This round is a disclosed simulation built for Milestone 3 of the Tatweer Hackathon. The festival, dates, venue and coordinates are real and public. The teams, judges, scores, shifts and souq list are placeholders. No real event has been staged.",
+      "This round is a disclosed simulation. The festival, dates, venue and coordinates are real and public. The teams, judges, scores, shifts and souq list are placeholders. No real event has been staged.",
   };
 }
 
