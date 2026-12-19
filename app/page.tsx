@@ -49,9 +49,8 @@ export default function Home() {
             </p>
             <div className="actions hero-in" style={{ "--d": "340ms" } as CSSProperties}>
               <Link className="btn light" href="/join">Apply to compete <Arrow /></Link>
-              <Link className="btn" href="/judges">For judges: test it in 5 minutes <Arrow /></Link>
+              <Link className="btn" href="/judges">Try the demo <Arrow /></Link>
               <Link className="go" href="/fan">Get a fan pass <Arrow /></Link>
-              <Link className="go" href="/experience">Watch the 3-minute demo <Arrow /></Link>
             </div>
           </div>
           <HomeBoard />

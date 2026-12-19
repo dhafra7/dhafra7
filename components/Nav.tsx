@@ -14,7 +14,7 @@ const primary = [
   ["/crew", "Youth crew"],
   ["/visit", "Visit"],
   ["/about", "About"],
-  ["/judges", "For judges"],
+  ["/judges", "Try the demo"],
 ];
 
 const extra = [
