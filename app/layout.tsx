@@ -1,10 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import Link from "next/link";
-import "@fontsource/montserrat/600.css";
-import "@fontsource/montserrat/700.css";
-import "@fontsource/montserrat/800.css";
-import "@fontsource/montserrat/900.css";
 import "@fontsource/noto-kufi-arabic/400.css";
 import "@fontsource/noto-kufi-arabic/600.css";
 import "@fontsource/noto-kufi-arabic/700.css";

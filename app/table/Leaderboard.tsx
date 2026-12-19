@@ -94,12 +94,14 @@ export default function Leaderboard({ initial }: { initial: PublicState | null }
   const ranked = hasFinalResults(standings);
   const finals = challenges.filter((c) => c.status === "final").length;
   const next = challenges.find((c) => c.status !== "final");
+  const photo = next && `/photos/${next.id}.jpg`;
   const emirateOf = (teamId: string) => { const e = standings.find((s) => s.teamId === teamId)?.emirate; return e ? em(e) : teamId; };
   const tied = (s: Standing) => standings.some((o) => o !== s && o.position === s.position);
   const leaderPoints = Math.max(0, ...standings.map((s) => s.points));
 
   return (
     <main className="table-page">
+      {photo && <link rel="preload" as="image" href={photo} media="(min-width: 941px)" fetchPriority="high" />}
       <Header round={state.round ? t(state.round.name) : undefined} progress={finals ? t("{n} of {total} challenges final", { n: finals, total: challenges.length }) : t("No results yet")} simulation={state.round?.isSimulation} />
       {error && <p className="error" role="alert">{t(error)}</p>}
 
@@ -183,7 +185,7 @@ export default function Leaderboard({ initial }: { initial: PublicState | null }
 
         <aside aria-label={t("{round} challenges", { round: t(state.round?.name ?? "Round") })}>
           {next && (
-            <section className="lb-next" style={{ "--photo": `url(/photos/${next.id}.jpg)` } as CSSProperties}>
+            <section className="lb-next" style={{ "--photo": `url(${photo})` } as CSSProperties}>
               <p className="label lb-caption"><b>C{next.order}</b>{t(finals ? "Up next" : "First up")}{next.status === "live" && <span className="lb-live-pill">{t("Live")}</span>}</p>
               <h2>{t(next.title)}</h2>
               <p>{t(howToWin(next))}</p>

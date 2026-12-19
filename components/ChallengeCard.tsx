@@ -1,5 +1,4 @@
 "use client";
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import Arrow from "@/components/Arrow";
 import { useT } from "@/components/LangProvider";
@@ -71,7 +70,7 @@ export default function ChallengeCard({ challenge: c, credit }: Props) {
   return (
     <article className="poster">
       <div className="still">
-        <Image src={`/photos/${c.id}.jpg`} alt="" fill unoptimized />
+        <img src={`/photos/${c.id}.jpg`} alt="" width={1560} height={1040} loading="lazy" decoding="async" />
         <span>C{c.order}</span>
       </div>
       <div className="story">
@@ -96,7 +95,7 @@ export default function ChallengeCard({ challenge: c, credit }: Props) {
         onClick={(e) => e.target === e.currentTarget && closeDialog()}
       >
         <div className="still">
-          <Image src={`/photos/${c.id}.jpg`} alt="" fill unoptimized />
+          <img src={`/photos/${c.id}.jpg`} alt="" width={1560} height={1040} loading="lazy" decoding="async" />
           <span>C{c.order}</span>
           {credit && (
             <small className="credit">

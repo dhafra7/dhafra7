@@ -19,7 +19,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 export const dynamic = "force-dynamic";
 
-const SITE = "https://dhafra7.com";
+// The judge link and its artwork are the same for every request.
+const judgeQR = QRCode.toString("https://dhafra7.com/judge", {
+  type: "svg", margin: 0, color: { dark: "#2a0f06", light: "#ffffff" },
+});
 
 type Role = { who: string; task: string; links: [string, string][]; keys?: [string, string][]; core?: boolean };
 
@@ -67,10 +70,7 @@ async function counts() {
 
 export default async function JudgesPage() {
   const t = await getT();
-  const [qr, live] = await Promise.all([
-    QRCode.toString(`${SITE}/judge`, { type: "svg", margin: 0, color: { dark: "#2a0f06", light: "#ffffff" } }),
-    counts(),
-  ]);
+  const [qr, live] = await Promise.all([judgeQR, counts()]);
   const extra: [string, string][] = [
     ...(VIDEO_URL ? ([[VIDEO_URL, "Demo video"]] as [string, string][]) : []),
     ...(DECK_URL ? ([[DECK_URL, "Pitch deck"]] as [string, string][]) : []),

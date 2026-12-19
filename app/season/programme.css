@@ -1,0 +1,180 @@
+/* Next round */
+.home-fixture { background: white; border-bottom: 1px solid var(--line); }
+.home-fixture .wrap { display: flex; align-items: center; gap: clamp(24px, 3.1vw, 52px); }
+.home-fixture .date {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  background: var(--sun);
+  color: var(--date-ink);
+  padding-block: 22px;
+  padding-inline: 24px 38px;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 18px) 100%, 0 100%);
+}
+.home-fixture .date b { font: 400 43px/1.08 var(--display); color: white; letter-spacing: .015em; }
+.home-fixture h2 { font-size: 30px; }
+.home-fixture .row { gap: 14px; }
+.home-fixture p, .home-fixture .venue a { margin-top: 6px; font-size: 15px; color: var(--body); font-weight: 500; }
+.home-fixture .venue { margin-inline-start: auto; border-inline-start: 1px solid var(--line); padding-inline-start: clamp(24px, 4vw, 70px); }
+.home-fixture .venue a { display: flex; align-items: center; gap: 6px; text-decoration: none; }
+.home-fixture .venue a:hover { text-decoration: underline; }
+.home-fixture .venue svg { width: 16px; height: 16px; }
+.home-fixture .btn { margin-inline-start: auto; }
+
+/* Programme and table */
+.home-round { display: grid; grid-template-columns: 2.1fr 1fr; gap: clamp(28px, 3.5vw, 54px); padding-block: 52px; }
+.home-round .posters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.home-round .still { position: relative; background: var(--night); aspect-ratio: 1.48; overflow: hidden; }
+.home-round .still img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.home-round .still span {
+  position: absolute;
+  bottom: 0;
+  inset-inline-start: 0;
+  font: 400 22px/1 var(--display);
+  color: white;
+  background: var(--night);
+  padding-block: 10px 9px;
+  padding-inline: 12px 18px;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+}
+.home-round .story .label { margin: 18px 0 8px; color: var(--rust); display: block; font-size: 11px; letter-spacing: .075em; }
+.home-round h3 { font-size: clamp(19px, 1.65vw, 24px); line-height: 1.16; text-wrap: pretty; }
+.home-round .badge { margin: 10px 0 0; }
+.home-round .poster { position: relative; }
+.home-round .poster .open { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+.home-round .poster .open::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.home-round .poster .open:focus-visible { outline: none; box-shadow: none; }
+.home-round .poster:has(.open:focus-visible) { outline: 3px solid var(--focus); outline-offset: 4px; box-shadow: 0 0 0 4px white; }
+.home-round .poster .go { display: flex; justify-content: flex-start; min-height: 0; margin-top: 10px; font-size: 13px; }
+.home-round .poster:hover h3, .home-round .poster:hover .go { color: var(--rust); }
+.home-round .poster:hover .go { text-decoration: underline; }
+
+/* Challenge details dialog */
+.challenge-dialog {
+  width: min(640px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 0;
+  background: white;
+  color: var(--ink);
+  overflow: auto;
+  box-shadow: 0 24px 60px #2a0f0640;
+}
+.challenge-dialog::backdrop { background: #2a0f06b3; }
+@media (prefers-reduced-motion: no-preference) {
+  .home-round .poster .still img { transition: transform 300ms var(--ease-out); }
+  .home-round .poster:hover .still img { transform: scale(1.04); }
+  .home-round .poster h3,
+  .home-round .poster .go { transition: color 160ms var(--ease-out); }
+  .home-round .poster { transition: transform 140ms var(--ease-out); }
+  .home-round .poster:active { transform: scale(.992); }
+  .home-round .poster:hover .go .arrow { translate: 3px 0; }
+  .challenge-dialog {
+    opacity: 0;
+    transform: translateY(10px) scale(.97);
+    transition: opacity 200ms var(--ease-out), transform 220ms var(--ease-out);
+  }
+  .challenge-dialog::backdrop {
+    opacity: 0;
+    transition: opacity 200ms var(--ease-out);
+  }
+  .challenge-dialog[data-state="open"] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  .challenge-dialog[data-state="open"]::backdrop {
+    opacity: 1;
+  }
+  .challenge-dialog[data-state="closing"] {
+    opacity: 0;
+    transform: translateY(6px) scale(.98);
+    transition: opacity 150ms ease-out, transform 160ms ease-out;
+  }
+  .challenge-dialog[data-state="closing"]::backdrop {
+    opacity: 0;
+    transition: opacity 150ms ease-out;
+  }
+}
+.home-round .challenge-dialog .still { position: relative; aspect-ratio: 2; background: var(--night); }
+.challenge-dialog .still span {
+  position: absolute;
+  bottom: 0;
+  inset-inline-start: 0;
+  font: 400 22px/1 var(--display);
+  color: white;
+  background: var(--night);
+  padding-block: 10px 9px;
+  padding-inline: 12px 18px;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+}
+.challenge-dialog .still .credit { position: absolute; inset-inline-end: 0; bottom: 0; margin: 0; padding: 2px 6px; font-size: 10px; line-height: 1.4; color: #ffffffb3; background: #2a0f0640; }
+.challenge-dialog .still .credit a { color: inherit; text-decoration-color: #ffffff59; text-underline-offset: 2px; }
+.challenge-dialog .still .credit a:hover { color: white; text-decoration-color: currentColor; }
+.challenge-dialog .body { padding: 24px 28px 28px; }
+.home-round .challenge-dialog .label { display: block; margin-top: 0; color: var(--rust); font-size: 11px; letter-spacing: .075em; margin-bottom: 8px; }
+.home-round .challenge-dialog h3 { font-size: 26px; line-height: 1.15; min-height: 0; margin: 0 0 12px; }
+.challenge-dialog p { font-size: 16px; line-height: 1.6; margin: 0; }
+.challenge-dialog .body p + p { margin-top: 12px; }
+.challenge-dialog small { display: block; margin-top: 14px; font-size: 14px; color: var(--body); }
+.challenge-dialog form { margin-top: 22px; display: flex; justify-content: flex-end; }
+/* Wide screens: photo beside the text so the whole dialog fits a laptop screen */
+@media (min-width: 761px) {
+  .challenge-dialog { width: min(980px, calc(100vw - 48px)); }
+  .challenge-dialog[open] { display: grid; grid-template-columns: 2fr 3fr; }
+  .home-round .challenge-dialog .still { aspect-ratio: auto; min-height: 320px; }
+  .challenge-dialog .body { padding: 28px 32px; }
+}
+
+@media (max-width: 1080px) {
+  .home-fixture .venue { display: none; }
+  .home-round { grid-template-columns: 1fr; }
+  .home-round .posters { gap: 20px; }
+}
+@media (max-width: 850px) {
+  .home-fixture .wrap { gap: 16px; }
+  .home-fixture .date { padding-block: 18px; padding-inline: 18px 30px; }
+  .home-fixture .date b { font-size: 36px; }
+  .home-fixture h2 { font-size: 25px; }
+  .home-fixture p { font-size: 14px; }
+  .home-fixture .btn { padding-inline: 14px; font-size: 14px; }
+}
+@media (max-width: 700px) {
+  .home-round .section-head .label { display: none; }
+  .home-fixture .wrap { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; padding-block: 20px; }
+  .home-fixture .date { grid-area: 1 / 1 / 3 / 2; padding-block: 12px; padding-inline: 10px 20px; clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%); }
+  .home-fixture .date b { font-size: 30px; }
+  .home-fixture .date span { font-size: 10px; }
+  .home-fixture .row { gap: 8px; }
+  .home-fixture h2 { font-size: 22px; }
+  .home-fixture .badge { font-size: 11px; padding: 2px 6px; }
+  .home-fixture p { line-height: 1.4; font-size: 13px; }
+  .home-fixture .venue { display: block; grid-area: 2 / 2; border: 0; margin: 0; padding: 0; }
+  .home-fixture .venue b { display: none; }
+  .home-fixture .venue a { font-size: 13px; text-decoration: underline; margin: 0; }
+  .home-fixture .btn { grid-column: 1 / -1; margin: 12px 0 0; min-height: 44px; padding-block: 9px; }
+  .home-round { padding-block: 32px; gap: 28px; }
+  .home-round .posters { grid-template-columns: 1fr; gap: 16px; }
+  .home-round article { display: grid; grid-template-columns: 32% 1fr; gap: 16px; align-items: start; border-bottom: 1px solid var(--line); }
+  .home-round .still { aspect-ratio: 1; }
+  .home-round .still span { font-size: 17px; padding: 8px 14px 8px 8px; }
+  .home-round .story .label { margin-top: 0; font-size: 10px; }
+  .home-round .poster { padding-bottom: 16px; }
+  .home-round .badge { margin-top: 8px; font-size: 12px; }
+  .challenge-dialog .body { padding: 20px; }
+  .home-round .challenge-dialog h3 { font-size: 22px; }
+  .challenge-dialog p { font-size: 15px; }
+  .challenge-dialog form .btn { width: 100%; }
+}
+@media (max-width: 375px) {
+  .home-fixture .row { gap: 4px; }
+  .home-fixture h2 { font-size: 19px; }
+  .home-fixture p, .home-fixture .venue a { font-size: 12px; }
+}
+.home-round-solo { display: block; }
+
+/* Right to left: the slanted edges mirror. */
+[dir="rtl"] .home-fixture .date { clip-path: polygon(0 0, 100% 0, 100% 100%, 18px 100%); }
+@media (max-width: 700px) {
+  [dir="rtl"] .home-fixture .date { clip-path: polygon(0 0, 100% 0, 100% 100%, 10px 100%); }
+}
+[dir="rtl"] .home-round .still span, [dir="rtl"] .challenge-dialog .still span { clip-path: polygon(0 0, 100% 0, 100% 100%, 10px 100%); }

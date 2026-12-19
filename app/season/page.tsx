@@ -5,7 +5,7 @@ import RoundProgramme from "@/components/RoundProgramme";
 import SeasonTimeline from "@/components/SeasonTimeline";
 import { publicState } from "@/lib/api";
 import { getT } from "@/lib/i18n/server";
-import "../home.css";
+import "./programme.css";
 import "./season.css";
 
 export async function generateMetadata(): Promise<Metadata> {
