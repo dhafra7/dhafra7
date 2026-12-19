@@ -23,9 +23,9 @@ function initials(name: string) {
 // A town or offer that still says "to be confirmed" counts as unknown.
 const known = (s?: string) => (s && !PENDING.test(s) ? s : undefined);
 
-function waiting(t: ReturnType<typeof useT>, town?: string, offer?: string) {
-  if (!town && !offer) return t("Offer and town to be confirmed");
-  return !offer ? t("Offer to be confirmed") : t("Town to be confirmed");
+// Only a missing offer is worth saying; an unknown town is simply left out.
+function waiting(t: ReturnType<typeof useT>, _town?: string, offer?: string) {
+  return !offer ? t("Offer to be confirmed") : null;
 }
 
 // Partner cafes as plain cards: the cafe's logo (or initials), its name and status, then the offer once known.
@@ -57,7 +57,6 @@ export default function PartnerCards({ partners }: { partners: Partner[] }) {
             </div>
             <p className={`pc-offer${offer ? "" : " is-waiting"}`}>
               {offer ? t.soft(offer) : waiting(t, town, offer)}
-              {offer && !town && <small>{waiting(t, town, offer)}</small>}
             </p>
           </li>
         );

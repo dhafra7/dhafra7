@@ -128,7 +128,7 @@ export default function CafeDesk() {
   return (
     <>
       <header className="page-header">
-        <p className="eyebrow">{t("Partner cafe, {town}", { town: t.soft(cafe.town) })}</p>
+        <p className="eyebrow">{/to be confirmed/i.test(cafe.town) ? t("Partner cafe") : t("Partner cafe, {town}", { town: t.soft(cafe.town) })}</p>
         <h1><bdi>{t.soft(cafe.name)}</bdi></h1>
         <p className="lead"><strong>{t("Your offer:")}</strong> {t.soft(cafe.offer)}</p>
       </header>
