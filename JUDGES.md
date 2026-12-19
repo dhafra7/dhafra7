@@ -4,7 +4,7 @@ Dhafra7 is a championship of seven teams of UAE residents, one per emirate. Team
 
 - **Live site:** https://dhafra7.com
 - **Every screen with its PIN:** https://dhafra7.com/judges
-- **Main README:** [README.md](README.md) · **Evidence folder:** [evidence/](evidence/README.md)
+- **Main README:** [README.md](README.md) | **Evidence folder:** [evidence/](evidence/README.md)
 
 ## Where to find the proof for each criterion
 
@@ -23,7 +23,7 @@ Dhafra7 is a championship of seven teams of UAE residents, one per emirate. Team
 - [Tester screen recordings](evidence/testing/tester-videos.md) from 15 and 19 Dec 2026.
 - There is no hardware. Everything runs on the web, on any phone.
 
-Contents: [1. How data flows](#1-how-data-flows-and-how-it-is-stored) · [2. How the code works and how to run it](#2-how-the-code-works-and-how-to-run-it) · [3. What is new](#3-what-is-new-and-where-to-see-it) · [4. What is real](#4-what-is-real-live-sample-or-simulated) · [5. Partners](#5-partners-proven-and-outreach) · [6. Commit history](#6-commit-history)
+Contents: [1. How data flows](#1-how-data-flows-and-how-it-is-stored) | [2. How the code works and how to run it](#2-how-the-code-works-and-how-to-run-it) | [3. What is new](#3-what-is-new-and-where-to-see-it) | [4. What is real](#4-what-is-real-live-sample-or-simulated) | [5. Partners](#5-partners-proven-and-outreach) | [6. Commit history](#6-commit-history)
 
 ---
 
@@ -151,10 +151,10 @@ We found no event that combines these. Each part has a precedent, and we credit 
 | Status | What |
 | --- | --- |
 | **Live and working** | Every screen above, on dhafra7.com, with a real database. Applications, crew sign-ups, fan passes, cafe checks, predictions and judge results are really saved. Live counts: [/judges](https://dhafra7.com/judges). |
-| **Real people** | Eight outside testers used it on their own phones and laptops, eleven runs in all ([tester feedback](docs/TESTER_FEEDBACK.md)). 29 people answered the [community survey](evidence/survey/README.md). Three local cafes confirmed in writing (section 5). |
+| **Real people** | Eight outside testers used it on their own phones and one laptop, eleven runs in all ([tester feedback](docs/TESTER_FEEDBACK.md)). 29 people answered the [community survey](evidence/survey/README.md). Three local cafes confirmed in writing (section 5). |
 | **Real prices** | A written tent quote for Liwa (AED 23,100) and a supermarket cart for one pot of machboos (AED 219.38) ([supplier quotations](evidence/sustainability/supplier-quotations)). |
 | **Real public facts** | Festival dates, venues, train times and visitor numbers, each with a source link ([lib/content.ts](lib/content.ts)). |
-| **Sample data** | The seven teams, judges, shifts and crew codes in Round 1 are placeholders for testing. Round 1 is a shared test round. |
+| **Sample data** | The seven teams, judges, shifts and crew codes in Round 1 are sample data for testing. Round 1 is a shared test round. |
 | **Simulated** | Every score in Round 1, and every result in /experience. Simulated results never touch the official leaderboard. Cafe visits count as tests unless the cafe marks them real. |
 | **Not yet real** | No festival has agreed to host a round. No judge or crew member has been hired. No money has been paid or committed. |
 
@@ -162,7 +162,7 @@ Full list: [docs/SIMULATION.md](docs/SIMULATION.md).
 
 ## 5. Partners: proven, and outreach
 
-Following the organisers' guidance, only messages where a partner confirms they will work with us are listed as partners. Emails we sent and replies that only pass us on are outreach, not partnership.
+Only messages where a partner confirms they will work with us are listed as partners. Emails we sent and replies that only pass us on are outreach, not partnership.
 
 **Confirmed in writing** ([screenshots and exact words](evidence/partnerships/redacted-cafe-confirmations)):
 

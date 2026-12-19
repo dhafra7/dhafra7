@@ -73,7 +73,7 @@ If they came to watch a round.
 
 ## What makes a trip to Al Dhafra harder
 
-People picked any that apply, for a first trip or for another trip. 26 answered. Dhafra7 gives people a new reason to go and a dated round to plan for. Distance and heat are conditions it works with.
+People picked any that apply, for a first trip or for another trip. 26 answered. Dhafra7 gives people a new reason to go and a dated round to plan for.
 
 | Reason | People |
 | --- | --- |
