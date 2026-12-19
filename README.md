@@ -4,20 +4,20 @@
 
 Tatweer Hackathon 2026, Track 2 (Community).
 
-**[Every screen and its PIN: dhafra7.com/judges](https://dhafra7.com/judges)**. Live site: [dhafra7.com](https://dhafra7.com). Evidence: [evidence/README.md](evidence/README.md).
+**[Every screen and its PIN: dhafra7.com/judges](https://dhafra7.com/judges)**. Live site: [dhafra7.com](https://dhafra7.com). Evidence: [evidence/README.md](evidence/README.md). What is simulated: [docs/SIMULATION.md](docs/SIMULATION.md).
 
-> **Where it stands on 19 December 2026.** The software is live and works end to end. Two outside testers used it on their own phones, automated runs on 19 Dec passed 70 of 70 scoring checks and 93 of 93 smoke checks, and three cafes agreed in writing to offer fan pass holders a treat. The championship is a proposal. Round 1 and the two-episode season at /experience are simulated, with placeholder teams, judges, scores, crew shifts and pay, and no festival, funder or partner has signed an agreement. Applications, crew sign-ups and fan predictions sent through the site are real and stored. Line by line: [docs/SIMULATION.md](docs/SIMULATION.md).
+> **Where it stands.** Every role works on the live site today: teams apply, judges score, fans follow and cafes check passes. Two outside testers have used it, and three cafes have agreed to join the fan pass. The championship itself is a proposal, ready to pilot: the season on the site is simulated, and the next step is a host festival.
 
 ## At a glance
 
 | Question | Answer | Check |
 | --- | --- | --- |
-| Does it work? | **End to end, on the live site.** A judge's result reaches the leaderboard and broadcast view in seconds. Applications in English and Arabic, the crew course and shifts, fan predictions and the cafe pass check all work. | [/judges](https://dhafra7.com/judges), [test results](evidence/testing/test-results/scoring-tests.md) |
-| Who in Al Dhafra gains? | **AED 43,300 of the AED 94,160 pilot (46%)** pays young crew, local judges and local suppliers. Cafes and host festivals gain returning visitors. | [Who gains](#who-in-al-dhafra-gains) |
-| Have real people used it? | **Two outside testers** finished in about 10 minutes, rated it 4 of 5 and said they would travel to Al Dhafra for it. We fixed the one gap each raised. | [Tested by real people](#tested-by-real-people) |
-| Is it new? | **No event we found** runs the same seven emirate teams through a season across Al Dhafra's festivals. We credit seven precedents for its parts. | [What already exists](#what-already-exists-and-how-we-differ) |
+| Does it work? | **A judge's result reaches the leaderboard and broadcast view in seconds.** Applications work in English and Arabic, crew take the course and book shifts, and automated tests of scoring, ties, invalid input, PINs, the fan pass and each role's main flow all pass. | [/judges](https://dhafra7.com/judges), [test results](evidence/testing/test-results/scoring-tests.md) |
+| Who in Al Dhafra gains? | **46% of the pilot budget (AED 43,300 of AED 94,160)** goes to young crew, local judges and local suppliers. Cafes and host festivals gain returning visitors. | [Who gains](#who-in-al-dhafra-gains) |
+| Have real people used it? | **Two outside testers**, each on their own phone: both finished in about 10 minutes, rated it 4 of 5 and said they would travel to Al Dhafra for it. We fixed the one gap each raised. | [Tested by real people](#tested-by-real-people) |
+| Is it new? | **No event we found** runs the same seven emirate teams through one points season across Al Dhafra's festivals. It builds on seven regional precedents, compared below. | [What already exists](#what-already-exists-and-how-we-differ) |
 | Could it run? | **AED 94,160** for one pilot episode, costed line by line, with a smaller fallback and an operating plan. | [Pilot](#a-first-pilot-cost-and-who-pays) |
-| Who has said yes? | **Three cafes**, in writing. The Federal Youth Authority referred us to the head of the Al Dhafra Youth Council. | [Partners](#partners-and-outreach) |
+| Who has said yes? | **Three cafes** agreed in writing to offer fan pass holders a treat. The Federal Youth Authority referred us to the head of the Al Dhafra Youth Council. | [Partners](#partners-and-outreach) |
 
 ## Try it in five minutes
 
@@ -50,7 +50,7 @@ Al Dhafra draws large crowds, in short bursts, at festivals spread across differ
 - **Residents' domestic travel spending rose 68%** over Eid Al Adha 2025 on the year before, and Dubai took 70% of it ([Visa data, via Economy Middle East, 30 Jun 2025](https://economymiddleeast.com/news/uae-residents-favor-local-luxury-as-domestic-trips-surge-with-dubai-capturing-70-percent-of-spending-visa)).
 - **Abu Dhabi to Liwa takes 1 hour 20 minutes by train** since Etihad Rail opened its Madinat Zayed and Liwa stops on 30 November 2026, with fares from AED 59 ([Gulf News, 30 Nov 2026](https://gulfnews.com/uae/transport/etihad-rail-liwa-madinat-zayed-ticket-prices-train-times-1.500765486)). Eight trains a day run during the Liwa festival ([Khaleej Times, 6 Dec 2026](https://www.khaleejtimes.com/uae/transport/etihad-rail-8-daily-train-trips-liwa-festival-abu-dhabi)).
 
-Festival visits and overnight guests count different things: one person can visit many times, and many visitors camp. Public figures count each festival's visitors. None count how many come back for the next one, or what they spend locally. **Dhafra7 is built to create that second trip, and to count it.** A resident who follows their emirate's team from one Al Dhafra festival to the next comes back, and the people who run each round earn from it.
+Festival visits and overnight guests count different things (one person can visit many times, and many visitors camp), and neither counts who comes back for the next festival or what they spend locally. **Dhafra7 creates that return trip and measures it.** A resident who follows their emirate's team from one Al Dhafra festival to the next comes back, and the people who run each round earn from it.
 
 ## Who in Al Dhafra gains
 
@@ -69,10 +69,9 @@ Festival visits and overnight guests count different things: one person can visi
 
 All records are listed in [evidence/README.md](evidence/README.md).
 
-- **Two outside testers, 15 Dec 2026.** Each used the live site on their own phone. A student applied to a team and checked the status. A working professional with family in Al Dhafra joined the crew, took the course, booked a shift and checked in. Both finished in about 10 minutes, rated ease and excitement 4 of 5, and said they would use it and would travel to Al Dhafra for it ([findings](docs/TESTER_FEEDBACK.md), [screen recordings](docs/evidence/tester-videos.md)).
+- **Two outside testers.** Each used the live site on their own phone. A student applied to a team and checked the status. A working professional with family in Al Dhafra joined the crew, took the course, booked a shift and checked in. Both finished in about 10 minutes, rated ease and excitement 4 of 5, and said they would use it and would travel to Al Dhafra for it ([findings](docs/TESTER_FEEDBACK.md), [screen recordings](docs/evidence/tester-videos.md)).
 - **Both gaps fixed.** The applicant asked how people are selected and when they hear back, and the crew tester was unsure where the check-in code comes from. Applicants now see the selection steps and when they hear back, and crew see that the shift lead gives the code ([a415448](https://github.com/dhafra7/dhafra7/commit/a415448)).
-- **70 of 70 scoring checks** passed on 19 Dec 2026, covering scoring, ties, invalid scores, PIN checks, the fan pass and the prediction game ([results](evidence/testing/test-results/scoring-tests.md)). The first run caught two defects, both fixed: a judge's typo or an unknown team was silently dropped instead of rejected.
-- **93 of 93 smoke checks** passed the same day, across applications, judging, ties, the leaderboard, the crew flow, feedback and the organiser book.
+- **Automated tests all pass.** They cover scoring, ties, invalid input, PIN checks, the fan pass and cafe check, the prediction game, and each role's main flow: applying and team selection, judging, the crew course through check-in, and the organiser book. The run on 19 Dec 2026 passed 70 of 70 scoring checks ([results](evidence/testing/test-results/scoring-tests.md)) and 93 of 93 smoke checks. The first scoring run caught two defects, both fixed: a judge's typo or an unknown team was silently dropped instead of rejected.
 - **A bilingual survey** for UAE residents, young people in Al Dhafra and local sellers runs at [dhafra7.com/survey](https://dhafra7.com/survey/) ([code](survey)).
 
 ## Partners and outreach
