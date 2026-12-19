@@ -3,7 +3,7 @@ import ChallengeCard, { type PhotoCredit } from "@/components/ChallengeCard";
 import type { Challenge, Round } from "@/lib/types";
 
 // Photo credits, shown in each challenge's details. Photos under the Pexels License need none.
-export const PHOTO_CREDIT: Record<string, PhotoCredit> = {
+const PHOTO_CREDIT: Record<string, PhotoCredit> = {
   c1: {
     author: "Jamalikhalique",
     source: "https://commons.wikimedia.org/wiki/File:Well_water_UAE.jpg",
