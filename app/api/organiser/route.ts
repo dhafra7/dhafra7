@@ -1,5 +1,6 @@
 import { bad, ok, readJson, wrap } from "@/lib/api";
 import { getStore } from "@/lib/store";
+import { digitsText } from "@/lib/text";
 import { listCafes, type Cafe, type FanPass, type Redemption } from "@/lib/fanpass";
 import { SELECTION_STATUSES, SQUAD_MAX, SQUAD_MIN, type Application, type Challenge, type ChallengeResult, type CrewApplicant, type Emirate, type ContactMessage, type Feedback, type JoinDoc, type Judge, type RosterEntry, type SelectionStatus, type Shift, type Team } from "@/lib/types";
 
@@ -18,7 +19,7 @@ const initials = (v?: string) => (v ? v.trim().split(/\s+/).map((w) => w[0] + ".
 //         | "doc" {docId} | "set-status" {applicationId, status} | "set-captain" {applicationId} | "announce-squad" {emirate, teamName}
 export const POST = wrap(async (req) => {
   const b = await readJson<{ pin: string; action: string; teamId?: string; challengeId?: string; applicationId?: string; status?: SelectionStatus; emirate?: Emirate; teamName?: string; docId?: string; cafeId?: string; name?: string; town?: string; offer?: string; placeholder?: boolean }>(req);
-  const pin = String(b?.pin ?? "").trim();
+  const pin = digitsText(b?.pin, 100);
   const demo = pin === DEMO_PIN() && pin !== PIN();
   if (!b || (pin !== PIN() && !demo)) return bad("Organiser PIN not recognised", 401);
   if (demo && b.action !== "view") return bad("This demo PIN can only look. It cannot change anything.", 403);
@@ -106,7 +107,7 @@ export const POST = wrap(async (req) => {
   shifts.sort((a, b) => a.startsAt.localeCompare(b.startsAt));
   applicants.sort((a, b) => b.appliedAt.localeCompare(a.appliedAt));
   feedback.sort((a, b) => b.submittedAt.localeCompare(a.submittedAt));
-  applications.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+  applications.sort((a, b) => b.appliedAt.localeCompare(a.appliedAt) || a.id.localeCompare(b.id)); // by first application, so a row stays put while the organiser acts on it
   messages.sort((a, b) => b.sentAt.localeCompare(a.sentAt));
   if (demo) {
     return ok({

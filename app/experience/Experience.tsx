@@ -95,8 +95,6 @@ export default function Experience() {
 
       <Route step={step} emirate={pass?.emirate ?? null} />
 
-      {error && <p className="error" role="alert">{error}</p>}
-
       {step === 0 && (
         <form className="sheet xp-sheet" onSubmit={start}>
           <h2>Which emirate do you support?</h2>
@@ -114,6 +112,7 @@ export default function Experience() {
             First name (optional)
             <input id="xp-name" value={fanName} maxLength={20} autoComplete="given-name" onChange={(e) => setFanName(e.target.value)} />
           </label>
+          {error && <p className="error" role="alert">{error}</p>}
           <div className="send">
             <span className="muted">You can skip ahead while watching.</span>
             <button type="submit" className="btn" disabled={busy}>{busy ? "Starting…" : <>Get my fan pass <Arrow /></>}</button>
@@ -128,6 +127,7 @@ export default function Experience() {
           setPick={(id, e) => setPicks({ ...picks, [id]: e })}
           myEmirate={pass.emirate}
           busy={busy}
+          error={error}
           onLock={() => lock(step === 1 ? 1 : 2)}
           before={step === 4 && ep1 ? (
             <div className="xp-travel">
@@ -315,8 +315,8 @@ function Route({ step, emirate }: { step: number; emirate: Emirate | null }) {
   );
 }
 
-function Predict({ episode, picks, setPick, myEmirate, busy, onLock, before }: {
-  episode: 1 | 2; picks: Record<string, Emirate>; setPick: (id: string, e: Emirate) => void; myEmirate: Emirate; busy: boolean; onLock: () => void; before: React.ReactNode;
+function Predict({ episode, picks, setPick, myEmirate, busy, error, onLock, before }: {
+  episode: 1 | 2; picks: Record<string, Emirate>; setPick: (id: string, e: Emirate) => void; myEmirate: Emirate; busy: boolean; error: string | null; onLock: () => void; before: React.ReactNode;
 }) {
   const ep = SIM_EPISODES[episode - 1];
   return (
@@ -354,6 +354,7 @@ function Predict({ episode, picks, setPick, myEmirate, busy, onLock, before }: {
         <p>In a real season, the top fan of each episode wins a partner cafe treat.</p>
         <p className="eyebrow">Fans&apos; league</p>
         <p className="xp-rules-muted">Every emirate&apos;s fans add up too. Which emirate has the smartest fans?</p>
+        {error && <p className="error" role="alert">{error}</p>}
         <button type="button" className="btn xp-lock" disabled={busy} onClick={onLock}>
           {busy ? "Locking…" : `Lock my picks (${ep.challenges.filter((c) => picks[c.id]).length}/3)`}
         </button>

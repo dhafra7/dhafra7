@@ -178,7 +178,7 @@ export default function OrganiserPage() {
 
       <section className="section org-section" id="org-selection">
         <div className="section-head">
-          <h2>Team selection ({book.applications.length} applications)</h2>
+          <h2>Team selection ({count(book.applications.length, "application")})</h2>
         </div>
         <p className="org-section-lead">
           Shortlist people for a trial, then select {SQUAD_MIN} to {SQUAD_MAX} per emirate and make one of them captain.

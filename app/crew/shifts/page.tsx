@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Arrow from "@/components/Arrow";
 import { postJson } from "@/components/live";
 import { getCode } from "@/components/crewCode";
@@ -16,6 +16,8 @@ export default function ShiftsPage() {
   const [age, setAge] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const sending = useRef(false); // a second tap while a booking is on its way is ignored
 
   async function load(c: string) {
     const r = await fetch("/api/crew/shifts", { cache: "no-store" });
@@ -32,8 +34,12 @@ export default function ShiftsPage() {
   useEffect(() => { const c = getCode(); setCodeState(c); load(c); }, []);
 
   async function book(shiftId: string, cancel = false) {
-    setError(null); setMsg(null);
+    if (sending.current) return;
+    sending.current = true;
+    setBusy(true); setError(null); setMsg(null);
     const { ok, data } = await postJson("/api/crew/shifts", { code, shiftId, cancel });
+    sending.current = false;
+    setBusy(false);
     if (!ok) return setError(data.error ?? "Could not book");
     setMsg(cancel ? "Shift cancelled." : "Booked. On the day, check in with your leader's code.");
     load(code);
@@ -72,9 +78,9 @@ export default function ShiftsPage() {
                 <span className={left > 0 ? "shift-left" : "shift-left full"}>{left > 0 ? `${left} of ${s.capacity} places left` : "Full"}</span>
                 <span className="pay"><b>AED {hours * s.hourlyRateAed}</b> for the shift</span>
                 {have ? (
-                  <button className="btn small secondary" onClick={() => book(s.id, true)}>Cancel</button>
+                  <button className="btn small secondary" disabled={busy} onClick={() => book(s.id, true)}>Cancel</button>
                 ) : (
-                  <button className="btn small" disabled={!code || left <= 0 || tooLate} onClick={() => book(s.id)}>{left > 0 ? "Book" : "Full"}</button>
+                  <button className="btn small" disabled={busy || !code || left <= 0 || tooLate} onClick={() => book(s.id)}>{left > 0 ? "Book" : "Full"}</button>
                 )}
               </div>
             </li>

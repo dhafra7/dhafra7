@@ -5,6 +5,7 @@
 
 import { randomInt } from "crypto";
 import type { Emirate } from "./types";
+import { latinDigits } from "./text";
 import { getStore, type Store } from "./store";
 
 export interface Cafe {
@@ -72,8 +73,10 @@ export function newPassCode(): string {
 export function normaliseCode(input: string): string {
   let s = String(input ?? "").trim();
   const m = s.match(/[?&]code=([^&#]+)/);
-  if (m) s = decodeURIComponent(m[1]);
-  s = s.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (m) {
+    try { s = decodeURIComponent(m[1]); } catch { s = m[1]; }
+  }
+  s = latinDigits(s).toUpperCase().replace(/[^A-Z0-9]/g, "");
   if (s.startsWith("D7")) s = s.slice(2);
   return `D7-${s}`;
 }

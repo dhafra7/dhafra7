@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { ok, readJson, wrap } from "@/lib/api";
 import { getStore, newId } from "@/lib/store";
+import { digitsText } from "@/lib/text";
 import { CONTACT_TOPICS, type ContactMessage } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -14,7 +15,7 @@ export const POST = wrap(async (req) => {
   if (b.website) return reject("Message not accepted"); // honeypot
   const name = String(b.name ?? "").trim().slice(0, 100);
   if (name.length < 2) return reject("Tell us your name");
-  const contact = String(b.contact ?? "").trim().slice(0, 200);
+  const contact = digitsText(b.contact, 200);
   const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
   const phone = contact.replace(/\D/g, "").length >= 9;
   if (!email && !phone) return reject("Give an email or phone number so we can reply");

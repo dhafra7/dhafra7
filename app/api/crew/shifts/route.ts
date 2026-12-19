@@ -1,5 +1,6 @@
 import { bad, ok, readJson, wrap } from "@/lib/api";
 import { getStore } from "@/lib/store";
+import { text } from "@/lib/text";
 import { roleLesson } from "@/lib/module";
 import { endsAfterMinorLimit, MINOR_LATEST_END, type CrewApplicant, type RosterEntry, type Shift } from "@/lib/types";
 
@@ -20,12 +21,14 @@ export const GET = wrap(async () => {
 });
 
 export const POST = wrap(async (req) => {
-  const b = await readJson<{ code: string; shiftId: string; cancel?: boolean }>(req);
-  if (!b?.code || !b.shiftId) return bad("Missing crew code or shift");
+  const b = await readJson<{ code: unknown; shiftId: unknown; cancel?: boolean }>(req);
+  const code = text(b?.code, 20).toUpperCase();
+  const shiftId = text(b?.shiftId, 20);
+  if (!b || !code || !shiftId) return bad("Missing crew code or shift");
   const store = getStore();
-  const a = await store.get<CrewApplicant>("applicant", b.code.trim().toUpperCase());
+  const a = await store.get<CrewApplicant>("applicant", code);
   if (!a) return bad("Crew code not found", 404);
-  const shift = await store.get<Shift>("shift", b.shiftId);
+  const shift = await store.get<Shift>("shift", shiftId);
   if (!shift) return bad("Shift not found", 404);
   const roster = await store.list<RosterEntry>("roster");
   const entryId = `${shift.id}:${a.id}`;

@@ -27,6 +27,7 @@ export default function CafeDesk() {
   const [error, setError] = useState<string | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const sending = useRef(false); // a second tap while a request is on its way is ignored
   const pinInput = useRef<HTMLInputElement>(null);
   useTypedEarly(pinInput, setPin);
 
@@ -36,10 +37,13 @@ export default function CafeDesk() {
   }, []);
 
   async function call<T>(body: Record<string, unknown>) {
+    if (sending.current) return { ok: false, data: {} as T & { error?: string } };
+    sending.current = true;
     setBusy(true);
     setError(null);
     setMsg(null);
     const res = await postJson<T>("/api/cafe", { pin, ...body });
+    sending.current = false;
     setBusy(false);
     if (!res.ok) setError(res.data.error ?? "Something went wrong");
     return res;

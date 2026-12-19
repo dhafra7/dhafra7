@@ -98,6 +98,7 @@ const TEXT = {
       adult: "You need to be 18 or older to apply.",
       consent: "Tick the box to agree that we may contact you.",
       other: "Your application was not sent. Please try again.",
+      offline: "No connection, so your application was not sent. Check your signal and try again.",
     } as Record<string, string>,
   },
   ar: {
@@ -176,6 +177,7 @@ const TEXT = {
       adult: "يجب أن يكون عمرك 18 سنة أو أكثر لتقديم الطلب.",
       consent: "ضع علامة في المربع لتوافق على أن نتواصل معك.",
       other: "لم يُرسل طلبك. يُرجى المحاولة مرة أخرى.",
+      offline: "لا يوجد اتصال، لذلك لم يُرسل طلبك. تحقّق من الشبكة وحاول مرة أخرى.",
     } as Record<string, string>,
   },
 };
@@ -226,17 +228,12 @@ export default function JoinForm() {
     if (strengths.length === 0) return setError("strengths");
     if (!f.gender) return setError("gender");
     setBusy(true); setError(null);
-    try {
-      const { ok, data } = await postJson<Counts & { code?: string }>("/api/join", { ...f, strengths, adult, consent, from, docs: docs.map(({ name, type, data }) => ({ name, type, data })) });
-      if (!ok) return setError(data.code ?? "other");
-      setCounts(data);
-      setRef(data.id ?? "");
-      setDone(f.emirate as Emirate);
-    } catch {
-      setError("other");
-    } finally {
-      setBusy(false);
-    }
+    const { ok, offline, data } = await postJson<Counts & { code?: string }>("/api/join", { ...f, strengths, adult, consent, from, docs: docs.map(({ name, type, data }) => ({ name, type, data })) });
+    setBusy(false);
+    if (!ok) return setError(offline ? "offline" : data.code ?? "other");
+    setCounts(data);
+    setRef(data.id ?? "");
+    setDone(f.emirate as Emirate);
   }
 
   async function addFiles(list: FileList | null) {
@@ -355,7 +352,7 @@ export default function JoinForm() {
                 <input autoComplete="name" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} required minLength={2} maxLength={100} />
               </label>
               <label className="field">{t.age}
-                <input type="number" inputMode="numeric" min={18} max={70} value={f.age} onChange={(e) => setF({ ...f, age: e.target.value })} required />
+                <input inputMode="numeric" maxLength={3} value={f.age} onChange={(e) => setF({ ...f, age: e.target.value })} required />
               </label>
               <label className="field">{t.gender}
                 <select value={f.gender} onChange={(e) => setF({ ...f, gender: e.target.value })} required>

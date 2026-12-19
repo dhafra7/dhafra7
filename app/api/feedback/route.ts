@@ -1,26 +1,29 @@
 import { bad, ok, readJson, wrap } from "@/lib/api";
 import { getStore, newId } from "@/lib/store";
+import { digitsText, text } from "@/lib/text";
 import type { Feedback } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
-const rating = (v: unknown) => { const n = Number(v); return Number.isInteger(n) && n >= 1 && n <= 5 ? n : null; };
+const rating = (v: unknown) => { const n = Number(digitsText(v, 2)); return Number.isInteger(n) && n >= 1 && n <= 5 ? n : null; };
 
 export const POST = wrap(async (req) => {
   const b = await readJson<Partial<Feedback>>(req);
   if (!b) return bad("Invalid JSON");
-  if (!b.testerRole?.trim()) return bad("Tell us your role (no full name needed)");
+  const testerRole = text(b.testerRole, 80);
+  if (!testerRole) return bad("Tell us your role (no full name needed)");
+  const minutes = digitsText(b.minutes, 6);
   const f: Feedback = {
     id: newId("FB"),
-    testerRole: b.testerRole.trim(),
+    testerRole,
     script: (["A", "B", "C", "D", "other"] as const).includes(b.script as "A") ? (b.script as Feedback["script"]) : "other",
-    scriptOther: b.script === "other" ? String(b.scriptOther ?? "").trim().slice(0, 200) : "",
+    scriptOther: b.script === "other" ? text(b.scriptOther, 200) : "",
     completed: (["yes", "partly", "no"] as const).includes(b.completed as "yes") ? (b.completed as Feedback["completed"]) : "partly",
-    minutes: b.minutes != null && Number.isFinite(Number(b.minutes)) ? Number(b.minutes) : null,
-    confusing: (b.confusing ?? "").trim(),
-    wouldUse: (b.wouldUse ?? "").trim(),
-    missing: (b.missing ?? "").trim(),
-    quote: (b.quote ?? "").trim(),
+    minutes: minutes !== "" && Number(minutes) >= 0 && Number(minutes) <= 600 ? Number(minutes) : null,
+    confusing: text(b.confusing, 1000),
+    wouldUse: text(b.wouldUse, 1000),
+    missing: text(b.missing, 1000),
+    quote: text(b.quote, 1000),
     quoteOk: b.quoteOk === true,
     ease: rating(b.ease),
     excitement: rating(b.excitement),

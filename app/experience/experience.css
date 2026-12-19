@@ -79,7 +79,13 @@
 .experience-page .xp-next .link-btn { color: #ffb48f; }
 
 @media (max-width: 860px) {
-  .experience-page .xp-results, .experience-page .xp-treat { grid-template-columns: 1fr; }
+  .experience-page .xp-results, .experience-page .xp-treat { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 400px) {
+  /* Six challenge columns fit a small phone without scrolling the table. */
+  .experience-page .xp-board { padding-inline: 10px; }
+  .experience-page .xp-board .board :is(th, td) { padding-inline: 2px; }
+  .experience-page .xp-board .board .pos { width: 24px; }
 }
 
 /* Two-episode season */

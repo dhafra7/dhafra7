@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { ok, readJson, wrap } from "@/lib/api";
 import { getStore, newId } from "@/lib/store";
+import { digitsText } from "@/lib/text";
 import { AVAILABILITY, DOC_MAX_BYTES, DOC_MAX_FILES, DOC_TYPES, EMIRATES, FITNESS, GENDERS, JOIN_CHALLENGES, STRENGTHS, type Application, type Gender, type JoinDoc, type Availability, type Emirate, type Fitness, type Strength } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -64,7 +65,7 @@ export const POST = wrap(async (req) => {
   if (!EMIRATES.includes(b.emirate as Emirate)) return reject("emirate", "Choose your emirate");
   const name = String(b.name ?? "").trim().slice(0, 100);
   if (name.length < 2) return reject("name", "Your full name is required");
-  const rawPhone = String(b.whatsapp ?? "").trim();
+  const rawPhone = digitsText(b.whatsapp, 40);
   const email = String(b.email ?? "").trim().toLowerCase().slice(0, 200);
   const whatsapp = rawPhone ? normalisePhone(rawPhone) : "";
   if (rawPhone && !whatsapp) return reject("whatsapp", "That WhatsApp number does not look right");
@@ -72,7 +73,7 @@ export const POST = wrap(async (req) => {
   if (!whatsapp && !email) return reject("contact", "Give a WhatsApp number or an email");
   if (b.adult !== true) return reject("adult", "You need to be 18 or older to apply");
   if (b.consent !== true) return reject("consent", "Tick the box to agree that we may contact you");
-  const age = Number(b.age);
+  const age = Number(digitsText(b.age, 3));
   if (!Number.isInteger(age) || age < 18 || age > 70) return reject("age", "Give your age (18 or older)");
   const town = String(b.town ?? "").trim().slice(0, 80);
   if (town.length < 2) return reject("town", "Tell us where you live");

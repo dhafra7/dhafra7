@@ -19,6 +19,7 @@ def check(cond, msg):
 s,j=call("/api/state"); check(s==200 and len(j["teams"])==7 and j["round"]["isSimulation"], "state: 7 placeholder teams, simulated round")
 s,j=call("/api/teams",{"emirate":"Sharjah","name":"Sharjah Sands","captainName":"Tester A","captainContact":"05x","members":["M1","M2"]}); check(s==410, "direct team claiming is closed (selection instead)")
 s,j=call("/api/judge",{"pin":"0000"}); check(s==401, "wrong judge pin rejected")
+s,j=call("/api/judge",{"pin":"\u0661\u0661\u0661\u0661"}); check(s==200, "judge PIN typed in Arabic-Indic digits accepted")
 s,j=call("/api/judge",{"pin":"1111"}); check(s==200 and [c["id"] for c in j["challenges"]]==["c1"], "timing marshal sees only C1")
 teams=[t["id"] for t in j["teams"]]
 s,j=call("/api/scores",{"pin":"1111","challengeId":"c2","entries":[],"finalise":False}); check(s==403, "judge cannot score another challenge")
@@ -61,6 +62,8 @@ s,j=call("/api/crew/apply",{**crew,"name":"Teen","age":17,"guardianName":"Parent
 for lid,ans in [("basics",[2,1,1]),("visitors",[2,0,1]),("safety",[1,1,1]),("respect",[1,1,1]),("usher",[0,1])]: call("/api/crew/quiz",{"code":teen,"lessonId":lid,"answers":ans})
 s1,_=call("/api/crew/shifts",{"code":teen,"shiftId":"s6"}); s2,_=call("/api/crew/shifts",{"code":teen,"shiftId":"s1"}); check(s1==403 and s2==201, "under 18: a shift ending after 20:00 is refused, an earlier one is booked")
 s,j=call("/api/feedback",{"testerRole":"student","script":"C","completed":"yes","minutes":6,"confusing":"nothing","wouldUse":"yes","missing":"","quote":"nice","quoteOk":True,"ease":4,"excitement":5,"wouldTravel":"maybe","dhafraLink":"neither"}); check(s==201 and j["feedback"]["ease"]==4 and j["feedback"]["wouldTravel"]=="maybe" and j["feedback"]["quoteOk"], "feedback saved with ratings")
+wrong_types=[("/api/crew/apply",{"name":{"x":1},"contact":5}),("/api/crew/checkin",{"code":5,"shiftId":["s1"],"checkinCode":7}),("/api/crew/shifts",{"code":5,"shiftId":"s1"}),("/api/crew/quiz",{"code":5,"lessonId":"basics","answers":"abc"}),("/api/feedback",{"testerRole":{"a":1},"confusing":5}),("/api/scores",{"pin":1111,"challengeId":"c1","entries":[{"teamId":"t1","raw":{"a":1}}]}),("/api/cafe",{"pin":["4401"],"action":"check","code":5}),("/api/join",{"emirate":"Ajman","name":["x"],"whatsapp":5}),("/api/experience",[1,2])]
+codes=[call(p,b)[0] for p,b in wrong_types]; check(all(400<=c<500 for c in codes), f"wrong-typed fields get a 4xx, never a server error {codes}")
 # team applications and selection (ids are unique per run because applications survive a reset)
 import random
 run=str(random.randint(100000,999999))

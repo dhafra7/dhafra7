@@ -1,6 +1,7 @@
 import { randomInt } from "crypto";
 import { bad, ok, readJson, wrap } from "@/lib/api";
 import { getStore, newId } from "@/lib/store";
+import { text } from "@/lib/text";
 import { computeStandings, rankEntries } from "@/lib/scoring";
 import { EMIRATES, type Challenge, type ChallengeResult, type Emirate, type Team } from "@/lib/types";
 import { normaliseCode, type FanPass } from "@/lib/fanpass";
@@ -67,21 +68,22 @@ export const POST = wrap(async (req) => {
   const b = await readJson<{ passCode: string; episode?: number; picks?: Record<string, string>; prevId?: string }>(req);
   if (!b) return bad("Invalid JSON");
   const store = getStore();
-  const pass = await store.get<FanPass>("fanpass", normaliseCode(b.passCode ?? ""));
+  const pass = await store.get<FanPass>("fanpass", normaliseCode(text(b.passCode, 300)));
   if (!pass) return bad("Make a fan pass first", 404);
   const episode = Number(b.episode ?? 1) === 2 ? 2 : 1;
   const ep = SIM_EPISODES[episode - 1];
 
   const picks: Record<string, Emirate> = {};
   for (const c of ep.challenges) {
-    const p = b.picks?.[c.id];
+    const p = b.picks && typeof b.picks === "object" ? b.picks[c.id] : undefined;
     if (!p || !EMIRATES.includes(p as Emirate)) return bad(`Pick a winner for ${c.title}`);
     picks[c.id] = p as Emirate;
   }
 
   let prev: Prediction | null = null;
   if (episode === 2) {
-    prev = b.prevId ? await store.get<Prediction>(KIND, b.prevId) : null;
+    const prevId = text(b.prevId, 40);
+    prev = prevId ? await store.get<Prediction>(KIND, prevId) : null;
     if (!prev || prev.passCode !== pass.id || prev.episode !== 1) return bad("Finish Episode 1 first", 409);
   }
 

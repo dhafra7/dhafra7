@@ -5,6 +5,7 @@ import LiwaBackdrop from "@/components/LiwaBackdrop";
 import SimBanner from "@/components/SimBanner";
 import { postJson } from "@/components/live";
 import { getCode, setCode } from "@/components/crewCode";
+import { latinDigits } from "@/lib/text";
 import { AL_DHAFRA_TOWNS, CREW_DAYS, CREW_EXPERIENCE, CREW_LANGUAGES, CREW_OCCUPATIONS, CREW_ROLES, type CrewApplicant, type CrewRole } from "@/lib/types";
 
 export default function CrewApplyPage() {
@@ -14,7 +15,8 @@ export default function CrewApplyPage() {
   const [experience, setExperience] = useState<string[]>([]);
   const [days, setDays] = useState<string[]>([]);
   const [guardianConsent, setGuardianConsent] = useState(false);
-  const minor = Number(f.age) >= 16 && Number(f.age) < 18;
+  const age = Number(latinDigits(f.age.trim()));
+  const minor = age >= 16 && age < 18;
   const toggle = (list: string[], set: (v: string[]) => void, v: string, on: boolean) => set(on ? [...list, v] : list.filter((x) => x !== v));
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -34,7 +36,7 @@ export default function CrewApplyPage() {
     if (languages.length === 0) return setError("Pick at least one language you speak");
     setBusy(true); setError(null);
     try {
-      const { ok, data } = await postJson<{ applicant: CrewApplicant }>("/api/crew/apply", { ...f, age: Number(f.age), rolesWanted: roles, languages, experience, days, guardianConsent, from });
+      const { ok, data } = await postJson<{ applicant: CrewApplicant }>("/api/crew/apply", { ...f, rolesWanted: roles, languages, experience, days, guardianConsent, from });
       if (!ok) return setError(data.error ?? "Could not apply");
       setCode(data.applicant.id);
       setDone(data.applicant);

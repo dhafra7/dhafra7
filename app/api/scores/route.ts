@@ -1,5 +1,6 @@
 import { bad, ok, readJson, wrap } from "@/lib/api";
 import { getStore } from "@/lib/store";
+import { digitsText } from "@/lib/text";
 import { rankEntries } from "@/lib/scoring";
 import type { Challenge, ChallengeResult, Judge, Team } from "@/lib/types";
 
@@ -17,7 +18,7 @@ export const POST = wrap(async (req) => {
   if (!b) return bad("Invalid JSON");
   const store = getStore();
   const judges = await store.list<Judge>("judge");
-  const judge = judges.find((j) => j.pin === String(b.pin ?? "").trim());
+  const judge = judges.find((j) => j.pin === digitsText(b.pin, 20));
   if (!judge) return bad("PIN not recognised", 401);
   if (!judge.challengeIds.includes(b.challengeId)) return bad("You are not the judge for this challenge", 403);
   const challenge = await store.get<Challenge>("challenge", b.challengeId);
@@ -28,10 +29,10 @@ export const POST = wrap(async (req) => {
   // Reject a bad entry instead of dropping it, so a judge never thinks a typo was saved.
   const entries = Array.isArray(b.entries) ? b.entries : [];
   if (entries.some((e) => !teamIds.has(e?.teamId))) return bad("A result names a team that is not in this round");
-  const isNumber = (v: unknown) => (typeof v === "number" || (typeof v === "string" && v.trim() !== "")) && Number.isFinite(Number(v));
-  const wrong = entries.find((e) => !isNumber(e.raw));
+  const asNumber = (v: unknown) => { const s = digitsText(v, 20); return s !== "" && Number.isFinite(Number(s)) ? Number(s) : null; };
+  const wrong = entries.find((e) => asNumber(e.raw) === null);
   if (wrong) return bad(`${teams.find((t) => t.id === wrong.teamId)?.emirate ?? "A team"}: the result must be a number`);
-  const clean = entries.map((e) => ({ teamId: e.teamId, raw: Number(e.raw) }));
+  const clean = entries.map((e) => ({ teamId: e.teamId, raw: asNumber(e.raw)! }));
   if (clean.length === 0) return bad("Enter at least one team's result");
   if (new Set(clean.map((e) => e.teamId)).size !== clean.length) return bad("Each team can have only one result");
   if (challenge.scoringMode === "points" && clean.some((e) => e.raw < 0 || e.raw > 100)) return bad("Scores must be 0 to 100");

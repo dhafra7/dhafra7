@@ -6,9 +6,11 @@ import type { Challenge, ChallengeResult, Round, Team } from "./types";
 export const ok = (data: unknown, status = 200) => NextResponse.json(data, { status });
 export const bad = (message: string, status = 400) => NextResponse.json({ error: message }, { status });
 
+/** The request body as a JSON object, or null when it is malformed or not an object. */
 export async function readJson<T>(req: Request): Promise<T | null> {
   try {
-    return (await req.json()) as T;
+    const body: unknown = await req.json();
+    return body && typeof body === "object" && !Array.isArray(body) ? (body as T) : null;
   } catch {
     return null;
   }
@@ -42,8 +44,8 @@ export function wrap(handler: (req: Request) => Promise<Response>) {
     try {
       return await handler(req);
     } catch (e) {
-      const msg = e instanceof Error ? e.message : "Unknown error";
-      return bad(msg, 500);
+      console.error(e);
+      return bad("Something went wrong. Please try again.", 500);
     }
   };
 }

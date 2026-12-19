@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Arrow from "@/components/Arrow";
 import { postJson } from "@/components/live";
 import { getCode } from "@/components/crewCode";
@@ -19,6 +19,8 @@ export default function LearnPage() {
   const [answers, setAnswers] = useState<number[]>([]);
   const [result, setResult] = useState<Result | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const sending = useRef(false); // a second tap while answers are on their way is ignored
 
   useEffect(() => {
     const c = getCode();
@@ -37,10 +39,13 @@ export default function LearnPage() {
   }
 
   async function submit() {
-    if (!lesson) return;
+    if (!lesson || sending.current) return;
     if (answers.some((a) => a < 0)) return setError("Answer every question");
-    setError(null);
+    sending.current = true;
+    setBusy(true); setError(null);
     const { ok, data } = await postJson<Result>("/api/crew/quiz", { code, lessonId: lesson.id, answers });
+    sending.current = false;
+    setBusy(false);
     if (!ok) return setError(data.error ?? "Could not submit");
     setResult(data);
     setProgress(data.lessons);
@@ -171,7 +176,7 @@ export default function LearnPage() {
           {error && <p className="error" role="alert">{error}</p>}
           <div className="actions">
             <button className="btn secondary" onClick={() => setCard(total - 1)}>Back to the lesson</button>
-            <button className="btn" onClick={submit}>Submit</button>
+            <button className="btn" disabled={busy} onClick={submit}>{busy ? "Checking…" : "Submit"}</button>
           </div>
         </section>
       )}

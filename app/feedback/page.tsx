@@ -11,13 +11,20 @@ export default function FeedbackPage() {
   const [quoteOk, setQuoteOk] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const sending = useRef(false); // a second tap while the feedback is on its way is ignored
   const confirmation = useRef<HTMLHeadingElement>(null);
   useEffect(() => { if (done) confirmation.current?.focus(); }, [done]);
   const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => setF({ ...f, [k]: e.target.value });
 
   async function submit(ev: React.FormEvent) {
     ev.preventDefault();
-    const { ok, data } = await postJson("/api/feedback", { ...f, minutes: f.minutes ? Number(f.minutes) : null, ease: f.ease ? Number(f.ease) : null, excitement: f.excitement ? Number(f.excitement) : null, quoteOk });
+    if (sending.current) return;
+    sending.current = true;
+    setBusy(true); setError(null);
+    const { ok, data } = await postJson("/api/feedback", { ...f, ease: f.ease ? Number(f.ease) : null, excitement: f.excitement ? Number(f.excitement) : null, quoteOk });
+    sending.current = false;
+    setBusy(false);
     if (!ok) return setError(data.error ?? "Could not save");
     setDone(true);
   }
@@ -103,7 +110,7 @@ export default function FeedbackPage() {
         </label>
         {f.quote.trim() && <label className="check"><input type="checkbox" checked={quoteOk} onChange={(e) => setQuoteOk(e.target.checked)} />You may quote this sentence, with my role only, in our submission.</label>}
         {error && <p className="error" role="alert">{error}</p>}
-        <div className="send"><span /><button className="btn">Send feedback <Arrow /></button></div>
+        <div className="send"><span /><button className="btn" disabled={busy}>{busy ? "Sending…" : "Send feedback"} <Arrow /></button></div>
       </form>
     </main>
   );
