@@ -23,7 +23,7 @@ export default function LiveBoard() {
       {state && <MiniBoard standings={state.standings} ranked={ranked} />}
       <footer>
         <a className="go" href="/table" target="_blank" rel="noopener">Leaderboard <Arrow diagonal /></a>
-        <a className="go" href="/overlay" target="_blank" rel="noopener">Broadcast view <Arrow diagonal /></a>
+        <a className="go" href="/overlay" target="_blank" rel="noopener">Festival big screen <Arrow diagonal /></a>
       </footer>
     </aside>
   );

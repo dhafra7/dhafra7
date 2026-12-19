@@ -66,7 +66,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <Link href="/judge">Judge screen</Link>
                 <Link href="/cafe">Partner cafes</Link>
                 <Link href="/organiser">Organiser</Link>
-                <Link href="/overlay">Broadcast view</Link>
+                <Link href="/overlay">Festival big screen</Link>
                 <Link href="/feedback">Tester feedback</Link>
               </div>
             </nav>

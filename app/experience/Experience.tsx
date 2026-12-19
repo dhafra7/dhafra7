@@ -86,14 +86,14 @@ export default function Experience() {
   return (
     <>
       <header className="page-header xp-head">
-        <p className="eyebrow">Simulated season, 2 rounds</p>
+        <p className="eyebrow">Simulated, 2 sample rounds</p>
         <h1>Experience the Championship</h1>
-        <p className="lead">Pick an emirate. Predict the winners. Watch two short rounds: Liwa, then Dalma. It takes <b>about 3 minutes</b>.</p>
+        <p className="lead">Pick an emirate. Predict the winners. Watch two sample rounds: Liwa and Dalma. It takes <b>about 3 minutes</b>.</p>
       </header>
 
       <p className="banner xp-banner">
         <span className="tag">Simulation</span>
-        <span>The rounds are simulated replays. Rival results are not real. Nothing here changes the official leaderboard.</span>
+        <span>The rounds are simulated replays. Other teams' results are not real. Nothing here changes the official leaderboard.</span>
       </p>
 
       <Route step={step} emirate={pass?.emirate ?? null} />
@@ -213,7 +213,7 @@ export default function Experience() {
                   {p.challenges.map((c) => `C${c.order} ${c.title}`).join(", ")}. 1st gets 7 points, 7th gets 1. Same scoring code as the real judges&apos; screen.
                 </p>
                 <h3 className="xp-cup-title">Fans&apos; league: prediction points by emirate</h3>
-                <p className="muted xp-small">Real fans who played this page. {p.totalFans} so far.</p>
+                <p className="muted xp-small">Demo participants who played this page. {p.totalFans} so far.</p>
                 <ul className="xp-cup">
                   {p.league.map((c) => (
                     <li key={c.emirate} data-mine={c.emirate === pass.emirate ? "true" : undefined}>

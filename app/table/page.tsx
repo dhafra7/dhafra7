@@ -167,7 +167,7 @@ export default function TablePage() {
                 <p>When season totals match, the team with more wins ranks higher. If wins match, second places decide. Teams still level share a rank, marked with an equals sign.</p>
               </SmoothDetails>
               <Link className="lb-cast" href="/overlay">
-                Broadcast view
+                Festival big screen
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg>
               </Link>
             </div>

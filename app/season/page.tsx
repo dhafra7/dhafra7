@@ -32,10 +32,10 @@ export default async function SeasonPage() {
       <h2 className="season-all">All rounds</h2>
       <div className="season-legend" aria-label="Schedule status key">
         <span className="season-legend-item">
-          <span className="badge final">Confirmed</span> Dates are fixed
+          <span className="badge final">Festival dates confirmed</span> The festival's dates are fixed. Our round is not confirmed yet.
         </span>
         <span className="season-legend-item">
-          <span className="badge scheduled">Provisional</span> Dates may change
+          <span className="badge scheduled">Not confirmed yet</span> Dates may change
         </span>
         <span className="season-legend-item">
           <span className="badge simulation">Simulation</span> Test round

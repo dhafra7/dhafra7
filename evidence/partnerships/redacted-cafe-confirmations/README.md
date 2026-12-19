@@ -6,7 +6,7 @@ Each cafe confirmed in writing that it will take part. The cafes' own business n
 
 | Business | Channel | What we asked | Their reply (exact words) | Screenshot |
 | --- | --- | --- | --- | --- |
-| 911 Cafe (Instagram @911.cafee) | Instagram | Would you take part in the championship's local business souq, selling from your coffee cart with no commission taken? | "نوافق واسمي بخيت المنصوري محمص وباريستا" (We agree. My name is Bakheet Al Mansouri, roaster and barista.) | [part 1](911-cafe-instagram-2026-12-18-part1.jpeg), [part 2](911-cafe-instagram-2026-12-18-part2.jpeg) |
+| 911 Cafe (Instagram @911.cafee) | Instagram | Would you take part in the championship's local business souq, selling from your coffee cart with no commission taken? | "نوافق" (We agree.) The owner, a roaster and barista, then gave his name. We hide it here. | [part 1](911-cafe-instagram-2026-12-18-part1.jpeg), [part 2](911-cafe-instagram-2026-12-18-part2.jpeg) |
 | Trove Sweets | WhatsApp (business account) | Would you take part? We shared the season dates. | "حابين نشارك في ليوا ديت فيستفال ومدينة زايد" (We'd like to take part in the Liwa Dates Festival and Madinat Zayed.) | [screenshot](trove-sweets-whatsapp-2026-12-18.jpeg) |
 | Maison Aliza | WhatsApp | Would you take part? | "I would be delighted to participate and collaborate with your team in this initiative to support Emirati and local businesses." | [screenshot](maison-aliza-whatsapp-2026-12-18.jpeg) |
 

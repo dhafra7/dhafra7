@@ -92,3 +92,19 @@
   .judges-counts > div { padding: 10px 12px; }
   .judges-counts dd { font-size: 28px; }
 }
+
+.judges-page .judges-soon { opacity: 0.6; cursor: default; }
+.judges-page .judges-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+.judges-page .judges-actions .card { margin: 0; }
+.judges-page .judges-actions h3 { font-size: 20px; margin: 4px 0 10px; }
+.judges-page .judges-time { font-weight: 700; color: var(--rust); text-transform: uppercase; letter-spacing: 0.08em; font-size: 13px; margin: 0; }
+.judges-page .judges-pay { list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 6px; font-size: 14px; }
+.judges-page .judges-pay li { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+.judges-page .judges-pay b { white-space: nowrap; }
+.judges-page .judges-pay-total { font-weight: 700; }
+.judges-page .judges-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); margin-top: var(--gutter); }
+.judges-page .judges-facts .card { margin: 0; display: grid; gap: 6px; }
+.judges-page .judges-facts b { font-size: 24px; }
+@media (max-width: 900px) {
+  .judges-page .judges-actions, .judges-page .judges-facts { grid-template-columns: 1fr; }
+}

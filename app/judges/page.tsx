@@ -6,6 +6,7 @@ import type { FanPass, Redemption } from "@/lib/fanpass";
 import type { Application, CrewApplicant } from "@/lib/types";
 import { DECK_URL, REPO_URL, VIDEO_URL } from "@/lib/links";
 import { CAFE_LOGOS } from "@/lib/fanpass";
+import { LOCAL_PAY, LOCAL_PAY_TOTAL, PILOT_TOTAL_AED } from "@/lib/impact";
 import LiveBoard from "./LiveBoard";
 import "@/components/miniboard.css";
 import "@/components/partners.css";
@@ -20,12 +21,12 @@ type Role = { who: string; task: string; links: [string, string][]; keys?: [stri
 
 const ROLES: Role[] = [
   { who: "Local judge", task: "Score one challenge on a phone, then publish it to the leaderboard.", links: [["/judge", "Judge screen"]], keys: [["1111", "Well Run"], ["2222", "Raise the Arish"], ["3333", "Firepit Machboos"]], core: true },
-  { who: "Spectator", task: "Watch the leaderboard and the festival screen update.", links: [["/table", "Leaderboard"], ["/overlay", "Broadcast view"]] },
+  { who: "Spectator", task: "Watch the leaderboard and the festival big screen update.", links: [["/table", "Leaderboard"], ["/overlay", "Festival big screen"]] },
   { who: "Fan and partner cafe", task: "Get a free fan pass. Then check it on the cafe screen.", links: [["/fan", "Fan pass"], ["/cafe", "Cafe screen"]], keys: [["4401", "Cafe PIN"]], core: true },
   { who: "Fan, 3-minute demo", task: "Pick a team. Predict winners. Watch two simulated rounds.", links: [["/experience", "Experience"]] },
   { who: "Young person from Al Dhafra", task: "Apply to the crew. Pass the course. Book a shift. Check in.", links: [["/crew", "Youth crew"]], keys: [["GATE18", "Check-in code, gate shift"]], core: true },
   { who: "Resident who wants to compete", task: "Apply to your emirate's team. Check your status.", links: [["/join", "Apply"], ["/join/status", "Status"]] },
-  { who: "Organiser", task: "See applications, squads, crew shifts and fan pass counts.", links: [["/organiser", "Season book"]], keys: [["0000", "Look only, contacts hidden"]] },
+  { who: "Organiser", task: "See applications, squads, crew shifts and fan pass counts.", links: [["/organiser", "Event dashboard"]], keys: [["0000", "Look only, contacts hidden"]] },
   { who: "Visitor", task: "See the season's festivals. Plan the trip by train or car.", links: [["/season", "Season"], ["/visit", "Plan a visit"]] },
 ];
 
@@ -65,6 +66,8 @@ export default async function JudgesPage() {
     QRCode.toString(`${SITE}/judge`, { type: "svg", margin: 0, color: { dark: "#2a0f06", light: "#ffffff" } }),
     counts(),
   ]);
+  const realVisits = live?.find((c) => c.label === "real cafe visits")?.n ?? 0;
+  const testVisits = live?.find((c) => c.label === "test cafe visits")?.n ?? 0;
   const extra: [string, string][] = [
     ...(VIDEO_URL ? ([[VIDEO_URL, "Demo video"]] as [string, string][]) : []),
     ...(DECK_URL ? ([[DECK_URL, "Pitch deck"]] as [string, string][]) : []),
@@ -82,6 +85,10 @@ export default async function JudgesPage() {
         <p className="lead">
           Every link opens in a new tab. Teams, scores and shifts are test data. The festivals, dates and train times are real.
         </p>
+        <p className="judges-extra">
+          {VIDEO_URL ? null : <span className="btn small secondary judges-soon">Demo video: link added soon</span>}
+          {DECK_URL ? null : <span className="btn small secondary judges-soon">Pitch deck: link added soon</span>}
+        </p>
         {extra.length > 0 && (
           <p className="judges-extra">
             {extra.map(([href, label]) => (
@@ -91,13 +98,55 @@ export default async function JudgesPage() {
         )}
       </header>
 
+      <section className="section judges-gain" aria-labelledby="gain">
+        <div className="section-head">
+          <div>
+            <p className="eyebrow">Start here</p>
+            <h2 id="gain">How Al Dhafra gains, in 5 minutes</h2>
+          </div>
+        </div>
+        <div className="judges-actions">
+          <div className="card">
+            <p className="judges-time">1 minute</p>
+            <h3>Get a fan pass. Then use it at a cafe.</h3>
+            <p>Make a free pass on your phone. Then open the cafe screen with PIN <code>4401</code> and check the pass.</p>
+            <p className="muted">Shows: how local cafes gain visitors, and how each visit is counted.</p>
+            <p><a className="go" href="/fan" target="_blank" rel="noopener">Fan pass <Arrow diagonal /></a> <a className="go" href="/cafe" target="_blank" rel="noopener">Cafe screen <Arrow diagonal /></a></p>
+          </div>
+          <div className="card">
+            <p className="judges-time">1 minute</p>
+            <h3>See who earns, and who said yes</h3>
+            <ul className="judges-pay">
+              {LOCAL_PAY.map((l) => (
+                <li key={l.what}><span>{l.who}: {l.what}</span><b>AED {l.aed.toLocaleString("en-US")}</b></li>
+              ))}
+              <li className="judges-pay-total"><span>Estimated local spending per round, if suppliers are local</span><b>AED {LOCAL_PAY_TOTAL.toLocaleString("en-US")}</b></li>
+            </ul>
+            <p><a className="go" href="#partners">Partner cafes <Arrow /></a></p>
+          </div>
+          <div className="card">
+            <p className="judges-time">3 minutes</p>
+            <h3>Follow a team through two sample rounds</h3>
+            <p>Pick an emirate. Predict the winners. Watch Liwa and Dalma. See who in Al Dhafra gains.</p>
+            <p className="muted">Shows: why a fan would come back to the next festival.</p>
+            <p><a className="go" href="/experience" target="_blank" rel="noopener">3-minute demo <Arrow diagonal /></a></p>
+          </div>
+        </div>
+        <div className="judges-facts">
+          <div className="card"><b>2</b><span>outside testers, 15 Dec. They tested applying to a team and the youth crew course.</span></div>
+          <div className="card"><b>{realVisits} real · {testVisits} test</b><span>cafe visits recorded. Test PINs can only record tests.</span></div>
+          <div className="card"><b>3</b><span>local cafes confirmed in writing that they will take part.</span></div>
+          <div className="card"><b>AED 0</b><span>funding confirmed so far. A first round costs AED {PILOT_TOTAL_AED.toLocaleString("en-US")} to 119,570.</span></div>
+        </div>
+      </section>
+
       <section className="judges-main" aria-labelledby="main-test">
         <div className="judges-task">
-          <p className="eyebrow">The main test</p>
+          <p className="eyebrow">The technology</p>
           <h2 id="main-test">A judge&apos;s phone changes the big screen</h2>
           <ol className="judges-steps">
             <li>Open the <a href="/table" target="_blank" rel="noopener">leaderboard</a> on this screen.</li>
-            <li>Open the <a href="/overlay" target="_blank" rel="noopener">broadcast view</a> beside it.</li>
+            <li>Open the <a href="/overlay" target="_blank" rel="noopener">festival big screen</a> beside it.</li>
             <li>Scan the code with your phone. It opens the judge screen.</li>
             <li>Sign in with PIN <code>1111</code>. This is The Well Run.</li>
             <li>Type a time for each team. Press Publish to leaderboard.</li>
@@ -191,7 +240,7 @@ export default async function JudgesPage() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section" id="partners">
         <div className="section-head">
           <div>
             <p className="eyebrow">Partners</p>

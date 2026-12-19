@@ -98,7 +98,7 @@ s,j=call("/api/organiser",{"pin":"0001","action":"doc","docId":mine["docs"][0]["
 s,j=call("/api/organiser",{"pin":"0000","action":"doc","docId":mine["docs"][0]["id"]}); check(s==403, "the look-only demo PIN cannot open documents")
 s,j=call("/api/organiser",{"pin":"0000","action":"reset"}); check(s==403, "the look-only demo PIN cannot reset")
 s,j=call("/api/organiser",{"pin":"0000","action":"view"}); demo=[a for a in j["applications"] if a["id"]==first][0]
-check(s==200 and j.get("demo") and "•••" in (demo["whatsapp"] or demo["email"]) and demo["docLink"]=="(hidden)", "the demo PIN sees the book with contacts hidden")
+check(s==200 and j.get("demo") and (demo["whatsapp"] or demo["email"]) == "(hidden)" and demo["name"].startswith("Applicant ") and demo["docLink"]=="(hidden)", "the demo PIN sees the book with contacts hidden")
 s,j=call(f"/api/join/status?id={first}&contact=050{run}1"); check(s==200 and j["status"]=="applied", "applicant can check status")
 s,j=call(f"/api/join/status?id={first}&contact=0500000000"); check(s==404, "status hidden without the right contact")
 ids=[first]

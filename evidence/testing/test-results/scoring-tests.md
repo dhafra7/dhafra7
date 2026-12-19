@@ -1,9 +1,9 @@
 # Scoring, fan pass and prediction test results
 
-Automated run: 19 Dec 2026, 08:54 UAE time. Script: `scripts/scoring-tests.py`. Browser checks: run in headless Chrome.
+Automated run: 19 Dec 2026, 20:43 UAE time. Script: `scripts/scoring-tests.py`. Browser checks: run in headless Chrome.
 Server: local production build (`npm run build && npm start`), memory storage, the same code as the site.
 
-**Result: 70 of 70 checks passed.**
+**Result: 71 of 71 checks passed.**
 
 | # | Test case | Check | Result |
 |---|---|---|---|
@@ -56,8 +56,9 @@ Server: local production build (`npm run build && npm start`), memory storage, t
 | F3 | Cafe records a use | Rejects a negative bill | PASS |
 | F3 | Cafe records a use | Records a use, marked as a test by default | PASS |
 | F3 | Cafe records a use | The same pass cannot be used twice at one cafe | PASS |
-| F3 | Cafe records a use | The pass works at a second cafe, recorded as real | PASS |
-| F4 | Organiser sees the uses | Organiser sees uses per cafe, tests kept apart | PASS |
+| F3 | Cafe records a use | The pass works at a second cafe | PASS |
+| F3 | Cafe records a use | A public demo PIN cannot record a real sale: the server saves it as a test | PASS |
+| F4 | Organiser sees the uses | Organiser sees uses per cafe, all demo visits marked as tests | PASS |
 | F4 | Organiser sees the uses | Fan pass uses never change team points | PASS |
 | F4 | Organiser sees the uses | Fan pass records survive a simulation reset | PASS |
 | P1 | Predict: picks are checked | Predicting needs a real fan pass | PASS |

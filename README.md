@@ -23,7 +23,7 @@ Tatweer Hackathon 2026, Track 2 (Community).
 > **Where it stands.** Every role works on the live site today: teams apply, judges score, fans follow and cafes check passes. Two outside testers have used it, and three local cafes have said yes in writing to take part. The championship itself is a proposal, ready to pilot: the season on the site is simulated, and the next step is a host festival.
 
 <p align="center">
-  <img src="docs/readme/judge-to-broadcast.gif" width="100%" alt="A judge publishes the Firepit Machboos scores on a phone, and the leaderboard and broadcast view update.">
+  <img src="docs/readme/judge-to-broadcast.gif" width="100%" alt="A judge publishes the Firepit Machboos scores on a phone, and the leaderboard and festival big screen update.">
   <br>
   <sub>One tap publishes the result to the leaderboard and broadcast. Simulated round in Liwa.</sub>
 </p>
@@ -36,16 +36,16 @@ Tatweer Hackathon 2026, Track 2 (Community).
 
 | Question | Answer | Check |
 | --- | --- | --- |
-| Does it work? | **A judge's result reaches the leaderboard and broadcast view in seconds.** Applications work in English and Arabic, crew take the course and book shifts, and automated tests of scoring, ties, invalid input, PINs, the fan pass and each role's main flow all pass. | [/judges](https://dhafra7.com/judges), [test results](evidence/testing/test-results/scoring-tests.md) |
-| Who in Al Dhafra gains? | **46% of the pilot budget (AED 43,300 of AED 94,160)** goes to young crew, local judges and local suppliers. Cafes and host festivals gain returning visitors. | [Who gains](#who-in-al-dhafra-gains) |
+| Does it work? | **A judge's result reaches the leaderboard and festival big screen in seconds.** Applications work in English and Arabic, crew take the course and book shifts, and automated tests of scoring, ties, invalid input, PINs, the fan pass and each role's main flow all pass. | [/judges](https://dhafra7.com/judges), [test results](evidence/testing/test-results/scoring-tests.md) |
+| Who in Al Dhafra gains? | **AED 43,300 of the AED 94,160 pilot (46%)** is estimated local spending, if suppliers are local: young crew, local judges and local suppliers. Cafes and host festivals gain returning visitors. | [Who gains](#who-in-al-dhafra-gains) |
 | Have real people used it? | **Two outside testers**, each on their own phone: both finished in about 10 minutes, rated it 4 of 5 and said they would travel to Al Dhafra for it. We fixed the one gap each raised. | [Tested by real people](#tested-by-real-people) |
 | Is it new? | **No event we found** runs the same seven emirate teams through one points season across Al Dhafra's festivals. It builds on seven regional precedents, compared below. | [What already exists](#what-already-exists-and-how-we-differ) |
-| Could it run? | **AED 94,160** for one pilot episode, costed line by line, with a smaller fallback and an operating plan. | [Pilot](#a-first-pilot-cost-and-who-pays) |
+| Could it run? | **AED 94,160 to 119,570** for one pilot round, costed line by line. Confirmed funding today: AED 0. A smaller fallback and an operating plan are ready. | [Pilot](#a-first-pilot-cost-and-who-pays) |
 | Who has said yes? | **Three local cafes** confirmed in writing that they will take part: 911 Cafe, Trove Sweets and Maison Aliza ([screenshots](evidence/partnerships/redacted-cafe-confirmations)). | [Partners](#partners-and-outreach) |
 
 ## Try it in five minutes
 
-1. Open the [leaderboard](https://dhafra7.com/table) and the [broadcast view](https://dhafra7.com/overlay) side by side.
+1. Open the [leaderboard](https://dhafra7.com/table) and the [festival big screen](https://dhafra7.com/overlay) side by side.
 2. On a phone, open the [judge screen](https://dhafra7.com/judge) and sign in with PIN `1111` (The Well Run).
 3. Enter a time for each team and press **Publish to leaderboard**. Both screens update within a few seconds, and the server works out ranks and points.
 
@@ -62,7 +62,7 @@ Tatweer Hackathon 2026, Track 2 (Community).
 | **Resident**: apply to your emirate's team, in English or Arabic | [/join](https://dhafra7.com/join) | none |
 | **Organiser**: the season book, read only, contacts hidden | [/organiser](https://dhafra7.com/organiser) | `0000` |
 
-Round 1 is a shared sandbox: what you publish appears for everyone, and you may see an earlier visitor's scores.
+Round 1 is a shared test round: what you publish appears for everyone, and you may see an earlier visitor's scores.
 
 ## The problem
 
@@ -96,7 +96,7 @@ Dhafra7 does not need to invent demand. People already sign up, travel and compe
 1. **People already compete in Al Dhafra.** Fishers, farmers and youth sign up in the hundreds and thousands.
 2. **Heritage skills work as contests.** The UAE government is now turning them into team sport (Emirates Villages Games).
 3. **The crowds are already there.** Liwa alone gets 700,000+ visits. Dhafra7 rounds sit inside these festivals, so we don't have to build an audience from zero.
-4. **Teams keep fans coming back.** A study of sports fans found that team identity and past attendance explained **63%** of whether fans came again ([Trail et al.](https://journals.ku.edu/jams/article/view/5712)). Seven emirate teams give every visitor a team to follow.
+4. **Teams keep fans coming back.** Research shows that supporting a team can encourage people to attend sporting events again ([Trail et al.](https://journals.ku.edu/jams/article/view/5712)). Our pilot will test whether this also works in Al Dhafra.
 
 ### What is missing today
 
@@ -106,14 +106,16 @@ No event links these festivals into **one season**, with **seven emirate teams**
 
 ## Who in Al Dhafra gains
 
-| Who | What they gain | Per pilot episode (estimate) | On the site today |
+| Who | What they gain | Per pilot round (estimate) | On the site today |
 | --- | --- | --- | --- |
 | Young people from Al Dhafra, 16 to 30 | Paid shifts after a short paid course, and a record of hours worked | **AED 18,000**: 40 five-hour shifts at AED 60 an hour, and the course for up to 40 people | Sign-up with a guardian's consent under 18, short lessons with quizzes, shift booking, check-in with the shift lead's code, hours and pay record |
 | Local experts: race marshals, palm-frond builders, cooks | Setting and judging the challenge in their own craft | **AED 6,000**: three judges at AED 2,000 a day | Judge phone screen: save a draft, publish, correct a final result |
 | Local suppliers | Building the well and lane, palm-frond frames, firepits, market tokens | **AED 19,300** | In the pilot budget |
-| Cafes and shops in the host town | Fans of all seven teams visiting with a pass, and a count of those visits | Each cafe funds its own offer | Cafe screen: check a pass, log the visit with bill total and first visit |
-| Host festivals | Visitors who follow a team on to the next festival | | Leaderboard and broadcast view for a screen at the festival ground |
-| **Paid to people and suppliers in Al Dhafra** | | **AED 43,300 of AED 94,160 (46%)** | |
+| Cafes and shops in the host town | Fans of all seven teams visiting with a pass, and a count of those visits | Each cafe funds its own offer | Cafe screen: check a pass, log the visit with bill total and first visit. One pass works once per cafe in each round, so a fan who returns next round counts again. |
+| Host festivals | Visitors who follow a team on to the next festival | | Leaderboard and festival big screen for a screen at the festival ground |
+| **Estimated local spending, if suppliers are local** | | **AED 43,300 of AED 94,160 (46%)** | |
+
+**All of Al Dhafra, not only the host towns.** Ghayathi and Ruwais gain through crew recruitment and training days, local suppliers and partner businesses, even in rounds held elsewhere.
 
 **Residents of all seven emirates** compete and follow as fans, and they make the return trip. Anyone aged 18 or over applies to their emirate's team at [/join](https://dhafra7.com/join), in English or Arabic, and an organiser shortlists and announces a team of up to five, captain included.
 
@@ -163,7 +165,7 @@ No event we found combines the same seven emirate teams across several existing 
 ## A first pilot: cost and who pays
 
 - **Today.** The site and its tests run on free hosting tiers, with applications, judging, the leaderboard, the crew and the fan pass in place.
-- **Pilot.** One episode inside one host festival, about AED 94,160.
+- **Pilot.** One round inside one host festival, AED 94,160 to 119,570 (scenarios below).
 - **Season.** Seven stops, once the pilot works.
 
 | Pilot line | AED | Basis |
@@ -181,6 +183,17 @@ No event we found combines the same seven emirate teams across several existing 
 
 The plan assumes the host festival lends shade and seats. The total leaves out accommodation, boats to Dalma, kit storage, food-safety checks and sponsor branding.
 
+**Funding scenarios for the pilot**
+
+| Scenario | AED |
+| --- | --- |
+| The host festival lends shade and seats for free | **94,160** |
+| We rent them: Alladdin's written quote for Liwa added (tent, 50 chairs, 2 tables) | **117,260** |
+| We rent them, with 10% contingency on the quote too | **119,570** |
+| **Confirmed financial support today** | **0** |
+
+What is funded: nothing yet. What is assumed: every line above except the tent quote and the licence fee. Before the pilot can go ahead: (1) a host festival agrees in writing, (2) funding is confirmed for the chosen scenario, (3) permits are issued. The tent quote covers 50 seats, not a full festival crowd.
+
 - **Smaller fallback.** One challenge at an existing event with lent equipment, about AED 4,900 plus AED 1,000 per team, before venue, first aid and insurance ([smallest test](evidence/sustainability/smallest-test)). Partner cafes fund their own offers either way.
 - **Funders to approach.** The bodies that run the closest events: the Emirates Council for Balanced Development (Emirates Villages Games) and the Abu Dhabi Heritage Authority (Al Dhafra Grand Kingfish Championship). Who runs each part: [operating plan](evidence/sustainability/funding-and-operating-plan).
 - **Next steps.** A host festival's approval, funding and permits, then recruiting judges, crew and teams.
@@ -192,7 +205,7 @@ The plan assumes the host festival lends shade and seats. The total leaves out a
 | A new judge scores alone | A first-time judge publishes one challenge on their own phone | **Within 3 minutes**, no help, second screen updated within 10 seconds |
 | Cafe staff use the pass | Staff at a partner cafe check a pass, with no coaching | **Under 1 minute**, no help |
 | Young people want the shifts | Crew sign-up open 4 weeks before the pilot, then hours worked and paid | **At least 40 sign-ups**, and at least half finish the course |
-| Fans come back | Passes made at episode 1, checked again at episode 2, real cafe visits counted apart from tests | **1 in 5** episode 1 pass holders seen at episode 2 |
+| Fans come back | Passes made at round 1, checked again at round 2, real cafe visits counted apart from tests | **1 in 5** round 1 pass holders seen at round 2 |
 | The money stays local | Payments recorded during the pilot | **At least 40%** of spend to Al Dhafra people and suppliers (plan: 46%) |
 
 ## How scoring works
@@ -273,10 +286,10 @@ app/                 Pages and API routes (Next.js App Router)
   season/ visit/ about/ contact/
   join/ register/    Applications and team selection
   judge/             Judge phone screen
-  table/ overlay/    Leaderboard and broadcast view
+  table/ overlay/    Leaderboard and festival big screen
   crew/              Crew sign-up, course, shifts, check-in
   organiser/         Organiser season book
-  experience/        Simulated two-episode season: predict, then watch Liwa and Dalma
+  experience/        Two simulated sample rounds: predict, then watch Liwa and Dalma
   fan/ cafe/         Fan pass and the partner cafe screen
   feedback/          Tester feedback form
   api/               JSON endpoints

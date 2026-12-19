@@ -24,6 +24,7 @@ export default function CafeDesk() {
   const [value, setValue] = useState("");
   const [firstTime, setFirstTime] = useState("");
   const [test, setTest] = useState(true);
+  const [canReal, setCanReal] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -51,9 +52,10 @@ export default function CafeDesk() {
 
   async function login(ev: React.FormEvent) {
     ev.preventDefault();
-    const { ok, data } = await call<{ cafe: Cafe; redemptions: Redemption[] }>({ action: "login" });
+    const { ok, data } = await call<{ cafe: Cafe; canRecordReal: boolean; redemptions: Redemption[] }>({ action: "login" });
     if (!ok) return;
     setCafe(data.cafe);
+    setCanReal(Boolean(data.canRecordReal));
     setHistory(data.redemptions);
   }
 
@@ -168,10 +170,14 @@ export default function CafeDesk() {
                       </label>
                     ))}
                   </div>
-                  <label className="check">
-                    <input type="checkbox" checked={test} onChange={(e) => setTest(e.target.checked)} />
-                    <span>This is a test, not a real sale. Untick only for a real customer.</span>
-                  </label>
+                  {canReal ? (
+                    <label className="check">
+                      <input type="checkbox" checked={test} onChange={(e) => setTest(e.target.checked)} />
+                      <span>This is a test, not a real sale. Untick only for a real customer.</span>
+                    </label>
+                  ) : (
+                    <p className="muted">This is a test PIN, so this visit is saved as a test. Real sales need the cafe's own PIN and an approved offer.</p>
+                  )}
                   <div className="send">
                     <button type="submit" className="btn" disabled={busy}>{busy ? "Saving…" : "Record the visit"}</button>
                   </div>

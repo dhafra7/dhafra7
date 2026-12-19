@@ -78,7 +78,7 @@ export default function OrganiserPage() {
           <p className="eyebrow">Staff only</p>
           <h1>Organiser</h1>
           <p className="lead">
-            Open the season book to review applications, manage squads and challenges, check crew rosters and read messages and tester feedback.
+            Open the event dashboard. Review applications, manage teams and challenges, see staff schedules, and read messages.
           </p>
         </header>
         <form
@@ -105,7 +105,7 @@ export default function OrganiserPage() {
           {error && <p className="error" role="alert">{error}</p>}
           <div className="send">
             <button type="submit" className="btn" disabled={busy}>
-              {busy ? "Opening…" : "Open season book"}
+              {busy ? "Opening…" : "Open event dashboard"}
             </button>
           </div>
           <small className="org-signin-hint">Judges and testers: use PIN 0000. It shows the book with names and contacts hidden, and cannot change anything.</small>
@@ -127,11 +127,11 @@ export default function OrganiserPage() {
     <main className="organiser-page">
       <header className="page-header">
         <p className="eyebrow">Organiser</p>
-        <h1>Season book</h1>
+        <h1>Event dashboard</h1>
         {book.demo && <p className="notice">Demo view. Names and contacts are hidden. Buttons that change data are switched off for this PIN.</p>}
       </header>
 
-      <div className="org-toolbar" role="toolbar" aria-label="Season book controls">
+      <div className="org-toolbar" role="toolbar" aria-label="Event dashboard controls">
         <div className="org-toolbar-group">
           <button type="button" className="btn small secondary" disabled={busy} onClick={() => act("view")}>
             Refresh
@@ -163,7 +163,7 @@ export default function OrganiserPage() {
         )}
       </div>
 
-      <nav className="org-index" aria-label="Season book sections">
+      <nav className="org-index" aria-label="Event dashboard sections">
         <a href="#org-selection">Team selection <span>{book.applications.length}</span></a>
         <a href="#org-teams">Teams <span>{book.teams.length}</span></a>
         <a href="#org-judges">Judges <span>{book.challenges.length}</span></a>

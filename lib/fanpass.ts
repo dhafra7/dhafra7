@@ -27,8 +27,9 @@ export interface FanPass {
 export type FirstTime = "yes" | "no" | "unknown";
 
 export interface Redemption {
-  id: string; // `${cafeId}:${passCode}`, so a pass can be used once per cafe
+  id: string; // `${cafeId}:${passCode}:${round}` (older Round 1 records: `${cafeId}:${passCode}`), so a pass can be used once per cafe in each round
   passCode: string;
+  round?: string; // the round the visit belongs to; older records are Round 1
   cafeId: string;
   cafeName: string;
   emirate: Emirate;
@@ -45,6 +46,17 @@ export function seedCafes(): Cafe[] {
     { id: "cafe2", name: "Trove Sweets", town: "Town to be confirmed", offer: "Offer to be confirmed by the cafe.", pin: process.env.CAFE_PIN_2 || "4402", placeholder: true },
     { id: "cafe3", name: "Maison Aliza", town: "Town to be confirmed", offer: "Offer to be confirmed by the cafe.", pin: process.env.CAFE_PIN_3 || "4403", placeholder: true },
   ];
+}
+
+/** The round fan pass visits count towards now. A pass can be used once per cafe in each round, so a fan who comes back next round can use it again. */
+export const CURRENT_ROUND = process.env.FAN_PASS_ROUND || "round-1";
+
+/** The cafe PINs printed on the public site for judges and testers. A visit recorded with one of them is always a test. */
+export const PUBLIC_DEMO_PINS = new Set(["4401", "4402", "4403", "4404", "4405"]);
+
+/** The id of one cafe visit. Round 1 keeps the older id, so earlier records still block a second use. */
+export function redemptionId(cafeId: string, passCode: string, round: string = CURRENT_ROUND): string {
+  return round === "round-1" ? `${cafeId}:${passCode}` : `${cafeId}:${passCode}:${round}`;
 }
 
 /** The two old Dalma test listings. They stay in the database but are no longer shown or usable. */

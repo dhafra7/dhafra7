@@ -10,8 +10,7 @@ const PIN = () => process.env.ORGANISER_PIN || "7777";
 // A look-only PIN for judges and testers. It sees the season book with names and contacts hidden, and cannot change anything.
 const DEMO_PIN = () => process.env.ORGANISER_DEMO_PIN || "0000";
 
-const hide = (v?: string) => (v ? v.slice(0, 2) + "•••" + v.slice(-2) : v);
-const initials = (v?: string) => (v ? v.trim().split(/\s+/).map((w) => w[0] + ".").join(" ") : v);
+const hide = (v?: string) => (v ? "(hidden)" : v);
 
 // Organiser's season book. POST {pin, action}
 //   action: "view" | "reset" | "release-team" | "reopen-challenge"
@@ -112,10 +111,10 @@ export const POST = wrap(async (req) => {
   if (demo) {
     return ok({
       storage: store.mode, demo: true, fan, challenges, results, judges, shifts, roster, feedback,
-      teams: teams.map((t) => ({ ...t, captainName: t.placeholder ? t.captainName : initials(t.captainName), captainContact: hide(t.captainContact), members: t.members.map((m) => initials(m) ?? m) })),
-      applicants: applicants.map((a) => ({ ...a, name: initials(a.name) ?? "", contact: hide(a.contact) ?? "", guardianName: initials(a.guardianName), guardianContact: hide(a.guardianContact), why: "(hidden in the demo view)" })),
-      applications: applications.map((a) => ({ ...a, name: initials(a.name) ?? "", whatsapp: hide(a.whatsapp) ?? "", email: hide(a.email) ?? "", docLink: a.docLink ? "(hidden)" : a.docLink, about: a.about ? "(hidden in the demo view)" : a.about })),
-      messages: messages.map((m) => ({ ...m, name: initials(m.name) ?? "", contact: hide(m.contact) ?? "", message: "(hidden in the demo view)" })),
+      teams: teams.map((t) => ({ ...t, captainName: t.placeholder ? t.captainName : "Captain", captainContact: hide(t.captainContact), members: t.members.map((_, i) => `Member ${i + 1}`) })),
+      applicants: applicants.map((a, i) => ({ ...a, name: `Crew member ${i + 1}`, contact: hide(a.contact) ?? "", guardianName: a.guardianName ? "Guardian" : a.guardianName, guardianContact: hide(a.guardianContact), why: "(hidden in the demo view)" })),
+      applications: applications.map((a, i) => ({ ...a, name: `Applicant ${i + 1}`, whatsapp: hide(a.whatsapp) ?? "", email: hide(a.email) ?? "", docLink: a.docLink ? "(hidden)" : a.docLink, about: a.about ? "(hidden in the demo view)" : a.about })),
+      messages: messages.map((m, i) => ({ ...m, name: `Visitor ${i + 1}`, contact: hide(m.contact) ?? "", message: "(hidden in the demo view)" })),
     });
   }
   return ok({ storage: store.mode, fan, teams, challenges, results, judges, applicants, shifts, roster, feedback, applications, messages });

@@ -1,6 +1,6 @@
 # Funding and operating plan
 
-Status words: "target" (not contacted), "asked", "replied", or "agreed in writing". On 19 Dec 2026 only the three cafes have agreed in writing.
+Status words: "target" (not contacted), "asked", "replied", or "agreed in writing". On 19 Dec 2026 only the three cafes have agreed in writing to take part. Their offers are not agreed yet.
 
 ## Who runs it
 
@@ -19,7 +19,7 @@ Status words: "target" (not contacted), "asked", "replied", or "agreed in writin
 | Emirates Council for Balanced Development (runs Emirates Villages Run Series and Games) | Pilot cost, about 94,160 | Target | |
 | Abu Dhabi Heritage Authority (runs Al Dhafra Grand Kingfish Championship) | Judges and heritage challenges | Target | |
 | Host festival, in kind | Shade, seats, space | Target | |
-| Partner cafes | Their own fan offers | Agreed in writing (social media) | |
+| Partner cafes | Their own fan offers | Cafes agreed in writing to take part. Offers not agreed yet. | |
 | **Money committed** | **0** | | |
 
 ## Plan B if funding does not arrive

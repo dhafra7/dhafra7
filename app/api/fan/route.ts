@@ -1,7 +1,7 @@
 import { bad, ok, readJson, wrap } from "@/lib/api";
 import { getStore } from "@/lib/store";
 import { EMIRATES, type Emirate } from "@/lib/types";
-import { listCafes, newPassCode, normaliseCode, publicCafe, type FanPass, type Redemption } from "@/lib/fanpass";
+import { CURRENT_ROUND, listCafes, newPassCode, normaliseCode, publicCafe, type FanPass, type Redemption } from "@/lib/fanpass";
 
 export const dynamic = "force-dynamic";
 
@@ -14,7 +14,7 @@ export const GET = wrap(async (req) => {
   if (!raw) return ok({ cafes });
   const pass = await store.get<FanPass>("fanpass", normaliseCode(raw));
   if (!pass) return bad("Fan pass not found", 404);
-  const used = (await store.list<Redemption>("redemption")).filter((r) => r.passCode === pass.id).map((r) => r.cafeId);
+  const used = (await store.list<Redemption>("redemption")).filter((r) => r.passCode === pass.id && (r.round ?? "round-1") === CURRENT_ROUND).map((r) => r.cafeId);
   return ok({ pass, cafes, usedAt: used });
 });
 
