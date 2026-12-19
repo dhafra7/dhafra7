@@ -18,9 +18,17 @@ export default function LearnPage() {
   const [card, setCard] = useState(0);
   const [answers, setAnswers] = useState<number[]>([]);
   const [result, setResult] = useState<Result | null>(null);
+  const resultHeading = useRef<HTMLHeadingElement>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const sending = useRef(false); // a second tap while answers are on their way is ignored
+
+  useEffect(() => {
+    if (result) {
+      resultHeading.current?.focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+    }
+  }, [result]);
 
   useEffect(() => {
     const c = getCode();
@@ -28,7 +36,16 @@ export default function LearnPage() {
     if (!c) return;
     fetch(`/api/crew/me?code=${encodeURIComponent(c)}`, { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
-      .then((d) => { if (d) { setMe(d.applicant); setProgress(d.applicant.lessons ?? {}); } })
+      .then((d) => {
+        if (!d) return;
+        setMe(d.applicant);
+        setProgress(d.applicant.lessons ?? {});
+        const target = LESSONS.find((l) => l.id === new URLSearchParams(location.search).get("lesson"));
+        if (target) {
+          open(target);
+          window.history.replaceState(null, "", "/crew/learn");
+        }
+      })
       .catch(() => {});
   }, []);
 
@@ -54,7 +71,7 @@ export default function LearnPage() {
   if (!code) {
     return (
       <main className="crew">
-        <header className="page-header"><p className="eyebrow">Youth crew · course</p><h1>Crew course</h1></header>
+        <header className="page-header"><p className="eyebrow">Youth crew, course</p><h1>Crew course</h1></header>
         <p className="notice">No crew code is saved on this device yet. <a href="/crew">Apply first</a>, or enter your code there.</p>
       </main>
     );
@@ -71,7 +88,7 @@ export default function LearnPage() {
       return (
         <li key={l.id}>
           <button type="button" className="lesson-row" onClick={() => open(l)}>
-            <span className="lesson-title"><b>{l.title}</b><small>{l.minutes} min · {l.questions.length} questions</small></span>
+            <span className="lesson-title"><b>{l.title}</b><small>{l.minutes} min, {l.questions.length} questions</small></span>
             <span className={`sel-status ${p?.passed ? "selected" : p ? "reserve" : "applied"}`}>{p?.passed ? `Passed ${p.score}/${p.total}` : p ? `Retry (${p.score}/${p.total})` : "Start"}</span>
             <Arrow />
           </button>
@@ -81,7 +98,7 @@ export default function LearnPage() {
     return (
       <main className="crew">
         <header className="page-header">
-          <p className="eyebrow">Youth crew · course</p>
+          <p className="eyebrow">Youth crew, course</p>
           <h1>Crew course</h1>
           <p className="lead">Pass the 4 main lessons. Then pass the lesson for the job you want.</p>
           <p className="crew-meta">Crew code <b dir="ltr">{code}</b></p>
@@ -90,7 +107,7 @@ export default function LearnPage() {
           <div className="course-bar" style={{ "--steps": CORE_LESSONS.length } as React.CSSProperties} aria-hidden="true">
             {CORE_LESSONS.map((l) => <span key={l.id} className={progress[l.id]?.passed ? "on" : undefined} />)}
           </div>
-          <p><b>{coreDone} of {CORE_LESSONS.length}</b> core lessons passed{certified && me?.certificateCode ? <> · certificate <b dir="ltr">{me.certificateCode}</b></> : null}</p>
+          <p><b>{coreDone} of {CORE_LESSONS.length}</b> core lessons passed{certified && me?.certificateCode ? <>, certificate <b dir="ltr">{me.certificateCode}</b></> : null}</p>
         </div>
         <section className="course-section">
           <h2>Core lessons</h2>
@@ -110,11 +127,12 @@ export default function LearnPage() {
   const inQuiz = card >= total;
 
   if (result) {
+    const next = CORE_LESSONS.find((l) => !result.lessons[l.id]?.passed);
     return (
       <main className="crew">
         <header className="page-header">
           <p className="eyebrow">{lesson.title}</p>
-          <h1>{result.passed ? "Passed" : "Not yet"}</h1>
+          <h1 ref={resultHeading} tabIndex={-1}>{result.passed ? "Passed" : "Not yet"}</h1>
         </header>
         <p className="quiz-score">{result.score}/{result.total}</p>
         <div className={result.passed ? "success" : "error"}>
@@ -131,7 +149,16 @@ export default function LearnPage() {
         </ol>
         <div className="actions crew-after">
           {!result.passed && <button className="btn" onClick={() => open(lesson)}>Try again</button>}
-          <button className={result.passed ? "btn" : "btn secondary"} onClick={() => setLesson(null)}>Back to the course</button>
+          {result.passed && next && (
+            <button className="btn" onClick={() => open(next)}>Next lesson <Arrow /></button>
+          )}
+          {result.passed && !lesson.role && !next && (
+            <a className="btn" href="/crew/shifts">Pick a shift <Arrow /></a>
+          )}
+          {result.passed && lesson.role && result.corePassed === result.coreTotal && result.lessons[lesson.id]?.passed && (
+            <a className="btn" href="/crew/shifts">Pick a shift <Arrow /></a>
+          )}
+          <button className="btn secondary" onClick={() => setLesson(null)}>Back to the course</button>
         </div>
       </main>
     );
@@ -140,7 +167,7 @@ export default function LearnPage() {
   return (
     <main className="crew">
       <header className="page-header">
-        <p className="eyebrow">Crew course · {lesson.role ? "role lesson" : "core lesson"}</p>
+        <p className="eyebrow">Crew course, {lesson.role ? "role lesson" : "core lesson"}</p>
         <h1>{lesson.title}</h1>
         <p className="muted">About {lesson.minutes} minutes.</p>
       </header>

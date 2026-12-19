@@ -184,9 +184,18 @@ main.crew > :is(.success, .error) { max-width: 760px; }
   .shift-date span { font-size: 11px; }
   .shift-side { grid-column: 1 / -1; grid-template-columns: 1fr auto; align-items: center; justify-items: start; text-align: start; }
   .shift-side .btn { grid-column: 2; grid-row: 1 / span 2; }
+  .shift-side > span { grid-column: 1; }
+  .shift-side a.btn { grid-column: 1 / -1; grid-row: auto; justify-self: stretch; margin-top: 8px; }
 }
 .quiz-questions { margin-top: 24px; }
 
 /* Where the check-in code comes from */
 .crew-checkin-hint { flex-basis: 100%; color: var(--body); font-size: 14px; }
 .shift-minor { margin: 8px 0 0; font-size: 14px; font-weight: 600; color: var(--negative); }
+
+.shift-course { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; padding: 0 16px; background: white; border-inline-start: 3px solid var(--sun); font-size: 14px; }
+.shift-course p { margin: 0; padding-block: 12px; }
+.shift-course b { color: var(--night); }
+.shift-course span { color: var(--body); }
+.shift-test { margin: 10px 0 0; font-size: 14px; color: var(--body); }
+.shift-group + .shift-group { margin-top: 40px; }

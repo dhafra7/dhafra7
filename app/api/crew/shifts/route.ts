@@ -1,17 +1,21 @@
 import { bad, ok, readJson, wrap } from "@/lib/api";
 import { getStore } from "@/lib/store";
 import { text } from "@/lib/text";
-import { roleLesson } from "@/lib/module";
-import { endsAfterMinorLimit, MINOR_LATEST_END, type CrewApplicant, type RosterEntry, type Shift } from "@/lib/types";
+import { courseBlocksBooking } from "@/lib/module";
+import { endsAfterMinorLimit, MINOR_LATEST_END, type CrewApplicant, type Round, type RosterEntry, type Shift } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
+
+// A test round lets crew book before finishing the course.
+const isTestRound = async () => (await getStore().list<Round>("round")).some((r) => r.isSimulation);
 
 // GET: open shifts with places left. POST {code, shiftId}: book a place.
 export const GET = wrap(async () => {
   const store = getStore();
-  const [shifts, roster] = await Promise.all([store.list<Shift>("shift"), store.list<RosterEntry>("roster")]);
+  const [shifts, roster, testRound] = await Promise.all([store.list<Shift>("shift"), store.list<RosterEntry>("roster"), isTestRound()]);
   shifts.sort((a, b) => a.startsAt.localeCompare(b.startsAt));
   return ok({
+    testRound,
     shifts: shifts.map((s) => ({
       ...s,
       checkinCode: undefined,
@@ -36,13 +40,12 @@ export const POST = wrap(async (req) => {
   if (b.cancel) {
     await store.remove("roster", entryId);
     const still = roster.some((r) => r.applicantId === a.id && r.id !== entryId);
-    if (!still && a.status === "rostered") await store.put("applicant", { ...a, status: "certified" });
+    if (!still && a.status === "rostered") await store.put("applicant", { ...a, status: a.certificateCode ? "certified" : "applied" });
     return ok({ cancelled: true });
   }
 
-  if (a.status === "applied") return bad("Finish the four core lessons of the crew course first", 403);
-  const rl = roleLesson(shift.role);
-  if (rl && !a.lessons?.[rl.id]?.passed) return bad(`Pass the "${rl.title}" lesson before booking a ${shift.role} shift`, 403);
+  const blocked = courseBlocksBooking(a, shift.role, await isTestRound());
+  if (blocked) return bad(blocked, 403);
   if (a.age < 18 && endsAfterMinorLimit(shift)) return bad(`Crew under 18 can book only shifts that end by ${MINOR_LATEST_END}`, 403);
   if (roster.some((r) => r.id === entryId)) return bad("You are already on this shift", 409);
   const taken = roster.filter((r) => r.shiftId === shift.id).length;
@@ -50,6 +53,6 @@ export const POST = wrap(async (req) => {
 
   const entry: RosterEntry = { id: entryId, shiftId: shift.id, applicantId: a.id, bookedAt: new Date().toISOString(), checkedInAt: null };
   await store.put("roster", entry);
-  if (a.status === "certified") await store.put("applicant", { ...a, status: "rostered" });
+  if (a.status === "certified" || a.status === "applied") await store.put("applicant", { ...a, status: "rostered" });
   return ok({ entry }, 201);
 });

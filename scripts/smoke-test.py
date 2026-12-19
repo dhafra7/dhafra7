@@ -46,12 +46,18 @@ s,j=call("/api/crew/apply",{**crew,"town":"Other","townOther":"Abu Dhabi","langu
 s,j=call("/api/crew/apply",{**crew,"languages":[]}); check(s==400, "crew needs at least one language")
 s,j=call("/api/crew/apply",{**crew,"name":"Teen","age":16}); check(s==400, "under-18 without guardian consent rejected")
 s,j=call("/api/crew/apply",{**crew,"name":"Teen","age":16,"guardianName":"Parent","guardianContact":"0501234501","guardianConsent":True}); check(s==201 and j["applicant"]["guardianName"]=="Parent" and j["applicant"]["guardianContact"]=="on file", "under-18 with guardian consent accepted, guardian contact masked")
-s,j=call("/api/crew/shifts",{"code":code,"shiftId":"s1"}); check(s==403, "booking blocked before course")
+s,j=call("/api/crew/shifts"); check(j["testRound"], "shift list says the round is a test round")
+s,j=call("/api/crew/shifts",{"code":code,"shiftId":"s1"}); check(s==201, "test round: booking works before the course")
+s,j=call("/api/crew/shifts",{"code":code,"shiftId":"s1","cancel":True}); s,j=call(f"/api/crew/me?code={code}"); check(j["applicant"]["status"]=="applied" and not j["roster"], "cancelling that booking leaves an uncertified applicant")
 s,j=call("/api/crew/quiz",{"code":code,"lessonId":"basics","answers":[0,0,0]}); check(s==200 and not j["passed"], "failing mini test reported")
 for lid,ans in [("basics",[2,1,1]),("visitors",[2,0,1]),("safety",[1,1,1])]:
     s,j=call("/api/crew/quiz",{"code":code,"lessonId":lid,"answers":ans}); check(s==200 and j["passed"] and not j["certificateCode"], f"lesson {lid} passed, not yet certified")
 s,j=call("/api/crew/quiz",{"code":code,"lessonId":"respect","answers":[1,1,1]}); check(s==200 and j["passed"] and j["corePassed"]==4 and j["certificateCode"], "four core lessons certify")
-s,j=call("/api/crew/shifts",{"code":code,"shiftId":"s1"}); check(s==403 and "lesson" in j["error"], "role lesson required before booking")
+# A real round keeps the course first; the seed has only a test round, so check the rule itself.
+import subprocess
+rule='import("./lib/module.ts").then(({courseBlocksBooking:f})=>console.log(JSON.stringify([f({status:"applied"},"Usher",false),f({status:"certified",lessons:{}},"Usher",false),f({status:"certified",lessons:{usher:{passed:true}}},"Usher",false),f({status:"applied"},"Usher",true)])))'
+r=json.loads(subprocess.run(["node","--no-warnings","-e",rule],capture_output=True,text=True,cwd=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..")).stdout)
+check(r[0] and "core lessons" in r[0] and r[1] and "lesson" in r[1] and r[2] is None and r[3] is None, "real round: refused before the core and role lessons, allowed after; test round: allowed")
 s,j=call("/api/crew/quiz",{"code":code,"lessonId":"usher","answers":[0,1]}); check(s==200 and j["passed"], "usher role lesson passed")
 s,j=call("/api/crew/shifts",{"code":code,"shiftId":"s1"}); check(s==201, "shift booked")
 s,j=call("/api/crew/shifts"); check([x for x in j["shifts"] if x["id"]=="s1"][0]["booked"]==1 and "checkinCode" not in j["shifts"][0], "shift list shows booking, hides check-in code")

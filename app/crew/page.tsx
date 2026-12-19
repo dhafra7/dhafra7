@@ -63,7 +63,7 @@ export default function CrewApplyPage() {
     return (
       <main className="crew">
         <header className="page-header">
-          <p className="eyebrow">Youth crew · application received</p>
+          <p className="eyebrow">Youth crew, application received</p>
           <h1 ref={confirmation} tabIndex={-1}>Welcome to the crew, {done.name.split(" ")[0]}</h1>
         </header>
         <div className="crew-done">
@@ -91,7 +91,7 @@ export default function CrewApplyPage() {
       <section className="land on-dark intro">
         <LiwaBackdrop />
         <div className="wrap">
-          <p className="eyebrow">Al Dhafra youth · ages 16 to 30</p>
+          <p className="eyebrow">Al Dhafra youth, ages 16 to 30</p>
           <h1>Join the youth crew</h1>
           <p className="lead">
             Paid work at every round for ages 16 to 30. Do a short course, then book shifts. No driving licence needed.

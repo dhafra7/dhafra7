@@ -3,7 +3,7 @@
 // lesson, which must be passed before booking a shift in that role.
 // Content is plain so a 16-year-old can read each lesson on a phone in two or three minutes.
 
-import type { CrewRole } from "./types";
+import type { CrewApplicant, CrewRole } from "./types";
 
 export interface Question { q: string; options: string[]; answer: number }
 export interface Lesson {
@@ -118,3 +118,13 @@ export const LESSONS: Lesson[] = [
 
 export const CORE_LESSONS = LESSONS.filter((l) => !l.role);
 export const roleLesson = (role: CrewRole) => LESSONS.find((l) => l.role === role);
+
+/** Why the course stops this crew member booking a shift in this role, or null when it doesn't.
+ *  In a test round anyone who has applied can book before finishing the course. */
+export function courseBlocksBooking(a: Pick<CrewApplicant, "status" | "lessons">, role: CrewRole, testRound: boolean): string | null {
+  if (testRound) return null;
+  if (a.status === "applied") return "Finish the four core lessons of the crew course first";
+  const rl = roleLesson(role);
+  if (rl && !a.lessons?.[rl.id]?.passed) return `Pass the "${rl.title}" lesson before booking a ${role} shift`;
+  return null;
+}

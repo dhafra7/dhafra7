@@ -91,7 +91,7 @@ export default function MePage() {
               <div className="crew-row-title"><h3>{r.shift.title}</h3><span className="pill scheduled">{r.shift.role}</span></div>
               <p className="crew-facts"><span>{fmt(r.shift.startsAt)}</span><span>{r.shift.location}</span><span>{r.hours} h</span></p>
               {r.checkedInAt ? (
-                <p className="success">Checked in at {new Date(r.checkedInAt).toLocaleTimeString("en-GB", { timeZone: "Asia/Dubai" })} · AED {r.payAed}</p>
+                <p className="success">Checked in at {new Date(r.checkedInAt).toLocaleTimeString("en-GB", { timeZone: "Asia/Dubai" })}, AED {r.payAed}</p>
               ) : (
                 <form className="crew-checkin" onSubmit={(e) => { e.preventDefault(); checkin(r.shiftId); }}>
                   <label className="field">Shift lead&apos;s code
