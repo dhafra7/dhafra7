@@ -101,7 +101,7 @@ export const WHO_PAYS = [
 ];
 
 export const FAQ: [string, string][] = [
-  ["Is Dhafra7 happening for real?", "Not yet. We are building it for the Tatweer Hackathon. The festival, dates and place are real. The teams, scores and shifts are test data. Next, we want to run a real test round at a festival."],
+  ["Is Dhafra7 happening for real?", "Not yet. The festival, dates and place are real. The teams, scores and shifts are test data. The next step is a real pilot round at a festival."],
   ["Who can compete?", "Anyone 18 or older can apply for the emirate they live in. It is free. We pick up to 5 people per emirate after a short trial."],
   ["How are points scored?", "Each round has 3 challenges. In each one, 1st place gets 7 points and 7th gets 1. Points add up over the whole season."],
   ["Who judges?", "Local experts from Al Dhafra, chosen by the organiser. They type results on their phone and the leaderboard updates in seconds."],

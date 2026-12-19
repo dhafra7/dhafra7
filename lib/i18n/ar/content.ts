@@ -133,8 +133,8 @@ export const content: Record<string, string> = {
 
   // FAQ
   "Is Dhafra7 happening for real?": "هل Dhafra7 بطولة حقيقية؟",
-  "Not yet. We are building it for the Tatweer Hackathon. The festival, dates and place are real. The teams, scores and shifts are test data. Next, we want to run a real test round at a festival.":
-    "ليس بعد. نبنيها ضمن هاكاثون تطوير. المهرجان والمواعيد والمكان حقيقية، أما الفرق والنتائج والمناوبات فبيانات تجريبية. خطوتنا التالية تنظيم جولة تجريبية حقيقية في أحد المهرجانات.",
+  "Not yet. The festival, dates and place are real. The teams, scores and shifts are test data. The next step is a real pilot round at a festival.":
+    "ليس بعد. المهرجان والمواعيد والمكان حقيقية، أما الفرق والنتائج والمناوبات فبيانات تجريبية. الخطوة التالية جولة تجريبية حقيقية في أحد المهرجانات.",
   "Who can compete?": "من يمكنه المنافسة؟",
   "Anyone 18 or older can apply for the emirate they live in. It is free. We pick up to 5 people per emirate after a short trial.":
     "يمكن لكل من بلغ 18 عاماً أن يتقدّم لتمثيل الإمارة التي يسكن فيها، والتقديم مجاني. نختار ما يصل إلى 5 أشخاص لكل إمارة بعد تجربة قصيرة.",

@@ -14,7 +14,7 @@ import "./globals.css";
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
   return {
-    title: { default: t("Dhafra7: Al Dhafra Championship"), template: "%s · Dhafra7" },
+    title: { default: t("Dhafra7: Al Dhafra Championship"), template: "%s | Dhafra7" },
     description: t("Seven emirate teams compete at Al Dhafra's festivals all year. Local judges, a live leaderboard and paid work for young people."),
   };
 }

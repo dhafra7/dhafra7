@@ -11,7 +11,7 @@ export const PROOF = [
   {
     n: "8",
     label: "outside testers",
-    text: "All eight finished, mostly on their phones. Ease was 4 or 5 of 5 in every run but one, and six said they would travel to Al Dhafra for it. Our summary, not their words.",
+    text: "All eight finished, mostly on their phones. Ease was 4 or 5 of 5 in every run but one, and six of the eight said they would travel to Al Dhafra for it.",
     link: "Tester findings",
     href: `${REPO_URL}/blob/main/docs/TESTER_FEEDBACK.md`,
   },

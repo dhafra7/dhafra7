@@ -58,7 +58,7 @@ export const home: Record<string, string> = {
   "Where it stands": "أين وصلنا",
   "Eight testers, three cafes, every test passing": "ثمانية مختبِرين، ثلاثة مقاهٍ، وكل الاختبارات ناجحة",
   "outside testers": "مختبِرين من خارج الفريق",
-  "All eight finished, mostly on their phones. Ease was 4 or 5 of 5 in every run but one, and six said they would travel to Al Dhafra for it. Our summary, not their words.": "أكمل الثمانية التجربة، ومعظمهم على هواتفهم. وقيّموا السهولة بـ4 أو 5 من 5 في كل التجارب عدا واحدة، وقال ستة إنهم سيسافرون إلى الظفرة من أجلها. هذا ملخّصنا، لا كلماتهم.",
+  "All eight finished, mostly on their phones. Ease was 4 or 5 of 5 in every run but one, and six of the eight said they would travel to Al Dhafra for it.": "أكمل الثمانية التجربة، ومعظمهم على هواتفهم. وقيّموا السهولة بـ4 أو 5 من 5 في كل التجارب عدا واحدة، وقال ستة من الثمانية إنهم سيسافرون إلى الظفرة من أجلها.",
   "Tester findings": "نتائج المختبِرين",
   "cafes said yes": "مقاهٍ وافقت",
   "Each agreed in writing to take part. Their fan pass offers are still to be agreed.": "وافق كل منها كتابةً على المشاركة، وعروض بطاقة المشجع لم تُحدَّد بعد.",

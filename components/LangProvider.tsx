@@ -62,7 +62,7 @@ export default function LangProvider({ lang: initialLang, children }: { lang: La
   useEffect(() => {
     const t = T_BY_LANG[lang];
     const pageTitle = PAGE_TITLES[pathname];
-    document.title = pageTitle ? `${t(pageTitle)} · Dhafra7` : t("Dhafra7: Al Dhafra Championship");
+    document.title = pageTitle ? `${t(pageTitle)} | Dhafra7` : t("Dhafra7: Al Dhafra Championship");
   }, [lang, pathname]);
 
   const setLang = useCallback((next: Lang) => {
