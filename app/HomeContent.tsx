@@ -94,9 +94,6 @@ export default function HomeContent({ cafes, replay }: { cafes: { id: string; na
               </article>
             ))}
           </div>
-          <p className="home-problem-quote">
-            {t("Visits and hotel stays are counted differently. No one has measured spending per visitor yet. Our pilot will.")}
-          </p>
         </section>
 
         <section className="home-steps section" aria-labelledby="how">
