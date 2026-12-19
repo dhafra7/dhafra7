@@ -28,7 +28,7 @@ function seedRound(): Round {
   };
 }
 
-function seedChallenges(): Challenge[] {
+export function seedChallenges(): Challenge[] {
   return [
     {
       id: "c1",
@@ -72,7 +72,7 @@ function seedChallenges(): Challenge[] {
   ];
 }
 
-function seedTeams(): Team[] {
+export function seedTeams(): Team[] {
   const now = new Date().toISOString();
   return EMIRATES.map((emirate, i) => ({
     id: `t${i + 1}`,

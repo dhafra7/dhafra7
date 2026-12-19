@@ -41,7 +41,7 @@ export interface Redemption {
 }
 
 // The partner cafes. Each stays a placeholder until it approves its listing in writing.
-function seedCafes(): Cafe[] {
+export function seedCafes(): Cafe[] {
   return [
     { id: "cafe1", name: "911 Cafe", town: "Town to be confirmed", offer: "Offer to be confirmed by the cafe.", pin: process.env.CAFE_PIN_1 || "4401", placeholder: true },
     { id: "cafe2", name: "Trove Sweets", town: "Town to be confirmed", offer: "Offer to be confirmed by the cafe.", pin: process.env.CAFE_PIN_2 || "4402", placeholder: true },

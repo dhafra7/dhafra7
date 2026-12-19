@@ -7,7 +7,9 @@ import LiwaBackdrop from "@/components/LiwaBackdrop";
 import { useT } from "@/components/LangProvider";
 import { PROBLEM, SEASON, WHO_PAYS } from "@/lib/content";
 import { rich } from "@/lib/i18n/rich";
+import { EVIDENCE_URL, PROOF } from "@/lib/story";
 import HomeBoard from "./HomeBoard";
+import JudgeReplay from "./JudgeReplay";
 import Reveal from "./Reveal";
 
 const weekendStatus = { now: "Test round", planned: "Planned", proposed: "Proposed", final: "Final" };
@@ -32,7 +34,7 @@ function Icon({ d }: { d: string }) {
   );
 }
 
-export default function HomeContent() {
+export default function HomeContent({ cafes, replay }: { cafes: { id: string; name: string; logo: string }[]; replay: string }) {
   const t = useT();
   return (
     <main className="full-bleed home">
@@ -112,7 +114,11 @@ export default function HomeContent() {
         </section>
       </div>
 
-      <EmirateShowcase eyebrow={t("Pick your side")} text={t("One team for each emirate. Follow one with a free fan pass, or apply to compete for it.")} />
+      <section className="home-demo on-dark" data-replay={replay} aria-labelledby="demo-title">
+        <div className="wrap">
+          <JudgeReplay />
+        </div>
+      </section>
 
       <div className="wrap">
         <section className="home-gains section" aria-labelledby="gains">
@@ -131,7 +137,42 @@ export default function HomeContent() {
           </div>
           <Link className="go" href="/about">{t("More about Dhafra7")} <Arrow /></Link>
         </section>
+      </div>
 
+      <section className="home-proof" aria-labelledby="proof">
+        <div className="wrap">
+          <div className="home-proof-head" data-reveal="">
+            <p className="eyebrow">{t("Where it stands")}</p>
+            <h2 id="proof">{t("Eight testers, three cafes, every test passing")}</h2>
+          </div>
+          <div className="home-proof-items" data-reveal="">
+            {PROOF.map((item) => (
+              <article key={item.label}>
+                <strong>{t(item.n)}</strong>
+                <h3>{t(item.label)}</h3>
+                <p>{t(item.text)}</p>
+                {item.label === "cafes said yes" && (
+                  <div className="home-proof-cafes">
+                    <div className="home-proof-cafe-logos">
+                      {cafes.map((cafe) => <img key={cafe.id} src={cafe.logo} width={44} height={44} alt={cafe.name} decoding="async" />)}
+                    </div>
+                    <span>{cafes.map((cafe) => cafe.name).join(", ")}</span>
+                  </div>
+                )}
+                <a className="go" href={item.href} target="_blank" rel="noreferrer">{t(item.link)} <Arrow diagonal /></a>
+              </article>
+            ))}
+          </div>
+          <p className="home-proof-next" data-reveal="">
+            <span>{t("The software on this site is real. The teams, scores and season are simulated, and no festival has agreed to host a round yet. The next step is one pilot round inside a host festival.")}</span>
+            <a className="go" href={EVIDENCE_URL} target="_blank" rel="noreferrer">{t("All the evidence")} <Arrow diagonal /></a>
+          </p>
+        </div>
+      </section>
+
+      <EmirateShowcase eyebrow={t("Pick your side")} text={t("One team for each emirate. Follow one with a free fan pass, or apply to compete for it.")} />
+
+      <div className="wrap">
         <section className="home-calendar section" aria-labelledby="next">
           <div className="section-head">
             <h2 id="next">{t("What's next")}</h2>
