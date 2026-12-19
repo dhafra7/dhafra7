@@ -161,7 +161,7 @@ export default function HomeContent({ cafes, replay }: { cafes: { id: string; na
             ))}
           </div>
           <p className="home-proof-next" data-reveal="">
-            <span>{t("The software on this site is real. The teams, scores and season are simulated, and no festival has agreed to host a round yet. The next step is one pilot round inside a host festival.")}</span>
+            <span>{t("The software on this site is real. The teams, scores and season are simulated. The next step is one pilot round inside a host festival.")}</span>
             <a className="go" href={EVIDENCE_URL} target="_blank" rel="noreferrer">{t("All the evidence")} <Arrow diagonal /></a>
           </p>
         </div>

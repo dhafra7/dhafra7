@@ -258,7 +258,7 @@ export const roles: Record<string, string> = {
   "read": "اقرأ",
   " or ": " أو ",
   ", ": "، ",
-  "Tester script {x}, opens in a new tab": "سيناريو الاختبار {x}، يُفتح في علامة تبويب جديدة",
+  "Tester guide {x}, opens in a new tab": "سيناريو الاختبار {x}، يُفتح في علامة تبويب جديدة",
   "A: applicant (apply to compete)": "A: متقدّم (التقديم للمنافسة)",
   "B: judge (score a challenge)": "B: حكم (تسجيل نتائج تحدٍّ)",
   "C: youth crew (application and course)": "C: طاقم الشباب (الطلب والدورة)",

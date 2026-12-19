@@ -53,7 +53,7 @@ export default function FeedbackPage() {
           <input value={f.testerRole} onChange={set("testerRole")} required />
         </label>
         <label className="field">{t("Which script did you follow?")} <span className="opt">({t("read")} {["A", "B", "C", "D", "E"].map((x, i, all) => (
-            <span key={x}>{i ? (i === all.length - 1 ? t(" or ") : t(", ")) : ""}<a href={`${SCRIPTS}${x}.md`} target="_blank" rel="noreferrer" aria-label={t("Tester script {x}, opens in a new tab", { x })}>{x}</a></span>
+            <span key={x}>{i ? (i === all.length - 1 ? t(" or ") : t(", ")) : ""}<a href={`${SCRIPTS}${x}.md`} target="_blank" rel="noreferrer" aria-label={t("Tester guide {x}, opens in a new tab", { x })}>{x}</a></span>
           ))})</span>
           <select value={f.script} onChange={set("script")}>
             <option value="A">{t("A: applicant (apply to compete)")}</option>

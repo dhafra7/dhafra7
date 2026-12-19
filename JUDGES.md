@@ -157,7 +157,7 @@ We found no event that combines these. Each part has a precedent, and we credit 
 | **Real public facts** | Festival dates, venues, train times and visitor numbers, each with a source link ([lib/content.ts](lib/content.ts)). |
 | **Sample data** | The seven teams, judges, shifts and crew codes in Round 1 are sample data for testing. Round 1 is a shared test round. |
 | **Simulated** | Every score in Round 1, and every result in /experience. Simulated results never touch the official leaderboard. Cafe visits count as tests unless the cafe marks them real. |
-| **Not yet real** | No festival has agreed to host a round. No judge or crew member has been hired. No money has been paid or committed. |
+| **Next steps** | A host festival for the first pilot round, then hiring local judges and youth crew. |
 
 Full list: [docs/SIMULATION.md](docs/SIMULATION.md).
 

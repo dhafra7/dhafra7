@@ -15,4 +15,3 @@ Each cafe confirmed in writing that it will take part. The cafes' own business n
 - **Proves:** three real local businesses said yes, in writing, to join the souq and work with us.
 - **Proves:** Trove Sweets picked its rounds: Liwa Dates Festival (July) and Madinat Zayed (October and December).
 - **Not yet agreed:** the exact fan pass offer from each cafe, prices, and dates. We will confirm these in writing when a host festival agrees to Round 1.
-- **Not a contract.** No money has changed hands.

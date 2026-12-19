@@ -67,6 +67,6 @@ export const home: Record<string, string> = {
   "automated checks pass": "الاختبارات الآلية ناجحة",
   "They cover scoring, ties, wrong input, PINs, the fan pass and each role's main flow.": "تشمل احتساب النقاط والتعادل والإدخال الخاطئ ورموز الدخول وبطاقة المشجع والمسار الرئيسي لكل دور.",
   "Test results": "نتائج الاختبارات",
-  "The software on this site is real. The teams, scores and season are simulated, and no festival has agreed to host a round yet. The next step is one pilot round inside a host festival.": "البرمجيات على هذا الموقع حقيقية. الفرق والنتائج والموسم محاكاة، ولم يوافق أي مهرجان بعد على استضافة جولة. الخطوة التالية جولة تجريبية واحدة داخل مهرجان مستضيف.",
+  "The software on this site is real. The teams, scores and season are simulated. The next step is one pilot round inside a host festival.": "البرمجيات على هذا الموقع حقيقية. الفرق والنتائج والموسم محاكاة، ولم يوافق أي مهرجان بعد على استضافة جولة. الخطوة التالية جولة تجريبية واحدة داخل مهرجان مستضيف.",
   "All the evidence": "كل الأدلة",
 };
