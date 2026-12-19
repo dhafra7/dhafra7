@@ -23,19 +23,28 @@
 > **Where it stands.** Every role works on the live site today: teams apply, judges score, fans follow and cafes check passes. Five outside testers have used it, and three local cafes have said yes in writing to take part. The championship itself is a proposal, ready to pilot: the season on the site is simulated, and the next step is a host festival.
 
 <p align="center">
-  <a href="#try-it-in-five-minutes">Try it</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#the-problem">Problem</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#who-in-al-dhafra-gains">Who&nbsp;gains</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#tested-by-real-people">Testers</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#partners-and-outreach">Partners</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#what-already-exists-and-how-we-differ">Precedents</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#a-first-pilot-cost-and-who-pays">Pilot</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#how-scoring-works">Scoring</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#technical-overview">Technical&nbsp;overview</a>
+  <a href="#tested-by-real-people">Testers</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#try-it-in-five-minutes">Try it</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#the-problem">Problem</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#who-in-al-dhafra-gains">Who&nbsp;gains</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#partners-and-outreach">Partners</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#what-already-exists-and-how-we-differ">Precedents</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#a-first-pilot-cost-and-who-pays">Pilot</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#how-scoring-works">Scoring</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#technical-overview">Technical&nbsp;overview</a>
 </p>
 
-## At a glance
+## At a glance, by judging criterion
 
-| Question | Answer | Check |
+| Criterion | Our evidence | Check |
 | --- | --- | --- |
-| **Does it work?** | **A judge's result reaches the leaderboard and festival big screen in seconds.** Applications work in English and Arabic, crew take the course and book shifts, and automated tests of scoring, ties, invalid input, PINs, the fan pass and each role's main flow all pass. | [/judges](https://dhafra7.com/judges), [test results](evidence/testing/test-results/scoring-tests.md) |
-| **Who in Al Dhafra gains?** | **AED 43,300 of the AED 94,160 pilot (46%)** is estimated local spending, if suppliers are local: young crew, local judges and local suppliers. Cafes and host festivals gain returning visitors. | [Who gains](#who-in-al-dhafra-gains) |
-| **Have real people used it?** | **Five outside testers**, each on the tester's own phone: all finished their task, rated ease 4 or 5 of 5, and four said they would travel to Al Dhafra for it. We fixed four of the five gaps they raised. | [Tested by real people](#tested-by-real-people) |
-| **Is it new?** | **No event we found** runs the same seven emirate teams through one points season across Al Dhafra's festivals. It builds on seven regional precedents, compared below. | [What already exists](#what-already-exists-and-how-we-differ) |
-| **Could it run?** | **AED 94,160 to 119,570** for one pilot round, costed line by line. Confirmed funding today: AED 0. A smaller fallback and an operating plan are ready. | [Pilot](#a-first-pilot-cost-and-who-pays) |
-| **Who has said yes?** | **Three local cafes** confirmed in writing that they will take part: 911 Cafe, Trove Sweets and Maison Aliza ([screenshots](evidence/partnerships/redacted-cafe-confirmations)). | [Partners](#partners-and-outreach) |
+| **Evidence from real users (20)** | **Five outside testers** used the live site on their own phones. All finished, rated ease 4 or 5 of 5, and four said they would travel to Al Dhafra for it. We fixed four of the five gaps they raised. | [Tested by real people](#tested-by-real-people), [what we changed](docs/TESTER_FEEDBACK.md#what-we-changed-because-of-each-tester) |
+| **Working MVP (30)** | **Every role works on dhafra7.com.** A judge's result reaches the leaderboard and festival big screen in seconds. Fans make a pass, cafes check it, and a returning fan counts again next round. Automated tests all pass. | [/judges](https://dhafra7.com/judges), [JUDGES.md](JUDGES.md), [test results](evidence/testing/test-results/scoring-tests.md) |
+| **Problem and fit (20)** | Huge crowds visit Al Dhafra's festivals, then leave. Users: teams of residents from all 7 emirates, fans, young people and businesses in Al Dhafra. | [The problem](#the-problem), [Who gains](#who-in-al-dhafra-gains) |
+| **Novelty (15)** | **No event we found** runs the same seven emirate teams through one points season across Al Dhafra's festivals. We credit seven precedents. | [What already exists](#what-already-exists-and-how-we-differ) |
+| **Feasibility and impact (15)** | **AED 94,160 to 119,570** for one pilot round, costed line by line, with a written Liwa tent quote. AED 43,300 is estimated local spending. Confirmed funding today: AED 0. | [Pilot](#a-first-pilot-cost-and-who-pays) |
+| **Partnership bonus (10)** | **Three local cafes** confirmed in writing that they will take part: 911 Cafe, Trove Sweets and Maison Aliza. | [Screenshots](evidence/partnerships/redacted-cafe-confirmations), [Partners](#partners-and-outreach) |
+
+## Tested by real people
+
+All records are listed in the [evidence index](evidence/README.md).
+
+- **Five outside testers.** Each used the live site on their own phone. On 15 Dec a student applied to a team and checked the status, and a working professional with family in Al Dhafra joined the crew, took the course, booked a shift and checked in. On 19 Dec university students judged a challenge, followed a team through the fan demo, and applied to a team. The applicant lives in Al Dhafra. All five finished, in 3 to 10 minutes by their own account. Ease was 4 or 5 of 5 every time, and four said they would travel to Al Dhafra for it ([findings](docs/TESTER_FEEDBACK.md), [15 Dec screen recordings](evidence/testing/tester-videos.md)).
+- **Four of five gaps fixed.** The first applicant asked how people are selected and when they hear back, and the crew tester was unsure where the check-in code comes from. The judge had to turn minutes into seconds, and the fan could not tell that Next challenge had worked because the page did not move. Applicants now see the selection steps and when they hear back, crew see that the shift lead gives the code, judges type minutes and seconds, and the replay scrolls up to the next challenge. Still open: the second applicant found the pages text-heavy ([what we changed](docs/TESTER_FEEDBACK.md#what-we-changed-because-of-each-tester)).
+- **Automated tests all pass.** They cover scoring, ties, invalid input, PIN checks, the fan pass and cafe check, the prediction game, and each role's main flow: applying and team selection, judging, the crew course through check-in, and the organiser book. The run on 19 Dec 2026 passed 70 of 70 scoring checks ([results](evidence/testing/test-results/scoring-tests.md)) and 93 of 93 smoke checks. The first scoring run caught two defects, both fixed: a judge's typo or an unknown team was silently dropped instead of rejected.
+- **A bilingual survey** for UAE residents, young people in Al Dhafra and local sellers runs at [dhafra7.com/survey](https://dhafra7.com/survey/) ([code](survey)).
 
 ## Try it in five minutes
 
@@ -116,15 +125,6 @@ No event links these festivals into **one season**, with **seven emirate teams**
 **All of Al Dhafra, not only the host towns.** Ghayathi and Ruwais gain through crew recruitment and training days, local suppliers and partner businesses, even in rounds held elsewhere.
 
 **Residents of all seven emirates** compete and follow as fans, and they make the return trip. Anyone aged 18 or over applies to their emirate's team at [/join](https://dhafra7.com/join), in English or Arabic, and an organiser shortlists and announces a team of up to five, captain included.
-
-## Tested by real people
-
-All records are listed in the [evidence index](evidence/README.md).
-
-- **Five outside testers.** Each used the live site on their own phone. On 15 Dec a student applied to a team and checked the status, and a working professional with family in Al Dhafra joined the crew, took the course, booked a shift and checked in. On 19 Dec university students judged a challenge, followed a team through the fan demo, and applied to a team. The applicant lives in Al Dhafra. All five finished, in 3 to 10 minutes by their own account. Ease was 4 or 5 of 5 every time, and four said they would travel to Al Dhafra for it ([findings](docs/TESTER_FEEDBACK.md), [15 Dec screen recordings](evidence/testing/tester-videos.md)).
-- **Four of five gaps fixed.** The first applicant asked how people are selected and when they hear back, and the crew tester was unsure where the check-in code comes from. The judge had to turn minutes into seconds, and the fan could not tell that Next challenge had worked because the page did not move. Applicants now see the selection steps and when they hear back, crew see that the shift lead gives the code, judges type minutes and seconds, and the replay scrolls up to the next challenge. Still open: the second applicant found the pages text-heavy ([what we changed](docs/TESTER_FEEDBACK.md#what-we-changed-because-of-each-tester)).
-- **Automated tests all pass.** They cover scoring, ties, invalid input, PIN checks, the fan pass and cafe check, the prediction game, and each role's main flow: applying and team selection, judging, the crew course through check-in, and the organiser book. The run on 19 Dec 2026 passed 70 of 70 scoring checks ([results](evidence/testing/test-results/scoring-tests.md)) and 93 of 93 smoke checks. The first scoring run caught two defects, both fixed: a judge's typo or an unknown team was silently dropped instead of rejected.
-- **A bilingual survey** for UAE residents, young people in Al Dhafra and local sellers runs at [dhafra7.com/survey](https://dhafra7.com/survey/) ([code](survey)).
 
 ## Partners and outreach
 
