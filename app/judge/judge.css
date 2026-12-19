@@ -90,6 +90,17 @@
   color: var(--body);
 }
 
+.judge-page .judge-time-inputs {
+  width: 152px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--night);
+  font-size: 20px;
+  font-weight: 720;
+}
+
 .judge-page .judge-score-input {
   width: 152px;
   flex: none;
@@ -102,6 +113,13 @@
   font-weight: 720;
   text-align: end;
   font-variant-numeric: tabular-nums;
+}
+
+.judge-page .judge-time-inputs .judge-score-input {
+  width: auto;
+  flex: 1 1 0;
+  min-width: 0;
+  padding-inline: 8px;
 }
 
 .judge-page .judge-score-input::placeholder {
@@ -234,11 +252,21 @@
     font-size: 15px;
   }
 
+  .judge-page .judge-time-inputs {
+    width: 124px;
+    font-size: 18px;
+  }
+
   .judge-page .judge-score-input {
     width: 124px;
     min-height: 50px;
     font-size: 18px;
     padding-inline: 10px;
+  }
+
+  .judge-page .judge-time-inputs .judge-score-input {
+    width: auto;
+    padding-inline: 5px;
   }
 
   .judge-page .judge-bar {

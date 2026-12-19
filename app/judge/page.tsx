@@ -23,6 +23,14 @@ interface Kept { pin: string; challengeId?: string; values?: Record<string, stri
 interface Note { id: number; kind: "success" | "error"; text: string; open: boolean }
 const NOTE_MS = 6000;
 
+// A time is kept as typed, minutes and seconds around a colon, so a reload restores exactly what the judge saw.
+function rawSecondsAsTime(raw: number) {
+  let min = Math.floor(raw / 60);
+  let sec = Math.round((raw - min * 60) * 100) / 100;
+  if (sec >= 60) { min += 1; sec = 0; }
+  return `${min}:${sec}`;
+}
+
 // The test round's three judge PINs, shown on the sign-in screen so a visitor signs in with one tap.
 const TEST_PINS = [["1111", "The Well Run"], ["2222", "Raise the Arish"], ["3333", "Firepit Machboos"]];
 
@@ -95,7 +103,7 @@ export default function JudgePage() {
     const v: Record<string, string> = {};
     for (const t of s.teams) {
       const e = existing?.entries.find((x) => x.teamId === t.id);
-      v[t.id] = e ? String(e.raw) : "";
+      v[t.id] = e ? (c.scoringMode === "time" ? rawSecondsAsTime(e.raw) : String(e.raw)) : "";
     }
     setValues({ ...v, ...typed });
     setNote(null);
@@ -110,9 +118,33 @@ export default function JudgePage() {
     if (!challenge || !session) return;
     setBusy(true);
     setNote((n) => n && { ...n, open: false });
-    const entries = Object.entries(values)
-      .filter(([, v]) => v.trim() !== "")
-      .map(([teamId, v]) => ({ teamId, raw: v.trim() }));
+    const entries: { teamId: string; raw: string }[] = [];
+    let badSeconds: string | null = null;
+    for (const [teamId, v] of Object.entries(values)) {
+      if (challenge.scoringMode !== "time") {
+        if (v.trim() !== "") entries.push({ teamId, raw: v.trim() });
+        continue;
+      }
+      const [m = "", sec = ""] = v.split(":");
+      const mins = m.trim();
+      const secs = sec.trim();
+      if (mins === "" && secs === "") continue;
+      const minsValid = mins === "" || Number.isFinite(Number(mins));
+      const secsValid = secs === "" || Number.isFinite(Number(secs));
+      if (!minsValid || !secsValid) {
+        entries.push({ teamId, raw: minsValid ? secs : mins });
+        continue;
+      }
+      if (secs !== "" && Number(secs) >= 60) {
+        badSeconds = session.teams.find((t) => t.id === teamId)?.emirate ?? "A team";
+        break;
+      }
+      entries.push({ teamId, raw: String((mins === "" ? 0 : Number(mins)) * 60 + (secs === "" ? 0 : Number(secs))) });
+    }
+    if (badSeconds) {
+      setBusy(false);
+      return show("error", `${badSeconds}: seconds must be 0 to 59`);
+    }
     const { ok, data } = await postJson<{ status: string; result: ChallengeResult }>("/api/scores", {
       pin,
       challengeId: challenge.id,
@@ -190,15 +222,10 @@ export default function JudgePage() {
     );
   }
 
-  const placeholder =
-    challenge?.scoringMode === "time"
-      ? "seconds"
-      : challenge?.scoringMode === "points"
-        ? "0–100"
-        : "place 1–7";
+  const placeholder = challenge?.scoringMode === "points" ? "0–100" : "place 1–7";
   const hint =
     challenge?.scoringMode === "time"
-      ? "Fastest wins. Type the time in seconds, for example 154."
+      ? "Fastest wins. Type each team's time in minutes and seconds, for example 2 min 34 sec."
       : challenge?.scoringMode === "points"
         ? "Highest wins. Type the final score (0 to 100)."
         : "Type the place, 1 to 7.";
@@ -251,17 +278,47 @@ export default function JudgePage() {
                     <small>{t.name}</small>
                   </span>
                 </label>
-                <input
-                  id={`score-${t.id}`}
-                  className="judge-score-input"
-                  inputMode="decimal"
-                  placeholder={placeholder}
-                  value={values[t.id] ?? ""}
-                  onChange={(e) => {
-                    setValues({ ...values, [t.id]: e.target.value });
+                {challenge.scoringMode === "time" ? (() => {
+                  const [mins = "", secs = ""] = (values[t.id] ?? "").split(":");
+                  const setPart = (part: "min" | "sec", x: string) => {
+                    setValues({ ...values, [t.id]: part === "min" ? `${x}:${secs}` : `${mins}:${x}` });
                     if (note?.kind === "success" && note.open) setNote({ ...note, open: false });
-                  }}
-                />
+                  };
+                  return (
+                    <span className="judge-time-inputs">
+                      <input
+                        id={`score-${t.id}`}
+                        className="judge-score-input"
+                        inputMode="numeric"
+                        placeholder="min"
+                        aria-label={`${t.emirate} minutes`}
+                        value={mins}
+                        onChange={(e) => setPart("min", e.target.value)}
+                      />
+                      <span aria-hidden="true">:</span>
+                      <input
+                        className="judge-score-input"
+                        inputMode="decimal"
+                        placeholder="sec"
+                        aria-label={`${t.emirate} seconds`}
+                        value={secs}
+                        onChange={(e) => setPart("sec", e.target.value)}
+                      />
+                    </span>
+                  );
+                })() : (
+                  <input
+                    id={`score-${t.id}`}
+                    className="judge-score-input"
+                    inputMode="decimal"
+                    placeholder={placeholder}
+                    value={values[t.id] ?? ""}
+                    onChange={(e) => {
+                      setValues({ ...values, [t.id]: e.target.value });
+                      if (note?.kind === "success" && note.open) setNote({ ...note, open: false });
+                    }}
+                  />
+                )}
               </div>
             ))}
           </div>
