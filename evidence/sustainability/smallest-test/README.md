@@ -11,8 +11,8 @@ a local judge can run a challenge, a young person can work a paid shift, and a c
 | Item | Our plan | Filled in by the team |
 | --- | --- | --- |
 | Challenge | Raise the Arish (palm-frond shelter). No water, fire or dune running, so it is the safest. | |
-| Venue | A space inside an existing Al Dhafra event, with the host's written permission | Host: ______ Date: ______ |
-| Person in charge (operator) | The host, or a licensed events company. They hold the licence and hire the crew. | Name of organisation: ______ |
+| Venue | A space inside an existing Al Dhafra event, with the host's written permission | Planned: Sat 30 Jan 2027, 4 to 9 PM, Liwa. Host: not confirmed yet. |
+| Person in charge (operator) | The host, or a licensed events company. They hold the licence and hire the crew. | Team lead: Liyan (Dhafra7). Licensed operator: not confirmed yet. |
 | Teams | 3 to 7 teams of 3 residents. Fewer teams cost less. | ______ teams |
 | Judge | 1 local craft master | Agreed? yes / no |
 | Youth crew | 6 young people from Al Dhafra, one 5-hour shift each | Recruited: ______ |
@@ -32,6 +32,7 @@ a local judge can run a challenge, a young person can work a paid shift, and a c
 | Event licence | DCT fee AED 200 per application, if the host does not cover it | 200 | | [Khaleej Times](https://www.khaleejtimes.com/life-and-living/abu-dhabi-how-to-get-an-event-licence-conditions-process-explained?amp=1) |
 | Team travel | Teams pay their own way in a test | 0 | | |
 | Prize | Optional | 0 | | |
+| Cooking challenge instead (option) | 3 teams × AED 150 fresh food, plus one shared spice table from a local seller | About 530 (estimate; supermarket cart for one pot was AED 219.38 on 19 Dec 2026) | | [Supplier quotations](../supplier-quotations) |
 | **Known total** | | **4,900 + 1,000 per team, plus unknowns** | | |
 
 ## Who pays

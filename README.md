@@ -18,7 +18,7 @@ Tatweer Hackathon 2026, Track 2 (Community).
 </p>
 
 > [!NOTE]
-> **Where it stands.** Every role works on the live site today: teams apply, judges score, fans follow and cafes check passes. Two outside testers have used it, and three cafes have agreed to join the fan pass. The championship itself is a proposal, ready to pilot: the season on the site is simulated, and the next step is a host festival.
+> **Where it stands.** Every role works on the live site today: teams apply, judges score, fans follow and cafes check passes. Two outside testers have used it, and three local cafes have said yes in writing to take part. The championship itself is a proposal, ready to pilot: the season on the site is simulated, and the next step is a host festival.
 
 <p align="center">
   <img src="docs/readme/judge-to-broadcast.gif" width="100%" alt="A judge publishes the Firepit Machboos scores on a phone, and the leaderboard and broadcast view update.">
@@ -39,7 +39,7 @@ Tatweer Hackathon 2026, Track 2 (Community).
 | Have real people used it? | **Two outside testers**, each on their own phone: both finished in about 10 minutes, rated it 4 of 5 and said they would travel to Al Dhafra for it. We fixed the one gap each raised. | [Tested by real people](#tested-by-real-people) |
 | Is it new? | **No event we found** runs the same seven emirate teams through one points season across Al Dhafra's festivals. It builds on seven regional precedents, compared below. | [What already exists](#what-already-exists-and-how-we-differ) |
 | Could it run? | **AED 94,160** for one pilot episode, costed line by line, with a smaller fallback and an operating plan. | [Pilot](#a-first-pilot-cost-and-who-pays) |
-| Who has said yes? | **Three cafes** agreed in writing to offer fan pass holders a treat. | [Partners](#partners-and-outreach) |
+| Who has said yes? | **Three local businesses** said yes in writing to take part: 911 Cafe, Trove Sweets and Maison Aliza ([screenshots](evidence/partnerships/redacted-cafe-confirmations)). | [Partners](#partners-and-outreach) |
 
 ## Try it in five minutes
 
@@ -98,7 +98,7 @@ All records are listed in the [evidence index](evidence/README.md).
 
 ## Partners and outreach
 
-- **Three cafes said yes.** On 18 Dec 2026, 911 Cafe, Trove Sweets and Maison Aliza agreed in writing, on social media, to offer fan pass holders a treat. All three are already listed on the live fan pass, each with its own login to the cafe screen ([confirmations](evidence/partnerships/redacted-cafe-confirmations), screenshots being added).
+- **Three cafes said yes.** On 18 Dec 2026, 911 Cafe, Trove Sweets and Maison Aliza said yes in writing, on Instagram and WhatsApp, to take part. 911 Cafe agreed to join the souq with its coffee cart. Trove Sweets chose the Liwa Dates Festival and Madinat Zayed rounds. Maison Aliza said it would be "delighted to participate and collaborate". These are yes in principle, not contracts: each cafe's fan pass offer is still to be agreed. All three are listed on the live fan pass, each with its own login to the cafe screen ([screenshots and exact words](evidence/partnerships/redacted-cafe-confirmations)).
 - **The Federal Youth Authority** replied to our email and referred us to the head of the Al Dhafra Youth Council, inviting direct contact to discuss cooperation.
 - **A Liwa date business** passed our request for a management or marketing contact to a colleague, and said it will follow up.
 
