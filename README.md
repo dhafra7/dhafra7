@@ -68,7 +68,7 @@ All records are listed in the [evidence index](evidence/README.md).
 Round 1 is a shared test round: what you publish appears for everyone, and you may see an earlier visitor's scores.
 
 <p align="center">
-  <img src="docs/readme/role-screens.jpg" width="100%" alt="Four phone screens: a Team Sharjah fan pass with its QR code, a partner cafe confirming the pass is valid, the youth crew sign-up and the team application.">
+  <img src="docs/readme/role-screens.jpg" width="100%" alt="Four phone screens: a Team Sharjah fan pass with its QR code, a partner cafe confirming the pass is valid, a youth crew page with the certificate, hours and pay, and the team application with Sharjah selected.">
 </p>
 
 ## The problem
