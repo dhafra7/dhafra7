@@ -65,9 +65,6 @@
 /* Treat */
 .experience-page .xp-treat { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
 .experience-page .xp-treat h2 { font-size: 28px; margin-bottom: 8px; }
-.experience-page .xp-offers { list-style: none; margin: 18px 0; padding: 0; border-top: 2px solid var(--night); }
-.experience-page .xp-offers li { padding: 12px 0; border-bottom: 1px solid var(--line); }
-.experience-page .xp-offers span { display: block; margin-top: 2px; }
 
 /* Next episode */
 .experience-page .xp-next { padding: clamp(28px, 4vw, 52px); border-top: 8px solid var(--sun); }
@@ -95,10 +92,8 @@
 .experience-page .xp-travel .em-icon { color: var(--sun); flex: none; }
 .experience-page .xp-travel-line { font: 400 clamp(26px, 3vw, 36px)/1.15 var(--display); color: var(--night); margin: 2px 0 6px; }
 .experience-page .xp-travel-line span { color: var(--sun); padding-inline: 8px; }
-.experience-page .xp-offers-block { margin-top: 20px; }
-.experience-page .xp-offers-block h3 { font-size: 16px; margin-bottom: 4px; }
-.experience-page .xp-score .xp-offers { margin: 8px 0 0; }
-.experience-page .xp-score .xp-offers li { padding: 9px 0; font-size: 15px; }
+.experience-page .xp-offers-block { margin: 20px 0 18px; }
+.experience-page .xp-offers-block h3 { font-size: 16px; margin-bottom: 12px; }
 .experience-page .xp-treat .link-btn { display: inline-flex; align-items: center; margin-top: 10px; }
 .experience-page .xp-treat + .xp-next { margin-top: 40px; }
 .experience-page .xp-season { list-style: none; margin: 22px 0 10px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 8px; }
@@ -209,4 +204,3 @@
 .experience-page .xp-gain-num small { display: block; font-size: 13px; font-weight: 400; color: var(--body); }
 .experience-page .xp-gain-grid .go { margin-top: auto; align-self: flex-start; }
 @media (max-width: 900px) { .experience-page .xp-gain-grid { grid-template-columns: 1fr; } }
-.experience-page .xp-offer-logo { width: 36px; height: 36px; border-radius: 50%; vertical-align: middle; margin-right: 10px; }

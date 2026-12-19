@@ -52,9 +52,9 @@ const RETIRED = new Set(["cafe4", "cafe5"]);
 
 /** Logos of the partner cafes, taken from their own social media profiles. */
 export const CAFE_LOGOS: Record<string, string> = {
-  cafe1: "/partners/911-cafe.png",
-  cafe2: "/partners/trove-sweets.png",
-  cafe3: "/partners/maison-aliza.png",
+  cafe1: "/partners/911-cafe.webp",
+  cafe2: "/partners/trove-sweets.webp",
+  cafe3: "/partners/maison-aliza.webp",
 };
 
 /** Cafes, adding any partner cafe the database does not have yet. Edited cafes are never overwritten. */

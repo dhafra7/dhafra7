@@ -5,6 +5,7 @@ import { TeamMascot } from "@/components/EmirateIcon";
 import { postJson } from "@/components/live";
 import "@/components/fanpass.css";
 import FanPassCard from "@/components/FanPassCard";
+import PartnerCards from "@/components/PartnerCards";
 import { EMIRATES, type Emirate } from "@/lib/types";
 import type { FanPass } from "@/lib/fanpass";
 
@@ -118,17 +119,7 @@ export default function FanPassMaker() {
             These cafes agreed in writing to join. Each cafe will set its own offer.
           </p>
         )}
-        <div className="grid">
-          {cafes.map((c) => (
-            <article key={c.id} className="card fan-offer">
-              {c.logo && <img className="fan-offer-logo" src={c.logo} alt={`${c.name} logo`} width={56} height={56} />}
-              <small className="muted">{c.town}</small>
-              <h3>{c.name}</h3>
-              <p>{c.offer}</p>
-              {usedAt.includes(c.id) && <span className="badge final">Used</span>}
-            </article>
-          ))}
-        </div>
+        <PartnerCards partners={cafes.map((c) => ({ ...c, used: usedAt.includes(c.id) }))} />
       </section>
     </>
   );

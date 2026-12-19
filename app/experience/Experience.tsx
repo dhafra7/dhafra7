@@ -4,6 +4,7 @@ import Link from "next/link";
 import Arrow from "@/components/Arrow";
 import { TeamMascot } from "@/components/EmirateIcon";
 import FanPassCard from "@/components/FanPassCard";
+import PartnerCards from "@/components/PartnerCards";
 import Standings from "@/components/Standings";
 import { postJson } from "@/components/live";
 import "@/components/fanpass.css";
@@ -367,15 +368,7 @@ function Offers({ cafes, title }: { cafes: Cafe[]; title: string }) {
   return (
     <div className="xp-offers-block">
       <h3>{title}</h3>
-      <ul className="xp-offers">
-        {cafes.map((c) => (
-          <li key={c.id}>
-            {c.logo && <img className="xp-offer-logo" src={c.logo} alt="" width={36} height={36} />}
-            <strong>{c.name}</strong> <small className="muted">{c.town}</small>
-            <span>{c.offer}</span>
-          </li>
-        ))}
-      </ul>
+      <PartnerCards partners={cafes} />
     </div>
   );
 }

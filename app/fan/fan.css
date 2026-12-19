@@ -8,13 +8,8 @@
 .fan-page .fan-howto ol { margin: 14px 0 20px; padding-inline-start: 22px; display: grid; gap: 8px; font-size: 17px; }
 .fan-page .fan-howto .notice { margin-bottom: 14px; }
 
-.fan-page .fan-offers .card + .card { margin-block-start: 0; }
 .fan-page .fan-offers-note { margin-bottom: 18px; }
-.fan-page .fan-offer h3 { margin: 4px 0 8px; font-size: 20px; }
-.fan-page .fan-offer p { margin-bottom: 10px; }
 
 @media (max-width: 760px) {
   .fan-page .fan-result { grid-template-columns: 1fr; }
 }
-
-.fan-offer-logo { width: 56px; height: 56px; border-radius: 50%; display: block; margin-bottom: 10px; }
