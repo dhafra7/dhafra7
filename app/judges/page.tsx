@@ -16,8 +16,8 @@ type Role = { who: string; task: string; links: [string, string][]; key: string;
 const ROLES: Role[] = [
   { who: "Local judge", task: "Score one challenge on a phone, then publish it to the leaderboard.", links: [["/judge", "Judge screen"]], key: "1111 Well Run, 2222 Raise the Arish, 3333 Firepit Machboos", core: true },
   { who: "Spectator", task: "Watch the leaderboard and the festival screen update.", links: [["/table", "Leaderboard"], ["/overlay", "Broadcast view"]], key: "No PIN" },
-  { who: "Fan", task: "Pick a team. Predict winners. Watch two simulated rounds. Get a fan pass.", links: [["/experience", "Experience"]], key: "No PIN", core: true },
-  { who: "Partner cafe", task: "Check a fan pass. Record the visit as a test.", links: [["/cafe", "Cafe screen"]], key: "4401" },
+  { who: "Fan and partner cafe", task: "Get a free fan pass. Then check it on the cafe screen.", links: [["/fan", "Fan pass"], ["/cafe", "Cafe screen"]], key: "Cafe PIN 4401", core: true },
+  { who: "Fan, 3-minute demo", task: "Pick a team. Predict winners. Watch two simulated rounds.", links: [["/experience", "Experience"]], key: "No PIN" },
   { who: "Young person from Al Dhafra", task: "Apply to the crew. Pass the course. Book a shift. Check in.", links: [["/crew", "Youth crew"]], key: "Check-in code GATE18 (gate shift)", core: true },
   { who: "Resident who wants to compete", task: "Apply to your emirate's team. Check your status.", links: [["/join", "Apply"], ["/join/status", "Status"]], key: "No PIN" },
   { who: "Organiser", task: "See applications, squads, crew shifts and fan pass counts.", links: [["/organiser", "Season book"]], key: "0000 (look only, contacts hidden)" },
