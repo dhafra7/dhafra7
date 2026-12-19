@@ -16,7 +16,7 @@ export const POST = wrap(async (req) => {
   const f: Feedback = {
     id: newId("FB"),
     testerRole,
-    script: (["A", "B", "C", "D", "other"] as const).includes(b.script as "A") ? (b.script as Feedback["script"]) : "other",
+    script: (["A", "B", "C", "D", "E", "other"] as const).includes(b.script as "A") ? (b.script as Feedback["script"]) : "other",
     scriptOther: b.script === "other" ? text(b.scriptOther, 200) : "",
     completed: (["yes", "partly", "no"] as const).includes(b.completed as "yes") ? (b.completed as Feedback["completed"]) : "partly",
     minutes: minutes !== "" && Number(minutes) >= 0 && Number(minutes) <= 600 ? Number(minutes) : null,

@@ -191,7 +191,7 @@ export interface RosterEntry {
 export interface Feedback {
   id: string;
   testerRole: string;
-  script: "A" | "B" | "C" | "D" | "other"; // A applicant, B judge, C youth crew, D fan (before 15 Dec 14:00, B meant youth crew)
+  script: "A" | "B" | "C" | "D" | "E" | "other"; // A applicant, B judge, C youth crew, D fan, E fan pass, cafe and judging (before 15 Dec 14:00, B meant youth crew)
   scriptOther?: string; // what they tried, when script is "other"
   completed: "yes" | "partly" | "no";
   minutes: number | null;
