@@ -94,6 +94,24 @@
       "wouldTravel": "yes"
     },
     {
+      "id": "FB-XHPF",
+      "ease": 4,
+      "quote": "",
+      "script": "D",
+      "minutes": 5,
+      "missing": "",
+      "quoteOk": true,
+      "wouldUse": "It's certainly interesting but commute is a challenge",
+      "completed": "yes",
+      "confusing": "Wasn't clear what was going on really, what the points represented, what a \"prediction\" is",
+      "dhafraLink": "neither",
+      "excitement": 5,
+      "testerRole": "Student",
+      "scriptOther": "",
+      "submittedAt": "2026-12-19T19:00:05.000Z",
+      "wouldTravel": "no"
+    },
+    {
       "id": "FB-2WL4",
       "ease": 5,
       "quote": "",
@@ -127,6 +145,42 @@
       "testerRole": "University Student",
       "scriptOther": "",
       "submittedAt": "2026-12-19T19:05:00.050Z",
+      "wouldTravel": "no"
+    },
+    {
+      "id": "FB-3HM9",
+      "ease": 4,
+      "quote": "",
+      "script": "B",
+      "minutes": 3,
+      "missing": "",
+      "quoteOk": false,
+      "wouldUse": "",
+      "completed": "yes",
+      "confusing": "Doesnt seem to be a way to save a draft. Broadcast view also wasn't found. managed to stumble upon something else by accident but im not sure if it is right",
+      "dhafraLink": "",
+      "excitement": 5,
+      "testerRole": "Student",
+      "scriptOther": "",
+      "submittedAt": "2026-12-19T19:09:08.000Z",
+      "wouldTravel": "no"
+    },
+    {
+      "id": "FB-CAND",
+      "ease": 3,
+      "quote": "",
+      "script": "C",
+      "minutes": 7,
+      "missing": "",
+      "quoteOk": false,
+      "wouldUse": "",
+      "completed": "yes",
+      "confusing": "This was the most complicated of the flows. It wasnt clear what to do or were to go next and i think if i was a user i would be stuck ( i had a checklist telling me where to go as a tester but even then i was getting stuck ).\nfor the application step more options should be available. for example regarding the studying/working, a university student could also be employed. also for the timings it would probably be better to have the option of specifying date and time rather than days only. The lessons were quite easy, and so were the questions. To ensure qualified employees i think the questions could be made tighter. i was able to answer the questions without reading the material just by inference. Maybe MCQ is the wrong format for this and short answers verified by a human could be better. worth researching",
+      "dhafraLink": "",
+      "excitement": 5,
+      "testerRole": "Student",
+      "scriptOther": "",
+      "submittedAt": "2026-12-19T19:16:57.000Z",
       "wouldTravel": "no"
     }
   ]

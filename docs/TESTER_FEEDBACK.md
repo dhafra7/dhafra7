@@ -1,6 +1,6 @@
 # Tester feedback
 
-Eight outside testers used the live site, https://dhafra7.com, in two rounds: two on 15 Dec 2026 and six on 19 Dec 2026.
+Eight outside testers used the live site, https://dhafra7.com, in two rounds: two on 15 Dec 2026 and six on 19 Dec 2026. Tester 8 ran four scripts, so there are eleven runs in all.
 Testers gave a role, not a name. Times are what testers reported in the form.
 
 ## Milestone 3: 15 Dec 2026
@@ -49,7 +49,7 @@ Testers gave a role, not a name.
 
 ## Second round: 19 Dec 2026
 
-Six more testers on 19 Dec 2026, each on the tester's own phone, with the same scripts and form.
+Six more testers on 19 Dec 2026, with the same scripts and form. Testers 3 to 7 each used their own phone for one script; tester 8 used a laptop and ran four scripts, filling in the form after each.
 Raw answers: [`tester-feedback-2026-12-19.json`](../evidence/testing/anonymised-tester-feedback/tester-feedback-2026-12-19.json).
 One record in that file, FB-LZL2, says "test" in every field. It was a check of the form, so it is not counted.
 No tester in this round gave a sentence to quote, so their answers below are paraphrased.
@@ -59,13 +59,13 @@ No tester in this round gave a sentence to quote, so their answers below are par
 | | Tester 3 | Tester 4 | Tester 5 | Tester 6 | Tester 7 | Tester 8 |
 |---|---|---|---|---|---|---|
 | Role | University student | University student | University student | University student | University student | University student |
-| Script | B: judge | D: fan (predict and watch) | A: team applicant | E: fan pass, cafe and judging | B: judge | A: team applicant |
-| Finished the script | Yes | Yes | Yes | Yes | Yes | Yes |
-| Time taken | Not given | 4 minutes | 3 minutes | 5 minutes | 2 minutes | 3 minutes |
-| Ease (1 to 5) | 5 | 5 | 4 | 5 | 5 | 4 |
-| Excitement (1 to 5) | 3 | 5 | 5 | 5 | 5 | 5 |
-| Would travel to Al Dhafra to watch or take part | Maybe | Yes | Yes | Yes | Yes | No |
-| Link to Al Dhafra | None | None | Lives there | None | None | Not given |
+| Script | B: judge | D: fan (predict and watch) | A: team applicant | E: fan pass, cafe and judging | B: judge | D, A, B and C, in that order |
+| Finished the script | Yes | Yes | Yes | Yes | Yes | Yes, all four |
+| Time taken | Not given | 4 minutes | 3 minutes | 5 minutes | 2 minutes | 5, 3, 3 and 7 minutes |
+| Ease (1 to 5) | 5 | 5 | 4 | 5 | 5 | 4, 4, 4 and 3 |
+| Excitement (1 to 5) | 3 | 5 | 5 | 5 | 5 | 5 in all four |
+| Would travel to Al Dhafra to watch or take part | Maybe | Yes | Yes | Yes | Yes | No, in all four |
+| Link to Al Dhafra | None | None | Lives there | None | None | None |
 
 ### Tester 3: judge (script B)
 
@@ -107,32 +107,36 @@ No tester in this round gave a sentence to quote, so their answers below are par
 - **Missing.** Nothing.
 - **What we learned.** The minutes and seconds boxes added after tester 3 worked without help.
 
-### Tester 8: team applicant (script A)
+### Tester 8: four scripts on a laptop (D, A, B and C)
 
-- **What they did.** Applied for an emirate's team. No recording was sent.
-- **Confusing** (paraphrased). The form's requirements could be clearer, for example how long the About you description must be.
-- **Would they use it.** Not answered.
-- **Missing.** Not answered.
-- **What we learned.** The form only said how long the description must be after a too-short answer was rejected. The hint now gives the length up front.
+- **What they did.** In about twenty minutes, one script after another: the fan demo (predict and watch), a team application, the judge screen, and the youth crew (apply and take the course). A form after each.
+- **Fan demo (D)** (paraphrased). It was not clear what was going on, what the points stood for or what a prediction is. They found it interesting, but the trip to Al Dhafra would be hard.
+- **Team applicant (A)** (paraphrased). The form's requirements could be clearer, for example how long the About you description must be.
+- **Judge (B)** (paraphrased). They found no way to save a draft and did not find the broadcast view; they reached another page by accident and were not sure it was the right one. The recording shows that page was the festival big screen, opened from the leaderboard.
+- **Youth crew (C)** (paraphrased). The hardest of the four. It was not clear what to do or where to go next, and even with the script's checklist they would be stuck as a real user. The application should allow more than one answer, for example a student who also works, and availability should take dates and times, not only days. The lessons and quiz were easy to pass by inference; short answers checked by a person might work better.
+- **Would they use it** (paraphrased). Interesting, but the commute is a challenge. Not answered on the other three forms.
+- **What we learned.** A first-time user going through every role finds the gaps between pages. The fan demo explains its scoring in a side panel, but not where the prediction is made. Once a challenge is published, the judge screen offers Publish changes but no Save draft. The broadcast view is reached from the leaderboard, not the judge screen, and is labelled Festival big screen, so a judge looking for "broadcast view" may not recognise it. The crew flow needs a clear next step after each stage, and the crew quiz is too easy to guess. The application form now gives the description length up front.
 
 ### What the screen recordings show
 
-Testers sent seven recordings of their runs. They show the screen only and have no sound. Six are linked in [tester videos](../evidence/testing/tester-videos.md); the applicant's run is not shared because it shows personal details.
+Testers sent eleven recordings of their runs. They show the screen only and have no sound. Six are linked in [tester videos](../evidence/testing/tester-videos.md); the applicant's run is not shared because it shows personal details, and tester 8's four laptop runs are not linked yet.
 
 - **Judge.** Signed in with a PIN, typed one time for all seven teams and published. The leaderboard and the big-screen view updated within seconds, with all tied teams on the same points. After one team's time was changed and published again, that team dropped to last.
 - **Fan, two runs.** Each run took about four minutes. After Next challenge, the screen still showed the bottom of the replay, and the tester scrolled up by hand to find the new challenge. It happened in both runs.
 - **Applicant.** Applying took about two minutes, from choosing an emirate to the reference number. The status check showed Received, with the first selection step marked.
 - **Fan pass, cafe and judge.** The returning-fan check and the minutes and seconds boxes both worked first time.
 - **Second judge.** Typed and corrected times in minutes and seconds, and the leaderboard updated after each publish.
+- **Tester 8, four runs on a laptop.** The fan demo ran through both rounds to the season table. The application, with made-up details, ended with a reference number and a Received status. On the judge screen they typed and changed times in minutes and seconds, published, and the leaderboard moved; they then opened the festival big screen from the leaderboard. In the crew run they applied, passed the lessons, booked a shift, checked in and saw the hours and pay on their crew page.
 - No errors or broken pages appear in any recording.
 
 ## Learnings across all testers
 
-1. All eight testers finished their script. Reported times were 2 to 10 minutes; the judge gave none.
-2. Ease was 4 or 5 of 5 every time. Excitement was 3 to 5; testers 4 to 8 all gave 5.
-3. Six of eight said they would travel to Al Dhafra for it; the first judge said maybe and the third applicant said no.
-4. Nothing broke. Each problem was a next step that was not obvious: when applicants hear back, where the check-in code comes from, what unit a judge types, whether a button worked.
+1. All eight testers finished every script they ran, eleven runs in all. Reported times were 2 to 10 minutes; the first judge gave none.
+2. Ease was 4 or 5 of 5 in every run but one: tester 8 gave the crew script 3. Excitement was 3 to 5; testers 4 to 8 gave 5 every time.
+3. Six of eight said they would travel to Al Dhafra for it; the first judge said maybe, and tester 8 said no on all four forms, naming the commute.
+4. Nothing broke. Each problem was a next step that was not obvious: when applicants hear back, where the check-in code comes from, what unit a judge types, whether a button worked, what a prediction is, where the judge's draft and broadcast view are, and what comes next in the crew flow.
 5. One problem is about volume, not a single step: a page with a lot of text before the first action.
+6. Tester 8 also asked for more depth: application answers for people who both study and work, availability by date and time, and a crew quiz that cannot be passed by guessing.
 
 ## What we changed because of each tester
 
@@ -145,5 +149,10 @@ Testers sent seven recordings of their runs. They show the screen only and have 
 | Tester 5 (paraphrased): a lot of text | Not changed yet. The home page and the season calendar need shorter text on phones. | [/](https://dhafra7.com), [/season](https://dhafra7.com/season) | | |
 | Tester 6 (paraphrased): the PINs were confusing | Not changed yet. The cafe screen could offer one-tap test sign-in like the judge screen. | [/cafe](https://dhafra7.com/cafe) | | |
 | Tester 8 (paraphrased): the form should say how long the description must be | The hint under "Why should we pick you?" now gives the length, 20 to 400 characters, in English and Arabic. | [/join](https://dhafra7.com/join) | | Not yet |
+| Tester 8 (paraphrased): unclear what the points and a prediction mean in the fan demo | Before the picks, the fan demo now says what a prediction is and that a right guess earns 3 prediction points, separate from the teams' points. | [/experience](https://dhafra7.com/experience) | [9914b1c](https://github.com/dhafra7/dhafra7/commit/9914b1c) | |
+| Tester 8 (paraphrased): no way to save a draft, and unsure the big screen they reached was the broadcast view | Save draft is hidden once a challenge is published, and earlier testers had published all three. Tester script B now says so, and names the big screen as **Festival big screen** and where to find it. | [/judge](https://dhafra7.com/judge) | [9914b1c](https://github.com/dhafra7/dhafra7/commit/9914b1c) | |
+| Tester 8 (paraphrased): unclear what to do next in the crew flow | Not changed yet. Each crew page could end with the next step. | [/crew](https://dhafra7.com/crew) | | |
+| Tester 8 (paraphrased): allow study and work together, and availability by date and time | Not changed yet. | [/crew](https://dhafra7.com/crew) | | |
+| Tester 8 (paraphrased): the lesson quizzes were easy to pass by inference | Not changed yet. Harder questions, or short answers a person checks. | [/crew/learn](https://dhafra7.com/crew/learn) | | |
 
 Raw answers are unchanged in the export above.
