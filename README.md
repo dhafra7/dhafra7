@@ -10,18 +10,24 @@ Tatweer Hackathon 2026, Track 2 (Community).
 <p align="center">
   <a href="https://dhafra7.com/judges"><b>Every screen and its PIN: dhafra7.com/judges</b></a>
   <br>
-  Live site: <a href="https://dhafra7.com">dhafra7.com</a>
+  <a href="https://dhafra7.com">Live site</a>
   &nbsp;&nbsp;|&nbsp;&nbsp;
-  Evidence: <a href="evidence/README.md">evidence/README.md</a>
+  <a href="evidence/README.md">Evidence</a>
   &nbsp;&nbsp;|&nbsp;&nbsp;
-  What is simulated: <a href="docs/SIMULATION.md">docs/SIMULATION.md</a>
+  <a href="docs/SIMULATION.md">What is simulated</a>
 </p>
 
 > [!NOTE]
 > **Where it stands.** Every role works on the live site today: teams apply, judges score, fans follow and cafes check passes. Two outside testers have used it, and three cafes have agreed to join the fan pass. The championship itself is a proposal, ready to pilot: the season on the site is simulated, and the next step is a host festival.
 
 <p align="center">
-  <a href="#try-it-in-five-minutes">Try it</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#the-problem">Problem</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#who-in-al-dhafra-gains">Who gains</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#tested-by-real-people">Testers</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#partners-and-outreach">Partners</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#what-already-exists-and-how-we-differ">Precedents</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#a-first-pilot-cost-and-who-pays">Pilot</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#how-scoring-works">Scoring</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#run-it-locally">Developers</a>
+  <img src="docs/readme/judge-to-broadcast.gif" width="100%" alt="A judge publishes the Firepit Machboos scores on a phone, and the leaderboard and broadcast view update.">
+  <br>
+  <sub>One tap publishes the result to the leaderboard and broadcast. Simulated round in Liwa.</sub>
+</p>
+
+<p align="center">
+  <a href="#try-it-in-five-minutes">Try it</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#the-problem">Problem</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#who-in-al-dhafra-gains">Who gains</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#tested-by-real-people">Testers</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#partners-and-outreach">Partners</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#what-already-exists-and-how-we-differ">Precedents</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#a-first-pilot-cost-and-who-pays">Pilot</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#how-scoring-works">Scoring</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#technical-overview">Technical overview</a>
 </p>
 
 ## At a glance
@@ -33,7 +39,7 @@ Tatweer Hackathon 2026, Track 2 (Community).
 | Have real people used it? | **Two outside testers**, each on their own phone: both finished in about 10 minutes, rated it 4 of 5 and said they would travel to Al Dhafra for it. We fixed the one gap each raised. | [Tested by real people](#tested-by-real-people) |
 | Is it new? | **No event we found** runs the same seven emirate teams through one points season across Al Dhafra's festivals. It builds on seven regional precedents, compared below. | [What already exists](#what-already-exists-and-how-we-differ) |
 | Could it run? | **AED 94,160** for one pilot episode, costed line by line, with a smaller fallback and an operating plan. | [Pilot](#a-first-pilot-cost-and-who-pays) |
-| Who has said yes? | **Three cafes** agreed in writing to offer fan pass holders a treat. The Federal Youth Authority referred us to the head of the Al Dhafra Youth Council. | [Partners](#partners-and-outreach) |
+| Who has said yes? | **Three cafes** agreed in writing to offer fan pass holders a treat. | [Partners](#partners-and-outreach) |
 
 ## Try it in five minutes
 
@@ -83,10 +89,10 @@ Festival visits and overnight guests count different things (one person can visi
 
 ## Tested by real people
 
-All records are listed in [evidence/README.md](evidence/README.md).
+All records are listed in the [evidence index](evidence/README.md).
 
 - **Two outside testers.** Each used the live site on their own phone. A student applied to a team and checked the status. A working professional with family in Al Dhafra joined the crew, took the course, booked a shift and checked in. Both finished in about 10 minutes, rated ease and excitement 4 of 5, and said they would use it and would travel to Al Dhafra for it ([findings](docs/TESTER_FEEDBACK.md), [screen recordings](docs/evidence/tester-videos.md)).
-- **Both gaps fixed.** The applicant asked how people are selected and when they hear back, and the crew tester was unsure where the check-in code comes from. Applicants now see the selection steps and when they hear back, and crew see that the shift lead gives the code ([a415448](https://github.com/dhafra7/dhafra7/commit/a415448)).
+- **Both gaps fixed.** The applicant asked how people are selected and when they hear back, and the crew tester was unsure where the check-in code comes from. Applicants now see the selection steps and when they hear back, and crew see that the shift lead gives the code ([the fix](https://github.com/dhafra7/dhafra7/commit/a415448)).
 - **Automated tests all pass.** They cover scoring, ties, invalid input, PIN checks, the fan pass and cafe check, the prediction game, and each role's main flow: applying and team selection, judging, the crew course through check-in, and the organiser book. The run on 19 Dec 2026 passed 70 of 70 scoring checks ([results](evidence/testing/test-results/scoring-tests.md)) and 93 of 93 smoke checks. The first scoring run caught two defects, both fixed: a judge's typo or an unknown team was silently dropped instead of rejected.
 - **A bilingual survey** for UAE residents, young people in Al Dhafra and local sellers runs at [dhafra7.com/survey](https://dhafra7.com/survey/) ([code](survey)).
 
@@ -96,7 +102,7 @@ All records are listed in [evidence/README.md](evidence/README.md).
 - **The Federal Youth Authority** replied to our email and referred us to the head of the Al Dhafra Youth Council, inviting direct contact to discuss cooperation.
 - **A Liwa date business** passed our request for a management or marketing contact to a colleague, and said it will follow up.
 
-Screenshots of the outreach: [docs/evidence/outreach-evidence](docs/evidence/outreach-evidence).
+See the [outreach screenshots](docs/evidence/outreach-evidence).
 
 ## What already exists, and how we differ
 
@@ -153,7 +159,45 @@ Each challenge ranks the seven teams: first earns 7 points, last earns 1. Ties s
 
 A challenge is scored by `time` (lower wins), `points` (higher wins) or `rank` (the judge enters places). Round 1 and its challenges are data in `lib/seed.ts`; the season calendar is in `lib/content.ts`.
 
-## Run it locally
+## Technical overview
+
+```mermaid
+---
+config:
+  flowchart:
+    wrappingWidth: 400
+---
+flowchart LR
+    judge["`**Judge phone**
+    /judge, PIN
+    sends scores`"]
+    screens["`**Leaderboard, broadcast**
+    /table, /overlay
+    checks every 2–3 s`"]
+    staff["`**Cafe and organiser**
+    /cafe, /organiser, PIN`"]
+    people["`**Residents, crew, fans**
+    /join, /crew, /fan
+    no PIN`"]
+    app["`**Dhafra7 app**
+    Next.js on Vercel
+    works out ranks
+    and points`"]
+    db[("`**Supabase**
+    applications,
+    scores, passes`")]
+
+    judge ==> app
+    screens -.-> app
+    staff --> app
+    people --> app
+    app <== read, write ==> db
+```
+
+Next.js 15, React 19 and TypeScript, one Postgres table on Supabase, hosted on Vercel. The survey is a separate Vite app that saves answers to a Google Sheet.
+
+<details>
+<summary><b>Run it locally</b></summary>
 
 ```bash
 git clone https://github.com/dhafra7/dhafra7.git && cd dhafra7
@@ -175,7 +219,10 @@ Browser checks need `pip install playwright`. The survey has its own tests: `cd 
 
 **Deploy.** Run `supabase/schema.sql` on a Supabase project, then deploy on Vercel with the variables in [.env.example](.env.example). Set any PIN overrides, including `ORGANISER_DEMO_PIN` and `CAFE_PIN_1` to `CAFE_PIN_5`, before the first request, because the app stores PINs when it first seeds the database.
 
-## Repository map
+</details>
+
+<details>
+<summary><b>Repository map</b></summary>
 
 ```
 app/                 Pages and API routes (Next.js App Router)
@@ -200,13 +247,11 @@ survey/              The community survey (separate app)
 docs/                Simulation statement, tester scripts and feedback, outreach screenshots, design reference, credits, AI disclosure
 ```
 
-## Stack
-
-Next.js 15, React 19 and TypeScript, one Postgres table on Supabase, hosted on Vercel. The survey is a separate Vite app that saves answers to a Google Sheet.
+</details>
 
 ## Team and AI use
 
-Built by Aleksandr ([theParitet](https://github.com/theParitet)), Liyan ([Liyan-Z](https://github.com/Liyan-Z)) and Fatima ([fatimasameer20047-lab](https://github.com/fatimasameer20047-lab)), who made every commit. How we used AI tools: [docs/AI_DISCLOSURE.md](docs/AI_DISCLOSURE.md).
+Built by Aleksandr ([theParitet](https://github.com/theParitet)), Liyan ([Liyan-Z](https://github.com/Liyan-Z)) and Fatima ([fatimasameer20047-lab](https://github.com/fatimasameer20047-lab)), who made every commit. [How we used AI tools](docs/AI_DISCLOSURE.md).
 
 ## Licence
 
