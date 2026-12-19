@@ -114,6 +114,11 @@ export type CrewRole =
   | "Social presenter"
   | "Souq staff";
 
+/** Crew under 18 book only shifts that end by this time, UAE time. */
+export const MINOR_LATEST_END = "20:00";
+export const endsAfterMinorLimit = (shift: { endsAt: string }) =>
+  new Date(shift.endsAt).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: "Asia/Dubai" }) > MINOR_LATEST_END;
+
 export const CREW_ROLES: CrewRole[] = [
   "Usher",
   "Marshal assistant",

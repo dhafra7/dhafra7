@@ -27,7 +27,7 @@ interface Played {
   totalFans: number;
 }
 
-const STEPS = ["Pick a team", "Predict: Liwa", "Watch: Liwa", "Liwa results", "Predict: Dalma", "Watch: Dalma", "Season table"];
+const PHASES = ["Predict", "Watch", "Results"];
 const isDalma = (c: Cafe) => /dalma/i.test(c.town);
 const DALMA = SEASON.find((r) => /dalma/i.test(r.place)) ?? SEASON[4];
 const ORD = (n: number) => `${n}${["st", "nd", "rd"][((n + 90) % 100 - 10) % 10 - 1] ?? "th"}`;
@@ -45,7 +45,7 @@ export default function Experience() {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    if (step > 0) document.querySelector(".xp-steps")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (step > 0) document.querySelector(".xp-route")?.scrollIntoView({ behavior: "smooth", block: "start" });
   }, [step]);
 
   async function start(ev: React.FormEvent) {
@@ -93,14 +93,7 @@ export default function Experience() {
         <span>The episodes are simulated replays. Rival results are not real. Nothing here changes the official leaderboard.</span>
       </p>
 
-      <ol className="xp-steps" aria-label="Steps">
-        {STEPS.map((s, i) => (
-          <li key={s} data-state={i < step ? "done" : i === step ? "now" : undefined} aria-current={i === step ? "step" : undefined}>
-            <span className="xp-num">{i + 1}</span>
-            <span>{s}</span>
-          </li>
-        ))}
-      </ol>
+      <Route step={step} emirate={pass?.emirate ?? null} />
 
       {error && <p className="error" role="alert">{error}</p>}
 
@@ -122,7 +115,7 @@ export default function Experience() {
             <input id="xp-name" value={fanName} maxLength={20} autoComplete="given-name" onChange={(e) => setFanName(e.target.value)} />
           </label>
           <div className="send">
-            <span className="muted">About 3 minutes in all. You can skip ahead while watching.</span>
+            <span className="muted">You can skip ahead while watching.</span>
             <button type="submit" className="btn" disabled={busy}>{busy ? "Starting…" : <>Get my fan pass <Arrow /></>}</button>
           </div>
         </form>
@@ -268,6 +261,55 @@ export default function Experience() {
         );
       })()}
     </>
+  );
+}
+
+const Tick = () => (
+  <svg className="xp-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true"><path d="M4 12l5 5L20 6" /></svg>
+);
+
+// Where the fan is: their team, then the two episodes. The current episode shows its three phases.
+function Route({ step, emirate }: { step: number; emirate: Emirate | null }) {
+  const episode = (n: 1 | 2, name: React.ReactNode) => {
+    const first = n === 1 ? 1 : 4; // the step that starts this episode
+    const state = step > first + 2 ? "done" : step >= first ? "now" : undefined;
+    return (
+      <li data-state={state} aria-current={state === "now" ? "step" : undefined}>
+        <span className="xp-k">Episode {n}</span>
+        <b>{name}</b>
+        {state === "done" ? (
+          <span className="xp-who"><Tick />Played</span>
+        ) : (
+          <ol className="xp-phase">
+            {PHASES.map((p, i) => (
+              <li key={p} data-state={state === "now" ? (step - first > i ? "done" : step - first === i ? "now" : undefined) : undefined}>{p}</li>
+            ))}
+          </ol>
+        )}
+      </li>
+    );
+  };
+  return (
+    <nav className="xp-route" aria-label="Your season">
+      <ol>
+        {step === 0 || !emirate ? (
+          <li className="xp-team" data-state="now" aria-current="step">
+            <span className="xp-k">Start</span>
+            <b>Your team</b>
+            <span className="xp-who">Pick one below</span>
+          </li>
+        ) : (
+          <li className="xp-team" data-state="done">
+            <span className="xp-k"><span className="xp-wide">Your </span>team</span>
+            <b>{emirate}</b>
+            <span className="xp-who"><span className="xp-disc"><TeamMascot emirate={emirate} size={20} /></span><Tick /><span className="xp-wide">Fan pass ready</span></span>
+          </li>
+        )}
+        {episode(1, "Liwa")}
+        {episode(2, <>Dalma<span className="xp-wide"> Island</span></>)}
+      </ol>
+      <p className="xp-route-note" data-start={step === 0 ? "true" : undefined}><b>About 3 minutes.</b> <span>You can stop after Liwa.</span></p>
+    </nav>
   );
 }
 

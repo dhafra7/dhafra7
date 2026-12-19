@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type RefObject } from "react";
 import type { Challenge, ChallengeResult, Round, Standing, Team } from "@/lib/types";
 
 export interface PublicState {
@@ -36,6 +36,13 @@ export function useLiveState(ms = 3000) {
     return () => { alive = false; clearInterval(t); document.removeEventListener("visibilitychange", onVisible); };
   }, [ms]);
   return { state, error };
+}
+
+/** Keeps what was typed into a field before the page finished loading; taking over the page would otherwise wipe it. */
+export function useTypedEarly(ref: RefObject<HTMLInputElement | null>, set: (value: string) => void) {
+  useEffect(() => {
+    if (ref.current?.value) set(ref.current.value);
+  }, [ref, set]);
 }
 
 export async function postJson<T>(url: string, body: unknown): Promise<{ ok: boolean; data: T & { error?: string } }> {

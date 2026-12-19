@@ -1,7 +1,7 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { TeamMascot } from "@/components/EmirateIcon";
-import { postJson } from "@/components/live";
+import { postJson, useTypedEarly } from "@/components/live";
 import type { FanPass, Redemption } from "@/lib/fanpass";
 
 interface Cafe { id: string; name: string; town: string; offer: string; placeholder: boolean }
@@ -27,6 +27,8 @@ export default function CafeDesk() {
   const [error, setError] = useState<string | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const pinInput = useRef<HTMLInputElement>(null);
+  useTypedEarly(pinInput, setPin);
 
   useEffect(() => {
     const c = new URLSearchParams(window.location.search).get("code");
@@ -93,7 +95,7 @@ export default function CafeDesk() {
           </p>
           <label className="field" htmlFor="cafe-pin">
             Cafe PIN
-            <input id="cafe-pin" className="pin-input" inputMode="numeric" autoComplete="one-time-code" value={pin}
+            <input id="cafe-pin" ref={pinInput} className="pin-input" inputMode="numeric" autoComplete="one-time-code" value={pin}
               onChange={(e) => setPin(e.target.value)} aria-invalid={error ? "true" : undefined} autoFocus />
           </label>
           {error && <p className="error" role="alert">{error}</p>}

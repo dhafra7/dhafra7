@@ -1,11 +1,38 @@
 /* Experience the Championship */
 .experience-page .xp-banner { margin-top: 0; }
-.experience-page .xp-steps { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 20px 0 24px; padding: 0; }
-.experience-page .xp-steps li { display: flex; align-items: center; gap: 8px; padding: 8px 14px 8px 8px; background: white; border: 1px solid var(--line); font-size: 14px; font-weight: 600; color: var(--body); }
-.experience-page .xp-steps li[data-state="now"] { border-color: var(--sun); color: var(--night); box-shadow: inset 0 -3px 0 var(--sun); }
-.experience-page .xp-steps li[data-state="done"] { color: var(--night); }
-.experience-page .xp-num { display: inline-grid; place-items: center; width: 26px; height: 26px; background: var(--paper); font: 400 15px/1 var(--display); }
-.experience-page [data-state="now"] .xp-num, .experience-page [data-state="done"] .xp-num { background: var(--sun); color: white; }
+/* Step indicator: your team, then the two episodes */
+.experience-page .xp-route { margin: 20px 0 24px; scroll-margin-top: 16px; }
+.experience-page .xp-route > ol { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1.4fr); gap: 8px; list-style: none; margin: 0; padding: 0; }
+.experience-page .xp-route > ol > li { min-width: 0; padding: 14px 18px; background: white; border: 1px solid var(--line); border-top: 4px solid var(--line); }
+.experience-page .xp-route > ol > li[data-state="done"] { border-top-color: var(--rust); }
+.experience-page .xp-route > ol > li[data-state="now"] { border-color: var(--sun); border-top-color: var(--sun); box-shadow: 0 6px 18px #d9531e22; }
+.experience-page .xp-k { display: block; font-size: 11px; font-weight: 740; line-height: 1.3; letter-spacing: .09em; text-transform: uppercase; color: var(--body); }
+.experience-page .xp-route > ol > li > b { display: block; margin-top: 3px; font: 400 30px/1.05 var(--display); text-transform: uppercase; color: var(--edge); overflow-wrap: anywhere; }
+.experience-page .xp-route > ol > li[data-state] > b { color: var(--night); }
+.experience-page .xp-who { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 13px; font-weight: 650; color: var(--night); }
+.experience-page .xp-tick { flex: none; width: 16px; height: 16px; color: var(--rust); }
+.experience-page .xp-disc { display: none; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--rust); }
+.experience-page .xp-disc .em-icon { color: white; }
+.experience-page .xp-phase { display: flex; gap: 3px; list-style: none; margin: 8px 0 0; padding: 0; }
+.experience-page .xp-phase li { flex: 1; padding-top: 6px; border-top: 3px solid var(--line); font-size: 13px; font-weight: 650; line-height: 1.2; color: var(--edge); }
+.experience-page .xp-phase li[data-state="done"] { border-top-color: var(--rust); color: var(--body); }
+.experience-page .xp-phase li[data-state="now"] { border-top-color: var(--sun); color: var(--night); font-weight: 760; }
+.experience-page .xp-route-note { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 10px 0 0; font-size: 13.5px; color: var(--body); }
+.experience-page .xp-route-note b { color: var(--night); font-weight: 700; }
+@media (max-width: 699px) {
+  /* Phones: the current block takes the room; the others keep only their name. */
+  .experience-page .xp-route > ol { display: flex; gap: 6px; }
+  .experience-page .xp-route > ol > li { flex: 0 0 auto; min-width: 84px; padding: 10px; }
+  .experience-page .xp-route > ol > li[data-state="now"] { flex: 1 1 0; min-width: 0; }
+  .experience-page .xp-route > ol > li > b { font-size: 24px; }
+  .experience-page .xp-route > ol > li:not([data-state="now"]) .xp-phase { display: none; }
+  .experience-page .xp-phase li { font-size: 11px; }
+  .experience-page .xp-team[data-state="done"] { min-width: 0; }
+  .experience-page .xp-team[data-state="done"] > b, .experience-page .xp-wide { display: none; }
+  .experience-page .xp-team .xp-disc { display: grid; }
+  .experience-page .xp-who { font-size: 12px; }
+  .experience-page .xp-route-note:not([data-start]) { display: none; }
+}
 .experience-page .xp-sheet { max-width: 1040px; }
 .experience-page .xp-sheet h2 { font-size: clamp(24px, 2.4vw, 32px); }
 .experience-page .xp-teams { margin-top: 18px; }

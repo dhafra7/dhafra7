@@ -57,6 +57,9 @@ s,j=call("/api/crew/shifts"); check([x for x in j["shifts"] if x["id"]=="s1"][0]
 s,j=call("/api/crew/checkin",{"code":code,"shiftId":"s1","checkinCode":"WRONG"}); check(s==401, "wrong check-in code rejected")
 s,j=call("/api/crew/checkin",{"code":code,"shiftId":"s1","checkinCode":"gate18"}); check(s==200 and j["entry"]["checkedInAt"], "check-in works (case-insensitive)")
 s,j=call(f"/api/crew/me?code={code}"); check(j["applicant"]["status"]=="checked-in" and j["totals"]["payAed"]==240 and j["totals"]["hoursWorked"]==4, "pay record: 4 h x AED 60 = 240")
+s,j=call("/api/crew/apply",{**crew,"name":"Teen","age":17,"guardianName":"Parent","guardianContact":"0501234501","guardianConsent":True}); teen=j["applicant"]["id"]
+for lid,ans in [("basics",[2,1,1]),("visitors",[2,0,1]),("safety",[1,1,1]),("respect",[1,1,1]),("usher",[0,1])]: call("/api/crew/quiz",{"code":teen,"lessonId":lid,"answers":ans})
+s1,_=call("/api/crew/shifts",{"code":teen,"shiftId":"s6"}); s2,_=call("/api/crew/shifts",{"code":teen,"shiftId":"s1"}); check(s1==403 and s2==201, "under 18: a shift ending after 20:00 is refused, an earlier one is booked")
 s,j=call("/api/feedback",{"testerRole":"student","script":"C","completed":"yes","minutes":6,"confusing":"nothing","wouldUse":"yes","missing":"","quote":"nice","quoteOk":True,"ease":4,"excitement":5,"wouldTravel":"maybe","dhafraLink":"neither"}); check(s==201 and j["feedback"]["ease"]==4 and j["feedback"]["wouldTravel"]=="maybe" and j["feedback"]["quoteOk"], "feedback saved with ratings")
 # team applications and selection (ids are unique per run because applications survive a reset)
 import random
@@ -69,8 +72,9 @@ s,j=call("/api/join",{**base,"whatsapp":"","email":""}); check(s==400, "applicat
 s,j=call("/api/join",{**base,"about":"short"}); check(s==400 and j["code"]=="about", "application without enough detail rejected")
 s,j=call("/api/join",{**base,"whatsapp":"0509999999","website":"x"}); check(s==400, "honeypot rejected")
 s,j=call("/api/join"); check("name" not in json.dumps(j), "public counts carry no names")
-for fake in ["0501234567","0555555555","0301234567","12345678","+971 50 987 6543"]:
-    s,j=call("/api/join",{**base,"whatsapp":fake}); check(s==400 and j["code"]=="whatsapp", f"made-up number {fake} rejected")
+for fake in ["0301234567","12345678","050123456"]:
+    s,j=call("/api/join",{**base,"whatsapp":fake}); check(s==400 and j["code"]=="whatsapp", f"number {fake} that is not a UAE mobile rejected")
+s,j=call("/api/join",{**base,"whatsapp":"0501234567","about":"short"}); check(s==400 and j["code"]=="about", "any 05 + 8 digits passes the WhatsApp check")
 s,j=call("/api/join",{**base,"strengths":["other"]}); check(s==400 and j["code"]=="strengthOther", "'Other' strength needs a description")
 s,j=call("/api/join",{**base,"gender":""}); check(s==400 and j["code"]=="gender", "application without gender rejected")
 import base64
@@ -107,7 +111,7 @@ s,j=call("/api/contact",{"name":"Tester","contact":"nope","topic":"Youth crew","
 s,j=call("/api/contact",{"name":"Tester","contact":"0501112233","topic":"Other","message":"Hello there friends"}); check(s==400, "contact 'Other' needs the topic written")
 s,j=call("/api/organiser",{"pin":"1","action":"view"}); check(s==401, "organiser wrong pin")
 s,j=call("/api/organiser",{"pin":"7777","action":"view"}); check(any(m["topic"]=="Selling at the souq" for m in j["messages"]), "organiser sees contact messages")
-s,j=call("/api/organiser",{"pin":"7777","action":"view"}); check(s==200 and len(j["applicants"])==3 and len(j["feedback"])==1 and j["shifts"][0]["checkinCode"], "organiser book shows applicants, feedback, check-in codes")
+s,j=call("/api/organiser",{"pin":"7777","action":"view"}); check(s==200 and len(j["applicants"])==4 and len(j["feedback"])==1 and j["shifts"][0]["checkinCode"], "organiser book shows applicants, feedback, check-in codes")
 check(any(a["id"]==first and a["from"]=="survey" and a["town"]=="Al Ain" for a in j["applications"]), "organiser book shows team applications with details")
 s,j=call("/api/organiser",{"pin":"7777","action":"reopen-challenge","challengeId":"c1"}); check([c for c in j["challenges"] if c["id"]=="c1"][0]["status"]=="live", "organiser reopens challenge")
 s,j=call("/api/organiser",{"pin":"7777","action":"reset"}); check(len(j["applicants"])==0 and all(t["placeholder"] for t in j["teams"]), "reset restores simulation")

@@ -30,33 +30,17 @@ interface Body {
 // `code` lets the page show the message in its own language.
 const reject = (code: string, error: string) => NextResponse.json({ code, error }, { status: 400 });
 
-/** Number the same digit repeats or counts up/down in, like 1111111 or 1234567: typed to get past the form. */
-function looksMadeUp(subscriber: string): boolean {
-  if (/(\d)\1{5,}/.test(subscriber)) return true;
-  let up = 1, down = 1;
-  for (let i = 1; i < subscriber.length; i++) {
-    const step = Number(subscriber[i]) - Number(subscriber[i - 1]);
-    up = step === 1 ? up + 1 : 1;
-    down = step === -1 ? down + 1 : 1;
-    if (up >= 6 || down >= 6) return true;
-  }
-  return false;
-}
-
 /**
  * Digits with a leading "+"; a local 05x number becomes +9715x. Empty when it is not a real-looking number.
- * UAE numbers must be mobiles (050, 052, 054, 055, 056, 058 + 7 digits), since we reach people on WhatsApp.
- * This catches typos and made-up numbers; it cannot prove the number is theirs (that needs a code by SMS).
+ * UAE numbers must be mobiles (05 + 8 digits), since we reach people on WhatsApp.
+ * This catches typos; it cannot prove the number is theirs (that needs a code by SMS).
  */
 function normalisePhone(raw: string): string {
   let d = raw.replace(/\D/g, "");
   if (d.startsWith("00")) d = d.slice(2);
   else if (d.startsWith("0")) d = "971" + d.slice(1);
-  if (d.startsWith("971")) {
-    if (!/^9715[024568]\d{7}$/.test(d) || looksMadeUp(d.slice(5))) return "";
-    return `+${d}`;
-  }
-  if (d.length < 9 || d.length > 15 || looksMadeUp(d.slice(-8))) return "";
+  if (d.startsWith("971")) return /^9715\d{8}$/.test(d) ? `+${d}` : "";
+  if (d.length < 9 || d.length > 15) return "";
   return `+${d}`;
 }
 

@@ -1,7 +1,7 @@
 "use client";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { TeamMascot } from "@/components/EmirateIcon";
-import { postJson } from "@/components/live";
+import { postJson, useTypedEarly } from "@/components/live";
 import { STATUS_LABEL } from "@/components/status";
 import {
   AVAILABILITY,
@@ -45,6 +45,8 @@ interface Book {
 // judging, who is on the crew and on which shift, what testers said. Also resets the simulation.
 export default function OrganiserPage() {
   const [pin, setPin] = useState("");
+  const pinInput = useRef<HTMLInputElement>(null);
+  useTypedEarly(pinInput, setPin);
   const [book, setBook] = useState<Book | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -90,6 +92,7 @@ export default function OrganiserPage() {
             Organiser PIN
             <input
               id="org-pin"
+              ref={pinInput}
               className="pin-input"
               inputMode="numeric"
               autoComplete="one-time-code"

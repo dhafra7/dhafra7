@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Arrow from "@/components/Arrow";
 import { TeamMascot } from "@/components/EmirateIcon";
 import { postJson } from "@/components/live";
@@ -14,6 +14,10 @@ interface Session {
   results: ChallengeResult[];
 }
 
+// The signed-in judge and the numbers typed so far, kept for this browser session so a reload loses nothing.
+const KEEP = "dhafra7-judge";
+interface Kept { pin: string; challengeId?: string; values?: Record<string, string> }
+
 // Judge's phone screen: PIN in, pick a challenge, type one number per team,
 // save provisional or publish. Designed for one thumb and bright sunlight.
 export default function JudgePage() {
@@ -24,19 +28,54 @@ export default function JudgePage() {
   const [error, setError] = useState<string | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [restoring, setRestoring] = useState(false);
+  const pinInput = useRef<HTMLInputElement>(null);
 
-  async function login(ev: React.FormEvent) {
-    ev.preventDefault();
+  // Sign back in after a reload, or keep digits typed before the page finished loading.
+  useEffect(() => {
+    let kept: Kept | null = null;
+    try { kept = JSON.parse(sessionStorage.getItem(KEEP) ?? "null"); } catch {}
+    if (kept?.pin) {
+      setPin(kept.pin);
+      setRestoring(true);
+      signIn(kept.pin, kept).finally(() => setRestoring(false));
+    } else if (pinInput.current?.value) {
+      setPin(pinInput.current.value);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!session) return;
+    try { sessionStorage.setItem(KEEP, JSON.stringify({ pin, challengeId: challenge?.id, values } satisfies Kept)); } catch {}
+  }, [session, pin, challenge, values]);
+
+  async function signIn(p: string, kept?: Kept) {
     setError(null);
     setBusy(true);
-    const { ok, data } = await postJson<Session>("/api/judge", { pin });
+    const { ok, data } = await postJson<Session>("/api/judge", { pin: p });
     setBusy(false);
     if (!ok) return setError(data.error ?? "Could not sign in");
     setSession(data);
-    if (data.challenges.length === 1) pick(data.challenges[0], data);
+    const c = data.challenges.find((x) => x.id === kept?.challengeId) ?? (data.challenges.length === 1 ? data.challenges[0] : null);
+    if (c) pick(c, data, c.id === kept?.challengeId ? kept.values : undefined);
   }
 
-  function pick(c: Challenge, s: Session = session!) {
+  function login(ev: React.FormEvent) {
+    ev.preventDefault();
+    signIn(pin);
+  }
+
+  function signOut() {
+    try { sessionStorage.removeItem(KEEP); } catch {}
+    setSession(null);
+    setChallenge(null);
+    setValues({});
+    setPin("");
+    setMsg(null);
+    setError(null);
+  }
+
+  function pick(c: Challenge, s: Session = session!, typed?: Record<string, string>) {
     setChallenge(c);
     const existing = s.results.find((r) => r.challengeId === c.id);
     const v: Record<string, string> = {};
@@ -44,7 +83,7 @@ export default function JudgePage() {
       const e = existing?.entries.find((x) => x.teamId === t.id);
       v[t.id] = e ? String(e.raw) : "";
     }
-    setValues(v);
+    setValues({ ...v, ...typed });
     setMsg(null);
     setError(null);
   }
@@ -80,6 +119,14 @@ export default function JudgePage() {
     );
   }
 
+  if (!session && restoring) {
+    return (
+      <main className="judge-page">
+        <p className="muted" role="status">Signing you back in…</p>
+      </main>
+    );
+  }
+
   if (!session) {
     return (
       <main className="judge-page">
@@ -98,6 +145,7 @@ export default function JudgePage() {
             PIN
             <input
               id="judge-pin"
+              ref={pinInput}
               className="pin-input"
               inputMode="numeric"
               autoComplete="one-time-code"
@@ -136,6 +184,7 @@ export default function JudgePage() {
       <header className="page-header">
         <p className="eyebrow">Judge · {session.judge.role}</p>
         <h1>{session.judge.name}</h1>
+        <button type="button" className="link-btn" onClick={signOut}>Sign out</button>
       </header>
 
       {session.challenges.length > 1 && (
