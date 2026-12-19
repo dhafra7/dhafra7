@@ -1,6 +1,6 @@
 # Scoring, fan pass and prediction test results
 
-Automated run: 19 Dec 2026, 03:32 UAE time. Script: `scripts/scoring-tests.py`. Browser checks: run in headless Chrome.
+Automated run: 19 Dec 2026, 08:54 UAE time. Script: `scripts/scoring-tests.py`. Browser checks: run in headless Chrome.
 Server: local production build (`npm run build && npm start`), memory storage, the same code as the site.
 
 **Result: 70 of 70 checks passed.**
@@ -14,7 +14,7 @@ Server: local production build (`npm run build && npm start`), memory storage, t
 | 1 | Points: 1st gets 7, 7th gets 1 | Slowest team: 7th place, 1 point | PASS |
 | 1 | Points: 1st gets 7, 7th gets 1 | Places 1 to 7 give 7, 6, 5, 4, 3, 2, 1 points | PASS |
 | 3 | Leaderboard updates when a judge publishes | Leaderboard shows the new points right after publishing | PASS |
-| 3 | Leaderboard updates when a judge publishes | A provisional save is not counted yet | PASS |
+| 3 | Leaderboard updates when a judge publishes | A draft is not counted yet | PASS |
 | 4 | Results stay after a refresh | A fresh page load returns the same points and order | PASS |
 | 5 | Points add up across challenges | Publish the other two challenges | PASS |
 | 5 | Points add up across challenges | Each team's total is the sum of its three challenges | PASS |
@@ -74,7 +74,7 @@ Server: local production build (`npm run build && npm start`), memory storage, t
 | P3 | Predict: two episodes, one season table | Prediction points carry over the season | PASS |
 | P4 | Predict: fans league, kept apart from official results | Fans' league adds real prediction points by emirate | PASS |
 | P4 | Predict: fans league, kept apart from official results | Predictions never change the official leaderboard | PASS |
-| 2 | All seven teams appear | Leaderboard page shows 7 team rows | PASS |
+| 2 | All seven teams appear | Leaderboard page shows all 7 teams before any result | PASS |
 | 3 | Leaderboard updates when a judge publishes | Open leaderboard page updates by itself within 3 seconds | PASS |
 | 4 | Results stay after a refresh | After a page reload the published points are still shown | PASS |
 
