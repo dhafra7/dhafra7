@@ -45,8 +45,6 @@
 .experience-page .xp-sheet h2 { font-size: clamp(24px, 2.4vw, 32px); }
 .experience-page .xp-teams { margin-top: 18px; }
 .experience-page .xp-name { max-width: 360px; margin-top: 22px; }
-.experience-page .xp-play-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 14px; }
-.experience-page .xp-play-head .em-icon { color: var(--sun); }
 
 /* Results */
 .experience-page .xp-results { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: var(--gutter); align-items: start; }
@@ -68,7 +66,6 @@
 /* Next episode */
 .experience-page .xp-next { padding: clamp(28px, 4vw, 52px); border-top: 8px solid var(--sun); }
 .experience-page .xp-next h2 { color: white; font-size: clamp(30px, 4vw, 48px); margin: 10px 0 4px; }
-.experience-page .xp-next-place { font-size: 20px; color: #ffd7b7; margin-bottom: 14px; }
 .experience-page .xp-next p { max-width: 60ch; }
 .experience-page .xp-next .xp-small { color: #f0d7c9; }
 .experience-page .xp-next-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 24px; }

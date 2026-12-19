@@ -213,17 +213,12 @@ function Podium({ standings }: { standings: Standing[] }) {
   const prevLeader = useRef<string | null>(null);
   const [sheen, setSheen] = useState(false);
   useEffect(() => {
-    if (prevLeader.current === null) {
-      prevLeader.current = leader;
-      return;
-    }
-    if (leader && leader !== prevLeader.current) {
-      prevLeader.current = leader;
-      setSheen(true);
-      const t = setTimeout(() => setSheen(false), 1400);
-      return () => clearTimeout(t);
-    }
+    const prev = prevLeader.current;
     prevLeader.current = leader;
+    if (prev === null || !leader || leader === prev) return;
+    setSheen(true);
+    const t = setTimeout(() => setSheen(false), 1400);
+    return () => clearTimeout(t);
   }, [leader]);
   return (
     <section

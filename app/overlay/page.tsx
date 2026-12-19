@@ -40,7 +40,8 @@ export default function OverlayPage() {
     const rows: Record<string, boolean> = {};
     let any = false;
     for (const s of standings) {
-      if (prevPoints.current.get(s.teamId) !== undefined && prevPoints.current.get(s.teamId) !== s.points) {
+      const before = prevPoints.current.get(s.teamId);
+      if (before !== undefined && before !== s.points) {
         rows[s.teamId] = true;
         any = true;
       }

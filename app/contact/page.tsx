@@ -21,15 +21,10 @@ export default function ContactPage() {
   async function submit(ev: React.FormEvent) {
     ev.preventDefault();
     setBusy(true); setError(null);
-    try {
-      const { ok, data } = await postJson<{ error?: string }>("/api/contact", f);
-      if (!ok) return setError(data.error ?? "Your message was not sent. Please try again.");
-      setDone(true);
-    } catch {
-      setError("Your message was not sent. Please try again.");
-    } finally {
-      setBusy(false);
-    }
+    const { ok, data } = await postJson("/api/contact", f);
+    setBusy(false);
+    if (!ok) return setError(data.error ?? "Your message was not sent. Please try again.");
+    setDone(true);
   }
 
   return (

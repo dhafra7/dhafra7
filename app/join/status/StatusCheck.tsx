@@ -7,7 +7,6 @@ import LanguageSwitch from "@/components/LanguageSwitch";
 import "../join.css";
 import { EMIRATE_ARABIC, type Emirate, type SelectionStatus } from "@/lib/types";
 
-type Lang = "en" | "ar";
 const STEP: Record<SelectionStatus, number> = { applied: 0, shortlisted: 1, selected: 3, reserve: 2, "not-selected": 2 };
 
 type Result = { id: string; emirate: Emirate; status: SelectionStatus; captain: boolean; squadAnnounced: boolean; teamName: string | null };
