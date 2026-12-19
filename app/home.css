@@ -359,8 +359,14 @@
 .home-problem .home-problem-quote { margin-top: 22px; max-width: 75ch; color: var(--body); font-size: 15px; line-height: 1.6; }
 @media (max-width: 900px) { .home-problem .home-problem-facts { grid-template-columns: 1fr; } }
 
-/* Hero: a warm glow on the horizon behind the dunes */
-.home-hero { isolation: isolate; }
+/* Hero: a deeper night under the dunes, with a warm glow on the horizon */
+.home-hero { --night: #160804; --soft: #ffc199; isolation: isolate; }
+.home-hero .sky::after {
+  background: linear-gradient(#160804d9, #160804a6 88px, transparent 28%),
+              linear-gradient(90deg, #160804d0, #1608049c 28%, transparent 54%),
+              linear-gradient(0deg, #160804f2, transparent 46%);
+}
+.home-hero .actions { gap: 14px; }
 .home-hero::before {
   content: "";
   position: absolute;
@@ -368,6 +374,52 @@
   z-index: -1;
   background: radial-gradient(50% 45% at 72% 38%, rgba(232, 86, 30, .28), transparent 70%);
   pointer-events: none;
+}
+
+/* Hero: the live leaderboard beside the headline, a row of team crests on smaller screens */
+.home-board-card {
+  width: 312px;
+  flex: none;
+  padding: 18px 18px 14px;
+  border: 1px solid rgba(255, 193, 153, .22);
+  border-top: 3px solid var(--sun);
+  background: rgba(22, 8, 4, .62);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: white;
+}
+.home-board-card > header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.home-board-card > header > b { font-size: 15px; font-weight: 700; color: white; }
+.home-board-live { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 760; letter-spacing: .08em; text-transform: uppercase; }
+.home-board-live i { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--sun); }
+.home-board-live i::after { content: ""; position: absolute; inset: -4px; border: 1px solid var(--sun); border-radius: 50%; opacity: 0; }
+.home-board-card > p { margin: 5px 0 10px; color: #f0d7c9; font-size: 12px; line-height: 1.4; }
+.home-board-card .mb-board { --mb-row: 36px; }
+.home-board-card .mb-row { grid-template-columns: 28px 30px minmax(0, 1fr) auto; }
+.home-board-card > footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid #ffffff26; color: #f0d7c9; font-size: 12px; }
+.home-board-card > footer .go { min-height: 34px; font-size: 12px; gap: 6px; }
+.home-board-strip { display: none; }
+@media (max-width: 1000px) {
+  .home-cover { display: grid; }
+  .home-board-card { display: none; }
+  .home-board-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    border-top: 1px solid #fff4;
+    padding-top: 18px;
+  }
+  .home-board-strip > div { display: flex; gap: 6px; }
+  .home-board-strip > div span { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; color: white; }
+  .home-board-strip .em-icon { color: white; }
+  .home-board-strip .go { min-height: 40px; font-size: 13px; color: white; }
+}
+@media (max-width: 520px) {
+  .home-board-strip { align-items: flex-start; flex-direction: column; gap: 10px; }
+}
+@media (max-width: 375px) {
+  .home-board-strip .go { font-size: 12px; }
 }
 
 /* Hero entrance: the rings trace in and then breathe, the headline rises from behind a mask,
@@ -391,11 +443,17 @@
   .hero-line:nth-of-type(1) > span { animation-delay: 80ms; }
   .hero-line:nth-of-type(2) > span { animation-delay: 170ms; }
   .hero-in { opacity: 0; transform: translateY(18px); animation: hero-in 620ms var(--ease-out) forwards; animation-delay: var(--d, 0ms); }
+  .home-board-card, .home-board-strip { --d: 380ms; }
+  .home-board-live i::after { animation: home-live-pulse 2.4s ease-out infinite; }
 }
 @keyframes solar-trace { to { stroke-dashoffset: 0; } }
 @keyframes solar-breathe { 50% { opacity: .3; } }
 @keyframes hero-line-in { to { transform: translateY(0); } }
 @keyframes hero-in { to { opacity: 1; transform: none; } }
+@keyframes home-live-pulse {
+  0% { opacity: .8; transform: scale(.5); }
+  80%, 100% { opacity: 0; transform: scale(1.4); }
+}
 
 /* Closing band: a layered warm gradient with a faint 7 behind the two invitations */
 .home-invitations {

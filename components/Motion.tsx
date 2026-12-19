@@ -3,6 +3,30 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 
 const REDUCE = "(prefers-reduced-motion: reduce)";
 
+// Animated integer: counts from the previous value (0 at first) to the new one, unless reduced motion.
+export function CountUp({ value, duration = 900 }: { value: number; duration?: number }) {
+  const [shown, setShown] = useState(value);
+  const prev = useRef(0);
+
+  useEffect(() => {
+    const from = prev.current;
+    prev.current = value;
+    if (window.matchMedia(REDUCE).matches) {
+      setShown(value);
+      return;
+    }
+    const t0 = performance.now();
+    let raf = requestAnimationFrame(function tick(now) {
+      const p = Math.min(1, (now - t0) / duration);
+      setShown(Math.round(from + (value - from) * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) raf = requestAnimationFrame(tick);
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [value, duration]);
+
+  return <>{shown}</>;
+}
+
 // FLIP list reordering: rows glide to their new positions instead of snapping.
 // Also reports index deltas (positive = climbed) that clear after 3.2 seconds.
 export function useFlipList<T extends string>(ids: T[]) {

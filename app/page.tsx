@@ -3,6 +3,8 @@ import Link from "next/link";
 import Arrow from "@/components/Arrow";
 import LiwaBackdrop from "@/components/LiwaBackdrop";
 import { PROBLEM, SEASON, WHO_PAYS } from "@/lib/content";
+import HomeBoard from "./HomeBoard";
+import "@/components/miniboard.css";
 import "./home.css";
 
 export const revalidate = 60;
@@ -47,10 +49,10 @@ export default function Home() {
             </p>
             <div className="actions hero-in" style={{ "--d": "340ms" } as CSSProperties}>
               <Link className="btn light" href="/join">Apply to compete <Arrow /></Link>
-              <Link className="go" href="/season">See the season <Arrow /></Link>
               <Link className="btn" href="/judges">For judges: test it in 5 minutes <Arrow /></Link>
             </div>
           </div>
+          <HomeBoard />
         </div>
         <ul className="wrap home-festivals" aria-label="Season festivals">
           {SEASON.map((stop, i) => (
