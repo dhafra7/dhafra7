@@ -115,7 +115,7 @@ export default function JudgePage() {
     setMsg(
       finalise
         ? "Published. The leaderboard has updated."
-        : "Draft saved. Nobody else sees it yet. Press Publish when you are sure.",
+        : "Draft saved. Nobody else sees it yet. Press Publish to leaderboard when you are sure.",
     );
   }
 

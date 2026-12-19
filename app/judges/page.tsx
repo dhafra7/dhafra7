@@ -14,7 +14,7 @@ const SITE = "https://dhafra7.com";
 type Role = { who: string; task: string; links: [string, string][]; key: string };
 
 const ROLES: Role[] = [
-  { who: "Local judge", task: "Score one challenge on a phone, then publish.", links: [["/judge", "Judge screen"]], key: "1111 Well Run · 2222 Raise the Arish · 3333 Firepit Machboos" },
+  { who: "Local judge", task: "Score one challenge on a phone, then publish it to the leaderboard.", links: [["/judge", "Judge screen"]], key: "1111 Well Run, 2222 Raise the Arish, 3333 Firepit Machboos" },
   { who: "Spectator", task: "Watch the leaderboard and the festival screen update.", links: [["/table", "Leaderboard"], ["/overlay", "Broadcast view"]], key: "No PIN" },
   { who: "Fan", task: "Pick a team. Predict winners. Watch two simulated episodes. Get a fan pass.", links: [["/experience", "Experience"]], key: "No PIN" },
   { who: "Partner cafe", task: "Check a fan pass. Record the visit as a test.", links: [["/cafe", "Cafe screen"]], key: "4401" },
@@ -92,7 +92,7 @@ export default async function JudgesPage() {
             <li>Open the <a href="/overlay" target="_blank" rel="noopener">broadcast view</a> beside it.</li>
             <li>Scan the code with your phone. It opens the judge screen.</li>
             <li>Sign in with PIN <code>1111</code>. This is The Well Run.</li>
-            <li>Type a time for each team. Press Publish.</li>
+            <li>Type a time for each team. Press Publish to leaderboard.</li>
             <li>Watch both screens. They update in a few seconds.</li>
           </ol>
           <figure className="judges-qr card">
@@ -105,7 +105,7 @@ export default async function JudgesPage() {
         </div>
         <p className="muted judges-note">
           The server ranks the teams and gives 7 points to first, down to 1 for last. Ties share points.
-          Publish again to correct a result.
+          Save draft keeps a result off the board until it is ready. Publish changes corrects a final result.
         </p>
       </section>
 

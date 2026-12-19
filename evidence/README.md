@@ -1,26 +1,35 @@
 # Evidence
 
-Everything a judge needs to check our claims, in one place.
+The records behind the claims in the [README](../README.md), as of 19 Dec 2026. Every test and simulation is labelled as one. Names, contacts and faces are hidden unless the person agreed.
 
-**Rules for this folder.** Only real records. No invented results. Remove phone numbers, emails and faces of people who did not agree. Keep consent records off GitHub. Mark every test or simulation as a test.
+## Testing
 
-**Status on 19 Dec 2026.** ✅ has real records · ⚠️ partly · ❌ nothing yet. An empty table below means nothing has happened yet. It does not mean we lost the record.
+| Record | What it shows |
+| --- | --- |
+| [Tester feedback](testing/anonymised-tester-feedback) | Two outside testers on 15 Dec 2026, each on their own phone: form answers, [findings](../docs/TESTER_FEEDBACK.md) and [screen recordings](../docs/evidence/tester-videos.md) |
+| [Improvements made](testing/improvements-made) | Each problem a test found, what we changed, and the commit |
+| [Scoring tests](testing/test-results/scoring-tests.md) | 70 of 70 checks passed on 19 Dec 2026: scoring, ties, invalid scores, PIN checks, the fan pass and the prediction game |
+| [First scoring run](testing/test-results/scoring-tests-run1-before-fix.md) | The run that caught two defects, both since fixed |
 
-| Folder | What is in it | Status |
-| --- | --- | --- |
-| [testing/test-results](testing/test-results) | Automated scoring, fan pass and prediction tests: 70 of 70 passed. The first run found a real bug, now fixed. | ✅ |
-| [testing/anonymised-tester-feedback](testing/anonymised-tester-feedback) | Two outside testers, 15 Dec: answers, recordings and summary | ✅ |
-| [testing/improvements-made](testing/improvements-made) | What we changed after each test, with commits | ✅ |
-| [pilot/simulated-episode](pilot/simulated-episode) | The two-episode simulated season at [/experience](https://dhafra7.com/experience) | ✅ Built, clearly labelled as a simulation |
-| [sustainability/pilot-budget](sustainability/pilot-budget) | Pilot cost, AED 94,160, line by line. Money committed: AED 0. | ⚠️ Estimates, no quotes yet |
-| [sustainability/smallest-test](sustainability/smallest-test) | The smallest real test we could run: one challenge, one venue, one operator | ⚠️ Template, waiting for quotes |
-| [sustainability/funding-and-operating-plan](sustainability/funding-and-operating-plan) | Who runs it, who pays, plan B | ⚠️ Plan written. Nobody has agreed yet. |
-| [partnerships/redacted-cafe-confirmations](partnerships/redacted-cafe-confirmations) | Written yes from each cafe | ⚠️ Three cafes agreed in writing on social media. Screenshots being added. |
-| [partnerships/approved-offers](partnerships/approved-offers) | The offer each cafe approved | ❌ Not yet |
-| [partnerships/partner-feedback](partnerships/partner-feedback) | What partners said, in their words | ❌ Not yet |
-| [pilot/fan-pass-test-records](pilot/fan-pass-test-records) | Cafe staff testing the fan pass | ❌ Not yet |
-| [pilot/scoring-records](pilot/scoring-records) | A human judge using the judge screen | ❌ Not yet. Automated tests only. |
-| [sustainability/supplier-quotations](sustainability/supplier-quotations) | Written supplier quotes | ❌ Not yet |
-| [sustainability/organiser-feedback](sustainability/organiser-feedback) | Replies from festival hosts and public bodies | ❌ Not yet |
+## Partners and outreach
 
-Outreach messages sent before Milestone 3 are in [docs/evidence/outreach-evidence](../docs/evidence/outreach-evidence).
+| Record | What it shows |
+| --- | --- |
+| [Outreach](../docs/evidence/outreach-evidence) | Screenshots of our messages with local businesses, organisations and community representatives |
+| [Cafe confirmations](partnerships/redacted-cafe-confirmations) | 911 Cafe, Trove Sweets and Maison Aliza agreed in writing on 18 Dec 2026 to offer fan pass holders a treat. Screenshots being added. |
+
+## The simulated season
+
+| Record | What it shows |
+| --- | --- |
+| [Simulated episode](pilot/simulated-episode) | The two-episode season at [dhafra7.com/experience](https://dhafra7.com/experience): fans predict, then watch Liwa and Dalma. Team results are simulated; fan predictions are real. |
+
+## Running a pilot
+
+| Record | What it shows |
+| --- | --- |
+| [Pilot budget](sustainability/pilot-budget) | One pilot episode, AED 94,160, line by line with the basis for each figure |
+| [Smallest test](sustainability/smallest-test) | The fallback: one challenge at an existing event, about AED 4,900 plus AED 1,000 per team, before venue, first aid and insurance |
+| [Operating plan](sustainability/funding-and-operating-plan) | Who would run each part, who would pay, the status of each, and plan B |
+
+The other folders are ready for pilot records: approved cafe offers, partner feedback, fan pass and scoring sessions, supplier quotes and organiser replies. What is simulated and what is real: [docs/SIMULATION.md](../docs/SIMULATION.md).

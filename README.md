@@ -1,123 +1,107 @@
 # Dhafra7: Al Dhafra Championship
 
-**Seven teams of residents, one per emirate, compete inside the festivals Al Dhafra already holds.** Points carry across the year on one leaderboard. Fans follow their emirate from stop to stop. Local people judge, work and sell at every round, and get paid.
+**Seven teams of UAE residents, one per emirate, compete in challenges staged inside the festivals Al Dhafra already holds.** One season table carries the points from one festival town to the next, so a fan who backs their emirate's team in Liwa has a reason to come back for the next round. Local experts set and judge each challenge, and young people from Al Dhafra work the rounds as paid crew.
 
-**The problem.** Liwa International Festival drew over 700,000 visits in 23 days ([Abu Dhabi Media Office](https://www.mediaoffice.abudhabi/en/arts-culture/liwa-international-festival-2026-liwa-2026-highlights-al-dhafra-region-as-leading-winter-tourism-destination-in-abu-dhabi/)). In the whole of 2025, Al Dhafra's hotels had 147,900 guests ([Abu Dhabi Media Office](https://www.mediaoffice.abudhabi/en/tourism/abu-dhabis-culture-and-tourism-sectors-delivered-strong-growth-in-2025-with-26m-visitors/)). The crowds come, then go home.
+Tatweer Hackathon 2026, Track 2 (Community).
 
-**[Live site](https://dhafra7.com)** · **[For the judges: every screen and PIN](https://dhafra7.com/judges)** · **[Evidence](evidence)** · **[What is simulated](docs/SIMULATION.md)** · Tatweer Hackathon 2026, Track 2: Community
-<!-- Demo video: add a badge here when the link exists, e.g. **[Demo video (2 min)](https://...)** · and set VIDEO_URL in lib/links.ts -->
-<!-- Pitch deck: add a link here when it exists, and set DECK_URL in lib/links.ts -->
+**[Every screen and its PIN: dhafra7.com/judges](https://dhafra7.com/judges)**. Live site: [dhafra7.com](https://dhafra7.com). Evidence: [evidence/README.md](evidence/README.md).
 
-> **What is real.** The festivals, dates, places and train times are real and public. All the software works on the live site. The championship is a proposal. No festival has agreed to host a round yet. Teams, scores, judges and shifts on the site are test data.
+> **Where it stands on 19 December 2026.** The software is live and works end to end. Two outside testers used it on their own phones, automated runs on 19 Dec passed 70 of 70 scoring checks and 93 of 93 smoke checks, and three cafes agreed in writing to offer fan pass holders a treat. The championship is a proposal. Round 1 and the two-episode season at /experience are simulated, with placeholder teams, judges, scores, crew shifts and pay, and no festival, funder or partner has signed an agreement. Applications, crew sign-ups and fan predictions sent through the site are real and stored. Line by line: [docs/SIMULATION.md](docs/SIMULATION.md).
 
-## For the judges: each criterion and its proof
+## At a glance
 
-The Track 2 brief scores **Proof 30, Novelty 25, Impact on Al Dhafra 25, Sustainability 20**, plus a **partnership bonus of 10**. Some teams quote another sheet: Working MVP 30, Problem and fit 20, Evidence from real users 20, Novelty 15, Feasibility and impact 15, partnership 10. We show where each one is answered. We do not score ourselves.
+| Question | Answer | Check |
+| --- | --- | --- |
+| Does it work? | **End to end, on the live site.** A judge's result reaches the leaderboard and broadcast view in seconds. Applications in English and Arabic, the crew course and shifts, fan predictions and the cafe pass check all work. | [/judges](https://dhafra7.com/judges), [test results](evidence/testing/test-results/scoring-tests.md) |
+| Who in Al Dhafra gains? | **AED 43,300 of the AED 94,160 pilot (46%)** pays young crew, local judges and local suppliers. Cafes and host festivals gain returning visitors. | [Who gains](#who-in-al-dhafra-gains) |
+| Have real people used it? | **Two outside testers** finished in about 10 minutes, rated it 4 of 5 and said they would travel to Al Dhafra for it. We fixed the one gap each raised. | [Tested by real people](#tested-by-real-people) |
+| Is it new? | **No event we found** runs the same seven emirate teams through a season across Al Dhafra's festivals. We credit seven precedents for its parts. | [What already exists](#what-already-exists-and-how-we-differ) |
+| Could it run? | **AED 94,160** for one pilot episode, costed line by line, with a smaller fallback and an operating plan. | [Pilot](#a-first-pilot-cost-and-who-pays) |
+| Who has said yes? | **Three cafes**, in writing. The Federal Youth Authority referred us to the head of the Al Dhafra Youth Council. | [Partners](#partners-and-outreach) |
 
-✅ shown · ⚠️ partly shown · ❌ not yet
-
-| Criterion | Brief / other sheet | What we show | Proof | Status |
-| --- | --- | --- | --- | --- |
-| A working product | Proof 30 / MVP 30 | A judge publishes on a phone. The leaderboard and festival screen update in seconds. Eight roles work end to end. | [/judges](https://dhafra7.com/judges), [94 smoke checks](scripts/smoke-test.py), [70 scoring checks](evidence/testing/test-results/scoring-tests.md) | ✅ |
-| Real people used it | Proof 30 / Evidence 20 | Two outside testers finished alone in 10 minutes. Ease 4 of 5. We fixed both of their complaints. | [Tester feedback and fixes](docs/TESTER_FEEDBACK.md), [recordings](docs/evidence/tester-videos.md) | ⚠️ Only 2 testers. No judge, cafe or fan tester yet. |
-| The problem is real | Impact 25 / Problem 20 | Three sourced numbers. The brief's own words. | [The problem](#the-problem) | ⚠️ No interview with a local business yet |
-| Who in Al Dhafra gains | Impact 25 / Feasibility and impact 15 | AED 43,300 of each AED 94,160 pilot episode goes to local young people, judges and suppliers. | [Who gains](#who-in-al-dhafra-gains) | ⚠️ Planned. Nothing paid yet. |
-| What is new | Novelty 25 / 15 | Seven emirate teams, one season, across Al Dhafra's own festivals. We credit what came first. | [What already exists](#what-already-exists-and-how-we-differ) | ✅ |
-| It can last | Sustainability 20 / Feasibility 15 | Pilot first, then a season. Plan B if money does not come. A priced smallest test. | [Cost and who pays](#cost-and-who-pays) | ⚠️ No funding or host agreed yet |
-| A local partner | Bonus 10 | Three cafes agreed in writing on social media. Messages to a Liwa date business and the Al Dhafra Youth Council. | [Partnerships](#partnerships) | ⚠️ Written yes received. Screenshots being added. |
-
-## Try it in three minutes
+## Try it in five minutes
 
 1. Open the [leaderboard](https://dhafra7.com/table) and the [broadcast view](https://dhafra7.com/overlay) side by side.
-2. On a phone, open the [judge screen](https://dhafra7.com/judge). PIN `1111` (The Well Run).
-3. Enter a time for each team. Press Publish. Both screens update within seconds.
+2. On a phone, open the [judge screen](https://dhafra7.com/judge) and sign in with PIN `1111` (The Well Run).
+3. Enter a time for each team and press **Publish to leaderboard**. Both screens update within a few seconds, and the server works out ranks and points.
 
-Every other role, with its PIN, is on **[dhafra7.com/judges](https://dhafra7.com/judges)**.
+**Save draft** keeps a result off the board until it is ready. Once a result is final, **Publish changes** corrects it.
+
+**Every role.** [dhafra7.com/judges](https://dhafra7.com/judges) opens each screen with its PIN:
 
 | Role | Page | PIN or code |
 | --- | --- | --- |
-| Judge | [/judge](https://dhafra7.com/judge) | `1111`, `2222`, `3333` |
-| Fan: predict and watch two simulated episodes | [/experience](https://dhafra7.com/experience) | none |
-| Partner cafe: check a fan pass | [/cafe](https://dhafra7.com/cafe) | `4401` |
-| Young person: course, shift, check-in | [/crew](https://dhafra7.com/crew) | check-in code `GATE18` |
-| Resident: apply to a team | [/join](https://dhafra7.com/join) | none |
-| Organiser (look only, contacts hidden) | [/organiser](https://dhafra7.com/organiser) | `0000` |
+| **Judge** | [/judge](https://dhafra7.com/judge) | `1111` The Well Run, `2222` Raise the Arish, `3333` Firepit Machboos |
+| **Fan**: pick a team for a free fan pass, predict the winners, watch simulated rounds in Liwa and Dalma | [/experience](https://dhafra7.com/experience) | none |
+| **Partner cafe**: check a fan pass | [/cafe](https://dhafra7.com/cafe) | `4401` |
+| **Young person**: join the crew, take the course, book a shift, check in | [/crew](https://dhafra7.com/crew) | check-in code `GATE18` |
+| **Resident**: apply to your emirate's team, in English or Arabic | [/join](https://dhafra7.com/join) | none |
+| **Organiser**: the season book, read only, contacts hidden | [/organiser](https://dhafra7.com/organiser) | `0000` |
+
+Round 1 is a shared sandbox: what you publish appears for everyone, and you may see an earlier visitor's scores.
 
 ## The problem
 
-| Fact | Number | Source |
-| --- | --- | --- |
-| Visits to Liwa International Festival, 12 Dec 2025 to 3 Jan 2026 (23 days) | over 700,000 | [Abu Dhabi Media Office](https://www.mediaoffice.abudhabi/en/arts-culture/liwa-international-festival-2026-liwa-2026-highlights-al-dhafra-region-as-leading-winter-tourism-destination-in-abu-dhabi/) |
-| Guests in Al Dhafra's hotels, all of 2025 | 147,900 | [Abu Dhabi Media Office](https://www.mediaoffice.abudhabi/en/tourism/abu-dhabis-culture-and-tourism-sectors-delivered-strong-growth-in-2025-with-26m-visitors/) |
-| Share of UAE residents' local trip spending that went to Dubai, Eid Al Adha 2025 | 70% | [Visa, via Economy Middle East](https://economymiddleeast.com/news/uae-residents-favor-local-luxury-as-domestic-trips-surge-with-dubai-capturing-70-percent-of-spending-visa) |
+Al Dhafra draws large crowds, in short bursts, at festivals spread across different towns and months:
 
-The [Tatweer brief](https://tatweerhackathon.com/hackathon) says it plainly: "Most of the value of those visits leaves when the visitors do."
+- **More than 700,000 visitors** came to Liwa International Festival 2026 over 23 days, from 12 December 2025 to 3 January 2026 ([Abu Dhabi Media Office, 20 Feb 2026](https://www.mediaoffice.abudhabi/en/arts-culture/liwa-international-festival-2026-liwa-2026-highlights-al-dhafra-region-as-leading-winter-tourism-destination-in-abu-dhabi/)). This year's edition runs from 11 December 2026 to 2 January 2027 ([Abu Dhabi Media Office, 18 Oct 2026](https://www.mediaoffice.abudhabi/en/arts-culture/under-the-patronage-of-hamdan-bin-zayed-liwa-international-festival-2027-liwa-2027-to-take-place-in-al-dhafra-region/)).
+- **147,900 overnight guests** stayed in Al Dhafra Region in all of 2025 ([Abu Dhabi Media Office](https://www.mediaoffice.abudhabi/en/tourism/abu-dhabis-culture-and-tourism-sectors-delivered-strong-growth-in-2025-with-26m-visitors/)).
+- **About 80,000 visitors** came to the 22nd Liwa Dates Festival over 10 days in July 2026, with 97 outlets in its Rutab Market and 68 stalls in its Heritage Souq ([Abu Dhabi Media Office, 26 Jul 2026](https://www.mediaoffice.abudhabi/en/arts-culture/22nd-liwa-dates-festival-attracts-record-breaking-participation-and-visitor-numbers/)).
+- **Residents' domestic travel spending rose 68%** over Eid Al Adha 2025 on the year before, and Dubai took 70% of it ([Visa data, via Economy Middle East, 30 Jun 2025](https://economymiddleeast.com/news/uae-residents-favor-local-luxury-as-domestic-trips-surge-with-dubai-capturing-70-percent-of-spending-visa)).
+- **Abu Dhabi to Liwa takes 1 hour 20 minutes by train** since Etihad Rail opened its Madinat Zayed and Liwa stops on 30 November 2026, with fares from AED 59 ([Gulf News, 30 Nov 2026](https://gulfnews.com/uae/transport/etihad-rail-liwa-madinat-zayed-ticket-prices-train-times-1.500765486)). Eight trains a day run during the Liwa festival ([Khaleej Times, 6 Dec 2026](https://www.khaleejtimes.com/uae/transport/etihad-rail-8-daily-train-trips-liwa-festival-abu-dhabi)).
 
-**Limits.** Festival visits and hotel guests measure different things. One person can visit many times. Many visitors camp. No public source gives spending per festival visitor. Our pilot must measure it. Sources checked 18 to 19 Dec 2026.
+Festival visits and overnight guests count different things: one person can visit many times, and many visitors camp. Public figures count each festival's visitors. None count how many come back for the next one, or what they spend locally. **Dhafra7 is built to create that second trip, and to count it.** A resident who follows their emirate's team from one Al Dhafra festival to the next comes back, and the people who run each round earn from it.
 
 ## Who in Al Dhafra gains
 
-Figures for one pilot episode, from our [pilot budget](evidence/sustainability/pilot-budget). Nothing has been paid yet.
-
-| Who | What they gain | How much, per episode | Proof today |
+| Who | What they gain | Per pilot episode (estimate) | On the site today |
 | --- | --- | --- | --- |
-| Young people from Al Dhafra, 16 to 30 | 40 paid shifts of 5 hours, at AED 60 an hour | AED 12,000 | ⚠️ Sign-up, course, booking and check-in are built. Pay is simulated. |
-| Young people from Al Dhafra | A paid course, up to 40 people | AED 6,000 | ⚠️ Course and mini tests are built |
-| Local masters who judge | 3 paid judging days | AED 6,000 | ⚠️ Judge screen is built. No judge recruited yet. |
-| Local suppliers | Well and lane, palm fronds, firepits, market tokens | AED 19,300 | ❌ No quote yet |
-| Partner cafes and shops | Fan pass holders visit. The cafe picks and pays for its own offer. | Not known. Counted per scan. | ⚠️ Cafe screen is built. Real and test visits are kept apart. |
-| **Total paid to local people** | | **AED 43,300 of AED 94,160** | |
+| Young people from Al Dhafra, 16 to 30 | Paid shifts after a short paid course, and a record of hours worked | **AED 18,000**: 40 five-hour shifts at AED 60 an hour, and the course for up to 40 people | Sign-up with a guardian's consent under 18, short lessons with quizzes, shift booking, check-in with the shift lead's code, hours and pay record |
+| Local experts: race marshals, palm-frond builders, cooks | Setting and judging the challenge in their own craft | **AED 6,000**: three judges at AED 2,000 a day | Judge phone screen: save a draft, publish, correct a final result |
+| Local suppliers | Building the well and lane, palm-frond frames, firepits, market tokens | **AED 19,300** | In the pilot budget |
+| Cafes and shops in the host town | Fans of all seven teams visiting with a pass, and a count of those visits | Each cafe funds its own offer | Cafe screen: check a pass, log the visit with bill total and first visit |
+| Host festivals | Visitors who follow a team on to the next festival | | Leaderboard and broadcast view for a screen at the festival ground |
+| **Paid to people and suppliers in Al Dhafra** | | **AED 43,300 of AED 94,160 (46%)** | |
 
-Visitors gain a team to follow and a reason to come back. We do not count visitor spending as impact until a pilot measures it.
+**Residents of all seven emirates** compete and follow as fans, and they make the return trip. Anyone aged 18 or over applies to their emirate's team at [/join](https://dhafra7.com/join), in English or Arabic, and an organiser shortlists and announces a team of up to five, captain included.
+
+## Tested by real people
+
+All records are listed in [evidence/README.md](evidence/README.md).
+
+- **Two outside testers, 15 Dec 2026.** Each used the live site on their own phone. A student applied to a team and checked the status. A working professional with family in Al Dhafra joined the crew, took the course, booked a shift and checked in. Both finished in about 10 minutes, rated ease and excitement 4 of 5, and said they would use it and would travel to Al Dhafra for it ([findings](docs/TESTER_FEEDBACK.md), [screen recordings](docs/evidence/tester-videos.md)).
+- **Both gaps fixed.** The applicant asked how people are selected and when they hear back, and the crew tester was unsure where the check-in code comes from. Applicants now see the selection steps and when they hear back, and crew see that the shift lead gives the code ([a415448](https://github.com/dhafra7/dhafra7/commit/a415448)).
+- **70 of 70 scoring checks** passed on 19 Dec 2026, covering scoring, ties, invalid scores, PIN checks, the fan pass and the prediction game ([results](evidence/testing/test-results/scoring-tests.md)). The first run caught two defects, both fixed: a judge's typo or an unknown team was silently dropped instead of rejected.
+- **93 of 93 smoke checks** passed the same day, across applications, judging, ties, the leaderboard, the crew flow, feedback and the organiser book.
+- **A bilingual survey** for UAE residents, young people in Al Dhafra and local sellers runs at [dhafra7.com/survey](https://dhafra7.com/survey/) ([code](survey)).
+
+## Partners and outreach
+
+- **Three cafes said yes.** On 18 Dec 2026, 911 Cafe, Trove Sweets and Maison Aliza agreed in writing, on social media, to offer fan pass holders a treat. All three are already listed on the live fan pass, each with its own login to the cafe screen ([confirmations](evidence/partnerships/redacted-cafe-confirmations), screenshots being added).
+- **The Federal Youth Authority** replied to our email and referred us to the head of the Al Dhafra Youth Council, inviting direct contact to discuss cooperation.
+- **A Liwa date business** passed our request for a management or marketing contact to a colleague, and said it will follow up.
+
+Screenshots of the outreach: [docs/evidence/outreach-evidence](docs/evidence/outreach-evidence).
 
 ## What already exists, and how we differ
 
-| What exists | Who runs it | What it does well | What Dhafra7 adds |
-| --- | --- | --- | --- |
-| [Al Dhafra Grand Kingfish Championship](https://www.rrcdr.gov.ae/en/Media-Centre/News/News_498) | Abu Dhabi Heritage Authority | A season champion on points over three Al Dhafra stages: Al Sila, Al Mugheirah and the finale. It shows season points already work here. | One sport and single anglers. We use teams from each emirate, a different skill at each stop, and a fan table. |
-| [Emirates Villages Run Series](https://emiratesvillagesrunseries.ae/about) | Emirates Council for Balanced Development | Races in all seven emirates, with village heritage and farmers' markets | It moves across the UAE. We bring all seven emirates to one region, and keep the hosts local. |
-| [Emirates Villages Games](https://www.mediaoffice.abudhabi/en/sport/emirates-council-for-balanced-development-launches-emirates-villages-games-transforming-traditional-emirati-skills-into-sporting-challenges/) | Emirates Council for Balanced Development | Heritage skills turned into sport challenges | One event. Teams are not emirates. No season. |
-| [Freij Al Dhafra](https://github.com/ashrafismailco-lgtm/freij-dhafra) | Another Track 2 team | Phone heritage games with a live ranking | The contest lasts one session in one room. Ours lasts a season, across real festivals. |
-| [AWDA festival passport](https://github.com/maazkhan-spec/awda-festival-passport) | Another Track 2 team | Stall stamps and reorder rewards | It rewards shopping. Our fan pass is a side benefit of following a team. |
-| [Official Liwa festival app](https://play.google.com/store/apps/details?hl=en-US&id=com.liwa.app) | Festival organisers | Planning, camping and dining | Discovery, not a competition. |
+No event we found combines the same seven emirate teams across several existing Al Dhafra festivals, a different local skill judged by people from the host town at each stop, one season table, paid crew shifts for young people from the region, and a fan pass that counts who comes back. Each part has a precedent:
 
-**What is new** is the mix. Seven permanent emirate teams. One season table across Al Dhafra's existing festivals. Local judges, paid local crew and local suppliers in the rules. We found no initiative with all of these. We do not claim a world first.
-
-## Changes since Milestone 3
-
-Milestone 3 closed on 15 Dec 2026 at 23:59 UAE time. Times below are UAE time.
-
-| Date | What changed | Commit |
+| Precedent | What it does | What Dhafra7 does differently |
 | --- | --- | --- |
-| 17 Dec | Homepage frames the championship against the Liwa dunes | [10f8d09](https://github.com/dhafra7/dhafra7/commit/10f8d09) |
-| 18 Dec | A judge's typo was silently dropped. Now the whole entry is rejected and the team is named. Found by our tests. | [b0d2c7f](https://github.com/dhafra7/dhafra7/commit/b0d2c7f) |
-| 18 Dec | Free fan pass, partner cafe screen, fan pass counts for the organiser | [8ee590d](https://github.com/dhafra7/dhafra7/commit/8ee590d) |
-| 18 Dec | Experience: predict, then watch two simulated episodes, Liwa then Dalma, on one season table | [7bc6eef](https://github.com/dhafra7/dhafra7/commit/7bc6eef), [a242f1f](https://github.com/dhafra7/dhafra7/commit/a242f1f), [83bd9cb](https://github.com/dhafra7/dhafra7/commit/83bd9cb) |
-| 18 Dec | Automated scoring, fan pass and prediction tests. Evidence folder. | [02a0537](https://github.com/dhafra7/dhafra7/commit/02a0537) |
-| 18 Dec | Survey asks about gender and spending at local stalls | [02da515](https://github.com/dhafra7/dhafra7/commit/02da515) |
-| 18 Dec | Challenge photos replaced with licensed ones | [e9b6d92](https://github.com/dhafra7/dhafra7/commit/e9b6d92) |
-| 19 Dec | API runs next to the database, so pages load faster | [cb1294b](https://github.com/dhafra7/dhafra7/commit/cb1294b) |
-| 19 Dec | **Tester 1:** applicants now see how selection works and when they hear back. **Tester 2:** crew now see where the check-in code comes from. | [a415448](https://github.com/dhafra7/dhafra7/commit/a415448) |
-| 19 Dec | Judges page. Look-only organiser PIN that hides testers' contacts. | [a415448](https://github.com/dhafra7/dhafra7/commit/a415448) |
-| 19 Dec | Homepage states the problem with sources. Experience ends on who in Al Dhafra gains. Test shifts pay the budget's AED 60 an hour. | [a9e2297](https://github.com/dhafra7/dhafra7/commit/a9e2297) |
+| **Emirati Endurance Pentathlon**, Dubai, 25 Nov 2011 ([Gulf News](https://gulfnews.com/sport/motorsport/unique-pentathalon-held-for-national-day-1.933204), [Dubai Chronicle](https://www.dubaichronicle.com/2011/11/28/dubai-first-emirati-endurance-pentathlon-attracts-over-5000-spectators/)) | Seven teams of five in five traditional sports, for one day at Dubai Creek Park, before over 5,000 spectators | A season, not one day: one team per emirate, rounds inside Al Dhafra's festivals, points carried from round to round |
+| **Al Dhafra Grand Kingfish Championship**, Abu Dhabi Heritage Authority ([Al Dhafra Region Ruler's Representative Court, 6 Apr 2024](https://www.rrcdr.gov.ae/en/Media-Centre/News/News_498)) | Its fifth edition added a Champion of the Season, on points over three stages: Al Sila, Al Mugheirah and the Al Dhafra finale | Shows a points season across Al Dhafra towns works for one sport. Dhafra7 changes the skill at every stop and keeps the same seven emirate teams. |
+| **Emirates Villages Games**, Emirates Council for Balanced Development ([Abu Dhabi Media Office, 14 Dec 2026](https://www.mediaoffice.abudhabi/en/sport/emirates-council-for-balanced-development-launches-emirates-villages-games-transforming-traditional-emirati-skills-into-sporting-challenges/)) | 23 and 24 January 2027 in Al Shuwaib, Al Ain. About 100 teams of four in seven challenges inspired by traditional daily life. | Closest in spirit, but one event in one place, with teams from universities, companies and communities. Dhafra7 has seven fixed emirate teams across Al Dhafra festivals, judged by each host town. |
+| **Emirates Villages Run Series** ([about](https://emiratesvillagesrunseries.ae/about)) | Seven races in seven villages, one in each emirate | The series travels to every emirate. Dhafra7 brings all seven emirates to one region. |
+| **Dubai Games, Battle of the Cities** ([Dubai Media Office, 14 Feb 2026](https://mediaoffice.ae/en/news/2026/february/14-02/dubai-games-concludes-cities)) | 56 city teams from around the world, scored on performance and time | One event in Dubai, with city teams rather than resident teams from each emirate |
+| **Festival and city passports**, such as Abu Dhabi's Little Do's Passport ([Visit Abu Dhabi](https://visitabudhabi.ae/en/plan-your-trip/article-hub/abu-dhabi-little-dos)) | Children collect stamps at attractions, and five unlock a reward | Dhafra7's fan pass follows a team, and shows which fans come back at the next festival |
+| **Falak Al Namoos app**, Abu Dhabi Heritage Authority ([Abu Dhabi Media Office](https://www.mediaoffice.abudhabi/en/topic/falak-al-namoos/)) | Registration, rules, schedules and results for heritage competitions | Dhafra7 adds the season table across festivals, crew shifts and the fan pass. Its judging and leaderboard could run alongside. |
 
-## Testable claims
+## A first pilot: cost and who pays
 
-We wrote these on 19 Dec 2026, before any pilot. The targets are our own choice. Results stay "not yet tested" until we have them.
-
-| # | Claim | How we test it | We are wrong if | Result |
-| --- | --- | --- | --- | --- |
-| 1 | A new judge can score without help | A first-time tester judges one challenge on their own phone | They cannot publish alone within 3 minutes, or the second screen takes over 10 seconds | Automated: ✅ updates in seconds. Human judge: not yet tested. |
-| 2 | Cafe staff can use the fan pass at the counter | Staff at a partner cafe check a pass, with no coaching | They need help, or it takes over 1 minute | Not yet tested |
-| 3 | Young people in Al Dhafra want the shifts | Open crew sign-up for 4 weeks before a pilot | Fewer than 40 sign up, or fewer than half finish the course | Not yet tested |
-| 4 | Fans come back for a second stop | Fan passes made at episode 1, then scanned at episode 2 | Fewer than 1 in 5 episode 1 pass holders are scanned at episode 2 | Not yet tested |
-| 5 | Most of the money stays local | Payments recorded during a pilot | Under 40% of the pilot spend goes to Al Dhafra people and suppliers. Our plan is 46%. | Not yet tested |
-
-## Cost and who pays
-
-**Stage 0, today:** the website and tests. Built on free tiers and team time.
-**Stage 1:** one pilot episode inside a host festival. **About AED 94,160.** Every line is an estimate. Full table: [pilot budget](evidence/sustainability/pilot-budget).
-**Stage 2:** a seven-stop season, only after the pilot works.
+- **Today.** The site and its tests run on free hosting tiers, with applications, judging, the leaderboard, the crew and the fan pass in place.
+- **Pilot.** One episode inside one host festival, about AED 94,160.
+- **Season.** Seven stops, once the pilot works.
 
 | Pilot line | AED | Basis |
 | --- | --- | --- |
@@ -132,76 +116,83 @@ We wrote these on 19 Dec 2026, before any pilot. The targets are our own choice.
 | Contingency, 10% | 8,560 | Standard |
 | **Total** | **94,160** | |
 
-**Money committed today: AED 0.** The host festival lends shade and seats in this plan. That is not agreed. **Not costed yet:** accommodation, boats to Dalma, kit storage, food-safety checks, sponsor branding.
+The plan assumes the host festival lends shade and seats. The total leaves out accommodation, boats to Dalma, kit storage, food-safety checks and sponsor branding.
 
-**Smallest real test.** One challenge, one venue, one operator. We price it with real quotes in [smallest-test](evidence/sustainability/smallest-test).
+- **Smaller fallback.** One challenge at an existing event with lent equipment, about AED 4,900 plus AED 1,000 per team, before venue, first aid and insurance ([smallest test](evidence/sustainability/smallest-test)). Partner cafes fund their own offers either way.
+- **Funders to approach.** The bodies that run the closest events: the Emirates Council for Balanced Development (Emirates Villages Games) and the Abu Dhabi Heritage Authority (Al Dhafra Grand Kingfish Championship). Who runs each part: [operating plan](evidence/sustainability/funding-and-operating-plan).
+- **Next steps.** A host festival's approval, funding and permits, then recruiting judges, crew and teams.
 
-**Plan B.** If funding does not come, we run one challenge at an existing event with lent kit. Partner cafes keep funding their own offers. We do not commit to a season without money. Details: [funding and operating plan](evidence/sustainability/funding-and-operating-plan).
+**What a pilot must show.** Targets set on 19 Dec 2026, in advance:
 
-**Who we ask, in order:** Emirates Council for Balanced Development, Abu Dhabi Heritage Authority, Al Dhafra Youth Council. They already fund similar events. None has agreed to anything.
-
-## Partnerships
-
-| Partner | What happened | Proof | Status |
-| --- | --- | --- | --- |
-| A Liwa date business | We sent a message about a pilot | [Screenshots](docs/evidence/outreach-evidence) | Asked |
-| Al Dhafra Youth Council | We sent a message about youth crew | [Screenshots](docs/evidence/outreach-evidence) | Asked |
-| 911 Cafe, Trove Sweets, Maison Aliza | Agreed in writing, on social media, to offer a fan pass treat (18 Dec) | Screenshots, contacts hidden, being added to [evidence/partnerships](evidence/partnerships/redacted-cafe-confirmations) | ⚠️ Agreed. Offers and towns to be confirmed. |
-
-A friendly reply is not a partnership. We add a partner as confirmed only with a written yes in [evidence/partnerships](evidence/partnerships).
-
-## Testers
-
-Two outside testers used the live site on their own phones on 15 Dec 2026. One applied to a team. One joined the youth crew. Both finished in 10 minutes and rated ease 4 of 5. Each pointed out one gap. We fixed both. Details, quotes and fixes: [docs/TESTER_FEEDBACK.md](docs/TESTER_FEEDBACK.md).
+| What we measure | How | Target |
+| --- | --- | --- |
+| A new judge scores alone | A first-time judge publishes one challenge on their own phone | **Within 3 minutes**, no help, second screen updated within 10 seconds |
+| Cafe staff use the pass | Staff at a partner cafe check a pass, with no coaching | **Under 1 minute**, no help |
+| Young people want the shifts | Crew sign-up open 4 weeks before the pilot, then hours worked and paid | **At least 40 sign-ups**, and at least half finish the course |
+| Fans come back | Passes made at episode 1, checked again at episode 2, real cafe visits counted apart from tests | **1 in 5** episode 1 pass holders seen at episode 2 |
+| The money stays local | Payments recorded during the pilot | **At least 40%** of spend to Al Dhafra people and suppliers (plan: 46%) |
 
 ## How scoring works
 
-Each challenge ranks the seven teams. First earns 7 points, last earns 1. Ties share rank and points. The leaderboard sums all published challenges. The tie-break is first places, then second places. Judges correct a result by publishing again.
+Each challenge ranks the seven teams: first earns 7 points, last earns 1. Ties share rank and points. The leaderboard sums all published challenges, and breaks ties on first places, then second places.
 
-A challenge is scored by `time` (lower wins), `points` (higher wins) or `rank` (the judge enters places). Rounds and challenges are data in `lib/seed.ts`.
+A challenge is scored by `time` (lower wins), `points` (higher wins) or `rank` (the judge enters places). Round 1 and its challenges are data in `lib/seed.ts`; the season calendar is in `lib/content.ts`.
 
 ## Run it locally
 
 ```bash
-git clone https://github.com/dhafra7/dhafra7.git
-cd dhafra7
-npm install
-npm run build && npm start -- -p 3007
+git clone https://github.com/dhafra7/dhafra7.git && cd dhafra7
+npm install && npm run dev
 ```
 
-Open http://localhost:3007. With no database set, the app keeps everything in memory.
+Open http://localhost:3000. With no database configured, data lives in memory and resets when the server stops.
 
-Tests, with the server running:
+**Tests** reset the simulated round, so run them against a local production build, never the live site:
 
 ```bash
-BASE_URL=http://localhost:3007 python3 scripts/smoke-test.py
+npm run build && npm start -- -p 3007
+# in a second terminal
 BASE_URL=http://localhost:3007 python3 scripts/scoring-tests.py evidence/testing/test-results/scoring-tests.md
+BASE_URL=http://localhost:3007 python3 scripts/smoke-test.py
 ```
 
-To deploy: create a Supabase project, run `supabase/schema.sql`, and deploy on Vercel with `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`. Set `ORGANISER_PIN`, `ORGANISER_DEMO_PIN` and the `JUDGE_PIN_*` variables to replace the demo PINs.
+Browser checks need `pip install playwright`. The survey has its own tests: `cd survey && npm install && npm test && npm run test:e2e`.
+
+**Deploy.** Run `supabase/schema.sql` on a Supabase project, then deploy on Vercel with the variables in [.env.example](.env.example). Set any PIN overrides, including `ORGANISER_DEMO_PIN` and `CAFE_PIN_1` to `CAFE_PIN_5`, before the first request, because the app stores PINs when it first seeds the database.
 
 ## Repository map
 
 ```
 app/                 Pages and API routes (Next.js App Router)
-  judges/            One page for judges: every screen, PINs, live counts
+  page.tsx           Homepage
+  judges/            Every screen with its PIN, and live counts
+  season/ visit/ about/ contact/
   join/ register/    Applications and team selection
   judge/             Judge phone screen
   table/ overlay/    Leaderboard and broadcast view
   crew/              Crew sign-up, course, shifts, check-in
   organiser/         Organiser season book
-  experience/        Simulated two-episode season, ending on who gains
+  experience/        Simulated two-episode season: predict, then watch Liwa and Dalma
   fan/ cafe/         Fan pass and the partner cafe screen
-lib/                 Data model, scoring, seed data, pilot figures (impact.ts)
-evidence/            Evidence for judges
+  feedback/          Tester feedback form
+  api/               JSON endpoints
+components/          Shared UI
+lib/                 Data model, scoring, seed data, crew course, pilot figures, store
+supabase/schema.sql  The one table the app needs
+scripts/             Smoke test and scoring tests
+evidence/            Testers, tests, outreach, simulated season, pilot cost and operating plan
 survey/              The community survey (separate app)
-docs/                Simulation statement, tester feedback, AI disclosure
+docs/                Simulation statement, tester scripts and feedback, outreach screenshots, design reference, credits, AI disclosure
 ```
 
-Next.js 15, React 19, TypeScript, one Postgres table on Supabase, hosted on Vercel.
+## Stack
+
+Next.js 15, React 19 and TypeScript, one Postgres table on Supabase, hosted on Vercel. The survey is a separate Vite app that saves answers to a Google Sheet.
 
 ## Team and AI use
 
-Three team members made every commit. How we used AI tools: [docs/AI_DISCLOSURE.md](docs/AI_DISCLOSURE.md).
+Built by Aleksandr ([theParitet](https://github.com/theParitet)), Liyan ([Liyan-Z](https://github.com/Liyan-Z)) and Fatima ([fatimasameer20047-lab](https://github.com/fatimasameer20047-lab)), who made every commit. How we used AI tools: [docs/AI_DISCLOSURE.md](docs/AI_DISCLOSURE.md).
+
+## Licence
 
 Code under the [MIT licence](LICENSE). The concept, name and content belong to the team.
