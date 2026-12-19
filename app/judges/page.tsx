@@ -211,7 +211,7 @@ export default async function JudgesPage() {
             <h3>Done and working</h3>
             <ul>
               <li>Every role on this site works, with a real database.</li>
-              <li>Outside testers used it in five sessions on their own phones.</li>
+              <li>Five outside testers used it on their own phones.</li>
               <li>Three local cafes agreed in writing to join: 911 Cafe, Trove Sweets, Maison Aliza.</li>
               <li>A written tent quote for Liwa: AED 23,100.</li>
               <li>A costed budget for the first round.</li>

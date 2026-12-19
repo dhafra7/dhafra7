@@ -1,6 +1,6 @@
 # Tester feedback
 
-Outside testers used the live site, https://dhafra7.com, in two rounds: two sessions on 15 Dec 2026 and three on 19 Dec 2026.
+Five outside testers used the live site, https://dhafra7.com, in two rounds: two on 15 Dec 2026 and three on 19 Dec 2026.
 Testers gave a role, not a name. Times are what testers reported in the form.
 
 ## Milestone 3: 15 Dec 2026
@@ -49,7 +49,7 @@ Testers gave a role, not a name.
 
 ## Second round: 19 Dec 2026
 
-Three more sessions on 19 Dec 2026, each on the tester's own phone, with the same scripts and form.
+Three more testers on 19 Dec 2026, each on the tester's own phone, with the same scripts and form.
 Raw answers: [`tester-feedback-2026-12-19.json`](../evidence/testing/anonymised-tester-feedback/tester-feedback-2026-12-19.json).
 One record in that file, FB-LZL2, says "test" in every field. It was a check of the form, so it is not counted.
 No tester in this round gave a sentence to quote, so their answers below are paraphrased.
@@ -93,7 +93,7 @@ No tester in this round gave a sentence to quote, so their answers below are par
 
 ### What the screen recordings show
 
-Testers sent five recordings of these sessions. They show the screen only and have no sound. They are kept private and are not linked here.
+Testers sent five recordings of their runs. They show the screen only and have no sound. They are kept private and are not linked here.
 
 - **Judge.** Signed in with a PIN, typed one time for all seven teams and published. The leaderboard and the big-screen view updated within seconds, with all tied teams on the same points. After one team's time was changed and published again, that team dropped to last.
 - **Fan, two runs.** Each run took about four minutes. After Next challenge, the screen still showed the bottom of the replay, and the tester scrolled up by hand to find the new challenge. It happened in both runs.
@@ -102,7 +102,7 @@ Testers sent five recordings of these sessions. They show the screen only and ha
 
 ## Learnings across all testers
 
-1. All five sessions finished their script. Reported times were 3 to 10 minutes; the judge gave none.
+1. All five testers finished their script. Reported times were 3 to 10 minutes; the judge gave none.
 2. Ease was 4 or 5 of 5 every time. Excitement was 3 to 5; the fan and the second applicant gave 5.
 3. Four of five said they would travel to Al Dhafra for it; the judge said maybe.
 4. Nothing broke. Each problem was a next step that was not obvious: when applicants hear back, where the check-in code comes from, what unit a judge types, whether a button worked.
