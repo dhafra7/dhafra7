@@ -1,4 +1,7 @@
-<img src="docs/readme/banner.jpg" alt="Dhafra7: Al Dhafra Championship" width="100%">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/banner-dark.svg">
+  <img src="docs/readme/banner-light.svg" alt="Dhafra7: Al Dhafra Championship, season 2026-27" width="100%">
+</picture>
 
 **Seven teams of UAE residents, one per emirate, compete in challenges staged inside the festivals Al Dhafra already holds.** One season table carries the points from one festival town to the next, so a fan who backs their emirate's team in Liwa has a reason to come back for the next round. Local experts set and judge each challenge, and young people from Al Dhafra work the rounds as paid crew.
 
