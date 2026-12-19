@@ -96,9 +96,10 @@ Milestone 3 closed on 15 Dec 2026 at 23:59 UAE time. Times below are UAE time.
 | 18 Dec | Automated scoring, fan pass and prediction tests. Evidence folder. | [02a0537](https://github.com/dhafra7/dhafra7/commit/02a0537) |
 | 18 Dec | Survey asks about gender and spending at local stalls | [02da515](https://github.com/dhafra7/dhafra7/commit/02da515) |
 | 18 Dec | Challenge photos replaced with licensed ones | [e9b6d92](https://github.com/dhafra7/dhafra7/commit/e9b6d92) |
-| 19 Dec | **Tester 1:** applicants now see how selection works and when they hear back. **Tester 2:** crew now see where the check-in code comes from. | [35a5950](https://github.com/dhafra7/dhafra7/commit/35a5950) |
-| 19 Dec | Judges page. Look-only organiser PIN that hides testers' contacts. | [35a5950](https://github.com/dhafra7/dhafra7/commit/35a5950) |
-| 19 Dec | Homepage states the problem with sources. Experience ends on who in Al Dhafra gains. Test shifts pay the budget's AED 60 an hour. | [ce2a06f](https://github.com/dhafra7/dhafra7/commit/ce2a06f) |
+| 19 Dec | API runs next to the database, so pages load faster | [cb1294b](https://github.com/dhafra7/dhafra7/commit/cb1294b) |
+| 19 Dec | **Tester 1:** applicants now see how selection works and when they hear back. **Tester 2:** crew now see where the check-in code comes from. | [a415448](https://github.com/dhafra7/dhafra7/commit/a415448) |
+| 19 Dec | Judges page. Look-only organiser PIN that hides testers' contacts. | [a415448](https://github.com/dhafra7/dhafra7/commit/a415448) |
+| 19 Dec | Homepage states the problem with sources. Experience ends on who in Al Dhafra gains. Test shifts pay the budget's AED 60 an hour. | [a9e2297](https://github.com/dhafra7/dhafra7/commit/a9e2297) |
 
 ## Testable claims
 
