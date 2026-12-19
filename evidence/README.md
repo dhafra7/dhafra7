@@ -6,7 +6,7 @@ The records behind the claims in the [README](../README.md), as of 19 Dec 2026. 
 
 | Record | What it shows |
 | --- | --- |
-| [Tester feedback](testing/anonymised-tester-feedback) | Six outside testers on 15 and 19 Dec 2026, each on the tester's own phone: form answers, [findings](../docs/TESTER_FEEDBACK.md) and [screen recordings](testing/tester-videos.md) |
+| [Tester feedback](testing/anonymised-tester-feedback) | Eight outside testers on 15 and 19 Dec 2026, each on the tester's own phone: form answers, [findings](../docs/TESTER_FEEDBACK.md) and [screen recordings](testing/tester-videos.md) |
 | [Improvements made](testing/improvements-made) | Each problem a test found, what we changed, and the commit |
 | [Scoring tests](testing/test-results/scoring-tests.md) | 74 of 74 checks passed on 19 Dec 2026: scoring, ties, invalid scores, PIN checks, the fan pass and the prediction game |
 | [First scoring run](testing/test-results/scoring-tests-run1-before-fix.md) | The run that caught two defects, both since fixed |
