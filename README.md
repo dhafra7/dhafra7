@@ -74,6 +74,34 @@ Al Dhafra draws large crowds, in short bursts, at festivals spread across differ
 
 Festival visits and overnight guests count different things (one person can visit many times, and many visitors camp), and neither counts who comes back for the next festival or what they spend locally. **Dhafra7 creates that return trip and measures it.** A resident who follows their emirate's team from one Al Dhafra festival to the next comes back, and the people who run each round earn from it.
 
+## Proof that people already compete in heritage events like this
+
+Dhafra7 does not need to invent demand. People already sign up, travel and compete in heritage and team events, many of them inside Al Dhafra. These numbers come from official sources.
+
+| Event | Where | What happened | Source |
+|---|---|---|---|
+| Al Dhafra Grand Kingfish Championship | Al Dhafra | **1,800 sailors in 327 boats** entered one fishing contest | [ADSC](https://adsc.ae/media-center/press-releases/1-800-sailors-in-327-boats-create-a-picturesque-scene-at-the-al-dhafra-grand-kingfish-championship) |
+| Al Sila Marine Festival | Al Sila, Al Dhafra | **42 heritage competitions** in one festival | [Abu Dhabi Media Office](https://www.mediaoffice.abudhabi/en/arts-culture/under-the-patronage-of-hamdan-bin-zayed-6th-al-sila-marine-festival-to-take-place-in-al-dhafra-region/) |
+| Liwa Dates Festival | Liwa | **465+ farmers** competed, **80,000 visitors** came | [Abu Dhabi Media Office](https://www.mediaoffice.abudhabi/en/arts-culture/22nd-liwa-dates-festival-attracts-record-breaking-participation-and-visitor-numbers/) |
+| Al Dhafra Festival | Madinat Zayed | **383 competition rounds** across 5 stages | [Abu Dhabi Media Office](https://www.mediaoffice.abudhabi/en/arts-culture/under-patronage-of-uae-president-20th-al-dhafra-festival-to-begin-october-27/) |
+| Liwa International Festival | Liwa | **700,000+ visits** in one season | [Abu Dhabi Media Office](https://www.mediaoffice.abudhabi/en/arts-culture/liwa-international-festival-2026-liwa-2026-highlights-al-dhafra-region-as-leading-winter-tourism-destination-in-abu-dhabi/) |
+| Youth Imprint (Al Dhafra Youth Council) | Liwa | **600+ young people and residents** took part | [Abu Dhabi Media Office](https://www.mediaoffice.abudhabi/en/community/al-dhafra-youth-council-launches-youth-imprint-initiative/) |
+| Emirates Villages Games | Al Ain | About **100 teams of 4** expected for 7 heritage challenges | [Abu Dhabi Media Office](https://www.mediaoffice.abudhabi/en/sport/emirates-council-for-balanced-development-launches-emirates-villages-games-transforming-traditional-emirati-skills-into-sporting-challenges/) |
+| HYROX (global fitness race) | Worldwide | **750,000+ entries** in 80 events in 2025: ordinary people pay to compete | [Infront](https://www.infront.sport/news/keeping-the-world-moving-exciting-growth-across-our-active-lifestyle-portfolio-in-2025) |
+
+### What this tells us
+
+1. **People already compete in Al Dhafra.** Fishers, farmers and youth sign up in the hundreds and thousands.
+2. **Heritage skills work as contests.** The UAE government is now turning them into team sport (Emirates Villages Games).
+3. **The crowds are already there.** Liwa alone gets 700,000+ visits. Dhafra7 rounds sit inside these festivals, so we don't have to build an audience from zero.
+4. **Teams keep fans coming back.** A study of sports fans found that team identity and past attendance explained **63%** of whether fans came again ([Trail et al.](https://journals.ku.edu/jams/article/view/5712)). Seven emirate teams give every visitor a team to follow.
+
+### What is missing today
+
+No event links these festivals into **one season**, with **seven emirate teams**, **local judges** and **paid Al Dhafra youth crew**. Each festival ends, and its visitors leave. Dhafra7 gives them a reason to return for the next round.
+
+*Honest note: these numbers show that the mechanism already works in the region. They do not prove that Dhafra7 itself will succeed. Only a pilot round can prove that.*
+
 ## Who in Al Dhafra gains
 
 | Who | What they gain | Per pilot episode (estimate) | On the site today |
