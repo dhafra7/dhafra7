@@ -18,6 +18,11 @@ interface Session {
 const KEEP = "dhafra7-judge";
 interface Kept { pin: string; challengeId?: string; values?: Record<string, string> }
 
+// The message shown in the bottom bar after a save. It stays mounted while closed so it can animate out;
+// a new id gives each message a fresh element, so screen readers announce it even when the text repeats.
+interface Note { id: number; kind: "success" | "error"; text: string; open: boolean }
+const NOTE_MS = 6000;
+
 // Judge's phone screen: PIN in, pick a challenge, type one number per team,
 // save a draft or publish. Designed for one thumb and bright sunlight.
 export default function JudgePage() {
@@ -26,7 +31,7 @@ export default function JudgePage() {
   const [challenge, setChallenge] = useState<Challenge | null>(null);
   const [values, setValues] = useState<Record<string, string>>({});
   const [error, setError] = useState<string | null>(null);
-  const [msg, setMsg] = useState<string | null>(null);
+  const [note, setNote] = useState<Note | null>(null);
   const [busy, setBusy] = useState(false);
   const [restoring, setRestoring] = useState(false);
   const pinInput = useRef<HTMLInputElement>(null);
@@ -43,6 +48,12 @@ export default function JudgePage() {
       setPin(pinInput.current.value);
     }
   }, []);
+
+  useEffect(() => {
+    if (note?.kind !== "success" || !note.open) return;
+    const t = setTimeout(() => setNote({ ...note, open: false }), NOTE_MS);
+    return () => clearTimeout(t);
+  }, [note]);
 
   useEffect(() => {
     if (!session) return;
@@ -71,7 +82,7 @@ export default function JudgePage() {
     setChallenge(null);
     setValues({});
     setPin("");
-    setMsg(null);
+    setNote(null);
     setError(null);
   }
 
@@ -84,15 +95,18 @@ export default function JudgePage() {
       v[t.id] = e ? String(e.raw) : "";
     }
     setValues({ ...v, ...typed });
-    setMsg(null);
+    setNote(null);
     setError(null);
+  }
+
+  function show(kind: Note["kind"], text: string) {
+    setNote((n) => ({ id: (n?.id ?? 0) + 1, kind, text, open: true }));
   }
 
   async function save(finalise: boolean) {
     if (!challenge || !session) return;
     setBusy(true);
-    setError(null);
-    setMsg(null);
+    setNote((n) => n && { ...n, open: false });
     const entries = Object.entries(values)
       .filter(([, v]) => v.trim() !== "")
       .map(([teamId, v]) => ({ teamId, raw: v.trim() }));
@@ -103,7 +117,7 @@ export default function JudgePage() {
       finalise,
     });
     setBusy(false);
-    if (!ok) return setError(data.error ?? "Could not save");
+    if (!ok) return show("error", data.error ?? "Could not save");
     setChallenge({ ...challenge, status: data.status as Challenge["status"] });
     setSession({
       ...session,
@@ -112,7 +126,8 @@ export default function JudgePage() {
         c.id === challenge.id ? { ...c, status: data.status as Challenge["status"] } : c,
       ),
     });
-    setMsg(
+    show(
+      "success",
       finalise
         ? "Published. The leaderboard has updated."
         : "Draft saved. Nobody else sees it yet. Press Publish to leaderboard when you are sure.",
@@ -233,14 +248,14 @@ export default function JudgePage() {
                   inputMode="decimal"
                   placeholder={placeholder}
                   value={values[t.id] ?? ""}
-                  onChange={(e) => setValues({ ...values, [t.id]: e.target.value })}
+                  onChange={(e) => {
+                    setValues({ ...values, [t.id]: e.target.value });
+                    if (note?.kind === "success" && note.open) setNote({ ...note, open: false });
+                  }}
                 />
               </div>
             ))}
           </div>
-
-          {error && <p className="error" role="alert">{error}</p>}
-          {msg && <p className="success" role="status">{msg}</p>}
 
           {/* Both buttons stay mounted so publishing can animate the bar from two buttons to one. */}
           <div
@@ -248,6 +263,12 @@ export default function JudgePage() {
             role="group"
             aria-label="Save or publish scores"
           >
+            <div className="judge-note" data-open={note?.open || undefined}>
+              <div className="judge-note-body">
+                <div role="status">{note?.kind === "success" && <p key={note.id} className="success">{note.text}</p>}</div>
+                <div role="alert">{note?.kind === "error" && <p key={note.id} className="error">{note.text}</p>}</div>
+              </div>
+            </div>
             <button
               type="button"
               className="btn secondary judge-draft"

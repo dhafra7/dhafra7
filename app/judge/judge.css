@@ -146,7 +146,44 @@
   visibility: hidden;
 }
 
+/* Save and publish messages open inside the bar, above the buttons, so they stay in view on phones. */
+.judge-page .judge-bar {
+  row-gap: 0;
+}
+
+.judge-page .judge-note {
+  flex: 1 0 100%;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.judge-page .judge-note[data-open] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+}
+
+.judge-page .judge-note-body {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.judge-page .judge-note :is(.success, .error) {
+  margin: 0 0 16px;
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  .judge-page .judge-note {
+    transition: opacity 120ms ease-out, grid-template-rows 240ms var(--ease) 80ms, visibility 0s 320ms;
+  }
+
+  .judge-page .judge-note[data-open] {
+    transition: grid-template-rows 280ms var(--ease), opacity 200ms ease-out 80ms, visibility 0s;
+  }
+
   .judge-page .judge-bar {
     --ease: cubic-bezier(.2, 0, 0, 1);
     transition: grid-template-columns 280ms var(--ease), column-gap 280ms var(--ease);
@@ -208,7 +245,15 @@
     display: grid;
     grid-template-columns: 6rem minmax(0, 1fr);
     align-items: stretch;
-    gap: 10px;
+    column-gap: 10px;
+  }
+
+  .judge-page .judge-note :is(.success, .error) {
+    margin-bottom: 12px;
+  }
+
+  .judge-page .judge-sheet:has(.judge-note[data-open]) .judge-score-input {
+    scroll-margin-block-end: 200px;
   }
 
   .judge-page .judge-bar.is-final {
