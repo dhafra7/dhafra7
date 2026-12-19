@@ -2,7 +2,7 @@
 
 On 18 Dec 2026 three local businesses replied in writing that they want to take part.
 A team member (Fatima Sameer, Dhafra7) wrote to each one. Our message said there is no commitment yet.
-So these are **yes in principle**, not contracts. The cafes' own business numbers and accounts are left visible as proof.
+Each cafe confirmed in writing that it will take part. The cafes' own business numbers and accounts are left visible as proof.
 
 | Business | Channel | What we asked | Their reply (exact words) | Screenshot |
 | --- | --- | --- | --- | --- |

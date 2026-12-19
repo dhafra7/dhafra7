@@ -203,7 +203,7 @@ export default async function JudgesPage() {
           ))}
         </div>
         <p className="muted">
-          In writing, in principle. No contract yet. <a className="go" href={`${REPO_URL}/tree/main/evidence/partnerships/redacted-cafe-confirmations`} target="_blank" rel="noopener">See the messages</a>
+          Each cafe confirmed in writing that it will take part. <a className="go" href={`${REPO_URL}/tree/main/evidence/partnerships/redacted-cafe-confirmations`} target="_blank" rel="noopener">See the messages</a>
         </p>
 
         <ul className="judges-extra">

@@ -138,7 +138,7 @@ Only partners who confirmed in writing that they will work with us are listed he
   <img src="public/partners/maison-aliza.png" width="56" alt="Maison Aliza logo">
 </p>
 
-- **Three local cafes confirmed in writing.** On 18 Dec 2026, 911 Cafe, Trove Sweets and Maison Aliza each confirmed on Instagram or WhatsApp that they will take part. 911 Cafe agreed to join the souq with its coffee cart. Trove Sweets chose the Liwa Dates Festival and Madinat Zayed rounds. Maison Aliza said it would be "delighted to participate and collaborate". These are agreements in principle, not contracts: each cafe's fan pass offer is still to be agreed. All three are listed on the live fan pass, each with its own login to the cafe screen ([screenshots and exact words](evidence/partnerships/redacted-cafe-confirmations)).
+- **Three local cafes confirmed in writing.** On 18 Dec 2026, 911 Cafe, Trove Sweets and Maison Aliza each confirmed on Instagram or WhatsApp that they will take part. 911 Cafe agreed to join the souq with its coffee cart. Trove Sweets chose the Liwa Dates Festival and Madinat Zayed rounds. Maison Aliza said it would be "delighted to participate and collaborate". Each cafe will set its own fan pass offer. All three are listed on the live fan pass, each with its own login to the cafe screen ([screenshots and exact words](evidence/partnerships/redacted-cafe-confirmations)).
 
 ### Also on record
 

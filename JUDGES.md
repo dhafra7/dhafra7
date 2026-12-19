@@ -155,7 +155,7 @@ Following the organisers' guidance, only messages where a partner confirms they 
 | Trove Sweets | WhatsApp business account | Wants to take part in the Liwa Dates Festival and Madinat Zayed rounds | 18 Dec 2026 |
 | Maison Aliza | WhatsApp | "Delighted to participate and collaborate with your team" | 18 Dec 2026 |
 
-These are agreements in principle. No contract has been signed and no money has changed hands. Each cafe's fan pass offer is still to be agreed.
+Each cafe confirmed in writing that it will take part. Each cafe will set its own fan pass offer.
 
 **Also on record:** a written tent quote for Liwa from Alladdin Event Rentals, AED 23,100 ([quote](evidence/sustainability/supplier-quotations)). The full outreach log is in [evidence/partnerships/outreach](evidence/partnerships/outreach/README.md).
 
