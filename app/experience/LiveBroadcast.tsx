@@ -24,10 +24,17 @@ export default function LiveBroadcast({ episode, results, events, teams, myEmira
   const [t, setT] = useState(0); // 0..1 within the challenge
   const [paused, setPaused] = useState(false);
   const raf = useRef(0);
+  const section = useRef<HTMLElement>(null);
   const ch = episode.challenges[idx];
   const result = results.find((r) => r.challengeId === ch.id)!;
   const teamOf = useMemo(() => new Map(teams.map((x) => [x.id, x])), [teams]);
   const finished = t >= 1;
+
+  useEffect(() => {
+    if (idx === 0) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    section.current?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  }, [idx]);
 
   useEffect(() => {
     if (finished || paused) return;
@@ -56,7 +63,7 @@ export default function LiveBroadcast({ episode, results, events, teams, myEmira
   const pickRow = view.rows.findIndex((r) => teamOf.get(r.teamId)?.emirate === pick);
 
   return (
-    <section className="on-dark live" key={idx} aria-label={`Live: ${ch.title}`} data-phase={view.phase}>
+    <section ref={section} className="on-dark live" key={idx} aria-label={`Live: ${ch.title}`} data-phase={view.phase}>
       <div className="live-top">
         <div>
           <p className="eyebrow">
