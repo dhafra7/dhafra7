@@ -15,8 +15,8 @@ The records behind the claims in the [README](../README.md), as of 19 Dec 2026. 
 
 | Record | What it shows |
 | --- | --- |
-| [Outreach](partnerships/outreach) | Screenshots of our messages with local businesses, organisations and community representatives |
-| [Cafe confirmations](partnerships/redacted-cafe-confirmations) | 911 Cafe, Trove Sweets and Maison Aliza said yes in writing on 18 Dec 2026 to take part (in principle, no contract). Screenshots and exact words inside. Fan pass offers still to be agreed. |
+| [Outreach](partnerships/outreach) | Screenshots and status log of our messages to businesses and organisations. Outreach, not counted as partnership. |
+| [Cafe confirmations](partnerships/redacted-cafe-confirmations) | **Confirmed partners.** 911 Cafe, Trove Sweets and Maison Aliza said yes in writing on 18 Dec 2026 to take part (in principle, no contract). Screenshots and exact words inside. Fan pass offers still to be agreed. |
 
 ## The simulated season
 

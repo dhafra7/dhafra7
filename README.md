@@ -12,6 +12,8 @@ Tatweer Hackathon 2026, Track 2 (Community).
   <br>
   <a href="https://dhafra7.com">Live site</a>
   &nbsp;&nbsp;|&nbsp;&nbsp;
+  <a href="JUDGES.md"><b>JUDGES.md</b>: all proof in one file</a>
+  &nbsp;&nbsp;|&nbsp;&nbsp;
   <a href="evidence/README.md">Evidence</a>
   &nbsp;&nbsp;|&nbsp;&nbsp;
   <a href="docs/SIMULATION.md">What is simulated</a>
@@ -39,7 +41,7 @@ Tatweer Hackathon 2026, Track 2 (Community).
 | Have real people used it? | **Two outside testers**, each on their own phone: both finished in about 10 minutes, rated it 4 of 5 and said they would travel to Al Dhafra for it. We fixed the one gap each raised. | [Tested by real people](#tested-by-real-people) |
 | Is it new? | **No event we found** runs the same seven emirate teams through one points season across Al Dhafra's festivals. It builds on seven regional precedents, compared below. | [What already exists](#what-already-exists-and-how-we-differ) |
 | Could it run? | **AED 94,160** for one pilot episode, costed line by line, with a smaller fallback and an operating plan. | [Pilot](#a-first-pilot-cost-and-who-pays) |
-| Who has said yes? | **Three local businesses** said yes in writing to take part: 911 Cafe, Trove Sweets and Maison Aliza ([screenshots](evidence/partnerships/redacted-cafe-confirmations)). | [Partners](#partners-and-outreach) |
+| Who has said yes? | **Three local cafes** confirmed in writing that they will take part: 911 Cafe, Trove Sweets and Maison Aliza ([screenshots](evidence/partnerships/redacted-cafe-confirmations)). | [Partners](#partners-and-outreach) |
 
 ## Try it in five minutes
 
@@ -126,16 +128,18 @@ All records are listed in the [evidence index](evidence/README.md).
 
 ## Partners and outreach
 
-- **Three cafes said yes.** On 18 Dec 2026, 911 Cafe, Trove Sweets and Maison Aliza said yes in writing, on Instagram and WhatsApp, to take part. 911 Cafe agreed to join the souq with its coffee cart. Trove Sweets chose the Liwa Dates Festival and Madinat Zayed rounds. Maison Aliza said it would be "delighted to participate and collaborate". These are yes in principle, not contracts: each cafe's fan pass offer is still to be agreed. All three are listed on the live fan pass, each with its own login to the cafe screen ([screenshots and exact words](evidence/partnerships/redacted-cafe-confirmations)).
-- **The Federal Youth Authority** replied to our email and referred us to the head of the Al Dhafra Youth Council, inviting direct contact to discuss cooperation.
-- **A Liwa date business** passed our request for a management or marketing contact to a colleague, and said it will follow up.
+### Confirmed partners
 
-**Outreach log.** Every contact we made, and where it stands. "Awaiting reply" means no answer yet.
+Only partners who confirmed in writing that they will work with us are listed here.
+
+- **Three local cafes confirmed in writing.** On 18 Dec 2026, 911 Cafe, Trove Sweets and Maison Aliza each confirmed on Instagram or WhatsApp that they will take part. 911 Cafe agreed to join the souq with its coffee cart. Trove Sweets chose the Liwa Dates Festival and Madinat Zayed rounds. Maison Aliza said it would be "delighted to participate and collaborate". These are agreements in principle, not contracts: each cafe's fan pass offer is still to be agreed. All three are listed on the live fan pass, each with its own login to the cafe screen ([screenshots and exact words](evidence/partnerships/redacted-cafe-confirmations)).
+
+### Outreach (not counted as partnership)
+
+Messages we sent, and replies that are not yet a commitment. "Awaiting reply" means no answer yet. An automatic message is not counted as a reply.
 
 | Who | How | Date | Status |
 | --- | --- | --- | --- |
-| 911 Cafe, Trove Sweets, Maison Aliza | Instagram, WhatsApp | 18 Dec 2026 | **Agreed in principle**, in writing ([screenshots](evidence/partnerships/redacted-cafe-confirmations)) |
-| Alladdin Event Rentals | WhatsApp | 19 Dec 2026 | **Written quote**: tent, chairs and tables delivered to Liwa, AED 23,100 ([quote](evidence/sustainability/supplier-quotations)) |
 | Federal Youth Authority | Email | 14 Dec 2026 | Replied. Referred us to the head of the Al Dhafra Youth Council ([email screenshots](evidence/partnerships/outreach)). |
 | Abu Dhabi Heritage Authority | Email | 19 Dec 2026 | Awaiting reply |
 | Emirates Villages | Email | 19 Dec 2026 | Awaiting reply |
@@ -148,7 +152,7 @@ All records are listed in the [evidence index](evidence/README.md).
 | A Liwa produce seller | WhatsApp | 19 Dec 2026 | Automatic message only. No reply from a person yet. |
 | Madinat Zayed cafes | WhatsApp | 19 Dec 2026 | Awaiting reply |
 
-See the [outreach screenshots](evidence/partnerships/outreach).
+Screenshots: [evidence/partnerships/outreach](evidence/partnerships/outreach). Supplier prices, such as the Alladdin Event Rentals tent quote for Liwa, are budget evidence, not partnerships: [supplier quotations](evidence/sustainability/supplier-quotations).
 
 ## What already exists, and how we differ
 
