@@ -1,6 +1,20 @@
 /* For the judges: one complete task first, then every role */
 .judges-page .judges-extra { display: flex; flex-wrap: wrap; gap: 10px; }
 
+/* The top: the test to try first, then the proof, each fact with its source */
+.judges-try { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; padding-block: 18px; padding-inline: 22px 18px; background: white; border: 1px solid var(--line); border-inline-start: 4px solid var(--sun); }
+.judges-try > p { flex: 1 1 340px; max-width: 62ch; color: var(--body); font-size: 16px; line-height: 1.5; }
+.judges-try b { display: block; margin-bottom: 2px; color: var(--night); font-size: clamp(19px, 1.6vw, 22px); font-weight: 720; letter-spacing: -.02em; line-height: 1.25; }
+.judges-try code { padding: 1px 7px; border: 1px solid var(--edge); background: var(--paper); color: var(--night); font: 700 13px/1.5 ui-monospace, monospace; letter-spacing: .04em; }
+.judges-try-go { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.judges-try-go .go { min-height: 44px; padding-inline: 6px; }
+.judges-facts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: white; border: 1px solid var(--line); overflow: hidden; }
+.judges-facts li { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 14px 18px 8px; box-shadow: -1px -1px 0 var(--line); color: var(--body); font-size: 14.5px; line-height: 1.45; }
+.judges-facts b { color: var(--night); font-size: 17px; font-weight: 720; letter-spacing: -.01em; line-height: 1.3; }
+.judges-facts li { padding-bottom: 14px; }
+.judges-facts a { color: inherit; text-decoration: underline; text-decoration-color: var(--rust); text-underline-offset: 3px; }
+.judges-about { color: var(--body); font-size: 14px; line-height: 1.5; }
+
 /* The main test: the steps and the QR code on the left, the live standings on the right */
 .judges-main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(340px, .82fr); gap: var(--gutter); align-items: stretch; }
 .judges-task { display: flex; flex-direction: column; background: white; border: 1px solid var(--line); border-top: 7px solid var(--sun); padding: clamp(22px, 2.6vw, 32px); }
@@ -48,12 +62,6 @@
 .judges-links { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: auto; }
 .judges-links .go { min-height: 40px; font-size: 13px; }
 
-/* What the site has recorded, as one strip */
-.judges-counts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin: 0; background: white; border: 1px solid var(--line); overflow: hidden; }
-.judges-counts > div { display: flex; flex-direction: column-reverse; gap: 4px; padding: 14px 16px; box-shadow: -1px -1px 0 var(--line); }
-.judges-counts dd { margin: 0; font: 400 34px/1 var(--display); color: var(--night); }
-.judges-counts dt { color: var(--body); font-size: 13px; line-height: 1.3; }
-
 /* Where it stands: what is done leads */
 .judges-status { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: var(--gutter); }
 .judges-status .card { margin: 0; border-top: 4px solid var(--edge); }
@@ -83,18 +91,19 @@
 @media (max-width: 700px) {
   .judges-task, .judges-board { margin-inline: calc(-1 * var(--pad)); border-inline: 0; }
   .judges-steps { font-size: 16px; }
+  .judges-try { padding: 16px; }
+  .judges-try-go { align-self: stretch; width: 100%; }
+  .judges-try-go .btn { flex: 1 1 auto; }
+  .judges-try-go .btn:first-child { flex-basis: 100%; }
+  .judges-facts { grid-template-columns: 1fr; }
+  .judges-facts li { padding: 12px 16px 4px; }
   .judges-board .mb-board { --mb-row: 44px; }
   .judges-qr > div { width: 104px; height: 104px; }
   .judges-core article { padding: 16px; }
   .judges-more { grid-template-columns: 1fr; }
   .judges-more article, .judges-more article:nth-child(-n+2) { border-top: 1px solid var(--line); border-inline-start: 0; padding: 12px 14px; }
   .judges-more article:first-child { border-top: 0; }
-  .judges-counts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .judges-counts > div { padding: 10px 12px; }
-  .judges-counts dd { font-size: 28px; }
 }
-
-.judges-page .judges-soon { opacity: 0.6; cursor: default; }
 
 /* Start here: two timed tests side by side, then where to read the rest */
 .judges-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); }

@@ -25,9 +25,14 @@ const PARTNERS = [
   { id: "cafe3", name: "Maison Aliza", said: "“Delighted to participate and collaborate with your team.”", via: "WhatsApp, 18 Dec 2026" },
 ];
 
-export type LiveCount = { n: number; label: string };
+// Proof for the top of the page: the figure, what it counts, and where to check it.
+const FACTS: { n: string; what: string; href: string }[] = [
+  { n: "8 of 8 outside testers", what: "finished, mostly on their phones. Ease 4 or 5 of 5 in all runs but one.", href: `${REPO_URL}/blob/main/docs/TESTER_FEEDBACK.md` },
+  { n: "18 of 28 surveyed (64%)", what: "would make an extra trip to Al Dhafra for it.", href: `${REPO_URL}/blob/main/evidence/survey/README.md` },
+  { n: "3 cafes said yes in writing", what: "911 Cafe, Trove Sweets and Maison Aliza.", href: `${REPO_URL}/tree/main/evidence/partnerships/redacted-cafe-confirmations` },
+];
 
-export default function JudgesContent({ qr, live, cafeLogos }: { qr: string; live: LiveCount[] | null; cafeLogos: Record<string, string> }) {
+export default function JudgesContent({ qr, cafeLogos }: { qr: string; cafeLogos: Record<string, string> }) {
   const t = useT();
   const extra: [string, string][] = [
     ...(VIDEO_URL ? ([[VIDEO_URL, "Demo video"]] as [string, string][]) : []),
@@ -44,19 +49,35 @@ export default function JudgesContent({ qr, live, cafeLogos }: { qr: string; liv
         <p className="eyebrow">{t("For the judges")}</p>
         <h1>{t("Test Dhafra7 in five minutes")}</h1>
         <p className="lead">
+          {t("Dhafra7 is a yearly championship. Seven teams of UAE residents, one per emirate, compete in challenges staged inside Al Dhafra's festivals.")}
+        </p>
+        <div className="judges-try">
+          <p>
+            <b>{t("A judge's phone changes the big screen")}</b>
+            {rich(t("Sign in on the judge screen with PIN <0>1111</0> and publish a result. The leaderboard and the festival big screen update in a few seconds."), [(x) => <code dir="ltr">{x}</code>])}
+          </p>
+          <div className="judges-try-go">
+            <a className="btn" href="/judge" target="_blank" rel="noopener">{t("Judge screen")} <Arrow diagonal /></a>
+            <a className="go" href="/table" target="_blank" rel="noopener">{t("Leaderboard")} <Arrow diagonal /></a>
+            <a className="go" href="/overlay" target="_blank" rel="noopener">{t("Festival big screen")} <Arrow diagonal /></a>
+          </div>
+        </div>
+        <ul className="judges-facts" role="list">
+          {FACTS.map((f) => (
+            <li key={f.n}>
+              <a href={f.href} target="_blank" rel="noopener"><b>{t(f.n)}</b></a>
+              <span>{t(f.what)}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="judges-extra">
+          {extra.map(([href, label]) => (
+            <a key={href} className="btn small secondary" href={href} target="_blank" rel="noopener">{t(label)}</a>
+          ))}
+        </p>
+        <p className="judges-about">
           {t("Every link opens in a new tab. Teams, scores and shifts are test data. The festivals, dates and train times are real.")}
         </p>
-        <p className="judges-extra">
-          {VIDEO_URL ? null : <span className="btn small secondary judges-soon">{t("Demo video: link added soon")}</span>}
-          {DECK_URL ? null : <span className="btn small secondary judges-soon">{t("Pitch deck: link added soon")}</span>}
-        </p>
-        {extra.length > 0 && (
-          <p className="judges-extra">
-            {extra.map(([href, label]) => (
-              <a key={href} className="btn small secondary" href={href} target="_blank" rel="noopener">{t(label)}</a>
-            ))}
-          </p>
-        )}
       </header>
 
       <section className="section judges-gain" aria-labelledby="gain">
@@ -145,23 +166,6 @@ export default function JudgesContent({ qr, live, cafeLogos }: { qr: string; liv
         </div>
       </section>
 
-      {live && live.some((c) => c.n > 0) && (
-        <section className="section">
-          <div className="section-head split">
-            <div>
-              <p className="eyebrow">{t("Live numbers")}</p>
-              <h2>{t("What the site has recorded")}</h2>
-            </div>
-            <p>{t("Counted now from the database. They include our own tests.")}</p>
-          </div>
-          <dl className="judges-counts">
-            {live.filter((c) => c.n > 0).map((c) => (
-              <div key={c.label}><dt>{t(c.label)}</dt><dd>{c.n}</dd></div>
-            ))}
-          </dl>
-        </section>
-      )}
-
       <section className="section">
         <div className="section-head">
           <div>
@@ -174,7 +178,7 @@ export default function JudgesContent({ qr, live, cafeLogos }: { qr: string; liv
             <h3>{t("Done and working")}</h3>
             <ul>
               <li>{t("Every role on this site works, with a real database.")}</li>
-              <li>{t("Eight outside testers used it on their own phones.")}</li>
+              <li>{t("Eight outside testers used it, mostly on their phones.")}</li>
               <li>{t("Three local cafes agreed in writing to join: 911 Cafe, Trove Sweets, Maison Aliza.")}</li>
               <li>{t("A written tent quote for Liwa: AED 23,100.")}</li>
               <li>{t("A costed budget for the first round.")}</li>

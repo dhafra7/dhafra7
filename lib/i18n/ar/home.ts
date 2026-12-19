@@ -7,8 +7,8 @@ export const home: Record<string, string> = {
   "The problem": "المشكلة",
   "Huge crowds come to Al Dhafra's festivals. Then they go home. The region's hotels see only a small share of them.":
     "تتوافد حشود ضخمة على مهرجانات الظفرة ثم تعود إلى بيوتها، ولا تنال فنادق المنطقة إلا نصيباً صغيراً منها.",
-  "The Tatweer brief says it plainly: “Most of the value of those visits leaves when the visitors do.” Visits and hotel stays are counted differently. No one has measured spending per visitor yet. Our pilot will.":
-    "يوضّح موجز تحدي «تطوير» ذلك بصراحة: «معظم قيمة هذه الزيارات تغادر مع مغادرة الزوار». وتُحصى الزيارات والإقامات الفندقية بطرق مختلفة، ولم يقِس أحد بعد إنفاق الزائر الواحد، وهذا ما ستقيسه تجربتنا.",
+  "Visits and hotel stays are counted differently. No one has measured spending per visitor yet. Our pilot will.":
+    "تُحصى الزيارات والإقامات الفندقية بطرق مختلفة، ولم يقِس أحد بعد إنفاق الزائر الواحد، وهذا ما ستقيسه تجربتنا.",
   "Apply": "قدّم طلبك",
   "Anyone 18 or older can apply. It is free.": "يمكن لكل من بلغ 18 عاماً التقديم، والتقديم مجاني.",
   "Get picked": "تأهّل للفريق",

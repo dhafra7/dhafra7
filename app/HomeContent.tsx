@@ -93,7 +93,7 @@ export default function HomeContent() {
             ))}
           </div>
           <p className="home-problem-quote">
-            {t("The Tatweer brief says it plainly: “Most of the value of those visits leaves when the visitors do.” Visits and hotel stays are counted differently. No one has measured spending per visitor yet. Our pilot will.")}
+            {t("Visits and hotel stays are counted differently. No one has measured spending per visitor yet. Our pilot will.")}
           </p>
         </section>
 
