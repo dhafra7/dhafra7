@@ -1,9 +1,11 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import Arrow from "@/components/Arrow";
+import EmirateShowcase from "@/components/EmirateShowcase";
 import LiwaBackdrop from "@/components/LiwaBackdrop";
 import { PROBLEM, SEASON, WHO_PAYS } from "@/lib/content";
 import HomeBoard from "./HomeBoard";
+import Reveal from "./Reveal";
 import "@/components/miniboard.css";
 import "./home.css";
 
@@ -34,6 +36,7 @@ function Icon({ d }: { d: string }) {
 export default function Home() {
   return (
     <main className="full-bleed home">
+      <Reveal />
       <section className="land on-dark home-hero">
         <LiwaBackdrop />
         <div className="wrap home-cover">
@@ -77,8 +80,8 @@ export default function Home() {
             The region&apos;s hotels see only a small share of them.
           </p>
           <div className="home-problem-facts">
-            {PROBLEM.map((f) => (
-              <article key={f.n}>
+            {PROBLEM.map((f, i) => (
+              <article key={f.n} data-reveal="" style={{ "--d": `${i * 80}ms` } as CSSProperties}>
                 <strong>{f.n}</strong>
                 <p>{f.text}</p>
                 <a className="go" href={f.href} target="_blank" rel="noreferrer">{f.src} <Arrow diagonal /></a>
@@ -95,7 +98,7 @@ export default function Home() {
           <h2 id="how">How it works</h2>
           <ol>
             {STEPS.map((s, i) => (
-              <li key={s.title}>
+              <li key={s.title} data-reveal="" style={{ "--d": `${i * 80}ms` } as CSSProperties}>
                 <Icon d={s.icon} />
                 <span className="step">{String(i + 1).padStart(2, "0")}</span>
                 <h3>{s.title}</h3>
@@ -104,18 +107,22 @@ export default function Home() {
             ))}
           </ol>
         </section>
+      </div>
 
+      <EmirateShowcase eyebrow="Pick your side" text="One team for each emirate. Follow one with a free fan pass, or apply to compete for it." />
+
+      <div className="wrap">
         <section className="home-gains section" aria-labelledby="gains">
           <h2 id="gains">Who gains</h2>
           <div>
-            {GAINS.map((g) => (
-              <article key={g.who}>
+            {GAINS.map((g, i) => (
+              <article key={g.who} data-reveal="" style={{ "--d": `${i * 80}ms` } as CSSProperties}>
                 <h3>{g.who}</h3>
                 <p>{g.text}</p>
               </article>
             ))}
           </div>
-          <div className="home-pays">
+          <div className="home-pays" data-reveal="">
             <h3>Who pays</h3>
             <ul>{WHO_PAYS.map((l) => <li key={l}>{l}</li>)}</ul>
           </div>
@@ -127,7 +134,7 @@ export default function Home() {
             <h2 id="next">What&apos;s next</h2>
             <Link className="go" href="/season">Full season <Arrow /></Link>
           </div>
-          <ol>
+          <ol data-reveal="">
             {SEASON.map((stop) => {
               const weekend = stop.when.match(/Fri (\d+) – Sat (\d+ \w+)/);
               return (
