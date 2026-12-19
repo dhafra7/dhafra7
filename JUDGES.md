@@ -20,7 +20,7 @@ Dhafra7 is a championship of seven teams of UAE residents, one per emirate. Team
 ## Photos and videos of the system working
 
 - [Animation](docs/readme/judge-to-broadcast.gif): a judge publishes scores on a phone, and the leaderboard and festival big screen update.
-- [Tester screen recordings](evidence/testing/tester-videos.md) from 15 Dec 2026.
+- [Tester screen recordings](evidence/testing/tester-videos.md) from 15 and 19 Dec 2026.
 - There is no hardware. Everything runs on the web, on any phone.
 
 Contents: [1. How data flows](#1-how-data-flows-and-how-it-is-stored) · [2. How the code works and how to run it](#2-how-the-code-works-and-how-to-run-it) · [3. What is new](#3-what-is-new-and-where-to-see-it) · [4. What is real](#4-what-is-real-live-sample-or-simulated) · [5. Partners](#5-partners-proven-and-outreach) · [6. Commit history](#6-commit-history)

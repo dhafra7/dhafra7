@@ -93,7 +93,7 @@ No tester in this round gave a sentence to quote, so their answers below are par
 
 ### What the screen recordings show
 
-Testers sent five recordings of their runs. They show the screen only and have no sound. They are kept private and are not linked here.
+Testers sent five recordings of their runs. They show the screen only and have no sound. Four are linked in [tester videos](../evidence/testing/tester-videos.md); the applicant's run is not shared because it shows personal details.
 
 - **Judge.** Signed in with a PIN, typed one time for all seven teams and published. The leaderboard and the big-screen view updated within seconds, with all tied teams on the same points. After one team's time was changed and published again, that team dropped to last.
 - **Fan, two runs.** Each run took about four minutes. After Next challenge, the screen still showed the bottom of the replay, and the tester scrolled up by hand to find the new challenge. It happened in both runs.
