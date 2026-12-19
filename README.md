@@ -143,7 +143,6 @@ Only partners who confirmed in writing that they will work with us are listed he
 ### Also on record
 
 - A written tent quote from Alladdin Event Rentals, delivered to Liwa: AED 23,100 ([quote](evidence/sustainability/supplier-quotations)). This is cost proof, not a partnership.
-- The Federal Youth Authority replied and referred us to the Al Dhafra Youth Council ([email](evidence/partnerships/outreach)).
 
 [Full outreach log](evidence/partnerships/outreach/README.md#outreach-log-not-counted-as-partnership)
 

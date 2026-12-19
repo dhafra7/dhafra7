@@ -208,7 +208,6 @@ export default async function JudgesPage() {
 
         <ul className="judges-extra">
           <li>Written Liwa tent quote from Alladdin Event Rentals: AED 23,100 (cost proof). <a className="go" href={`${REPO_URL}/tree/main/evidence/sustainability/supplier-quotations`} target="_blank" rel="noopener">Quote</a></li>
-          <li>The Federal Youth Authority referred us to the Al Dhafra Youth Council. <a className="go" href={`${REPO_URL}/tree/main/evidence/partnerships/outreach`} target="_blank" rel="noopener">Email</a></li>
         </ul>
       </section>
 
