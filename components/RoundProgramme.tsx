@@ -34,7 +34,7 @@ export default function RoundProgramme({ round, challenges }: { round: Round; ch
           </div>
           <div className="event">
             <div className="row">
-              <h2>{round.name.replace(": ", " · ")}</h2>
+              <h2>{round.name}</h2>
               {round.isSimulation && <span className="badge simulation">Test round</span>}
             </div>
             <p>{round.festival}</p>

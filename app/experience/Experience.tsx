@@ -83,7 +83,7 @@ export default function Experience() {
   return (
     <>
       <header className="page-header xp-head">
-        <p className="eyebrow">Simulated season · 2 rounds</p>
+        <p className="eyebrow">Simulated season, 2 rounds</p>
         <h1>Experience the Championship</h1>
         <p className="lead">Pick an emirate. Predict the winners. Watch two short rounds: Liwa, then Dalma. It takes <b>about 3 minutes</b>.</p>
       </header>
@@ -206,7 +206,7 @@ export default function Experience() {
                   <Standings standings={p.prediction.standings} challenges={p.challenges} />
                 </div>
                 <p className="muted xp-small">
-                  {p.challenges.map((c) => `C${c.order} ${c.title}`).join(" · ")}. 1st gets 7 points, 7th gets 1. Same scoring code as the real judges&apos; screen.
+                  {p.challenges.map((c) => `C${c.order} ${c.title}`).join(", ")}. 1st gets 7 points, 7th gets 1. Same scoring code as the real judges&apos; screen.
                 </p>
                 <h3 className="xp-cup-title">Fans&apos; league: prediction points by emirate</h3>
                 <p className="muted xp-small">Real fans who played this page. {p.totalFans} so far.</p>
@@ -242,7 +242,7 @@ export default function Experience() {
                   <ol className="xp-season">
                     {SEASON.map((r) => (
                       <li key={r.round} data-played={r === SEASON[0] || r === DALMA ? "true" : undefined}>
-                        <small>{r.round} · {r.month}</small>
+                        <small>{r.round}, {r.month}</small>
                         <strong>{r.place}</strong>
                         <span>{r.festival}</span>
                       </li>
@@ -329,7 +329,7 @@ function Predict({ episode, picks, setPick, myEmirate, busy, error, onLock, befo
         {ep.challenges.map((c, i) => (
           <fieldset className="sheet xp-pick" key={c.id}>
             <legend className="sr-only">{c.title}</legend>
-            <p className="xp-ep">Challenge {i + 1} · {c.how}</p>
+            <p className="xp-ep">Challenge {i + 1}: {c.how}</p>
             <h3>{c.title}</h3>
             <div className="fan-teams xp-pick-teams" role="radiogroup" aria-label={`Winner of ${c.title}`}>
               {EMIRATES.map((e) => (

@@ -1,15 +1,17 @@
 "use client";
-import type { CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
+import Arrow from "@/components/Arrow";
 import { TeamMascot } from "@/components/EmirateIcon";
+import { useFlipList } from "@/components/Motion";
 import { hasFinalResults } from "@/components/Standings";
 import { useLiveState } from "@/components/live";
-import { TEAM_COLOR } from "@/lib/brand";
+import { EMIRATE_CODE, TEAM_COLOR, TEAM_GLOW, TEAM_MASCOT_LABEL } from "@/lib/brand";
 import { formatRaw } from "@/lib/scoring";
 import { type Challenge, type ChallengeResult, type Emirate, type Standing } from "@/lib/types";
 import "./table.css";
 
-const teamStyle = (emirate: Emirate, extra: Record<string, string> = {}) => ({ "--team": TEAM_COLOR[emirate], ...extra }) as CSSProperties;
+const teamStyle = (emirate: Emirate, extra: Record<string, string> = {}) => ({ "--team": TEAM_COLOR[emirate], "--team-glow": TEAM_GLOW[emirate], ...extra }) as CSSProperties;
 
 const Chevron = () => (
   <svg className="lb-chevron" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.2" fill="none" aria-hidden="true"><path d="m5 9 7 7 7-7" /></svg>
@@ -40,6 +42,36 @@ function Header({ round, progress, simulation }: { round?: string; progress?: st
 // The public leaderboard: podium, standings, the next challenge and each challenge's results. Refreshes every 3 seconds.
 export default function TablePage() {
   const { state, error } = useLiveState(3000);
+  const liveRows = state?.standings;
+  const { register, deltas } = useFlipList((liveRows ?? []).map((s) => s.teamId));
+
+  // Newly published challenge cells flash warm, and rows whose total changed glow briefly.
+  const prevRows = useRef<Map<string, { per: Record<string, number>; points: number }> | null>(null);
+  const [flash, setFlash] = useState<Record<string, boolean>>({});
+  const [scored, setScored] = useState<Record<string, boolean>>({});
+  useEffect(() => {
+    if (!liveRows) return;
+    if (prevRows.current === null) {
+      prevRows.current = new Map(liveRows.map((s) => [s.teamId, { per: { ...s.perChallenge }, points: s.points }]));
+      return;
+    }
+    const cells: Record<string, boolean> = {};
+    const rows: Record<string, boolean> = {};
+    for (const s of liveRows) {
+      const before = prevRows.current.get(s.teamId);
+      for (const [cid, pts] of Object.entries(s.perChallenge)) {
+        if (before && before.per[cid] !== pts) cells[`${s.teamId}:${cid}`] = true;
+      }
+      if (before && before.points !== s.points) rows[s.teamId] = true;
+    }
+    prevRows.current = new Map(liveRows.map((s) => [s.teamId, { per: { ...s.perChallenge }, points: s.points }]));
+    if (Object.keys(cells).length || Object.keys(rows).length) {
+      setFlash(cells);
+      setScored(rows);
+      const t = setTimeout(() => { setFlash({}); setScored({}); }, 1800);
+      return () => clearTimeout(t);
+    }
+  }, [liveRows]);
 
   if (!state) {
     return (
@@ -79,26 +111,33 @@ export default function TablePage() {
                   </tr>
                 </thead>
                 <tbody>
-                  {standings.map((s) => (
-                    <tr key={s.teamId} style={teamStyle(s.emirate, { "--share": `${leaderPoints ? (s.points / leaderPoints) * 100 : 0}%` })}>
-                      <td aria-label={`${tied(s) ? "Tied for position" : "Position"} ${s.position}`}>{tied(s) && <span className="lb-tie" aria-hidden="true">=</span>}{s.position}</td>
-                      <th scope="row">
-                        <span className="lb-person">
-                          <Crest emirate={s.emirate} />
-                          <span className="lb-standing">
-                            <span>{s.emirate}</span>
-                            <span className="lb-bar" aria-hidden="true" />
+                  {standings.map((s) => {
+                    const d = deltas[s.teamId] ?? 0;
+                    return (
+                      <tr key={s.teamId} ref={register(s.teamId)} className={`${scored[s.teamId] ? "is-scored" : ""}${d > 0 ? " is-up" : d < 0 ? " is-down" : ""}`} style={teamStyle(s.emirate, { "--share": `${leaderPoints ? (s.points / leaderPoints) * 100 : 0}%` })}>
+                        <td aria-label={`${tied(s) ? "Tied for position" : "Position"} ${s.position}`}>{tied(s) && <span className="lb-tie" aria-hidden="true">=</span>}{s.position}</td>
+                        <th scope="row">
+                          <span className="lb-person">
+                            <Crest emirate={s.emirate} />
+                            <span className="lb-standing">
+                              <span>
+                                {s.emirate}
+                                {d > 0 && <span className="lb-delta is-up" aria-label={`Climbed ${d} ${d === 1 ? "place" : "places"}`}>▲{d}</span>}
+                                {d < 0 && <span className="lb-delta is-down" aria-label={`Dropped ${-d} ${d === -1 ? "place" : "places"}`}>▼{-d}</span>}
+                              </span>
+                              <span className="lb-bar" aria-hidden="true" />
+                            </span>
                           </span>
-                        </span>
-                      </th>
-                      {challenges.map((c) =>
-                        s.perChallenge[c.id] === undefined
-                          ? <td key={c.id} className="lb-pending" aria-label="Not final">–</td>
-                          : <td key={c.id}>{s.perChallenge[c.id]}</td>,
-                      )}
-                      <td>{s.points}</td>
-                    </tr>
-                  ))}
+                        </th>
+                        {challenges.map((c) =>
+                          s.perChallenge[c.id] === undefined
+                            ? <td key={c.id} className="lb-pending" aria-label="Not final">–</td>
+                            : <td key={c.id} className={flash[`${s.teamId}:${c.id}`] ? "is-flash" : undefined}>{s.perChallenge[c.id]}</td>,
+                        )}
+                        <td>{s.points}</td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             ) : (
@@ -106,10 +145,17 @@ export default function TablePage() {
                 <header>
                   <h2>Starting lineup</h2>
                   <p>Rankings appear when the judge publishes the first result.</p>
+                  <Link className="go" href="/judges">Publish the first result yourself <Arrow /></Link>
                 </header>
                 <ul>
                   {[...standings].sort((a, b) => a.emirate.localeCompare(b.emirate)).map((s) => (
-                    <li key={s.teamId} className="lb-person" style={teamStyle(s.emirate)}><Crest emirate={s.emirate} />{s.emirate}</li>
+                    <li key={s.teamId} className="lb-person" style={teamStyle(s.emirate)}>
+                      <Crest emirate={s.emirate} />
+                      <span className="lb-lineup-id">
+                        <span>{s.emirate} <span className="lb-lineup-code">{EMIRATE_CODE[s.emirate]}</span></span>
+                        <small>{TEAM_MASCOT_LABEL[s.emirate]}</small>
+                      </span>
+                    </li>
                   ))}
                 </ul>
               </>
@@ -131,16 +177,19 @@ export default function TablePage() {
         <aside aria-label={`${state.round?.name ?? "Round"} challenges`}>
           {next && (
             <section className="lb-next" style={{ "--photo": `url(/photos/${next.id}.jpg)` } as CSSProperties}>
-              <p className="label lb-caption"><b>C{next.order}</b>{finals ? "Up next" : "First up"}</p>
+              <p className="label lb-caption"><b>C{next.order}</b>{finals ? "Up next" : "First up"}{next.status === "live" && <span className="lb-live-pill">Live</span>}</p>
               <h2>{next.title}</h2>
               <p>{howToWin(next)}</p>
             </section>
           )}
           <div className="lb-events">
             <h2>{finals ? "Challenge results" : "Later this round"}</h2>
-            {challenges.filter((c) => c !== next).map((c) => (
-              <ChallengeItem key={c.id} challenge={c} result={results.find((r) => r.challengeId === c.id)} emirateOf={emirateOf} />
-            ))}
+            {challenges.filter((c) => c !== next).map((c) => {
+              const r = results.find((x) => x.challengeId === c.id);
+              const winnerId = r?.entries.find((e) => e.rank === 1)?.teamId;
+              const winnerEmirate = winnerId ? standings.find((s) => s.teamId === winnerId)?.emirate : undefined;
+              return <ChallengeItem key={c.id} challenge={c} result={r} emirateOf={emirateOf} winnerEmirate={winnerEmirate} />;
+            })}
           </div>
         </aside>
       </div>
@@ -152,9 +201,25 @@ export default function TablePage() {
 function Podium({ standings }: { standings: Standing[] }) {
   const at = (position: number) => standings.filter((s) => s.position === position);
   const blocks = [2, 1, 3].flatMap(at);
+  const leader = at(1)[0]?.teamId ?? "";
+  const prevLeader = useRef<string | null>(null);
+  const [sheen, setSheen] = useState(false);
+  useEffect(() => {
+    if (prevLeader.current === null) {
+      prevLeader.current = leader;
+      return;
+    }
+    if (leader && leader !== prevLeader.current) {
+      prevLeader.current = leader;
+      setSheen(true);
+      const t = setTimeout(() => setSheen(false), 1400);
+      return () => clearTimeout(t);
+    }
+    prevLeader.current = leader;
+  }, [leader]);
   return (
     <section
-      className={blocks.length > 3 ? "lb-podium lb-four" : "lb-podium"}
+      className={`${blocks.length > 3 ? "lb-podium lb-four" : "lb-podium"}${sheen ? " is-sheen" : ""}`}
       aria-label="Leading teams"
       style={{ "--columns": blocks.map((s) => (s.position === 1 ? "1.15fr" : "1fr")).join(" ") } as CSSProperties}
     >
@@ -173,7 +238,7 @@ function Podium({ standings }: { standings: Standing[] }) {
   );
 }
 
-function ChallengeItem({ challenge: c, result, emirateOf }: { challenge: Challenge; result?: ChallengeResult; emirateOf: (id: string) => string }) {
+function ChallengeItem({ challenge: c, result, emirateOf, winnerEmirate }: { challenge: Challenge; result?: ChallengeResult; emirateOf: (id: string) => string; winnerEmirate?: Emirate }) {
   const final = c.status === "final" && result;
   let caption = c.status === "live" ? "Being scored now" : "Scheduled";
   if (final) {
@@ -186,7 +251,13 @@ function ChallengeItem({ challenge: c, result, emirateOf }: { challenge: Challen
     <details>
       <summary>
         <span className="lb-code">C{c.order}</span>
-        <span className="lb-key"><strong>{c.title}</strong><small>{caption}</small></span>
+        <span className="lb-key">
+          <strong>{c.title}</strong>
+          <small>
+            {final && winnerEmirate && <span className="lb-winner-dot" aria-hidden="true" style={{ background: TEAM_GLOW[winnerEmirate] }} />}
+            {caption}
+          </small>
+        </span>
         <Chevron />
       </summary>
       <p>{howToWin(c)}</p>

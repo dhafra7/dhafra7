@@ -1,16 +1,56 @@
 "use client";
 import Link from "next/link";
-import { useEffect } from "react";
-import { Wordmark } from "@/components/Logo";
-import Standings, { hasFinalResults } from "@/components/Standings";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { TeamMascot } from "@/components/EmirateIcon";
+import { useFlipList } from "@/components/Motion";
+import { Wordmark, duneSeven } from "@/components/Logo";
+import { hasFinalResults } from "@/components/Standings";
 import { useLiveState } from "@/components/live";
 import { STATUS_LABEL } from "@/components/status";
+import { EMIRATE_CODE, TEAM_COLOR, TEAM_GLOW } from "@/lib/brand";
+import type { Emirate } from "@/lib/types";
 import "./overlay.css";
+
+const teamVars = (e: Emirate, share: number) => ({
+  "--team": TEAM_COLOR[e],
+  "--team-glow": TEAM_GLOW[e],
+  "--share": `${share}%`,
+}) as CSSProperties;
 
 // Big-screen and broadcast overlay without site chrome. It fills any screen,
 // from phones to 4K and ultrawide displays, and scales with the viewport.
 export default function OverlayPage() {
   const { state } = useLiveState(2000);
+  const standings = state?.standings;
+  const { register, deltas } = useFlipList((standings ?? []).map((s) => s.teamId));
+
+  // Detect score updates during live polling: flash rows and the header pill.
+  const prevPoints = useRef<Map<string, number> | null>(null);
+  const [swept, setSwept] = useState<Record<string, boolean>>({});
+  const [updated, setUpdated] = useState(false);
+  useEffect(() => {
+    if (!standings) return;
+    if (prevPoints.current === null) {
+      prevPoints.current = new Map(standings.map((s) => [s.teamId, s.points]));
+      return;
+    }
+    const rows: Record<string, boolean> = {};
+    let any = false;
+    for (const s of standings) {
+      if (prevPoints.current.get(s.teamId) !== undefined && prevPoints.current.get(s.teamId) !== s.points) {
+        rows[s.teamId] = true;
+        any = true;
+      }
+    }
+    prevPoints.current = new Map(standings.map((s) => [s.teamId, s.points]));
+    if (any) {
+      setSwept(rows);
+      setUpdated(true);
+      const t = setTimeout(() => setSwept({}), 1600);
+      const t2 = setTimeout(() => setUpdated(false), 4000);
+      return () => { clearTimeout(t); clearTimeout(t2); };
+    }
+  }, [standings]);
 
   useEffect(() => {
     document.body.classList.add("overlay-body");
@@ -34,6 +74,7 @@ export default function OverlayPage() {
 
   const live = state.challenges.find((c) => c.status === "live");
   const ranked = hasFinalResults(state.standings);
+  const leaderPoints = Math.max(0, ...state.standings.map((s) => s.points));
   const time = new Date(state.generatedAt).toLocaleTimeString("en-GB", {
     timeZone: "Asia/Dubai",
     hour: "2-digit",
@@ -43,24 +84,30 @@ export default function OverlayPage() {
 
   return (
     <main className="full-bleed overlay on-dark">
+      <svg className="ov-dunes" viewBox="-200 -200 400 400" fill="none" stroke="currentColor" aria-hidden="true">
+        {[1.3, 1.62, 2, 2.46, 3.02, 3.7, 4.54].map((scale) => (
+          <path key={scale} d={duneSeven} transform={`scale(${scale}) translate(-50 -50)`} vectorEffect="non-scaling-stroke" />
+        ))}
+      </svg>
       <div className="ov-inner">
         <header className="ov-head">
           <div className="ov-id">
             <Link href="/" className="ov-home" aria-label="Dhafra7 home"><Wordmark className="ov-wordmark" size={36} /></Link>
             <h1 className="ov-title">Leaderboard</h1>
             <span className="ov-round">
-              <span className="ov-round-prefix">Al Dhafra Championship · </span>
+              <span className="ov-round-prefix">Al Dhafra Championship, </span>
               {state.round?.name ?? "Proposed season 2026–27"}
             </span>
             {state.round?.isSimulation && (
               <span className="badge simulation">Simulation</span>
             )}
+            {updated && <span className="ov-updated" role="status">Scores updated</span>}
           </div>
 
           <div className={`ov-now${live ? " is-live" : ""}`}>
             {live ? (
               <>
-                <span className="label">Now scoring · C{live.order}</span>
+                <span className="label"><span className="ov-beacon" aria-hidden="true" />Now scoring C{live.order}</span>
                 <b>{live.title}</b>
               </>
             ) : (
@@ -73,7 +120,42 @@ export default function OverlayPage() {
         </header>
 
         <section className="ov-board" aria-label="Broadcast leaderboard">
-          <Standings standings={state.standings} challenges={state.challenges} compact codes />
+          <table className="board compact ov-live-board" aria-label="Season leaderboard">
+            <thead>
+              <tr>
+                <th scope="col" className="pos">Pos</th>
+                <th scope="col">Emirate</th>
+                <th scope="col" className="pts num">Pts</th>
+              </tr>
+            </thead>
+            <tbody>
+              {state.standings.map((s) => {
+                const d = deltas[s.teamId] ?? 0;
+                const first = ranked && s.position === 1 && s.points > 0;
+                return (
+                  <tr
+                    key={s.teamId}
+                    ref={register(s.teamId)}
+                    className={`${first ? "first" : ""}${swept[s.teamId] ? " is-swept" : ""}${d > 0 ? " is-up" : d < 0 ? " is-down" : ""}`}
+                    style={teamVars(s.emirate, leaderPoints ? (s.points / leaderPoints) * 100 : 0)}
+                  >
+                    <td className="pos">{ranked ? s.position : "–"}</td>
+                    <th scope="row">
+                      <span className="team-line">
+                        <span className="ov-crest" aria-hidden="true"><TeamMascot emirate={s.emirate} size={30} /></span>
+                        <span className="code">{EMIRATE_CODE[s.emirate]}</span>
+                        <span className="ov-name">{s.emirate}</span>
+                        {d > 0 && <span className="ov-delta is-up" aria-label={`Climbed ${d} ${d === 1 ? "place" : "places"}`}>▲{d}</span>}
+                        {d < 0 && <span className="ov-delta is-down" aria-label={`Dropped ${-d} ${d === -1 ? "place" : "places"}`}>▼{-d}</span>}
+                        <span className="ov-track" aria-hidden="true"><span className="ov-fill" /></span>
+                      </span>
+                    </th>
+                    <td className="pts num">{s.points}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
         </section>
 
         <footer className="ov-foot">
@@ -82,7 +164,11 @@ export default function OverlayPage() {
               <span className="ov-ch" key={c.id}>
                 <strong>C{c.order}</strong>
                 <span>{c.title}</span>
-                <span className={`badge ${c.status}`}>{STATUS_LABEL[c.status]}</span>
+                <span className={`badge ${c.status}`}>
+                  {c.status === "live" && <span className="ov-ch-dot is-live" aria-hidden="true" />}
+                  {c.status === "final" && <span className="ov-ch-dot is-final" aria-hidden="true" />}
+                  {STATUS_LABEL[c.status]}
+                </span>
               </span>
             ))}
           </div>

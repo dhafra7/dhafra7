@@ -198,7 +198,7 @@ export default function OrganiserPage() {
                   <h3><TeamMascot emirate={e} size={26} />{e}</h3>
                   <div className="org-board-meta">
                     <span>
-                      {apps.length} applied · {apps.filter((a) => a.status === "shortlisted").length} shortlisted · {picked.length}/{SQUAD_MAX} selected
+                      {apps.length} applied, {apps.filter((a) => a.status === "shortlisted").length} shortlisted, {picked.length}/{SQUAD_MAX} selected
                     </span>
                     {team && !team.placeholder && (
                       <span className="sel-status selected">Announced: {team.name}</span>
@@ -238,8 +238,8 @@ export default function OrganiserPage() {
                                   <span dir="ltr">{a.email}</span>
                                   <br />
                                   {a.gender === "female" ? "Female" : a.gender === "male" ? "Male" : ""}
-                                  {a.gender ? " · " : ""}
-                                  {a.id} · {a.from || "direct"}
+                                  {a.gender ? ", " : ""}
+                                  {a.id}, {a.from || "direct"}
                                 </small>
                                 {(a.docs?.length || a.docLink) ? (
                                   <div className="org-docs">
@@ -515,7 +515,7 @@ export default function OrganiserPage() {
                     <br />
                     <small>
                       {a.occupation}
-                      {a.days?.length ? ` · ${a.days.join(", ")}` : ""}
+                      {a.days?.length ? `, ${a.days.join(", ")}` : ""}
                       {a.experience?.length ? (
                         <>
                           <br />
@@ -591,8 +591,7 @@ export default function OrganiserPage() {
                     hour: "2-digit",
                     minute: "2-digit",
                     timeZone: "Asia/Dubai",
-                  })}{" "}
-                  · {s.location}
+                  })}, {s.location}
                 </p>
                 <div className="org-roster-code">
                   <span>Check-in code for the shift lead: <code>{s.checkinCode}</code></span>
@@ -649,11 +648,11 @@ export default function OrganiserPage() {
                     <td data-label="Cafe">
                       <strong>{c.name}</strong>
                       {c.placeholder && <> <span className="badge scheduled">Not approved</span></>}
-                      <br /><small>{c.town} · PIN {c.pin}</small>
+                      <br /><small>{c.town}, PIN {c.pin}</small>
                     </td>
                     <td data-label="Real uses" className="num">{real.length}</td>
                     <td data-label="Real spend (AED)" className="num">{spend.toFixed(2)}</td>
-                    <td data-label="First visit (real)"><small>Yes {count("yes")} · No {count("no")} · Unknown {count("unknown")}</small></td>
+                    <td data-label="First visit (real)"><small>Yes {count("yes")}, No {count("no")}, Unknown {count("unknown")}</small></td>
                     <td data-label="Test uses" className="num">{mine.length - real.length}</td>
                   </tr>
                 );

@@ -23,6 +23,9 @@ interface Kept { pin: string; challengeId?: string; values?: Record<string, stri
 interface Note { id: number; kind: "success" | "error"; text: string; open: boolean }
 const NOTE_MS = 6000;
 
+// The test round's three judge PINs, shown on the sign-in screen so a visitor signs in with one tap.
+const TEST_PINS = [["1111", "The Well Run"], ["2222", "Raise the Arish"], ["3333", "Firepit Machboos"]];
+
 // Judge's phone screen: PIN in, pick a challenge, type one number per team,
 // save a draft or publish. Designed for one thumb and bright sunlight.
 export default function JudgePage() {
@@ -152,31 +155,37 @@ export default function JudgePage() {
             The organiser gives each judge a PIN.
           </p>
         </header>
-        <form className="sheet pin-form" onSubmit={login}>
-          <p className="notice">
-            Test PINs: <strong>1111</strong> The Well Run, <strong>2222</strong> Raise the Arish, <strong>3333</strong> Firepit Machboos.
-          </p>
-          <label className="field" htmlFor="judge-pin">
-            PIN
-            <input
-              id="judge-pin"
-              ref={pinInput}
-              className="pin-input"
-              inputMode="numeric"
-              autoComplete="one-time-code"
-              value={pin}
-              onChange={(e) => setPin(e.target.value)}
-              aria-invalid={error ? "true" : undefined}
-              autoFocus
-            />
-          </label>
-          {error && <p className="error" role="alert">{error}</p>}
-          <div className="send">
-            <button type="submit" className="btn" disabled={busy}>
-              {busy ? "Checking…" : "Sign in"}
-            </button>
+        <div className="sheet pin-form">
+          <div className="pin-tests" role="group" aria-labelledby="pin-tests-title">
+            <h2 id="pin-tests-title" className="label">Test round</h2>
+            {TEST_PINS.map(([p, title]) => (
+              <button type="button" key={p} disabled={busy} onClick={() => { setPin(p); signIn(p); }}>
+                <span>{title}</span><code>PIN {p}</code><Arrow />
+              </button>
+            ))}
           </div>
-        </form>
+          <form onSubmit={login}>
+            <label className="field" htmlFor="judge-pin">
+              Or enter your PIN
+              <input
+                id="judge-pin"
+                ref={pinInput}
+                className="pin-input"
+                inputMode="numeric"
+                autoComplete="one-time-code"
+                value={pin}
+                onChange={(e) => setPin(e.target.value)}
+                aria-invalid={error ? "true" : undefined}
+              />
+            </label>
+            {error && <p className="error" role="alert">{error}</p>}
+            <div className="send">
+              <button type="submit" className="btn" disabled={busy}>
+                {busy ? "Checking…" : "Sign in"}
+              </button>
+            </div>
+          </form>
+        </div>
       </main>
     );
   }
@@ -197,7 +206,7 @@ export default function JudgePage() {
   return (
     <main className="judge-page">
       <header className="page-header">
-        <p className="eyebrow">Judge · {session.judge.role}</p>
+        <p className="eyebrow">Judge, {session.judge.role}</p>
         <h1>{session.judge.name}</h1>
         <button type="button" className="link-btn" onClick={signOut}>Sign out</button>
       </header>

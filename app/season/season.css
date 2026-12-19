@@ -328,3 +328,9 @@
 .season-current .home-round { padding-inline: 0; }
 .season-all { margin: 10px 0 16px; }
 .season-current .wrap { width: 100%; }
+
+/* Season rows lift on hover */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .season-row { transition: transform 240ms var(--ease-out), box-shadow 240ms var(--ease-out); }
+  .season-row:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+}

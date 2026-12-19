@@ -61,7 +61,7 @@ export default function LiveBroadcast({ episode, results, events, teams, myEmira
         <div>
           <p className="eyebrow">
             <span className="live-dot" data-on={!finished ? "true" : undefined}>{finished ? "Result" : "Live"}</span>
-            {episode.place} round · Challenge {idx + 1} of 3
+            {episode.place} round, Challenge {idx + 1} of 3
           </p>
           <h2>{ch.title}</h2>
           <p className="live-how">{ch.how}</p>

@@ -21,3 +21,25 @@ export const TEAM_COLOR: Record<Emirate, string> = {
   "Ras Al Khaimah": "#8a6100",
   Fujairah: "#0e7c86",
 };
+
+// Luminous accent of each team colour, for dark broadcast screens and score bars.
+export const TEAM_GLOW: Record<Emirate, string> = {
+  "Abu Dhabi": "#ff5c4d",
+  Dubai: "#4d94ff",
+  Sharjah: "#a478ff",
+  Ajman: "#34d399",
+  "Umm Al Quwain": "#f472b6",
+  "Ras Al Khaimah": "#f5b82e",
+  Fujairah: "#2dd4df",
+};
+
+// The animal each team mascot shows.
+export const TEAM_MASCOT_LABEL: Record<Emirate, string> = {
+  "Abu Dhabi": "Gazelle",
+  Dubai: "Falcon",
+  Sharjah: "Arabian Leopard",
+  Ajman: "Arabian Horse",
+  "Umm Al Quwain": "Socotra Cormorant",
+  "Ras Al Khaimah": "Mountain Goat",
+  Fujairah: "Reef Shark",
+};

@@ -481,3 +481,199 @@ main.overlay {
     font-size: 24px;
   }
 }
+
+/* ===== Desert Broadcast Precision: stadium broadcast ===== */
+
+/* Ambient desert spotlight and Dune-7 contour watermark */
+main.overlay {
+  --night: #160804;
+  --sun: #e8561e;
+  --soft: #ffc199;
+  background:
+    radial-gradient(52% 46% at 78% 30%, rgba(232, 86, 30, .16), transparent 70%),
+    radial-gradient(64% 58% at 92% 10%, #5a220e 0%, transparent 72%),
+    #110502;
+}
+.overlay .ov-dunes {
+  position: fixed;
+  width: 120vmin;
+  right: -18vmin;
+  bottom: -30vmin;
+  color: rgba(255, 193, 153, .05);
+  stroke-width: 1.1px;
+  pointer-events: none;
+  z-index: 0;
+}
+.overlay .ov-inner { position: relative; z-index: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .overlay .ov-dunes { animation: ov-dunes-drift 26s ease-in-out infinite alternate; }
+}
+@keyframes ov-dunes-drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-1.5%, -1%, 0) scale(1.04); }
+}
+
+/* Live beacon in the now-scoring header */
+.overlay .ov-beacon {
+  position: relative;
+  display: inline-block;
+  width: .7em;
+  height: .7em;
+  margin-inline-end: .55em;
+  border-radius: 50%;
+  background: #ff4d2e;
+  vertical-align: baseline;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .overlay .ov-beacon::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: #ff4d2e;
+    animation: ov-radar 1.6s ease-out infinite;
+  }
+}
+@keyframes ov-radar {
+  from { transform: scale(1); opacity: .8; }
+  to { transform: scale(3.2); opacity: 0; }
+}
+
+/* Scores-updated flash pill */
+.overlay .ov-updated {
+  padding: .3em .8em;
+  background: linear-gradient(90deg, var(--sun), var(--ember));
+  color: white;
+  border-radius: 2px;
+  font-size: max(10px, calc(.66 * var(--hu)));
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .overlay .ov-updated { animation: ov-updated-in 450ms var(--ease-spring); }
+}
+@keyframes ov-updated-in { from { opacity: 0; transform: scale(.7) translateY(-6px); } }
+
+/* Telemetry rows: a team tint over a dark base, plus the glowing left rail.
+   The row paints both layers itself, so it moves and highlights as one unit. */
+.overlay .ov-live-board tbody tr {
+  --row-base: #1c0a04;
+  --row-tint: linear-gradient(90deg, color-mix(in srgb, var(--team) 16%, transparent), transparent 38%);
+  background: var(--row-tint), var(--row-base);
+  box-shadow: inset max(5px, calc(.26 * var(--u))) 0 0 var(--team-glow);
+}
+.overlay .ov-live-board tbody tr:nth-child(even) { --row-base: #160703; }
+/* Rows that changed place travel above the rows they pass: climbers on top, then those dropping. */
+.overlay .ov-live-board tbody tr { position: relative; }
+.overlay .ov-live-board tbody tr.is-up { z-index: 2; }
+.overlay .ov-live-board tbody tr.is-down { z-index: 1; }
+.overlay .ov-crest .em-icon { color: white; }
+
+/* Slanted broadcast telemetry bar inside the team line */
+.overlay .ov-track {
+  margin-inline-start: auto;
+  width: clamp(90px, 28%, 340px);
+  height: max(8px, calc(.72 * var(--u)));
+  background: rgba(255, 255, 255, .1);
+  transform: skewX(-18deg);
+  overflow: hidden;
+  flex: none;
+}
+.overlay .ov-fill {
+  display: block;
+  height: 100%;
+  width: var(--share);
+  background: linear-gradient(90deg, var(--team), var(--team-glow));
+  box-shadow: 0 0 12px color-mix(in srgb, var(--team-glow) 60%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .overlay .ov-fill { transition: width 700ms var(--ease-out); }
+}
+@media (max-width: 560px) {
+  .overlay .ov-track { display: none; }
+}
+.overlay .ov-live-board .team-line { position: relative; }
+
+/* Crest medallion recognisable across the arena */
+.overlay .ov-crest {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: max(34px, calc(2.9 * var(--u)));
+  height: max(34px, calc(2.9 * var(--u)));
+  border-radius: 50%;
+  background: var(--team);
+  border: 2px solid color-mix(in srgb, var(--team-glow) 70%, white);
+  color: white;
+  box-shadow: 0 0 14px color-mix(in srgb, var(--team-glow) 45%, transparent);
+}
+.overlay .ov-crest svg { width: 62%; height: 62%; }
+
+/* Rank delta pills */
+.overlay .ov-delta {
+  padding: .15em .5em;
+  border-radius: 2px;
+  font-size: .62em;
+  font-weight: 800;
+  letter-spacing: .04em;
+}
+.overlay .ov-delta.is-up { color: #6ef0b6; background: rgba(52, 211, 153, .16); }
+.overlay .ov-delta.is-down { color: #ff9b80; background: rgba(255, 92, 77, .16); }
+@media (prefers-reduced-motion: no-preference) {
+  .overlay .ov-delta { animation: lb-delta-in 400ms var(--ease-spring); }
+}
+@keyframes lb-delta-in { from { opacity: 0; transform: scale(.6); } }
+
+/* First place: gold-ember elevation */
+.overlay .ov-live-board tbody tr.first {
+  --row-base: #2b1106;
+  --row-tint: linear-gradient(90deg, rgba(242, 176, 53, .16), rgba(232, 86, 30, .06) 65%, rgba(242, 176, 53, .08));
+  box-shadow: inset max(5px, calc(.26 * var(--u))) 0 0 var(--gold), inset 0 0 0 1px rgba(242, 176, 53, .28);
+}
+.overlay .ov-live-board tr.first td.pos { color: var(--gold); text-shadow: 0 0 18px rgba(242, 176, 53, .45); }
+.overlay .ov-live-board tr.first td.pts { color: var(--gold); }
+
+/* A row whose points just changed: a band of light crosses the whole row, edge to edge.
+   It is a third background layer on the row, parked off the row's edge when idle. */
+.overlay .ov-live-board tbody tr.is-swept {
+  background:
+    linear-gradient(100deg, transparent 30%, rgba(255, 236, 190, .3) 50%, transparent 70%) 130% 0 / 220% 100% no-repeat,
+    var(--row-tint), var(--row-base);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .overlay .ov-live-board tbody tr.is-swept { animation: ov-sweep 1400ms ease-in-out; }
+}
+@keyframes ov-sweep {
+  from { background-position: 130% 0, 0 0, 0 0; }
+  to { background-position: -130% 0, 0 0, 0 0; }
+}
+/* Without motion the row holds a still, even highlight instead. */
+@media (prefers-reduced-motion: reduce) {
+  .overlay .ov-live-board tbody tr.is-swept {
+    background: linear-gradient(rgba(255, 236, 190, .14), rgba(255, 236, 190, .14)), var(--row-tint), var(--row-base);
+  }
+}
+
+/* Footer status dots */
+.overlay .ov-ch-dot {
+  display: inline-block;
+  width: .55em;
+  height: .55em;
+  margin-inline-end: .45em;
+  border-radius: 50%;
+  vertical-align: baseline;
+}
+.overlay .ov-ch-dot.is-live { background: var(--ember); }
+.overlay .ov-ch-dot.is-final { background: #34d399; }
+@media (prefers-reduced-motion: no-preference) {
+  .overlay .ov-ch-dot.is-live { animation: live-blink 1.1s infinite; }
+}
+@keyframes live-blink { 50% { opacity: .3; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay .ov-dunes, .overlay .ov-beacon::after, .overlay .ov-updated,
+  .overlay .ov-delta, .overlay .ov-ch-dot.is-live { animation: none !important; }
+  .overlay .ov-fill { transition: none !important; }
+}

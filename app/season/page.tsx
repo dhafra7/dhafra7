@@ -16,7 +16,7 @@ export default async function SeasonPage() {
   return (
     <main className="season-page">
       <header className="page-header">
-        <p className="eyebrow">Proposed season · December 2026 to December 2027</p>
+        <p className="eyebrow">Proposed season, December 2026 to December 2027</p>
         <h1>Season calendar</h1>
         <p className="lead">
           Each round is at a festival that already happens in Al Dhafra. This is a plan. Each festival must agree first.

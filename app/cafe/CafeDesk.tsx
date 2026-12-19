@@ -115,7 +115,7 @@ export default function CafeDesk() {
   return (
     <>
       <header className="page-header">
-        <p className="eyebrow">Partner cafe · {cafe.town}</p>
+        <p className="eyebrow">Partner cafe, {cafe.town}</p>
         <h1>{cafe.name}</h1>
         <p className="lead"><strong>Your offer:</strong> {cafe.offer}</p>
       </header>
@@ -192,7 +192,7 @@ export default function CafeDesk() {
                   <TeamMascot emirate={r.emirate} size={24} />
                   <span>
                     <strong>{r.emirate}</strong> <code>{r.passCode}</code>
-                    <small>{when(r.redeemedAt)}{r.valueAed != null ? ` · AED ${r.valueAed}` : ""} · first visit: {r.firstTime}</small>
+                    <small>{when(r.redeemedAt)}{r.valueAed != null ? `, AED ${r.valueAed}` : ""}, first visit: {r.firstTime}</small>
                   </span>
                   <span className={`badge ${r.test ? "scheduled" : "final"}`}>{r.test ? "Test" : "Real"}</span>
                 </li>
