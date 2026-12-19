@@ -267,3 +267,19 @@
     padding: 16px;
   }
 }
+
+/* Follow your team: the seven stops */
+.visit-page .visit-stops { list-style: none; margin: 0; padding: 0; border-top: 3px solid var(--night); background: var(--white); border-inline: 1px solid var(--line); }
+.visit-page .visit-stops li { display: grid; grid-template-columns: 110px minmax(0, 1.3fr) minmax(0, 1fr); gap: 20px; padding: 20px; border-bottom: 1px solid var(--line); align-items: start; }
+.visit-page .visit-stops li[data-now="true"] { background: var(--fog); box-shadow: inset 4px 0 0 var(--sun); }
+.visit-page .visit-stop-round { font-family: var(--display); font-size: 22px; color: var(--rust); text-transform: uppercase; }
+.visit-page .visit-stop-main h3 { font-size: 20px; margin-bottom: 4px; }
+.visit-page .visit-stop-when { font-weight: 650; color: var(--night); margin-bottom: 6px; }
+.visit-page .visit-stop-main p, .visit-page .visit-stop-how p { color: var(--body); font-size: 15px; line-height: 1.55; }
+.visit-page .visit-stop-main a { color: var(--rust); text-decoration: underline; }
+.visit-page .visit-stop-how { display: grid; gap: 6px; }
+.visit-page .visit-stop-how .label { font-size: 11px; color: var(--body); }
+.visit-page .visit-round1-head { margin-top: 24px; padding: 28px 0 0; border-top: 1px solid var(--line); display: grid; gap: 10px; }
+.visit-page .visit-round1-head h2 { font-size: clamp(28px, 3.4vw, 40px); }
+.visit-page .visit-round1-head p { color: var(--body); max-width: 65ch; }
+@media (max-width: 900px) { .visit-page .visit-stops li { grid-template-columns: 1fr; gap: 8px; } }

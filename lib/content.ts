@@ -20,6 +20,7 @@ export const SRC = {
   hotelGuests: "https://www.mediaoffice.abudhabi/en/tourism/abu-dhabis-culture-and-tourism-sectors-delivered-strong-growth-in-2025-with-26m-visitors/",
   visaEid: "https://economymiddleeast.com/news/uae-residents-favor-local-luxury-as-domestic-trips-surge-with-dubai-capturing-70-percent-of-spending-visa",
   brief: "https://tatweerhackathon.com/hackathon",
+  dalmaFerry: "https://platinumlist.net/guide/new-ferries-abu-dhabi-dalma-island-to-cut-travel-time-to-40-minutes/",
 };
 
 // The problem, in three sourced numbers. Checked 18 to 19 Dec 2026.
@@ -43,7 +44,7 @@ export type SeasonStop = {
 // windows are expected from the last edition and the round dates are provisional.
 export const SEASON: SeasonStop[] = [
   { round: "Round 1", month: "Dec 2026", when: "Fri 18 – Sat 19 Dec 2026", festival: "Liwa International Festival", place: "Tal Moreeb, Liwa", festivalWindow: "Festival runs 11 Dec 2026 – 2 Jan 2027 (confirmed)", status: "now", note: "The Well Run, Raise the Arish, Firepit Machboos.", source: SRC.liwaFestival },
-  { round: "Round 2", month: "Feb 2027", when: "Fri 19 – Sat 20 Feb 2027", festival: "Al Dhafra Maritime Festival", place: "Al Mugheirah coast", festivalWindow: "Festival expected in February 2027 (16th edition 14 – 23 Feb 2025)", status: "planned", note: "Challenges about boats and the sea.", source: SRC.maritime },
+  { round: "Round 2", month: "Feb 2027", when: "Fri 19 – Sat 20 Feb 2027", festival: "Al Dhafra Maritime Festival", place: "Al Mugheirah coast", festivalWindow: "2027 dates not announced yet. Last edition we found: 14 – 23 Feb 2025", status: "planned", note: "Challenges about boats and the sea.", source: SRC.maritime },
   { round: "Round 3", month: "Jul 2027", when: "Fri 16 – Sat 17 Jul 2027", festival: "Liwa Dates Festival", place: "Liwa", festivalWindow: "Festival expected mid to late July 2027 (last edition 14 – 23 Jul 2026)", status: "planned", note: "Challenges in the evening, when it is cooler.", source: SRC.liwaDates },
   { round: "Round 4", month: "Oct 2027", when: "Fri 22 – Sat 23 Oct 2027", festival: "Al Dhafra Dates Festival", place: "Madinat Zayed", festivalWindow: "Festival expected mid to late October 2027 (last edition 16 – 25 Oct 2026)", status: "planned", note: "Challenges about date farming.", source: SRC.dhafraDates },
   { round: "Round 5", month: "Nov 2027", when: "Fri 5 – Sat 6 Nov 2027", festival: "Historic Dalma Race Festival", place: "Dalma Island", festivalWindow: "Festival expected late October to mid November 2027 (last edition 30 Oct – 15 Nov 2026)", status: "planned", note: "Challenges about the sea and island life.", source: SRC.dalma },

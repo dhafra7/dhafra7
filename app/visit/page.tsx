@@ -1,10 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Arrow from "@/components/Arrow";
-import { DRIVE, PLACES, SRC, STAYS, TRAINS } from "@/lib/content";
+import { DRIVE, PLACES, SEASON, SRC, STAYS, TRAINS } from "@/lib/content";
+import { listCafes } from "@/lib/fanpass";
 import "./visit.css";
 
-export const metadata: Metadata = { title: "Plan your visit" };
+export const metadata: Metadata = { title: "Follow your team" };
+export const revalidate = 60;
+
+// How a fan reaches each stop of the season. Only Round 1 has a festival train timetable today.
+const GETTING_THERE: Record<string, { how: string; src?: string }> = {
+  "Round 1": { how: "Festival train to Liwa, then a taxi. Or drive about 2.5 hours." , src: SRC.railFestival },
+  "Round 2": { how: "Drive west from Abu Dhabi on the coast road." },
+  "Round 3": { how: "Drive to Liwa. Train times for July are not announced yet." },
+  "Round 4": { how: "Drive to Madinat Zayed. It also has an Etihad Rail station.", src: SRC.railOpening },
+  "Round 5": { how: "Drive to Jebel Dhanna, then take the ferry. About 40 minutes.", src: SRC.dalmaFerry },
+  "Round 6": { how: "Drive to Sila, on the far west coast." },
+  "Final": { how: "Drive to Madinat Zayed. It also has an Etihad Rail station.", src: SRC.railOpening },
+};
 
 const TIPS = [
   "Days are warm but nights are cold. Bring a jacket.",
@@ -13,16 +26,81 @@ const TIPS = [
   "The festival has prayer rooms, food and first aid. See the Liwa festival app for the programme.",
 ];
 
-export default function VisitPage() {
+export default async function VisitPage() {
+  const cafes = (await listCafes().catch(() => [])).filter((c) => !c.name.includes("(placeholder)"));
   return (
     <main className="visit-page">
       <header className="page-header">
-        <p className="eyebrow">Round 1 · Liwa International Festival · 11 Dec 2026 – 2 Jan 2027</p>
-        <h1>Plan your visit</h1>
+        <p className="eyebrow">For fans · Proposed season 2026–27</p>
+        <h1>Follow your team</h1>
         <p className="lead">
-          How to get to Liwa, where to stay and what to see. Checked on 15 December 2026. Check times before you go.
+          Your emirate&apos;s team competes at seven festivals across Al Dhafra. Here is where each stop is,
+          how to get there, and where your fan pass gets you a treat.
         </p>
       </header>
+
+      <section className="section visit-stops-section" id="stops">
+        <div className="section-head split">
+          <div>
+            <p className="eyebrow">Seven stops</p>
+            <h2>Where your team plays</h2>
+          </div>
+          <p>Round dates are our proposal. Each festival must agree first. Festival dates link to their source.</p>
+        </div>
+        <ol className="visit-stops">
+          {SEASON.map((r) => {
+            const g = GETTING_THERE[r.round];
+            return (
+              <li key={r.round} data-now={r.status === "now" ? "true" : undefined}>
+                <span className="visit-stop-round">{r.round}</span>
+                <div className="visit-stop-main">
+                  <h3>{r.place}</h3>
+                  <p className="visit-stop-when">{r.when}</p>
+                  <p>
+                    Inside <a href={r.source} target="_blank" rel="noreferrer">{r.festival}</a>. {r.festivalWindow}.
+                  </p>
+                </div>
+                <div className="visit-stop-how">
+                  <span className="label">Getting there</span>
+                  <p>{g?.how}</p>
+                  {g?.src && <a className="visit-src" href={g.src} target="_blank" rel="noreferrer">Source <Arrow diagonal /></a>}
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+
+      <section className="section" id="fanpass">
+        <div className="section-head split">
+          <div>
+            <p className="eyebrow">Free fan pass</p>
+            <h2>Your pass gets you a treat</h2>
+          </div>
+          <p>Pick your emirate and get a free pass. Show it at a partner cafe. Staff scan it and give their offer. Each cafe chooses and pays for its own offer.</p>
+        </div>
+        <div className="visit-places">
+          {cafes.map((c) => (
+            <article key={c.id} className="visit-place">
+              <h3>{c.name}</h3>
+              <p>{c.placeholder ? "Offer being confirmed with the cafe." : c.offer}</p>
+              <div className="visit-place-foot">
+                <span>{c.placeholder || /to be confirmed/i.test(c.town) ? "Town being confirmed" : c.town}</span>
+              </div>
+            </article>
+          ))}
+        </div>
+        <div className="actions">
+          <Link className="btn" href="/fan">Get my fan pass <Arrow /></Link>
+          <Link className="go" href="/experience">Try a simulated season first <Arrow /></Link>
+        </div>
+      </section>
+
+      <div className="visit-round1-head">
+        <p className="eyebrow">Round 1 · Liwa International Festival · 11 Dec 2026 – 2 Jan 2027</p>
+        <h2>Getting to the Liwa round</h2>
+        <p>Train, car, places to see and where to stay. Checked on 15 December 2026. Check times before you go.</p>
+      </div>
 
       <div className="visit-facts" aria-label="Round 1 visitor summary">
         <div className="visit-fact">
@@ -167,7 +245,7 @@ export default function VisitPage() {
             <h2>Places to see</h2>
           </div>
           <p>
-            Close to the round.
+            Close to the Liwa round. Make a weekend of it.
           </p>
         </div>
         <div className="visit-places">
@@ -233,8 +311,8 @@ export default function VisitPage() {
       </section>
 
       <div className="actions">
-        <Link className="btn" href="/season">Full season calendar <Arrow /></Link>
-        <Link className="btn secondary" href="/join">Apply to compete <Arrow /></Link>
+        <Link className="btn" href="/fan">Get my fan pass <Arrow /></Link>
+        <Link className="btn secondary" href="/season">Full season calendar <Arrow /></Link>
       </div>
     </main>
   );
