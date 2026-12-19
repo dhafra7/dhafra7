@@ -464,7 +464,10 @@ html:has(.site-header[data-home]) { scroll-padding-top: 80px; }
   position: absolute;
   inset: 100% 0 auto;
   background: white;
-  padding: 8px var(--pad) 24px;
+  padding: 0 var(--pad) 12px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  column-gap: 28px;
   box-shadow: 0 14px 22px #2a0f061a;
   max-height: calc(100dvh - 68px);
   overflow: auto;
@@ -481,7 +484,10 @@ html:has(.site-header[data-home]) { scroll-padding-top: 80px; }
   clip-path: inset(0 0 0 0);
   pointer-events: auto;
 }
-.phone-menu nav a { border-top: 1px solid var(--line); font-size: 16px; }
+.menu-group { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; align-content: start; padding-block: 12px 6px; border-top: 1px solid var(--line); }
+.menu-group .label { grid-column: 1 / -1; margin: 0 0 2px; color: var(--rust); }
+.phone-menu nav a { min-height: 44px; font-size: 16px; }
+.phone-menu nav > a { grid-column: 1 / -1; border-top: 1px solid var(--line); }
 .site-footer { --night: #160804; --soft: #ffc199; background: var(--night); color: white; padding-block: 50px 16px; }
 .site-footer .brand { color: white; }
 .footnav { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 28px; padding-bottom: 38px; }
@@ -608,7 +614,7 @@ body:lang(ar) { line-height: 1.75; }
 @media (max-width: 359px) {
   /* No room beside the brand: the language switch moves into the menu. */
   .mast > .lang-switch { display: none; }
-  .phone-menu .lang-switch { display: inline-flex; margin-block: 12px 4px; }
+  .phone-menu .lang-switch { display: inline-flex; margin-block: 12px 4px; justify-self: start; }
   .phone-menu .lang-long { display: inline; }
   .phone-menu .lang-short { display: none; }
 }

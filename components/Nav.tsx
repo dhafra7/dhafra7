@@ -19,16 +19,27 @@ const primary = [
   ["/judges", "Try the demo"],
 ];
 
-const extra = [
-  ["/fan", "Fan pass"],
-  ["/experience", "3-minute demo"],
-  ["/register", "Team selection"],
-  ["/join/status", "Check application"],
-  ["/cafe", "Partner cafes"],
-  ["/judge", "Judge screen"],
-  ["/organiser", "Organiser"],
-  ["/feedback", "Tester feedback"],
-  ["/contact", "Contact"],
+const groups: [string, string[][]][] = [
+  ["Championship", [
+    ["/season", "Season"],
+    ["/table", "Leaderboard"],
+    ["/visit", "Visit"],
+    ["/about", "About"],
+    ["/fan", "Fan pass"],
+    ["/experience", "3-minute demo"],
+  ]],
+  ["Take part", [
+    ["/crew", "Youth crew"],
+    ["/register", "Team selection"],
+    ["/join/status", "Check application"],
+  ]],
+  ["Round tools", [
+    ["/judges", "Try the demo"],
+    ["/judge", "Judge screen"],
+    ["/cafe", "Partner cafes"],
+    ["/organiser", "Organiser"],
+    ["/feedback", "Tester feedback"],
+  ]],
 ];
 
 export default function SiteHeader({ children }: { children: React.ReactNode }) {
@@ -174,9 +185,19 @@ function Nav({ path }: { path: string }) {
             <span />
           </span>
         </summary>
-        <nav aria-label={t("Main")} onClick={() => closeMenu(true)}>
-          {primary.map(navLink)}
-          {extra.map(navLink)}
+        <nav
+          aria-label={t("Main")}
+          onClick={(e) => {
+            if ((e.target as HTMLElement).closest("a, button")) closeMenu(true);
+          }}
+        >
+          {groups.map(([title, links], i) => (
+            <div key={title} className="menu-group" role="group" aria-labelledby={`menu-group-${i}`}>
+              <p className="label" id={`menu-group-${i}`}>{t(title)}</p>
+              {links.map(navLink)}
+            </div>
+          ))}
+          {navLink(["/contact", "Contact"])}
           <LanguageSwitch />
         </nav>
       </details>
