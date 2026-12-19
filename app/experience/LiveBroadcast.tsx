@@ -56,7 +56,7 @@ export default function LiveBroadcast({ episode, results, events, teams, myEmira
   const pickRow = view.rows.findIndex((r) => teamOf.get(r.teamId)?.emirate === pick);
 
   return (
-    <section className="on-dark live" aria-label={`Live: ${ch.title}`}>
+    <section className="on-dark live" key={idx} aria-label={`Live: ${ch.title}`} data-phase={view.phase}>
       <div className="live-top">
         <div>
           <p className="eyebrow">

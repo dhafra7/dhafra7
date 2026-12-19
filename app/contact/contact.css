@@ -8,3 +8,7 @@
   .contact-sheet { margin-inline: calc(-1 * var(--pad)); border-inline: none; }
   .contact-sheet .fields > .field { grid-column: 1 / -1; }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .contact-done { animation: panel-in 220ms var(--ease-out) both; }
+}

@@ -152,7 +152,7 @@
 /* Programme and table */
 .home-round { display: grid; grid-template-columns: 2.1fr 1fr; gap: clamp(28px, 3.5vw, 54px); padding-block: 52px; }
 .home-round .posters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
-.home-round .still { position: relative; background: var(--night); aspect-ratio: 1.48; }
+.home-round .still { position: relative; background: var(--night); aspect-ratio: 1.48; overflow: hidden; }
 .home-round .still img { object-fit: cover; }
 .home-round .still span {
   position: absolute;
@@ -188,6 +188,42 @@
   box-shadow: 0 24px 60px #2a0f0640;
 }
 .challenge-dialog::backdrop { background: #2a0f06b3; }
+@media (prefers-reduced-motion: no-preference) {
+  .home-festivals a { transition: border-color 180ms var(--ease-out), color 180ms var(--ease-out); }
+  .home-festivals li:last-child a:hover .arrow { translate: 0 2px; }
+  .home-round .poster .still img { transition: transform 300ms var(--ease-out); }
+  .home-round .poster:hover .still img { transform: scale(1.04); }
+  .home-round .poster h3,
+  .home-round .poster .go { transition: color 160ms var(--ease-out); }
+  .home-round .poster { transition: transform 140ms var(--ease-out); }
+  .home-round .poster:active { transform: scale(.992); }
+  .home-round .poster:hover .go .arrow { translate: 3px 0; }
+  .challenge-dialog {
+    opacity: 0;
+    transform: translateY(10px) scale(.97);
+    transition: opacity 200ms var(--ease-out), transform 220ms var(--ease-out);
+  }
+  .challenge-dialog::backdrop {
+    opacity: 0;
+    transition: opacity 200ms var(--ease-out);
+  }
+  .challenge-dialog[data-state="open"] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  .challenge-dialog[data-state="open"]::backdrop {
+    opacity: 1;
+  }
+  .challenge-dialog[data-state="closing"] {
+    opacity: 0;
+    transform: translateY(6px) scale(.98);
+    transition: opacity 150ms ease-out, transform 160ms ease-out;
+  }
+  .challenge-dialog[data-state="closing"]::backdrop {
+    opacity: 0;
+    transition: opacity 150ms ease-out;
+  }
+}
 .home-round .challenge-dialog .still { position: relative; aspect-ratio: 2; background: var(--night); }
 .challenge-dialog .still img { object-fit: cover; }
 .challenge-dialog .still span {

@@ -306,7 +306,20 @@ export default function JoinForm() {
               <div className="join-ref">
                 <span className="label">{t.ref}</span>
                 <b dir="ltr">{ref}</b>
-                <button type="button" className="btn small secondary" onClick={copyRef} aria-live="polite">{copied ? t.copied : t.copy}</button>
+                <button
+                  type="button"
+                  className="btn small secondary join-copy-btn"
+                  data-copied={copied ? "true" : undefined}
+                  onClick={copyRef}
+                  aria-live="polite"
+                >
+                  {copied && (
+                    <svg className="copy-check" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M3 8.5 6.5 12 13 4.5" />
+                    </svg>
+                  )}
+                  {copied ? t.copied : t.copy}
+                </button>
               </div>
             )}
             <h2>{t.next}</h2>

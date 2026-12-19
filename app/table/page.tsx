@@ -4,6 +4,7 @@ import Link from "next/link";
 import Arrow from "@/components/Arrow";
 import { TeamMascot } from "@/components/EmirateIcon";
 import { useFlipList } from "@/components/Motion";
+import SmoothDetails from "@/components/SmoothDetails";
 import { hasFinalResults } from "@/components/Standings";
 import { useLiveState } from "@/components/live";
 import { EMIRATE_CODE, TEAM_COLOR, TEAM_GLOW, TEAM_MASCOT_LABEL } from "@/lib/brand";
@@ -161,11 +162,10 @@ export default function TablePage() {
               </>
             )}
             <div className="lb-scoring">
-              <details>
-                <summary>How scoring works <Chevron /></summary>
+              <SmoothDetails summary={<>How scoring works <Chevron /></>}>
                 <p>Each challenge awards 7 points for first place, down to 1 for seventh. Tied teams share the same place and points. Only final results count.</p>
                 <p>When season totals match, the team with more wins ranks higher. If wins match, second places decide. Teams still level share a rank, marked with an equals sign.</p>
-              </details>
+              </SmoothDetails>
               <Link className="lb-cast" href="/overlay">
                 Broadcast view
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg>
@@ -248,18 +248,21 @@ function ChallengeItem({ challenge: c, result, emirateOf, winnerEmirate }: { cha
       : c.scoringMode === "points" ? `${who} won with ${formatRaw(c.scoringMode, top[0].raw)}` : `${who} won`;
   }
   return (
-    <details>
-      <summary>
-        <span className="lb-code">C{c.order}</span>
-        <span className="lb-key">
-          <strong>{c.title}</strong>
-          <small>
-            {final && winnerEmirate && <span className="lb-winner-dot" aria-hidden="true" style={{ background: TEAM_GLOW[winnerEmirate] }} />}
-            {caption}
-          </small>
-        </span>
-        <Chevron />
-      </summary>
+    <SmoothDetails
+      summary={
+        <>
+          <span className="lb-code">C{c.order}</span>
+          <span className="lb-key">
+            <strong>{c.title}</strong>
+            <small>
+              {final && winnerEmirate && <span className="lb-winner-dot" aria-hidden="true" style={{ background: TEAM_GLOW[winnerEmirate] }} />}
+              {caption}
+            </small>
+          </span>
+          <Chevron />
+        </>
+      }
+    >
       <p>{howToWin(c)}</p>
       <p><b>Judge:</b> {c.judgeRole}</p>
       {final && (
@@ -272,6 +275,6 @@ function ChallengeItem({ challenge: c, result, emirateOf, winnerEmirate }: { cha
           </tbody>
         </table>
       )}
-    </details>
+    </SmoothDetails>
   );
 }

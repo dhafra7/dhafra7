@@ -55,7 +55,6 @@
 .experience-page .xp-small { font-size: 14px; margin-top: 10px; }
 .experience-page .xp-board { padding: clamp(18px, 2vw, 26px); background: white; border: 1px solid var(--line); }
 .experience-page .xp-board h2 { font-size: 24px; margin-bottom: 12px; }
-.experience-page .xp-board tbody tr { animation: xp-in .35s ease-out; }
 @keyframes xp-in { from { opacity: 0; transform: translateY(-8px); } }
 .experience-page .xp-cup-title { margin-top: 26px; font-size: 18px; }
 .experience-page .xp-cup { list-style: none; margin: 10px 0 0; padding: 0; columns: 2 220px; column-gap: 24px; }
@@ -131,7 +130,7 @@
 .experience-page .live-top h2 { color: white; font-size: clamp(30px, 4vw, 46px); margin-top: 6px; }
 .experience-page .live-how { color: #f0d7c9; margin-top: 2px; }
 .experience-page .live-dot { display: inline-flex; align-items: center; gap: 6px; margin-right: 10px; padding: 2px 8px; background: #ffffff1a; color: white; }
-.experience-page .live-dot[data-on]::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #ff4d2e; animation: live-blink 1s infinite; }
+.experience-page .live-dot[data-on]::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #ff4d2e; }
 @keyframes live-blink { 50% { opacity: .25; } }
 .experience-page .live-clock { text-align: end; }
 .experience-page .live-clock small { display: block; color: #f0d7c9; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
@@ -155,7 +154,7 @@
 .experience-page .live-val { text-align: end; color: white; font-weight: 700; font-variant-numeric: tabular-nums; }
 .experience-page .live-side { border-inline-start: 1px solid #ffffff25; padding: 18px 22px; }
 .experience-page .live-feed { list-style: none; margin: 10px 0 0; padding: 0; min-height: 210px; }
-.experience-page .live-feed li { padding: 8px 0; border-bottom: 1px solid #ffffff18; color: white; font-size: 14px; animation: xp-in .3s ease-out; }
+.experience-page .live-feed li { padding: 8px 0; border-bottom: 1px solid #ffffff18; color: white; font-size: 14px; }
 .experience-page .live-feed small { color: #ffb48f; font-weight: 700; margin-inline-end: 8px; font-variant-numeric: tabular-nums; }
 .experience-page .live-mypick { margin-top: 14px; padding: 12px 14px; background: #d9531e2e; border: 1px solid var(--sun); }
 .experience-page .live-mypick small { color: #f0d7c9; }
@@ -204,3 +203,17 @@
 .experience-page .xp-gain-num small { display: block; font-size: 13px; font-weight: 400; color: var(--body); }
 .experience-page .xp-gain-grid .go { margin-top: auto; align-self: flex-start; }
 @media (max-width: 900px) { .experience-page .xp-gain-grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: no-preference) {
+  .experience-page .xp-route > ol > li {
+    transition: border-color 220ms var(--ease-out), box-shadow 220ms var(--ease-out), background-color 220ms var(--ease-out);
+  }
+  .experience-page .xp-route > ol > li > b { transition: color 200ms var(--ease-out); }
+  .experience-page .xp-phase li { transition: border-color 220ms var(--ease-out), color 200ms var(--ease-out); }
+  .experience-page .xp-tick { animation: check-pop 240ms var(--ease-spring); }
+  .experience-page .xp-stage { animation: panel-in 220ms var(--ease-out) both; }
+  .experience-page .xp-board tbody tr { animation: xp-in 280ms var(--ease-out); }
+  .experience-page .live { animation: panel-in 220ms var(--ease-out) both; }
+  .experience-page .live-dot[data-on]::before { animation: live-blink 1s infinite; }
+  .experience-page .live-feed li { animation: xp-in 260ms var(--ease-out); }
+  .experience-page .live[data-phase="reveal"] .live-bar span { transition: width 320ms var(--ease-out); }
+}

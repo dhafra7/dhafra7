@@ -2,8 +2,11 @@
 
 import Link from "next/link";
 import { usePathname, useSelectedLayoutSegment } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Arrow from "./Arrow";
+
+const REDUCE = "(prefers-reduced-motion: reduce)";
+const MENU_CLOSE_MS = 210;
 
 const primary = [
   ["/season", "Season"],
@@ -56,15 +59,67 @@ export default function SiteHeader({ children }: { children: React.ReactNode }) 
 
 function Nav({ path }: { path: string }) {
   const menu = useRef<HTMLDetailsElement>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [enhanced, setEnhanced] = useState(false);
+  const openRef = useRef(false);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const rafRef = useRef<number | null>(null);
+
+  const clearPending = useCallback(() => {
+    if (timerRef.current) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+    if (rafRef.current) {
+      cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+    }
+  }, []);
+
+  const closeMenu = useCallback(
+    (immediate = false) => {
+      const drawer = menu.current;
+      if (!drawer || (!openRef.current && !drawer.open)) return;
+      clearPending();
+      openRef.current = false;
+      setMenuOpen(false);
+      if (immediate || window.matchMedia(REDUCE).matches) {
+        drawer.open = false;
+      } else {
+        timerRef.current = setTimeout(() => {
+          if (!openRef.current && menu.current) menu.current.open = false;
+        }, MENU_CLOSE_MS);
+      }
+    },
+    [clearPending],
+  );
+
+  const openMenu = useCallback(() => {
+    const drawer = menu.current;
+    if (!drawer) return;
+    clearPending();
+    drawer.open = true;
+    openRef.current = true;
+    if (window.matchMedia(REDUCE).matches) {
+      setMenuOpen(true);
+    } else {
+      rafRef.current = requestAnimationFrame(() => {
+        rafRef.current = requestAnimationFrame(() => setMenuOpen(true));
+      });
+    }
+  }, [clearPending]);
 
   useEffect(() => {
+    setEnhanced(true);
     const drawer = menu.current!;
     function dismiss(event: Event) {
-      if (!drawer.contains(event.target as Node)) drawer.open = false;
+      if (!drawer.contains(event.target as Node) && (openRef.current || drawer.open)) {
+        closeMenu();
+      }
     }
     function escape(event: KeyboardEvent) {
-      if (event.key === "Escape" && drawer.open) {
-        drawer.open = false;
+      if (event.key === "Escape" && (openRef.current || drawer.open)) {
+        closeMenu();
         drawer.querySelector("summary")?.focus();
       }
     }
@@ -75,8 +130,15 @@ function Nav({ path }: { path: string }) {
       document.removeEventListener("click", dismiss);
       document.removeEventListener("focusin", dismiss);
       document.removeEventListener("keydown", escape);
+      clearPending();
     };
-  }, []);
+  }, [closeMenu, clearPending]);
+
+  function onSummaryClick(e: React.MouseEvent<HTMLElement>) {
+    e.preventDefault();
+    if (openRef.current) closeMenu();
+    else openMenu();
+  }
 
   function navLink([href, title]: string[]) {
     const current = path === href ? "page" : path.startsWith(href + "/") ? "location" : undefined;
@@ -93,14 +155,20 @@ function Nav({ path }: { path: string }) {
           <span>Apply<span className="apply-suffix"> to compete</span></span> <Arrow />
         </Link>
       )}
-      <details className="phone-menu" ref={menu}>
-        <summary aria-label="Menu">
-          <svg width="25" height="25" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-            <path className="menu-open" d="M2 5h20M2 12h20M2 19h20" />
-            <path className="menu-close" d="M4 4l16 16M20 4 4 20" />
-          </svg>
+      <details
+        className="phone-menu"
+        ref={menu}
+        data-enhanced={enhanced ? "true" : undefined}
+        data-open={menuOpen ? "true" : undefined}
+      >
+        <summary aria-label="Menu" onClick={onSummaryClick}>
+          <span className="menu-bars" aria-hidden="true">
+            <span />
+            <span />
+            <span />
+          </span>
         </summary>
-        <nav aria-label="Main" onClick={() => { menu.current!.open = false; }}>
+        <nav aria-label="Main" onClick={() => closeMenu(true)}>
           {primary.map(navLink)}
           {extra.map(navLink)}
         </nav>

@@ -176,9 +176,11 @@ export default function LearnPage() {
           <div className="lesson-steps" style={{ "--steps": total + 1 } as React.CSSProperties} aria-hidden="true">
             {Array.from({ length: total + 1 }, (_, i) => <span key={i} className={i <= card ? "on" : undefined} />)}
           </div>
-          <span className="label">Card {card + 1} of {total}</span>
-          <h2>{lesson.cards[card].heading}</h2>
-          <p>{lesson.cards[card].body}</p>
+          <div className="lesson-card-body" key={card}>
+            <span className="label">Card {card + 1} of {total}</span>
+            <h2>{lesson.cards[card].heading}</h2>
+            <p>{lesson.cards[card].body}</p>
+          </div>
           <div className="actions">
             <button className="btn secondary" onClick={() => (card > 0 ? setCard(card - 1) : setLesson(null))}>Back</button>
             <button className="btn" onClick={() => setCard(card + 1)}>{card + 1 === total ? "Take the mini test" : "Next"} <Arrow /></button>
@@ -186,6 +188,9 @@ export default function LearnPage() {
         </section>
       ) : (
         <section className="sheet lesson-card quiz">
+          <div className="lesson-steps" style={{ "--steps": total + 1 } as React.CSSProperties} aria-hidden="true">
+            {Array.from({ length: total + 1 }, (_, i) => <span key={i} className="on" />)}
+          </div>
           <h2>Mini test</h2>
           <div className="quiz-questions">
             {lesson.questions.map((q, i) => (

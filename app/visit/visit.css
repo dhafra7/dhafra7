@@ -267,3 +267,10 @@
     padding: 16px;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .visit-page .visit-jump a,
+  .visit-page .visit-src {
+    transition: color 150ms var(--ease-out);
+  }
+}

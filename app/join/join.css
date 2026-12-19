@@ -213,3 +213,22 @@
 .join-selection h2 { font-size: 20px; }
 .join-selection li[aria-current="step"] { font-weight: 600; }
 .join-here { color: var(--rust); font-weight: 600; }
+
+.join-copy-btn[data-copied="true"] {
+  color: var(--positive);
+  border-color: var(--positive);
+  background: var(--positive-bg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .join-em {
+    transition: border-color 150ms var(--ease-out), background-color 150ms var(--ease-out), box-shadow 150ms var(--ease-out), transform 120ms var(--ease-out);
+  }
+  .join-em:active { transform: scale(.985); }
+  .join-em .tick {
+    transition: border-color 150ms var(--ease-out), background-color 150ms var(--ease-out);
+  }
+  .join-em:has(:checked) .tick { animation: check-pop 200ms var(--ease-spring); }
+  .join-copy-btn .copy-check { animation: check-pop 220ms var(--ease-spring); }
+  .join-for, .join-docs li, .join-result, .join-done { animation: panel-in 220ms var(--ease-out) both; }
+}

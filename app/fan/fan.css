@@ -13,3 +13,7 @@
 @media (max-width: 760px) {
   .fan-page .fan-result { grid-template-columns: 1fr; }
 }
+@media (prefers-reduced-motion: no-preference) {
+  .fan-page .fan-result,
+  .fan-page .fan-offer { animation: panel-in 220ms var(--ease-out) both; }
+}

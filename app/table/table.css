@@ -78,14 +78,17 @@ main.table-page {
 .table-page .lb-lineup li:last-child { border: none; }
 
 /* Scoring note and broadcast link */
-.table-page .lb-scoring { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; min-height: 57px; padding: 0 20px; border-top: 1px solid var(--line); background: var(--fog, #fff9f2); }
-.table-page .lb-scoring:has(details[open]) { align-items: start; padding-top: 6px; }
+.table-page .lb-scoring { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0 12px; min-height: 57px; padding: 6px 20px; border-top: 1px solid var(--line); background: var(--fog, #fff9f2); }
 .table-page .lb-scoring summary, .table-page .lb-cast { display: flex; align-items: center; gap: 10px; min-height: 44px; color: var(--rust); font-size: 14px; font-weight: 700; text-decoration: none; }
 .table-page .lb-scoring p { max-width: 65ch; margin-bottom: 18px; color: var(--body); font-size: 14px; }
 .table-page summary { cursor: pointer; list-style: none; }
 .table-page summary::-webkit-details-marker { display: none; }
-.table-page .lb-chevron { flex: none; width: 17px; height: 17px; color: var(--rust); transition: transform .2s; }
-.table-page details[open] > summary .lb-chevron { transform: rotate(180deg); }
+.table-page .lb-chevron { flex: none; width: 17px; height: 17px; color: var(--rust); }
+.table-page details:is([data-open="true"], [open]:not([data-enhanced])) > summary .lb-chevron { transform: rotate(180deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .table-page .lb-chevron { transition: transform 220ms var(--ease-out); }
+  .table-page .lb-events summary strong { transition: color 150ms var(--ease-out); }
+}
 
 /* Next challenge */
 .table-page .lb-next { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; min-height: 254px; padding: 24px; background: var(--night); color: white; }

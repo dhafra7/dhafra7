@@ -45,7 +45,10 @@ export default function Experience() {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    if (step > 0) document.querySelector(".xp-route")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (step > 0) {
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      document.querySelector(".xp-route")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    }
   }, [step]);
 
   async function start(ev: React.FormEvent) {
@@ -95,6 +98,7 @@ export default function Experience() {
 
       <Route step={step} emirate={pass?.emirate ?? null} />
 
+      <div className="xp-stage" key={step}>
       {step === 0 && (
         <form className="sheet xp-sheet" onSubmit={start}>
           <h2>Which emirate do you support?</h2>
@@ -260,6 +264,7 @@ export default function Experience() {
           </>
         );
       })()}
+      </div>
     </>
   );
 }

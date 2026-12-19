@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Arrow from "@/components/Arrow";
+import SmoothDetails from "@/components/SmoothDetails";
 import { BENEFITS, FAQ, WHO_PAYS } from "@/lib/content";
 import "./about.css";
 
@@ -76,10 +77,17 @@ export default function AboutPage() {
         </div>
         <div className="about-faq">
           {FAQ.map(([q, a]) => (
-            <details key={q}>
-              <summary>{q}</summary>
+            <SmoothDetails
+              key={q}
+              summary={
+                <>
+                  <span>{q}</span>
+                  <span className="faq-icon" aria-hidden="true" />
+                </>
+              }
+            >
               <p>{a}</p>
-            </details>
+            </SmoothDetails>
           ))}
         </div>
       </section>

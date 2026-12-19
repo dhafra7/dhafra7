@@ -14,3 +14,8 @@
 .cafe-page .cafe-recent li > span:nth-child(2) { flex: 1; min-width: 0; }
 .cafe-page .cafe-recent small { display: block; }
 @media (max-width: 860px) { .cafe-page .cafe-desk { grid-template-columns: 1fr; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .cafe-page .cafe-pass,
+  .cafe-page .cafe-recent li { animation: panel-in 220ms var(--ease-out) both; }
+}

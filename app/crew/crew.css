@@ -106,7 +106,8 @@ main.crew > :is(.success, .error) { max-width: 760px; }
 .lesson-steps .on { background: var(--rust); }
 .lesson-card .label { color: var(--body); }
 .lesson-card h2 { margin-top: 8px; font-size: clamp(28px, 2.6vw, 38px); }
-.lesson-card > p:not(.error) { margin-top: 16px; font-size: 18px; line-height: 1.6; max-width: 62ch; }
+.lesson-card > p:not(.error),
+.lesson-card-body > p:not(.error) { margin-top: 16px; font-size: 18px; line-height: 1.6; max-width: 62ch; }
 .lesson-card .actions { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); justify-content: space-between; }
 .quiz fieldset + fieldset { margin-top: 48px; }
 .quiz fieldset + fieldset::before { inset-block-start: -24px; }
@@ -173,7 +174,8 @@ main.crew > :is(.success, .error) { max-width: 760px; }
   .crew-code-card { padding: 24px; }
   .crew-list > li { padding: 16px; }
   .lesson-row { padding: 12px 16px; }
-  .lesson-card > p:not(.error) { font-size: 17px; }
+  .lesson-card > p:not(.error),
+  .lesson-card-body > p:not(.error) { font-size: 17px; }
   .lesson-card .actions { align-items: stretch; }
   .lesson-card .actions .btn { flex: 1 1 auto; padding-inline: 12px; gap: 8px; }
   .crew-me-grid { margin-bottom: 32px; }
@@ -199,3 +201,19 @@ main.crew > :is(.success, .error) { max-width: 760px; }
 .shift-course span { color: var(--body); }
 .shift-test { margin: 10px 0 0; font-size: 14px; color: var(--body); }
 .shift-group + .shift-group { margin-top: 40px; }
+
+.crew-tab-list a:not([aria-current]):hover { border-color: var(--line); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .crew-tab-list a { transition: color 150ms var(--ease-out), border-color 180ms var(--ease-out); }
+  .lesson-row { transition: background-color 150ms var(--ease-out); }
+  .course-bar span, .lesson-steps span { transition: background-color 240ms var(--ease-out); }
+  .quiz-option { transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out); }
+  .lesson-card-body,
+  .lesson-card.quiz,
+  .quiz-results,
+  .crew-done,
+  .crew-saved,
+  .crew-minor-fieldset,
+  .crew-list > li { animation: panel-in 220ms var(--ease-out) both; }
+}

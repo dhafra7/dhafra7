@@ -182,7 +182,7 @@ export default function CrewApplyPage() {
           </fieldset>
 
           {minor && (
-            <fieldset disabled={busy}>
+            <fieldset disabled={busy} className="crew-minor-fieldset">
               <legend><span className="step">03</span>Parent or guardian</legend>
               <p className="hint">You are under 18, so a parent or guardian must agree.</p>
               <div className="fields">
