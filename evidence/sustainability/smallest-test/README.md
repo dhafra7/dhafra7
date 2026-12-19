@@ -26,7 +26,7 @@ a local judge can run a challenge, a young person can work a paid shift, and a c
 | Crew course | 6 people × AED 150 | 900 | | |
 | Judge | 1 master, 1 day | 2,000 (assumption) | | |
 | Palm fronds and frames | About AED 1,000 per team (our full-episode estimate is 7,000 for 7 teams) | 1,000 × teams (assumption) | | Supplier quote |
-| Shade and seats | Lent by the host | 0 if lent. Unknown if not. | | Host letter |
+| Shade and seats | Lent by the host | 0 if lent. If not: 23,100 for a 10×10 m tent, 50 chairs, 2 tables, delivered to Liwa | 23,100 (Alladdin, 19 Dec 2026) | [Supplier quotations](../supplier-quotations) |
 | First aid | Host's medical team, or a paid standby | Unknown | | |
 | Insurance | Public liability, 1 day | Unknown | | Insurer quote |
 | Event licence | DCT fee AED 200 per application, if the host does not cover it | 200 | | [Khaleej Times](https://www.khaleejtimes.com/life-and-living/abu-dhabi-how-to-get-an-event-licence-conditions-process-explained?amp=1) |

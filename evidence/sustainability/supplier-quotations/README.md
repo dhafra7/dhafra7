@@ -8,7 +8,11 @@ Ask for the quantities in our pilot budget.
 | Event equipment or staging | | | | | | |
 | Event staffing | | | | | | |
 | Cooking (Firepit Machboos) | Carrefour UAE online cart | Ingredients for 1 pot of chicken machboos, spices included | 219.38 (about 154 for the fresh items alone) | 19 Dec 2026 | Online price, changes daily | [1](machboos-carrefour-cart-2026-12-19-1.png), [2](machboos-carrefour-cart-2026-12-19-2.png), [3](machboos-carrefour-cart-2026-12-19-3.png) |
-| Tents and shade | Alladdin Event Rentals, Bait Al Nokhada and others | White tents, banquet chairs, 1 judges table, for Sat 30 Jan 2027 in Liwa | Pending. Alladdin replied and asked for details. | 19 Dec 2026 | | |
+| Tents and shade | Alladdin Event Rentals (verified WhatsApp business) | 10×10 m tent, 50 banquet chairs, 2 rectangular tables, delivery and installation, 1 to 2 day event | 22,000 + 5% VAT = **23,100**. Delivery and installation in Liwa confirmed ("yes"). Carpet not included. | 19 Dec 2026 | Not stated | [quote](tent-alladdin-quote-2026-12-19-1.png), [Liwa confirmed](tent-alladdin-quote-2026-12-19-2-liwa-confirmed.png) |
+| Tents and shade (published price, for comparison) | Sabir Events | 10×10 m tent, 50 seats, 2 AC units | 5,500 (Dubai only, no Liwa delivery) | 19 Dec 2026 | Online price | Published online |
+| Banquet chair (published price, for comparison) | Areeka | 1 banquet chair | 11 per chair | 19 Dec 2026 | Online price | Published online |
+
+**Tent line in the budget: AED 5,500 (published, Dubai) to AED 23,100 (written quote, delivered and installed in Liwa).** We plan with AED 23,100 unless the host lends shade, which makes it AED 0. The gap shows why a host that lends shade matters.
 | Palm fronds and frames (Raise the Arish) | No seller found yet | Fronds and frames for 1 team | Estimate only: about 1,000 per team | | | |
 
 ## How we plan the cooking cost
