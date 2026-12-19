@@ -29,6 +29,12 @@
   .judges-page .judges-status { grid-template-columns: 1fr; }
   .judges-page .judges-roles th[scope="row"], .judges-page .judges-roles td:nth-child(3) { white-space: normal; }
 }
+@media (max-width: 480px) {
+  .judges-page .judges-roles { font-size: clamp(12px, 3.75vw, 15px); }
+  .judges-page .judges-roles :is(td, th) { padding-inline: 3px; }
+  .judges-page .judges-roles code { overflow-wrap: normal; font-size: inherit; }
+  .judges-page .judges-roles td:nth-child(3) .go { display: flex; margin-inline-end: 0; font-size: inherit; }
+}
 
 .judges-roles-title { margin: 1.5rem 0 0.5rem; font-size: 1.05rem; }
 

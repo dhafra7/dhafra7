@@ -1,4 +1,5 @@
 /* Partner cafe desk */
+.cafe-page .pin-form .notice { margin-bottom: 16px; }
 .cafe-page .cafe-desk { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: var(--gutter); align-items: start; }
 .cafe-page .cafe-code-input { max-width: 320px; font: 700 22px/1.2 ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; }
 .cafe-page .cafe-pass { margin-top: 24px; padding-top: 20px; border-top: 2px solid var(--night); }

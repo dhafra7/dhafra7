@@ -180,7 +180,7 @@ main.table-page {
   .table-page .lb-lineup h2 { font-size: 25px; }
   .table-page .lb-lineup header p { margin-top: 8px; font-size: 14px; }
   .table-page .lb-lineup ul { gap: 0 12px; padding: 6px 12px; }
-  .table-page .lb-lineup li { min-height: 56px; gap: 8px; font-size: 13px; }
+  .table-page .lb-lineup li { min-height: 56px; padding-block: 6px; gap: 8px; font-size: 13px; }
   .table-page .lb-lineup li:nth-last-child(2) { border: 0; }
 }
 @media (max-width: 380px) {

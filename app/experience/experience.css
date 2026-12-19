@@ -14,7 +14,7 @@
 .experience-page .xp-disc { display: none; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--rust); }
 .experience-page .xp-disc .em-icon { color: white; }
 .experience-page .xp-phase { display: flex; gap: 3px; list-style: none; margin: 8px 0 0; padding: 0; }
-.experience-page .xp-phase li { flex: 1; padding-top: 6px; border-top: 3px solid var(--line); font-size: 13px; font-weight: 650; line-height: 1.2; color: var(--edge); }
+.experience-page .xp-phase li { flex: 1; padding-top: 6px; border-top: 3px solid var(--line); font-size: 13px; font-weight: 650; line-height: 1.2; color: var(--body); }
 .experience-page .xp-phase li[data-state="done"] { border-top-color: var(--rust); color: var(--body); }
 .experience-page .xp-phase li[data-state="now"] { border-top-color: var(--sun); color: var(--night); font-weight: 760; }
 .experience-page .xp-route-note { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 10px 0 0; font-size: 13.5px; color: var(--body); }
@@ -86,6 +86,7 @@
   .experience-page .xp-board { padding-inline: 10px; }
   .experience-page .xp-board .board :is(th, td) { padding-inline: 2px; }
   .experience-page .xp-board .board .pos { width: 24px; }
+  .experience-page .xp-board thead th { letter-spacing: 0; font-size: 10px; }
 }
 
 /* Two-episode season */
@@ -112,6 +113,7 @@
 .experience-page .xp-predict { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--gutter); align-items: start; }
 .experience-page .xp-predict-title { font-size: clamp(28px, 3vw, 40px); }
 .experience-page .xp-pick { margin-top: 16px; padding: 20px 22px; }
+.experience-page .xp-pick + .xp-pick::before { content: none; }
 .experience-page .xp-pick h3 { font-size: 24px; margin-bottom: 12px; }
 .experience-page .xp-pick-teams { grid-template-columns: repeat(7, minmax(0, 1fr)); }
 .experience-page .xp-pick-teams .fan-team { flex-direction: column; justify-content: center; gap: 4px; min-height: 84px; padding: 8px 4px; font-size: 12px; text-align: center; }
@@ -189,6 +191,7 @@
   .experience-page .live-feed { min-height: 0; }
   .experience-page .live-lanes { padding: 8px 14px 14px; }
   .experience-page .live-lane { grid-template-columns: 20px 96px minmax(0, 1fr) 62px; gap: 6px; }
+  .experience-page .live-team { gap: 6px; font-size: 14px; }
   .experience-page .live-foot { padding: 14px; }
 }
 

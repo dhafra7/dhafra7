@@ -23,12 +23,19 @@
 .fan-pass-icon { color: #ff814a; flex: none; }
 .fan-pass-team small { display: block; color: #f0d7c9; font-size: 13px; }
 .fan-pass-team strong { display: block; font-size: 28px; font-weight: 800; letter-spacing: -.03em; line-height: 1.15; }
-.fan-pass-team span { display: block; margin-top: 2px; color: #ffd7b7; font-weight: 600; }
+.fan-pass-team span { display: block; overflow-wrap: anywhere; margin-top: 2px; color: #ffd7b7; font-weight: 600; }
 .fan-pass-code { display: flex; align-items: center; gap: 20px; margin-top: 26px; padding-top: 22px; border-top: 1px dashed #ffffff40; }
 .fan-qr { flex: none; width: 128px; height: 128px; padding: 8px; background: white; }
 .fan-qr svg { display: block; width: 100%; height: 100%; }
 .fan-pass-code small { display: block; color: #f0d7c9; font-size: 13px; }
 .fan-pass-code code { display: block; margin-top: 4px; font: 700 24px/1.2 ui-monospace, monospace; letter-spacing: .06em; color: white; }
+
+@media (max-width: 389px) {
+  .fan-pass { padding-inline: 16px; }
+  .fan-pass-code { gap: 12px; }
+  .fan-qr { width: 112px; height: 112px; }
+  .fan-pass-code code { font-size: 20px; }
+}
 
 /* Emirate team picker */
 .fan-teams { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)); gap: 8px; }
