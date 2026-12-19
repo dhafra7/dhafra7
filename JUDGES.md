@@ -19,6 +19,7 @@ Dhafra7 is a championship of seven teams of UAE residents, one per emirate. Team
 
 ## Photos and videos of the system working
 
+- [▶ Demo video](https://youtu.be/t1uvp-e_OYM) on YouTube.
 - [Animation](docs/readme/judge-to-broadcast.gif): a judge publishes scores on a phone, and the leaderboard and festival big screen update.
 - [Tester screen recordings](evidence/testing/tester-videos.md) from 15 and 19 Dec 2026.
 - There is no hardware. Everything runs on the web, on any phone.
