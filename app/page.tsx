@@ -44,7 +44,7 @@ export default function Home() {
             <div className="actions">
               <Link className="btn light" href="/join">Apply to compete <Arrow /></Link>
               <Link className="go" href="/season">See the season <Arrow /></Link>
-              <Link className="go" href="/judges">For judges: test it in 5 minutes <Arrow /></Link>
+              <Link className="btn" href="/judges">For judges: test it in 5 minutes <Arrow /></Link>
             </div>
           </div>
           <aside className="home-attendance">
