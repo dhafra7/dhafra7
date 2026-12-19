@@ -15,7 +15,7 @@ The records behind the claims in the [README](../README.md), as of 19 Dec 2026. 
 
 | Record | What it shows |
 | --- | --- |
-| [Survey results](survey) | 27 answers, 15 to 19 Dec 2026: who answered, interest, extra trips, challenges, spend and barriers |
+| [Survey results](survey) | 29 answers, 15 to 19 Dec 2026: who answered, interest, extra trips, challenges, spend and barriers |
 
 ## Partners and outreach
 

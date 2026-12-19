@@ -151,7 +151,7 @@ We found no event that combines these. Each part has a precedent, and we credit 
 | Status | What |
 | --- | --- |
 | **Live and working** | Every screen above, on dhafra7.com, with a real database. Applications, crew sign-ups, fan passes, cafe checks, predictions and judge results are really saved. Live counts: [/judges](https://dhafra7.com/judges). |
-| **Real people** | Eight outside testers used it on their own phones ([tester feedback](docs/TESTER_FEEDBACK.md)). 27 people answered the [community survey](evidence/survey/README.md). Three local cafes confirmed in writing (section 5). |
+| **Real people** | Eight outside testers used it on their own phones ([tester feedback](docs/TESTER_FEEDBACK.md)). 29 people answered the [community survey](evidence/survey/README.md). Three local cafes confirmed in writing (section 5). |
 | **Real prices** | A written tent quote for Liwa (AED 23,100) and a supermarket cart for one pot of machboos (AED 219.38) ([supplier quotations](evidence/sustainability/supplier-quotations)). |
 | **Real public facts** | Festival dates, venues, train times and visitor numbers, each with a source link ([lib/content.ts](lib/content.ts)). |
 | **Sample data** | The seven teams, judges, shifts and crew codes in Round 1 are placeholders for testing. Round 1 is a shared test round. |
