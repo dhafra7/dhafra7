@@ -12,7 +12,7 @@ Dhafra7 is a championship of seven teams of UAE residents, one per emirate. Team
 | --- | --- |
 | Working MVP (30) | Every screen on [dhafra7.com/judges](https://dhafra7.com/judges), sections [1](#1-how-data-flows-and-how-it-is-stored) and [2](#2-how-the-code-works-and-how-to-run-it) below, and the [test results](evidence/testing/test-results/scoring-tests.md) |
 | Problem and fit (20) | [The problem](README.md#the-problem) and [Who gains](README.md#who-in-al-dhafra-gains) in the README |
-| Evidence from real users (20) | [Five outside testers and what we changed](README.md#tested-by-real-people), [tester feedback](docs/TESTER_FEEDBACK.md), [screen recordings](evidence/testing/tester-videos.md) |
+| Evidence from real users (20) | [Five outside testers and what we changed](README.md#tested-by-real-people), [tester feedback](docs/TESTER_FEEDBACK.md), [screen recordings](evidence/testing/tester-videos.md), [community survey results](evidence/survey/README.md) |
 | Novelty (15) | Section [3](#3-what-is-new-and-where-to-see-it) below, and [what already exists](README.md#what-already-exists-and-how-we-differ) |
 | Feasibility and impact (15) | [Pilot cost, funding scenarios and who runs it](README.md#a-first-pilot-cost-and-who-pays), [supplier quotes](evidence/sustainability/supplier-quotations) |
 | Partnership bonus (10) | Section [5](#5-partners-proven-and-outreach) below, and [the cafes' written messages](evidence/partnerships/redacted-cafe-confirmations) |
@@ -151,7 +151,7 @@ We found no event that combines these. Each part has a precedent, and we credit 
 | Status | What |
 | --- | --- |
 | **Live and working** | Every screen above, on dhafra7.com, with a real database. Applications, crew sign-ups, fan passes, cafe checks, predictions and judge results are really saved. Live counts: [/judges](https://dhafra7.com/judges). |
-| **Real people** | Five outside testers used it on their own phones ([tester feedback](docs/TESTER_FEEDBACK.md)). Three local cafes confirmed in writing (section 5). |
+| **Real people** | Five outside testers used it on their own phones ([tester feedback](docs/TESTER_FEEDBACK.md)). 27 people answered the [community survey](evidence/survey/README.md). Three local cafes confirmed in writing (section 5). |
 | **Real prices** | A written tent quote for Liwa (AED 23,100) and a supermarket cart for one pot of machboos (AED 219.38) ([supplier quotations](evidence/sustainability/supplier-quotations)). |
 | **Real public facts** | Festival dates, venues, train times and visitor numbers, each with a source link ([lib/content.ts](lib/content.ts)). |
 | **Sample data** | The seven teams, judges, shifts and crew codes in Round 1 are placeholders for testing. Round 1 is a shared test round. |

@@ -11,6 +11,12 @@ The records behind the claims in the [README](../README.md), as of 19 Dec 2026. 
 | [Scoring tests](testing/test-results/scoring-tests.md) | 74 of 74 checks passed on 19 Dec 2026: scoring, ties, invalid scores, PIN checks, the fan pass and the prediction game |
 | [First scoring run](testing/test-results/scoring-tests-run1-before-fix.md) | The run that caught two defects, both since fixed |
 
+## Community survey
+
+| Record | What it shows |
+| --- | --- |
+| [Survey results](survey) | 27 answers, 15 to 19 Dec 2026: who answered, interest, extra trips, challenges, spend and barriers |
+
 ## Partners and outreach
 
 | Record | What it shows |
