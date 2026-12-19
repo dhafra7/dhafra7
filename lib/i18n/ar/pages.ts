@@ -147,7 +147,7 @@ export const pages: Record<string, string> = {
     "سجّل الدخول في شاشة الحكم بالرمز <0>1111</0> وانشر نتيجة، فتتحدّث لوحة الصدارة وشاشة المهرجان الكبيرة خلال ثوانٍ.",
   "8 of 8 outside testers": "8 من 8 مختبِرين من خارج الفريق",
   "finished, mostly on their phones. Ease 4 or 5 of 5 in all runs but one.": "أكملوا مهمتهم، ومعظمهم على هواتفهم، وقيّموا السهولة بـ4 أو 5 من 5 في كل التجارب عدا واحدة.",
-  "18 of 28 surveyed (64%)": "18 من 28 مشاركاً في الاستبيان (64%)",
+  "20 of 30 surveyed (67%)": "20 من 30 مشاركاً في الاستبيان (67%)",
   "would make an extra trip to Al Dhafra for it.": "سيقومون برحلة إضافية واحدة على الأقل إلى الظفرة من أجل Dhafra7.",
   "3 cafes said yes in writing": "3 مقاهٍ وافقت كتابياً",
   "911 Cafe, Trove Sweets and Maison Aliza.": "\u2066911 Cafe\u2069 و\u2066Trove Sweets\u2069 و\u2066Maison Aliza\u2069.",

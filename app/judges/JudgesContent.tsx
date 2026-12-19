@@ -28,7 +28,7 @@ const PARTNERS = [
 // Proof for the top of the page: the figure, what it counts, and where to check it.
 const FACTS: { n: string; what: string; href: string }[] = [
   { n: "8 of 8 outside testers", what: "finished, mostly on their phones. Ease 4 or 5 of 5 in all runs but one.", href: `${REPO_URL}/blob/main/docs/TESTER_FEEDBACK.md` },
-  { n: "18 of 28 surveyed (64%)", what: "would make an extra trip to Al Dhafra for it.", href: `${REPO_URL}/blob/main/evidence/survey/README.md` },
+  { n: "20 of 30 surveyed (67%)", what: "would make an extra trip to Al Dhafra for it.", href: `${REPO_URL}/blob/main/evidence/survey/README.md` },
   { n: "3 cafes said yes in writing", what: "911 Cafe, Trove Sweets and Maison Aliza.", href: `${REPO_URL}/tree/main/evidence/partnerships/redacted-cafe-confirmations` },
 ];
 
